@@ -9,6 +9,7 @@ Situs: https://agussuwandi-project.github.io/aljabar-linear/
 | `buku/` | E-book interaktif (Indonesia dan Inggris) dan versi PDF |
 | `peta/` | Peta satu semester |
 | `kontrak/` | Kontrak Perkuliahan kelas 2TIF.A |
+| `katalog/` | Katalog Kasus, 20 tema Kasus Pilihan |
 | `rtm/` | Rencana Tugas Mahasiswa |
 | `notebook/` | Kerangka notebook pertemuan dan Misi untuk Google Colab |
 
