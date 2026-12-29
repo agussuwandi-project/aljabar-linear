@@ -29,5 +29,13 @@
       h.appendChild(b);
     });
   }
+  // tabel dan kode yang melebar bisa digulir dengan papan ketik
+  function gulirPapanKetik() {
+    document.querySelectorAll("main table, main pre, main .table-responsive, main mjx-container[display]").forEach((e) => {
+      const o = getComputedStyle(e).overflowX, perlu = (o === "auto" || o === "scroll") && e.scrollWidth > e.clientWidth + 1;
+      if (perlu && !e.hasAttribute("tabindex")) { e.tabIndex = 0; e.dataset.gulir = "1"; } else if (!perlu && e.dataset.gulir) { e.removeAttribute("tabindex"); delete e.dataset.gulir; }
+    });
+  }
+  window.addEventListener("load", () => setTimeout(gulirPapanKetik, 600)); let tg; window.addEventListener("resize", () => { clearTimeout(tg); tg = setTimeout(gulirPapanKetik, 300); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

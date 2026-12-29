@@ -66,7 +66,7 @@
       </div>
       <div class="b2d-baca" aria-live="polite"></div>`;
 
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "b2d-svg", role: "img", "aria-label": T("Bidang koordinat dengan vektor u dan v", "Coordinate plane with vectors u and v") });
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "b2d-svg", role: "group", "aria-label": T("Bidang koordinat dengan vektor u dan v", "Coordinate plane with vectors u and v") });
     root.querySelector(".b2d-wrap").appendChild(svg);
     const latar = el("g", {}, svg), lapis = el("g", {}, svg), pegangan = el("g", {}, svg);
     // grid & sumbu
@@ -76,8 +76,8 @@
     for (let x = XMIN + 1; x < XMAX; x++) if (x && x % 2 === 0) { const t = el("text", { x: px(x), y: py(0) + 16, "text-anchor": "middle", "font-size": 11, fill: WARNA.sumbu }, latar); t.textContent = angka(x); }
     for (let y = YMIN + 1; y < YMAX; y++) if (y && y % 2 === 0) { const t = el("text", { x: px(0) - 7, y: py(y) + 4, "text-anchor": "end", "font-size": 11, fill: WARNA.sumbu }, latar); t.textContent = angka(y); }
 
-    const hU = el("circle", { r: 10, fill: WARNA.u, "fill-opacity": 0.18, stroke: WARNA.u, "stroke-width": 2, tabindex: 0, class: "b2d-pegangan", "aria-label": T("ujung vektor u", "tip of vector u") }, pegangan);
-    const hV = el("circle", { r: 10, fill: WARNA.v, "fill-opacity": 0.18, stroke: WARNA.v, "stroke-width": 2, tabindex: 0, class: "b2d-pegangan", "aria-label": T("ujung vektor v", "tip of vector v") }, pegangan);
+    const hU = el("circle", { role: "button", r: 10, fill: WARNA.u, "fill-opacity": 0.18, stroke: WARNA.u, "stroke-width": 2, tabindex: 0, class: "b2d-pegangan", "aria-label": T("ujung vektor u", "tip of vector u") }, pegangan);
+    const hV = el("circle", { role: "button", r: 10, fill: WARNA.v, "fill-opacity": 0.18, stroke: WARNA.v, "stroke-width": 2, tabindex: 0, class: "b2d-pegangan", "aria-label": T("ujung vektor v", "tip of vector v") }, pegangan);
     const baca = root.querySelector(".b2d-baca");
 
     const jepit = (p) => [Math.max(XMIN + 0.5, Math.min(XMAX - 0.5, p[0])), Math.max(YMIN + 0.5, Math.min(YMAX - 0.5, p[1]))];
