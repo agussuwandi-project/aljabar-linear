@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A. A Guide to the Misi – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./panduan-pameran.html" rel="next">
+<link href="./bab15.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./panduan-misi.html">Appendices</a></li><li class="breadcrumb-item"><a href="./panduan-misi.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-cara-misi" id="toc-sec-cara-misi" class="nav-link active" data-scroll-target="#sec-cara-misi"><span class="header-section-number">A.1</span> How to work on a Misi</a></li>
+  <li><a href="#sec-alur-misi" id="toc-sec-alur-misi" class="nav-link" data-scroll-target="#sec-alur-misi"><span class="header-section-number">A.2</span> One semester in one picture</a></li>
+  <li><a href="#sec-kasus-andi" id="toc-sec-kasus-andi" class="nav-link" data-scroll-target="#sec-kasus-andi"><span class="header-section-number">A.3</span> One case from start to finish</a>
+  <ul class="collapse">
+  <li><a href="#the-model-in-misi-1-and-2" id="toc-the-model-in-misi-1-and-2" class="nav-link" data-scroll-target="#the-model-in-misi-1-and-2"><span class="header-section-number">A.3.1</span> The model in Misi 1 and 2</a></li>
+  <li><a href="#the-solution-in-misi-3" id="toc-the-solution-in-misi-3" class="nav-link" data-scroll-target="#the-solution-in-misi-3"><span class="header-section-number">A.3.2</span> The solution in Misi 3</a></li>
+  <li><a href="#the-eigenvalue-side-in-misi-4" id="toc-the-eigenvalue-side-in-misi-4" class="nav-link" data-scroll-target="#the-eigenvalue-side-in-misi-4"><span class="header-section-number">A.3.3</span> The eigenvalue side in Misi 4</a></li>
+  </ul></li>
+  <li><a href="#sec-bantu-misi1" id="toc-sec-bantu-misi1" class="nav-link" data-scroll-target="#sec-bantu-misi1"><span class="header-section-number">A.4</span> Misi 1: colors, photos, linear systems, and a secret letter</a></li>
+  <li><a href="#sec-bantu-misi2" id="toc-sec-bantu-misi2" class="nav-link" data-scroll-target="#sec-bantu-misi2"><span class="header-section-number">A.5</span> Misi 2: colored lamps and redundant data</a></li>
+  <li><a href="#sec-bantu-misi3" id="toc-sec-bantu-misi3" class="nav-link" data-scroll-target="#sec-bantu-misi3"><span class="header-section-number">A.6</span> Misi 3: a linear system solver and an undo button</a></li>
+  <li><a href="#sec-bantu-misi4" id="toc-sec-bantu-misi4" class="nav-link" data-scroll-target="#sec-bantu-misi4"><span class="header-section-number">A.7</span> Misi 4: rotated photos, weather, and PCA</a></li>
+  <li><a href="#sec-galat" id="toc-sec-galat" class="nav-link" data-scroll-target="#sec-galat"><span class="header-section-number">A.8</span> When Colab shows an error message</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./panduan-misi.html">Appendices</a></li><li class="breadcrumb-item"><a href="./panduan-misi.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-panduan-misi" class="quarto-section-identifier">Appendix A. A Guide to the Misi</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A <strong>Misi</strong> (mission) is an individual assignment that you do in Google Colab. The outline of the notebook is already prepared. You put in your own data, fill in the missing code, and then explain in sentences what the results mean. There are four Misi in a semester, and together they make up 30% of your final grade.</p>
+<p>This page helps you get started. The full rules, rubric, and dates are in the assignment sheet, called Rencana Tugas Mahasiswa (RTM), on Edlink.</p>
+<section id="sec-cara-misi" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-cara-misi"><span class="header-section-number">A.1</span> How to work on a Misi</h2>
+<p>All four Misi follow the same six steps.</p>
+<ol>
+<li>Open the Misi notebook from Edlink, then save a copy to your own Google Drive with the menu File, Save a copy in Drive.</li>
+<li>Prepare what you need, such as a photo or shopping receipts. The list is on this page, at the start of each Misi.</li>
+<li>Fill in the code cells. Every <code>...</code> is a place where you must write something, and the comment on its right says what is asked.</li>
+<li>Run the check cell at the end of each part. It says LOLOS (passed) if your calculation is right, PERIKSA (check) if it is not right yet, and KOSONG (empty) if a <code>...</code> is left.</li>
+<li>Write an explanation in every cell titled Jawaban (answer), in full sentences.</li>
+<li>Run the whole notebook again from the start, then upload the notebook and its PDF to Edlink.</li>
+</ol>
+<p>Steps 3 to 5 repeat in every part. Here is an example, for a problem that is not in any Misi. The notebook gives you the temperature of a room for five days and an unfinished cell.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>suhu <span class="op">=</span> np.array([<span class="dv">29</span>, <span class="dv">31</span>, <span class="dv">30</span>, <span class="dv">32</span>, <span class="dv">28</span>])</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rata <span class="op">=</span> ...        <span class="co"># the average temperature over five days</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You replace <code>...</code> with the calculation.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>suhu <span class="op">=</span> np.array([<span class="dv">29</span>, <span class="dv">31</span>, <span class="dv">30</span>, <span class="dv">32</span>, <span class="dv">28</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>rata <span class="op">=</span> suhu.mean()        <span class="co"># the result is 30.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, the notebook asks for an explanation. The answer “The average is 30” is not enough, because the computer knows that too. What is asked is the meaning, for example, “The average temperature is 30 degrees. Day four was 2 degrees above the average because the air conditioner was broken, so that number does not describe a normal day.”</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: stopping once every check says LOLOS</div><div class="kotak-isi">
+<p>The check cells only look at the calculations. Your lecturer reads your explanations, and they carry a lot of points. A notebook that passes every check but has empty Jawaban cells is not finished.</p>
+</div></div>
+</section>
+<section id="sec-alur-misi" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-alur-misi"><span class="header-section-number">A.2</span> One semester in one picture</h2>
+<div id="fig-alur-misi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A timeline of 16 weeks from top to bottom. The first column shows Misi 1 in weeks 1 to 4, Misi 2 in weeks 5 and 6, Misi 3 in weeks 9 to 11, and Misi 4 in weeks 12 to 14. The second column shows the stages of the Kasus Pilihan and two exhibitions in weeks 7 and 15. The third column shows four quizzes, the midterm, and the final exam.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alur-misi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-alur-misi.svg" class="img-fluid figure-img" style="width:66.0%" alt="A timeline of 16 weeks from top to bottom. The first column shows Misi 1 in weeks 1 to 4, Misi 2 in weeks 5 and 6, Misi 3 in weeks 9 to 11, and Misi 4 in weeks 12 to 14. The second column shows the stages of the Kasus Pilihan and two exhibitions in weeks 7 and 15. The third column shows four quizzes, the midterm, and the final exam.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alur-misi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.1: The Misi, the Kasus Pilihan, the quizzes, and the exams in one semester. Source: created by the author.
+</figcaption>
+</figure>
+</div>
+<p>The middle column in <a href="#fig-alur-misi" class="quarto-xref">Figure&nbsp;<span>A.1</span></a> is your <strong>Kasus Pilihan</strong> (chosen case), a real problem that you choose yourself in week 2 and work on little by little. Every Misi has one part for that case. You show the results twice, at the Pameran Kasus (case exhibition). Appendix <a href="panduan-pameran.html" class="quarto-xref"><span>B</span></a> explains how to prepare for it.</p>
+</section>
+<section id="sec-kasus-andi" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="sec-kasus-andi"><span class="header-section-number">A.3</span> One case from start to finish</h2>
+<p>To see how this works, follow Andi’s case. You will work in the same order on your own case. All the data is made up, and the topic is already used as the example here, so choose a different one.</p>
+<p>The prepaid electricity in Andi’s room runs out quickly. He wants to know which appliance uses the most: the rice cooker, the fan, or the laptop. The meter only shows the total, so the power of each appliance has to be calculated.</p>
+<div id="tbl-kasus-andi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kasus-andi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.1: Andi’s case grows from week to week
+</figcaption>
+<div aria-describedby="tbl-kasus-andi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 33%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">When</th>
+<th style="text-align: left;">Part of the Misi</th>
+<th style="text-align: left;">What Andi writes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Week 2</td>
+<td style="text-align: left;">Misi 1, part 1D</td>
+<td style="text-align: left;">The question: how much power does each appliance in my room use? The data: hours of use and the meter reading for each day.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Week 4</td>
+<td style="text-align: left;">Misi 1, part 2D</td>
+<td style="text-align: left;">A first model: three variables for the power of three appliances, and one equation for each day.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Week 6</td>
+<td style="text-align: left;">Misi 2, part 2A</td>
+<td style="text-align: left;">The complete model with the meaning and unit of every symbol, two assumptions, and the rank of the matrix.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Week 7</td>
+<td style="text-align: left;">Pameran Kasus 1</td>
+<td style="text-align: left;">One poster about the model, explained in one minute.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Week 11</td>
+<td style="text-align: left;">Misi 3, part 2C</td>
+<td style="text-align: left;">The solution of the system, a check, and what the answer means.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Week 14</td>
+<td style="text-align: left;">Misi 4, part 2C</td>
+<td style="text-align: left;">The pattern of use over 14 days with PCA.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Week 15</td>
+<td style="text-align: left;">Pameran Kasus 2</td>
+<td style="text-align: left;">One poster about the answer and the findings.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="the-model-in-misi-1-and-2" class="level3" data-number="A.3.1">
+<h3 data-number="A.3.1" class="anchored" data-anchor-id="the-model-in-misi-1-and-2"><span class="header-section-number">A.3.1</span> The model in Misi 1 and 2</h3>
+<p>For three days Andi records the hours of use and the energy used in watt-hours. The rows of the matrix <span class="math inline">\(A\)</span> stand for days, and the columns stand for the rice cooker, the fan, and the laptop.</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 10 &amp; 4 \\ 2 &amp; 8 &amp; 6 \\ 1 &amp; 12 &amp; 8 \end{bmatrix}\begin{bmatrix} p \\ k \\ l \end{bmatrix} = \begin{bmatrix} 1040 \\ 1420 \\ 1370 \end{bmatrix}\]</span></p>
+<p>The variables <span class="math inline">\(p\)</span>, <span class="math inline">\(k\)</span>, and <span class="math inline">\(l\)</span> are the power of the three appliances in watts. There are two assumptions: the power of each appliance is constant, and no other appliance is on. The rank of the matrix is 3, so the three days give different information. If the second day were exactly twice the first day, the rank would drop to 2 and the power of the three appliances could not be determined.</p>
+</section>
+<section id="the-solution-in-misi-3" class="level3" data-number="A.3.2">
+<h3 data-number="A.3.2" class="anchored" data-anchor-id="the-solution-in-misi-3"><span class="header-section-number">A.3.2</span> The solution in Misi 3</h3>
+<p>Elimination gives <span class="math inline">\(p = 350\)</span>, <span class="math inline">\(k = 45\)</span>, and <span class="math inline">\(l = 60\)</span>. Andi substitutes the values back into the first day: <span class="math inline">\(350 + 450 + 240 = 1040\)</span>. The rice cooker has the highest power, but on the first day the fan used more energy because it ran for 10 hours. Then Andi changes one piece of data. If the meter reading on day three were wrong by 100 watt-hours, the power of the laptop would change from 60 to about 87 watts. His conclusion is that three days of records are too few for numbers you can trust.</p>
+</section>
+<section id="the-eigenvalue-side-in-misi-4" class="level3" data-number="A.3.3">
+<h3 data-number="A.3.3" class="anchored" data-anchor-id="the-eigenvalue-side-in-misi-4"><span class="header-section-number">A.3.3</span> The eigenvalue side in Misi 4</h3>
+<p>Andi records 14 days, then runs PCA. The first component explains 94.7% of the variance, and its direction is almost entirely the fan and the laptop rising together. So the main difference between one day and another is how long Andi was in his room.</p>
+<p>Notice that each stage uses the result of the previous one. Tidy data in week 4 saves a lot of time in week 11.</p>
+</section>
+</section>
+<section id="sec-bantu-misi1" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="sec-bantu-misi1"><span class="header-section-number">A.4</span> Misi 1: colors, photos, linear systems, and a secret letter</h2>
+<p>You use Chapters 1 to 4 on everyday things. Colors and taste in music are written as vectors, a photo as a matrix, and shopping as a linear system. In the last part, you send a secret message that is locked with a matrix. The results look roughly like <a href="#fig-misi1" class="quarto-xref">Figure&nbsp;<span>A.2</span></a>.</p>
+<div id="fig-misi1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six small pictures: two colors and their mixture, two arrows with a small angle, a photo with brighter, negative, and rotated versions, shopping receipts without unit prices, three pairs of lines that cross, coincide, and run parallel, and a message that turns into code and back.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-misi1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-misi1.svg" class="img-fluid figure-img" style="width:66.0%" alt="Six small pictures: two colors and their mixture, two arrows with a small angle, a photo with brighter, negative, and rotated versions, shopping receipts without unit prices, three pairs of lines that cross, coincide, and run parallel, and a message that turns into code and back.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-misi1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.2: What you produce in Misi 1. You will use your own colors, photo, and numbers. Source: created by the author.
+</figcaption>
+</figure>
+</div>
+<p>Prepare these first:</p>
+<ul>
+<li>two favorite colors;</li>
+<li>ratings from 1 to 5 for eight songs, from you and two other people who gave permission;</li>
+<li>one photo of a view, an object, or an animal, not of another person’s face;</li>
+<li>shopping records: two purchases with the same two items, and three purchases with the same three items.</li>
+</ul>
+<div id="tbl-misi1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-misi1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.2: A map of Misi 1
+</figcaption>
+<div aria-describedby="tbl-misi1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 47%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">What you do</th>
+<th style="text-align: left;">Read first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1A Colors as vectors</td>
+<td style="text-align: left;">Mix and brighten two colors, then calculate their norms</td>
+<td style="text-align: left;">Sections <a href="bab01.html#sec-operasi" class="quarto-xref"><span>1.2</span></a> and <a href="bab01.html#sec-norma" class="quarto-xref"><span>1.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1B Taste in music</td>
+<td style="text-align: left;">Calculate whose taste is most similar</td>
+<td style="text-align: left;">Sections <a href="bab01.html#sec-titik" class="quarto-xref"><span>1.4</span></a> and <a href="bab01.html#sec-kosinus" class="quarto-xref"><span>1.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1C Photo editor</td>
+<td style="text-align: left;">Brighten, flip, and rotate a photo with matrix operations</td>
+<td style="text-align: left;">Sections <a href="bab02.html#sec-jenis" class="quarto-xref"><span>2.2</span></a> to <a href="bab02.html#sec-kali" class="quarto-xref"><span>2.4</span></a>, and <a href="bab02.html#sec-praktik2" class="quarto-xref"><span>2.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1D Kasus Pilihan card</td>
+<td style="text-align: left;">Write the topic, the question, and the data plan of your case</td>
+<td style="text-align: left;">The topic catalog in RTM 04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2A Price finder</td>
+<td style="text-align: left;">Find unit prices from several purchases</td>
+<td style="text-align: left;">Sections <a href="bab03.html#sec-gauss" class="quarto-xref"><span>3.3</span></a> and <a href="bab03.html#sec-praktik3" class="quarto-xref"><span>3.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2B Linear system detective</td>
+<td style="text-align: left;">Make three systems with different kinds of solutions</td>
+<td style="text-align: left;">Section <a href="bab03.html#sec-jenis-solusi" class="quarto-xref"><span>3.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2C Secret letter, Hill cipher</td>
+<td style="text-align: left;">Lock a message with a matrix, unlock it, and find a key that fails</td>
+<td style="text-align: left;">Sections <a href="bab04.html#sec-invers2" class="quarto-xref"><span>4.2</span></a> and <a href="bab04.html#sec-hill" class="quarto-xref"><span>4.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2D First model of your case</td>
+<td style="text-align: left;">Write your case as vectors, a matrix, or a linear system</td>
+<td style="text-align: left;">Section <a href="#sec-kasus-andi" class="quarto-xref"><span>A.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>If you only have 30 minutes tonight, do 1A. It is the shortest part and gives you a picture right away.</p>
+</section>
+<section id="sec-bantu-misi2" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="sec-bantu-misi2"><span class="header-section-number">A.5</span> Misi 2: colored lamps and redundant data</h2>
+<p>Misi 2 answers two questions. Which colors can two lamps make? Which data columns only repeat other columns? Both are questions about span and linear independence from Chapters 5 and 6. After that you finish the model of your Kasus Pilihan, because that part becomes the poster for Pameran Kasus 1.</p>
+<div id="fig-misi2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four small pictures: a map of the mixtures of two lamps as a field of colors, a line through the origin next to a line that misses it, a table of five columns with two columns marked as redundant, and a card with the model of a case showing data, symbols, and assumptions.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-misi2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-misi2.svg" class="img-fluid figure-img" style="width:66.0%" alt="Four small pictures: a map of the mixtures of two lamps as a field of colors, a line through the origin next to a line that misses it, a table of five columns with two columns marked as redundant, and a card with the model of a case showing data, symbols, and assumptions.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-misi2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.3: What you produce in Misi 2. Source: created by the author.
+</figcaption>
+</figure>
+</div>
+<p>Prepare these first: two lamp colors that do not point in the same direction, and the data of your case from Misi 1 part 2D.</p>
+<div id="tbl-misi2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-misi2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.3: A map of Misi 2
+</figcaption>
+<div aria-describedby="tbl-misi2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 47%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">What you do</th>
+<th style="text-align: left;">Read first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1A Color mixer</td>
+<td style="text-align: left;">Draw every mixture of two lamps, then prove that one color can be made and another cannot</td>
+<td style="text-align: left;">Sections <a href="bab05.html#sec-span" class="quarto-xref"><span>5.1</span></a>, <a href="bab05.html#sec-keanggotaan" class="quarto-xref"><span>5.2</span></a>, and <a href="bab05.html#sec-praktik5" class="quarto-xref"><span>5.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1B Subspace test</td>
+<td style="text-align: left;">Test three sets from the notebook with the three subspace conditions</td>
+<td style="text-align: left;">Section <a href="bab05.html#sec-subruang" class="quarto-xref"><span>5.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1C Data cleaner</td>
+<td style="text-align: left;">Find the table columns that can be calculated from other columns</td>
+<td style="text-align: left;">Sections <a href="bab06.html#sec-basis" class="quarto-xref"><span>6.2</span></a>, <a href="bab06.html#sec-rank" class="quarto-xref"><span>6.4</span></a>, and <a href="bab06.html#sec-praktik6" class="quarto-xref"><span>6.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2A Model of your case</td>
+<td style="text-align: left;">Complete the model: meaning of symbols, units, assumptions, and rank</td>
+<td style="text-align: left;">Section <a href="#sec-kasus-andi" class="quarto-xref"><span>A.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>You only have two weeks, so start 2A in the first week. Missing data only starts to hurt when the deadline is close.</p>
+</section>
+<section id="sec-bantu-misi3" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sec-bantu-misi3"><span class="header-section-number">A.6</span> Misi 3: a linear system solver and an undo button</h2>
+<p>In Misi 1 you used functions from NumPy. In Misi 3 you write your own. With those functions you find the traffic flow at four intersections, undo a photo filter, and measure areas. Finally, you answer the question of your case by solving its linear system. This Misi uses Chapters 9 to 11.</p>
+<div id="fig-misi3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six small pictures: an augmented matrix that becomes reduced row echelon form, a network of four intersections, an original photo and a filtered photo that is restored, a determinant calculated in two ways, a square that becomes a parallelogram, and a bar chart with the answer of a case.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-misi3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-misi3.svg" class="img-fluid figure-img" style="width:66.0%" alt="Six small pictures: an augmented matrix that becomes reduced row echelon form, a network of four intersections, an original photo and a filtered photo that is restored, a determinant calculated in two ways, a square that becomes a parallelogram, and a bar chart with the answer of a case.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-misi3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.4: What you produce in Misi 3. Source: created by the author.
+</figcaption>
+</figure>
+</div>
+<p>Prepare these first: one color photo, the complete data of your case, and the functions from the notebooks of meetings 9 to 11.</p>
+<div id="tbl-misi3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-misi3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.4: A map of Misi 3
+</figcaption>
+<div aria-describedby="tbl-misi3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 47%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">What you do</th>
+<th style="text-align: left;">Read first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1A Linear system solver</td>
+<td style="text-align: left;">Write a Gauss–Jordan function, then test it on three systems and one problem on paper</td>
+<td style="text-align: left;">Sections <a href="bab09.html#sec-rref" class="quarto-xref"><span>9.1</span></a>, <a href="bab09.html#sec-pivot" class="quarto-xref"><span>9.3</span></a>, and <a href="bab09.html#sec-praktik9" class="quarto-xref"><span>9.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1B Traffic network</td>
+<td style="text-align: left;">Set up a system from a road network and find the possible flows</td>
+<td style="text-align: left;">Section <a href="bab09.html#sec-parametrik" class="quarto-xref"><span>9.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1C Undo button</td>
+<td style="text-align: left;">Apply a filter to a photo, then restore it with the inverse</td>
+<td style="text-align: left;">Sections <a href="bab10.html#sec-invers-gj" class="quarto-xref"><span>10.1</span></a>, <a href="bab10.html#sec-syarat-invers" class="quarto-xref"><span>10.2</span></a>, and <a href="bab10.html#sec-praktik10" class="quarto-xref"><span>10.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2A Determinant in two ways</td>
+<td style="text-align: left;">Calculate one determinant in two ways on paper and with a function</td>
+<td style="text-align: left;">Sections <a href="bab11.html#sec-kofaktor" class="quarto-xref"><span>11.2</span></a> and <a href="bab11.html#sec-det-obe" class="quarto-xref"><span>11.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2B Cramer and area</td>
+<td style="text-align: left;">Solve a system with determinants and measure the area of a parallelogram</td>
+<td style="text-align: left;">Sections <a href="bab11.html#sec-luas" class="quarto-xref"><span>11.1</span></a> and <a href="bab11.html#sec-cramer" class="quarto-xref"><span>11.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2C Solving your case</td>
+<td style="text-align: left;">Solve the linear system of your case, check it, and interpret it</td>
+<td style="text-align: left;">Section <a href="#sec-kasus-andi" class="quarto-xref"><span>A.3</span></a>; for topics 10 and 11 also <a href="bab10.html#sec-kuadrat-terkecil" class="quarto-xref"><span>10.4</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Do 1A first, because parts 1B, 1C, 2B, and 2C use the function you write there.</p>
+</section>
+<section id="sec-bantu-misi4" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="sec-bantu-misi4"><span class="header-section-number">A.7</span> Misi 4: rotated photos, weather, and PCA</h2>
+<p>You build a small photo editor that can rotate photos and apply filters. Then you use eigenvalues and eigenvectors for two things: estimating long-term weather or ranking websites, and storing a photo with fewer numbers. Finally, you add a transformation or eigenvalue side to your case. This Misi uses Chapters 12 to 14.</p>
+<div id="fig-misi4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six small pictures: a rotated photo, a black-and-white and a sepia photo, two orders of rotating and shifting with different results, a chart of weather probabilities that level off, a photo rebuilt from a few components, and the main direction through a cloud of data points.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-misi4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-misi4.svg" class="img-fluid figure-img" style="width:66.0%" alt="Six small pictures: a rotated photo, a black-and-white and a sepia photo, two orders of rotating and shifting with different results, a chart of weather probabilities that level off, a photo rebuilt from a few components, and the main direction through a cloud of data points.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-misi4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.5: What you produce in Misi 4. Source: created by the author.
+</figcaption>
+</figure>
+</div>
+<p>Prepare these first:</p>
+<ul>
+<li>one photo without faces;</li>
+<li>for the weather option, daily weather data for 30 days or more. Archive data can be downloaded at any time, but your own records must start no later than week 10;</li>
+<li>the function <code>invers</code> from Misi 3 and the data of your case.</li>
+</ul>
+<div id="tbl-misi4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-misi4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.5: A map of Misi 4
+</figcaption>
+<div aria-describedby="tbl-misi4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 47%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">What you do</th>
+<th style="text-align: left;">Read first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1A Photo editor</td>
+<td style="text-align: left;">Rotate, enlarge, and shear a photo with your own function</td>
+<td style="text-align: left;">Sections <a href="bab12.html#sec-afin" class="quarto-xref"><span>12.1</span></a>, <a href="bab12.html#sec-balik" class="quarto-xref"><span>12.3</span></a>, and <a href="bab12.html#sec-praktik12" class="quarto-xref"><span>12.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1B Color filters</td>
+<td style="text-align: left;">Make three filters and test which ones can be undone</td>
+<td style="text-align: left;">Sections <a href="bab12.html#sec-warna12" class="quarto-xref"><span>12.4</span></a> and <a href="bab10.html#sec-syarat-invers" class="quarto-xref"><span>10.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1C Order of composition</td>
+<td style="text-align: left;">Compare rotating then shifting with shifting then rotating</td>
+<td style="text-align: left;">Section <a href="bab12.html#sec-urutan12" class="quarto-xref"><span>12.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2A Weather or PageRank</td>
+<td style="text-align: left;">Find the long-term state with an eigenvector</td>
+<td style="text-align: left;">Sections <a href="bab13.html#sec-markov" class="quarto-xref"><span>13.3</span></a>, <a href="bab13.html#sec-pangkat" class="quarto-xref"><span>13.4</span></a>, and <a href="bab13.html#sec-praktik13" class="quarto-xref"><span>13.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2B Photo compression</td>
+<td style="text-align: left;">Rebuild a photo from a few components, then choose how many are enough</td>
+<td style="text-align: left;">Sections <a href="bab14.html#sec-pca" class="quarto-xref"><span>14.3</span></a> to <a href="bab14.html#sec-praktik14" class="quarto-xref"><span>14.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2C Eigenvalue side of your case</td>
+<td style="text-align: left;">Apply a transformation or eigenvalues to your case</td>
+<td style="text-align: left;">Section <a href="#sec-kasus-andi" class="quarto-xref"><span>A.3</span></a> and the catalog in RTM 07</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In part 2A you choose one of the two, weather or website ranking. If the topic of your case is already about one of them, choose the other.</p>
+</section>
+<section id="sec-galat" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="sec-galat"><span class="header-section-number">A.8</span> When Colab shows an error message</h2>
+<p>Error messages look scary because they are long. Read the last line first, because it names the kind of error. Then look at the arrow above it, which points to the line of code with the problem.</p>
+<div id="tbl-galat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-galat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.6: Common error messages
+</figcaption>
+<div aria-describedby="tbl-galat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 27%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">The last line contains</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>NameError: name 'warna1' is not defined</code></td>
+<td style="text-align: left;">The name is not known yet.</td>
+<td style="text-align: left;">Run the cell that creates it first. If Colab was disconnected, run all cells from the start.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>'ellipsis' and 'int'</code> or <code>'ellipsis' object</code></td>
+<td style="text-align: left;">A <code>...</code> has not been replaced.</td>
+<td style="text-align: left;">Look for <code>...</code> in that cell or in an earlier one.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>SyntaxError: '(' was never closed</code></td>
+<td style="text-align: left;">A bracket has not been closed.</td>
+<td style="text-align: left;">Count the opening and closing brackets on that line.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>IndentationError</code></td>
+<td style="text-align: left;">The line does not start far enough to the right.</td>
+<td style="text-align: left;">Indent the body of a function by four spaces.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>shapes (3,) (2,)</code></td>
+<td style="text-align: left;">Two vectors of different sizes are being added or subtracted.</td>
+<td style="text-align: left;">Print <code>u.shape</code> and <code>v.shape</code>, then find the wrong one.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>matmul: ... mismatch</code></td>
+<td style="text-align: left;">The sizes of the two matrices do not fit for multiplication.</td>
+<td style="text-align: left;">The number of columns of the left matrix must equal the number of rows of the right matrix (Section <a href="bab02.html#sec-kali" class="quarto-xref"><span>2.4</span></a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>inhomogeneous shape</code></td>
+<td style="text-align: left;">The rows of your matrix have different lengths.</td>
+<td style="text-align: left;">Check every row. A number may be missing.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Singular matrix</code></td>
+<td style="text-align: left;">The matrix has no inverse, so the system does not have exactly one solution.</td>
+<td style="text-align: left;">Check whether one row is a multiple or a combination of other rows (Section <a href="bab03.html#sec-jenis-solusi" class="quarto-xref"><span>3.4</span></a>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>array must be square</code></td>
+<td style="text-align: left;">The function only accepts square matrices.</td>
+<td style="text-align: left;">Print <code>A.shape</code>. For a system that is not square, use Gauss–Jordan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>IndexError: index 3 is out of bounds</code></td>
+<td style="text-align: left;">You asked for an entry that does not exist.</td>
+<td style="text-align: left;">Python counts from 0, so the third entry is written <code>v[2]</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two mistakes show no message at all, so they are harder to find.</p>
+<ul>
+<li>A decimal written with a comma. Python reads <code>2,5</code> as two numbers, 2 and 5. Write <code>2.5</code>.</li>
+<li>A brightened photo that turns into strange speckles. Photo numbers of type <code>uint8</code> only go up to 255 and then return to 0, so 200 plus 100 becomes 44. Convert the photo with <code>F.astype(float)</code> before you edit it.</li>
+</ul>
+<p>If you have been stuck at the same point for an hour, stop and ask in the class group or during consultation hours. Include a screenshot of the message and say what you have already tried.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab15.html" class="pagination-link" aria-label="The Big Map of Linear Algebra">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./panduan-pameran.html" class="pagination-link" aria-label="Preparing for the Pameran Kasus">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

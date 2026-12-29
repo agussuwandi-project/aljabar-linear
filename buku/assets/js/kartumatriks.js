@@ -1,0 +1,39 @@
+/* Kartu Identitas Matriks: semua jawaban tentang satu matriks 2 x 2. Buku Ajar Aljabar Linear, Bab 15. Tanpa pustaka luar.
+   Pemakaian: <div class="sim" data-sim="kartumatriks"></div> */
+(function () {
+  "use strict";
+  const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en"), T = (id, en) => (EN ? en : id), DES = EN ? "." : ",", NS = "http://www.w3.org/2000/svg", B = 6;
+  const CONTOH = [["", [4, 1, 2, 3]], [T("Singular", "Singular"), [2, 4, 1, 2]], [T("Putaran", "Rotation"), [0, -1, 1, 0]], [T("Geser miring", "Shear"), [1, 2, 0, 1]], [T("Cermin", "Mirror"), [0, 1, 1, 0]]]; CONTOH[0][0] = T("Contoh 15.1", "Example 15.1");
+  const fpb = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  // semua keterangan matriks bulat [a, b, c, d]; vektor eigen untuk nilai bulat dibuat bulat dan sederhana
+  function kartu([a, b, c, d]) {
+    const det = a * d - b * c, tr = a + d, D = tr * tr - 4 * det, nol = !a && !b && !c && !d, rank = det ? 2 : nol ? 0 : 1; let eigen = [];
+    if (D >= 0) { const r = Math.sqrt(D), L = D === 0 ? [tr / 2] : [(tr + r) / 2, (tr - r) / 2]; eigen = L.map((l) => { if (!b && !c && a === d) return [l, null]; let v = b ? [b, l - a] : c ? [l - d, c] : Math.abs(l - a) < 1e-12 ? [1, 0] : [0, 1]; if (Number.isInteger(l)) { const g = fpb(v[0], v[1]) || 1; v = [v[0] / g, v[1] / g]; } else { const m = Math.max(Math.abs(v[0]), Math.abs(v[1])); v = [v[0] / m, v[1] / m]; } if (v[0] < 0 || (v[0] === 0 && v[1] < 0)) v = [-v[0], -v[1]]; return [l, v.map((x) => x + 0)]; }); }
+    let rref; if (rank === 2) rref = [1, 0, 0, 1]; else if (rank === 0) rref = [0, 0, 0, 0]; else { const [p, q] = a || b ? [a, b] : [c, d]; rref = p ? [1, q / p, 0, 0] : [0, 1, 0, 0]; }
+    return { det, tr, rank, nulitas: 2 - rank, eigen, rref, adj: det ? [d, -b, -c, a] : null };
+  }
+  window.__kartu = kartu;
+  const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }, ang = (x) => (Math.round(x * 100) / 100 + 0).toString().replace(".", DES).replace("-", "−"), mat = (M) => `<table class="mini-mat"><tr><td>${ang(M[0])}</td><td>${ang(M[1])}</td></tr><tr><td>${ang(M[2])}</td><td>${ang(M[3])}</td></tr></table>`, vek = (v) => `(${v.map(ang).join(!EN && v.some((x) => !Number.isInteger(x)) ? "; " : ", ")})`;
+  function build(root) {
+    let A = [...CONTOH[0][1]]; const nama = [T("baris 1 kolom 1", "row 1 column 1"), T("baris 1 kolom 2", "row 1 column 2"), T("baris 2 kolom 1", "row 2 column 1"), T("baris 2 kolom 2", "row 2 column 2")];
+    root.innerHTML = `<div class="sim-head"><div class="sim-title">${T("Kartu Identitas Matriks", "Matrix Identity Card")}</div><div class="sim-sub">${T("Ubah entri matriksnya, dari −9 sampai 9. Semua jawaban dihitung ulang.", "Change the entries of the matrix, from −9 to 9. Every answer is recalculated.")}</div></div>
+      <div class="sim-options">${CONTOH.map(([n], i) => `<button class="sim-btn" data-n="${i}">${n}</button>`).join("")}</div>
+      <div class="kt-atas"><div class="kt-isi">${A.map((_, i) => `<div class="kt-sel"><button class="sim-btn" data-i="${i}" data-d="-1" aria-label="${T("kurangi", "decrease")} ${nama[i]}">−</button><output></output><button class="sim-btn" data-i="${i}" data-d="1" aria-label="${T("tambah", "increase")} ${nama[i]}">+</button></div>`).join("")}</div><div class="kt-gambar"></div></div>
+      <table class="kt-kartu"><tbody></tbody></table><div class="sim-readout" aria-live="polite"></div>`;
+    const q = (s) => root.querySelector(s);
+    function gambar() {
+      const K = kartu(A), [a, b, c, d] = A; root.querySelectorAll("output").forEach((o, i) => { o.textContent = ang(A[i]); }); root.querySelectorAll("[data-n]").forEach((x) => x.setAttribute("aria-pressed", String(CONTOH[+x.dataset.n][1].join() === A.join()))); root.querySelectorAll("[data-i]").forEach((x) => { x.disabled = Math.abs(A[+x.dataset.i] + +x.dataset.d) > 9; });
+      const P = [[0, 0], [1, 0], [1, 1], [0, 1]], Q = P.map(([x, y]) => [a * x + b * y, c * x + d * y]), m = Math.max(2, ...Q.flat().map(Math.abs)) * 1.15, W = 300, px = ([x, y]) => [W / 2 + (x * W) / 2 / m, W / 2 - (y * W) / 2 / m].join(","), w = q(".kt-gambar"); w.innerHTML = "";
+      const g = el("svg", { viewBox: `0 0 ${W} ${W}`, class: "b2d-svg", role: "img", "aria-label": T("Kotak satuan dan bayangannya", "The unit square and its image") }, w); el("rect", { x: 0, y: 0, width: W, height: W, fill: "#FFFDF8", rx: 12 }, g); const s = m > 9 ? 5 : m > 4.5 ? 2 : 1; for (let k = -Math.floor(m / s) * s; k <= m; k += s) { const z = W / 2 + (k * W) / 2 / m; el("line", { x1: z, x2: z, y1: 0, y2: W, stroke: k ? "#E4E1D8" : "#8A8F9E" }, g); el("line", { y1: W - z, y2: W - z, x1: 0, x2: W, stroke: k ? "#E4E1D8" : "#8A8F9E" }, g); }
+      K.eigen.forEach(([, v]) => { if (!v) return; const h = Math.hypot(...v), t = (2 * m) / h, e = [px([v[0] * t, v[1] * t]), px([-v[0] * t, -v[1] * t])].map((z) => z.split(",")); el("line", { x1: e[0][0], y1: e[0][1], x2: e[1][0], y2: e[1][1], stroke: "#C2413A", "stroke-width": 1.8, "stroke-dasharray": "7 5" }, g); });
+      el("polygon", { points: Q.map(px).join(" "), fill: "#B7791F", "fill-opacity": .22, stroke: "#B7791F", "stroke-width": 2.6, "stroke-linejoin": "round" }, g); el("polygon", { points: P.map(px).join(" "), fill: "#21346B", "fill-opacity": .3, stroke: "#21346B", "stroke-width": 2 }, g);
+      const e = K.eigen.length === 0 ? T("tidak ada yang real", "none that are real") : K.eigen.map(([l, v]) => (v ? T(`${ang(l)} untuk ${vek(v)}`, `${ang(l)} for ${vek(v)}`) : T(`${ang(l)} untuk semua arah`, `${ang(l)} for every direction`))).join("<br>");
+      q("tbody").innerHTML = [[T("Bentuk eselon tereduksi", "Reduced echelon form"), mat(K.rref)], [T("Rank dan nulitas", "Rank and nullity"), T(`${K.rank} dan ${K.nulitas}`, `${K.rank} and ${K.nulitas}`)], [T("Determinan", "Determinant"), ang(K.det)], [T("Invers", "Inverse"), K.adj ? (Math.abs(K.det) === 1 ? mat(K.adj.map((x) => x * K.det)) : `<span class="kt-pecah"><span>1</span><span>${ang(K.det)}</span></span> ${mat(K.adj)}`) : T("tidak ada", "none")], [T("Luas dikalikan", "Area multiplied by"), ang(Math.abs(K.det)) + (K.det < 0 ? T(", dan gambar terbalik", ", and the picture is flipped") : "")], [T("Nilai eigen", "Eigenvalues"), e], ["Trace", ang(K.tr)]].map(([x, y]) => `<tr><th scope="row">${x}</th><td>${y}</td></tr>`).join("");
+      const cek = K.eigen.length === 2 ? T(` Periksa: ${ang(K.eigen[0][0])} + ${ang(K.eigen[1][0]).replace(/^(−.*)$/, "($1)")} = ${ang(K.tr)} sama dengan trace, dan hasil kalinya ${ang(K.det)} sama dengan determinan.`, ` Check: ${ang(K.eigen[0][0])} + ${ang(K.eigen[1][0]).replace(/^(−.*)$/, "($1)")} = ${ang(K.tr)} equals the trace, and their product ${ang(K.det)} equals the determinant.`) : "";
+      q(".sim-readout").innerHTML = (K.det ? T("<b>Punya invers.</b> Determinannya bukan nol, bentuk eselon tereduksinya matriks identitas, dan nol bukan nilai eigen.", "<b>Has an inverse.</b> Its determinant is nonzero, its reduced echelon form is the identity, and zero is not an eigenvalue.") : T("<b>Singular.</b> Determinannya nol, gambarnya gepeng, dan nol adalah nilai eigen.", "<b>Singular.</b> Its determinant is zero, the picture is flat, and zero is an eigenvalue.")) + cek;
+    }
+    root.querySelectorAll("[data-n]").forEach((x) => x.addEventListener("click", () => { A = [...CONTOH[+x.dataset.n][1]]; gambar(); })); root.querySelectorAll("[data-i]").forEach((x) => x.addEventListener("click", () => { const i = +x.dataset.i; A[i] = Math.max(-9, Math.min(9, A[i] + +x.dataset.d)); gambar(); })); gambar();
+  }
+  function init() { document.querySelectorAll('.sim[data-sim="kartumatriks"]').forEach(build); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

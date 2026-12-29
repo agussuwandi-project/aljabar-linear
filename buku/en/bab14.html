@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Eigenvectors for Data: PCA and Image Compression – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab15.html" rel="next">
+<link href="./bab13.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab14.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-data14" id="toc-sec-data14" class="nav-link active" data-scroll-target="#sec-data14"><span class="header-section-number">14.1</span> Data as a matrix</a></li>
+  <li><a href="#sec-kovarians" id="toc-sec-kovarians" class="nav-link" data-scroll-target="#sec-kovarians"><span class="header-section-number">14.2</span> Variance and covariance</a></li>
+  <li><a href="#sec-pca" id="toc-sec-pca" class="nav-link" data-scroll-target="#sec-pca"><span class="header-section-number">14.3</span> The direction with the widest spread</a></li>
+  <li><a href="#sec-variansi" id="toc-sec-variansi" class="nav-link" data-scroll-target="#sec-variansi"><span class="header-section-number">14.4</span> How many components are enough</a>
+  <ul class="collapse">
+  <li><a href="#reconstruction-and-error" id="toc-reconstruction-and-error" class="nav-link" data-scroll-target="#reconstruction-and-error"><span class="header-section-number">14.4.1</span> Reconstruction and error</a></li>
+  </ul></li>
+  <li><a href="#sec-kompresi" id="toc-sec-kompresi" class="nav-link" data-scroll-target="#sec-kompresi"><span class="header-section-number">14.5</span> Shrinking a photo</a>
+  <ul class="collapse">
+  <li><a href="#variance-and-the-eye" id="toc-variance-and-the-eye" class="nav-link" data-scroll-target="#variance-and-the-eye"><span class="header-section-number">14.5.1</span> Variance and the eye</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik14" id="toc-sec-praktik14" class="nav-link" data-scroll-target="#sec-praktik14"><span class="header-section-number">14.6</span> Practice: PCA from scratch</a>
+  <ul class="collapse">
+  <li><a href="#step-1-the-wifi-data" id="toc-step-1-the-wifi-data" class="nav-link" data-scroll-target="#step-1-the-wifi-data"><span class="header-section-number">14.6.1</span> Step 1: the WiFi data</a></li>
+  <li><a href="#step-2-a-function-for-any-data" id="toc-step-2-a-function-for-any-data" class="nav-link" data-scroll-target="#step-2-a-function-for-any-data"><span class="header-section-number">14.6.2</span> Step 2: a function for any data</a></li>
+  <li><a href="#step-3-a-photo" id="toc-step-3-a-photo" class="nav-link" data-scroll-target="#step-3-a-photo"><span class="header-section-number">14.6.3</span> Step 3: a photo</a></li>
+  <li><a href="#step-4-choosing-k" id="toc-step-4-choosing-k" class="nav-link" data-scroll-target="#step-4-choosing-k"><span class="header-section-number">14.6.4</span> Step 4: choosing k</a></li>
+  <li><a href="#step-5-two-checks" id="toc-step-5-two-checks" class="nav-link" data-scroll-target="#step-5-two-checks"><span class="header-section-number">14.6.5</span> Step 5: two checks</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri14" id="toc-sec-mandiri14" class="nav-link" data-scroll-target="#sec-mandiri14"><span class="header-section-number">14.7</span> Reading on your own</a>
+  <ul class="collapse">
+  <li><a href="#singular-value-decomposition" id="toc-singular-value-decomposition" class="nav-link" data-scroll-target="#singular-value-decomposition"><span class="header-section-number">14.7.1</span> Singular value decomposition</a></li>
+  <li><a href="#eigenfaces" id="toc-eigenfaces" class="nav-link" data-scroll-target="#eigenfaces"><span class="header-section-number">14.7.2</span> Eigenfaces</a></li>
+  <li><a href="#sensor-data-with-different-units" id="toc-sensor-data-with-different-units" class="nav-link" data-scroll-target="#sensor-data-with-different-units"><span class="header-section-number">14.7.3</span> Sensor data with different units</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman14" id="toc-sec-rangkuman14" class="nav-link" data-scroll-target="#sec-rangkuman14"><span class="header-section-number">14.8</span> Summary</a></li>
+  <li><a href="#sec-cek-paham14" id="toc-sec-cek-paham14" class="nav-link" data-scroll-target="#sec-cek-paham14"><span class="header-section-number">14.9</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan14" id="toc-sec-latihan14" class="nav-link" data-scroll-target="#sec-latihan14"><span class="header-section-number">14.10</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-15" id="toc-next-in-chapter-15" class="nav-link" data-scroll-target="#next-in-chapter-15">Next in Chapter 15</a></li>
+  <li><a href="#references-for-chapter-14" id="toc-references-for-chapter-14" class="nav-link" data-scroll-target="#references-for-chapter-14">References for Chapter 14</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab14" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 14 Map</div><div class="kotak-isi">
+<p>Goal: after studying this chapter, you can apply PCA to summarize data or shrink a photo, and determine how many components to keep (Sub-CPMK 64, level C3, applying).</p>
+<ul>
+<li>Theory in class (about 100 minutes): Sections <a href="#sec-data14" class="quarto-xref"><span>14.1</span></a> to <a href="#sec-kompresi" class="quarto-xref"><span>14.5</span></a>.</li>
+<li>Practice in class (about 100 minutes): Section <a href="#sec-praktik14" class="quarto-xref"><span>14.6</span></a>, in Google Colab.</li>
+<li>Reading on your own (about 60 minutes): Section <a href="#sec-mandiri14" class="quarto-xref"><span>14.7</span></a>.</li>
+<li>Result of this week: a compressed photo for Misi 4 part 2B. Misi 4 and the poster for Pameran Kasus 2 are due the day before meeting 15.</li>
+</ul>
+</div></div>
+<p>Dewi is on a boat to Tanjungpinang, and her signal is down to one bar. Sinta wants to send a photo. She does not send every pixel. She sends the most important part first, then adds to it little by little (<a href="#fig-tebak" class="quarto-xref">Figure&nbsp;<span>14.1</span></a>).</p>
+<p>“Is this a photo of a curtain?” asks Dewi after the first part.</p>
+<p>“Wait.”</p>
+<p>After the fifth part, Dewi writes again. “Something is staring at me.”</p>
+<div id="fig-tebak" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four versions of a cat photo. The version with 1 component shows only vertical and horizontal streaks. The version with 5 components shows two blurry eyes. The version with 20 components is clearly a cat. The version with 50 components is sharp down to the whiskers.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tebak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tebak.svg" class="img-fluid figure-img" style="width:80.0%" alt="Four versions of a cat photo. The version with 1 component shows only vertical and horizontal streaks. The version with 5 components shows two blurry eyes. The version with 20 components is clearly a cat. The version with 50 components is sharp down to the whiskers.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tebak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentage is the count of numbers sent compared with the original photo. Photo: Chelsea by Stéfan van der Walt (CC0), from the scikit-image library <span class="citation" data-cites="vanderwalt2014">(<a href="bab01.html#ref-vanderwalt2014" role="doc-biblioref"><span class="nocase">van der Walt et al.</span> 2014</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>At which panel do you start to feel sure? The original photo is 300 by 451 pixels, so it holds 135,300 numbers. The version with 20 components needs only 15,471. This chapter explains what a component is, how to find it, and how many to keep. You have owned the tool since Chapter 13: the eigenvectors of a symmetric matrix.</p>
+<section id="sec-data14" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-data14"><span class="header-section-number">14.1</span> Data as a matrix</h2>
+<p>We start with a small data set that can still be handled on paper. Andi measured the WiFi speed at five places on campus. The numbers are made up.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Place</th>
+<th style="text-align: center;">Download (Mbps)</th>
+<th style="text-align: center;">Upload (Mbps)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cafeteria</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lobby</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Library</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lab</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Auditorium</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">20</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 14.1 (Data matrix and centering)</div><div class="kotak-isi">
+<p>A <strong>data matrix</strong> <span class="math inline">\(X\)</span> of size <span class="math inline">\(m \times n\)</span> holds <span class="math inline">\(m\)</span> observations as rows and <span class="math inline">\(n\)</span> variables as columns. The vector <span class="math inline">\(\bar{\mathbf{x}}\)</span> contains the mean of each column. <strong>Centering</strong> subtracts <span class="math inline">\(\bar{\mathbf{x}}\)</span> from every row of <span class="math inline">\(X\)</span>. The result is the matrix of <strong>centered data</strong> <span class="math inline">\(B\)</span>.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, sec. 2</a>)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(\bar{\mathbf{x}}\)</span> is read “x bar”. Lay’s book puts observations in columns. Here observations are rows, the same as in a spreadsheet table and in common NumPy practice.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.1 (Centering the WiFi data)</div><div class="kotak-isi">
+<p>Center Andi’s data.</p>
+<p><strong>Solution.</strong> The mean download speed is <span class="math inline">\(\frac{42 + 46 + 50 + 52 + 60}{5} = 50\)</span>. The mean upload speed is <span class="math inline">\(\frac{14 + 22 + 20 + 24 + 20}{5} = 20\)</span>. So <span class="math inline">\(\bar{\mathbf{x}} = (50, 20)\)</span>, and this vector is subtracted from every row:</p>
+<p><span class="math display">\[X = \begin{bmatrix} 42 &amp; 14 \\ 46 &amp; 22 \\ 50 &amp; 20 \\ 52 &amp; 24 \\ 60 &amp; 20 \end{bmatrix}, \qquad B = \begin{bmatrix} -8 &amp; -6 \\ -4 &amp; 2 \\ 0 &amp; 0 \\ 2 &amp; 4 \\ 10 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>Check: every column of <span class="math inline">\(B\)</span> adds up to zero, namely <span class="math inline">\(-8 - 4 + 0 + 2 + 10 = 0\)</span> and <span class="math inline">\(-6 + 2 + 0 + 4 + 0 = 0\)</span>.</p>
+</div></div>
+<p>Centering shifts all points so that their center lies at the origin. The shape of the cloud does not change. The shift is needed because the lines we are about to look for always pass through the origin.</p>
+</section>
+<section id="sec-kovarians" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-kovarians"><span class="header-section-number">14.2</span> Variance and covariance</h2>
+<p>Once the data are centered, two things can be measured: how widely each variable spreads, and whether two variables rise and fall together.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 14.2 (Variance and covariance)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(\mathbf{b}\)</span> and <span class="math inline">\(\mathbf{c}\)</span> be two columns of centered data with <span class="math inline">\(m\)</span> observations. The <strong>variance</strong> of column <span class="math inline">\(\mathbf{b}\)</span> and the <strong>covariance</strong> of the two columns are</p>
+<p><span class="math display">\[\frac{\mathbf{b} \cdot \mathbf{b}}{m - 1} \qquad \text{and} \qquad \frac{\mathbf{b} \cdot \mathbf{c}}{m - 1}.\]</span></p>
+<p>The <strong>covariance matrix</strong> collects all of them:</p>
+<p><span class="math display">\[C = \frac{1}{m - 1}B^TB.\]</span></p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 7.3</a>, pp.&nbsp;302–307)</span>.</p>
+</div></div>
+<p>The diagonal of <span class="math inline">\(C\)</span> holds the variances, and the other entries hold the covariances. This matrix is always symmetric, because <span class="math inline">\(\mathbf{b} \cdot \mathbf{c} = \mathbf{c} \cdot \mathbf{b}\)</span>. The sum of its diagonal entries is called the <strong>total variance</strong>.</p>
+<p>The divisor is <span class="math inline">\(m - 1\)</span>, not <span class="math inline">\(m\)</span>, because the mean was calculated from the same data. Some books use <span class="math inline">\(m\)</span>, among them <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 3.3</a>, pp.&nbsp;52–55)</span>. This choice changes the size of the eigenvalues, but not the directions of the eigenvectors.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.2 (Covariance matrix of the WiFi data)</div><div class="kotak-isi">
+<p>Calculate the covariance matrix of Andi’s data, then interpret each entry.</p>
+<p><strong>Solution.</strong> The first column of <span class="math inline">\(B\)</span> is <span class="math inline">\(\mathbf{b} = (-8, -4, 0, 2, 10)\)</span> and its second column is <span class="math inline">\(\mathbf{c} = (-6, 2, 0, 4, 0)\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Dot product</th>
+<th style="text-align: center;">Calculation</th>
+<th style="text-align: center;">Divided by <span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{b} \cdot \mathbf{b}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(64 + 16 + 0 + 4 + 100 = 184\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(46\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{c} \cdot \mathbf{c}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(36 + 4 + 0 + 16 + 0 = 56\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(14\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{b} \cdot \mathbf{c}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(48 - 8 + 0 + 8 + 0 = 48\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>So</p>
+<p><span class="math display">\[C = \begin{bmatrix} 46 &amp; 12 \\ 12 &amp; 14 \end{bmatrix}.\]</span></p>
+<p>Download speeds spread more widely than upload speeds, because <span class="math inline">\(46 &gt; 14\)</span>. The covariance is positive, so places with fast downloads tend to have fast uploads too. The total variance is <span class="math inline">\(46 + 14 = 60\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.3 (Guessing the sign of a covariance)</div><div class="kotak-isi">
+<p>Guess the sign of the covariance for each pair: (i) air temperature and the air conditioning bill, (ii) distance to the router and WiFi speed, (iii) seat number and body height.</p>
+<p><strong>Solution.</strong> (i) Positive, because the two rise together. (ii) Negative, because the farther away, the slower. (iii) About zero, because a seat number has nothing to do with height.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: forgetting to center</div><div class="kotak-isi">
+<p>The formula <span class="math inline">\(B^TB\)</span> uses centered data. If you use <span class="math inline">\(X^TX\)</span> instead, the first direction almost always points to the mean of the data, not along its spread. The sign that you forgot: the columns do not add up to zero.</p>
+</div></div>
+</section>
+<section id="sec-pca" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-pca"><span class="header-section-number">14.3</span> The direction with the widest spread</h2>
+<p>Andi wants to summarize each place with a single number. If he uses only the download speed, everything about uploads is lost. Maybe some other direction keeps more.</p>
+<p>The idea is to choose a direction <span class="math inline">\(\mathbf{u}\)</span> of length 1, then project every point onto it. The dot product of a row of centered data with <span class="math inline">\(\mathbf{u}\)</span> is called its <strong>score</strong>. The scores of all rows at once are <span class="math inline">\(B\mathbf{u}\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 14.1 (Variance along a direction)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(\mathbf{u}\)</span> is a unit vector, then the variance of all scores along the direction <span class="math inline">\(\mathbf{u}\)</span> is <span class="math inline">\(\mathbf{u}^TC\mathbf{u}\)</span>.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, sec. 2</a>)</span>.</p>
+</div></div>
+<p>The reason is that the sum of the squared scores is <span class="math inline">\((B\mathbf{u}) \cdot (B\mathbf{u}) = \mathbf{u}^TB^TB\mathbf{u}\)</span>. After dividing by <span class="math inline">\(m - 1\)</span>, the middle part becomes <span class="math inline">\(C\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.4 (Comparing three directions)</div><div class="kotak-isi">
+<p>Compare the variance of the WiFi data along <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, and <span class="math inline">\(\frac{1}{\sqrt{10}}(3, 1)\)</span>.</p>
+<p><strong>Solution.</strong> The first direction looks only at downloads, so its variance is <span class="math inline">\(46\)</span>. The second direction looks only at uploads, so its variance is <span class="math inline">\(14\)</span>.</p>
+<p>For the third direction, <span class="math inline">\(C(3, 1) = (138 + 12,\ 36 + 14) = (150, 50)\)</span>. Then</p>
+<p><span class="math display">\[\mathbf{u}^TC\mathbf{u} = \frac{1}{10}(3, 1) \cdot (150, 50) = \frac{450 + 50}{10} = 50.\]</span></p>
+<p>This slanted direction keeps more than downloads alone.</p>
+</div></div>
+<p>Look at the calculation in the middle: <span class="math inline">\(C(3, 1) = (150, 50) = 50(3, 1)\)</span>. The best direction turned out to be an eigenvector, and its variance equals its eigenvalue. This is no coincidence.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 14.3 (Principal components)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n\)</span> be the eigenvalues of the covariance matrix <span class="math inline">\(C\)</span>, and <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\)</span> its eigenvectors, each of length 1 and perpendicular to each other. The vector <span class="math inline">\(\mathbf{v}_1\)</span> is called the first <strong>principal component</strong>, <span class="math inline">\(\mathbf{v}_2\)</span> the second principal component, and so on. Finding the principal components of a data set is called <strong>principal component analysis</strong> (PCA).</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 7.3</a>, pp.&nbsp;302–307)</span>.</p>
+</div></div>
+<p>Such eigenvectors always exist, because <span class="math inline">\(C\)</span> is symmetric (Property 13.8). The eigenvalues are never negative, because all of them are variances.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 14.2 (Why eigenvectors)</div><div class="kotak-isi">
+<p>Among all directions, the largest variance occurs along <span class="math inline">\(\mathbf{v}_1\)</span>, and it equals <span class="math inline">\(\lambda_1\)</span>. Among all directions perpendicular to <span class="math inline">\(\mathbf{v}_1\)</span>, the largest variance occurs along <span class="math inline">\(\mathbf{v}_2\)</span>, and it equals <span class="math inline">\(\lambda_2\)</span>. And so on. The sum of all eigenvalues equals the total variance.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, sec. 2</a>)</span>.</p>
+</div></div>
+<p>For two variables the reason is short. Every direction can be written as <span class="math inline">\(\mathbf{u} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2\)</span> with <span class="math inline">\(c_1^2 + c_2^2 = 1\)</span>. Because <span class="math inline">\(\mathbf{v}_1\)</span> and <span class="math inline">\(\mathbf{v}_2\)</span> are perpendicular,</p>
+<p><span class="math display">\[\mathbf{u}^TC\mathbf{u} = c_1^2\lambda_1 + c_2^2\lambda_2 \leq c_1^2\lambda_1 + c_2^2\lambda_1 = \lambda_1.\]</span></p>
+<p>The value equals <span class="math inline">\(\lambda_1\)</span> exactly when <span class="math inline">\(c_2 = 0\)</span>, that is, when <span class="math inline">\(\mathbf{u}\)</span> points along <span class="math inline">\(\mathbf{v}_1\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.5 (PCA from start to finish)</div><div class="kotak-isi">
+<p>Find both principal components of the WiFi data, then explain what they mean.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda^2 - 60\lambda + 500 = 0\)</span></td>
+<td style="text-align: left;">The trace of <span class="math inline">\(C\)</span> is <span class="math inline">\(60\)</span> and its determinant is <span class="math inline">\(46 \cdot 14 - 12^2 = 500\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((\lambda - 50)(\lambda - 10) = 0\)</span></td>
+<td style="text-align: left;">The eigenvalues are <span class="math inline">\(\lambda_1 = 50\)</span> and <span class="math inline">\(\lambda_2 = 10\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(-4v_1 + 12v_2 = 0\)</span></td>
+<td style="text-align: left;">First row of <span class="math inline">\(C - 50I\)</span>. The eigenvector is <span class="math inline">\((3, 1)\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(36v_1 + 12v_2 = 0\)</span></td>
+<td style="text-align: left;">First row of <span class="math inline">\(C - 10I\)</span>. The eigenvector is <span class="math inline">\((1, -3)\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Both have length <span class="math inline">\(\sqrt{10}\)</span>, so <span class="math inline">\(\mathbf{v}_1 = \frac{1}{\sqrt{10}}(3, 1)\)</span> and <span class="math inline">\(\mathbf{v}_2 = \frac{1}{\sqrt{10}}(1, -3)\)</span>. Check: <span class="math inline">\(50 + 10 = 60\)</span>, the same as the total variance.</p>
+<p>The first component says that when downloads rise by 3 Mbps, uploads usually rise by 1 Mbps. Its score can be read as the overall speed of a place. The second component compares the two: its score is large if downloads are fast but uploads are slow (<a href="#fig-arah" class="quarto-xref">Figure&nbsp;<span>14.2</span></a>).</p>
+</div></div>
+<div id="fig-arah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five points around the origin. A gently rising red line is the first component, and the green line perpendicular to it is the second component. Short dashed lines connect each point to the red line.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-arah.svg" class="img-fluid figure-img" style="width:74.0%" alt="Five points around the origin. A gently rising red line is the first component, and the green line perpendicular to it is the second component. Short dashed lines connect each point to the red line.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: The centered WiFi data and its two principal components. The dashed lines project each point onto the first component. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.6 (The score of each place)</div><div class="kotak-isi">
+<p>Calculate the scores of the five places on the first component, then check their variance.</p>
+<p><strong>Solution.</strong> The score is <span class="math inline">\(\frac{1}{\sqrt{10}}(3b + c)\)</span> for a row <span class="math inline">\((b, c)\)</span> of <span class="math inline">\(B\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Place</th>
+<th style="text-align: center;">Centered data</th>
+<th style="text-align: center;"><span class="math inline">\(3b + c\)</span></th>
+<th style="text-align: center;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cafeteria</td>
+<td style="text-align: center;"><span class="math inline">\((-8, -6)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-9.49\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lobby</td>
+<td style="text-align: center;"><span class="math inline">\((-4, 2)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-3.16\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Library</td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lab</td>
+<td style="text-align: center;"><span class="math inline">\((2, 4)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.16\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Auditorium</td>
+<td style="text-align: center;"><span class="math inline">\((10, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9.49\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The squared scores are <span class="math inline">\(90\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(10\)</span>, and <span class="math inline">\(90\)</span>. Their sum is <span class="math inline">\(200\)</span>, and <span class="math inline">\(\frac{200}{4} = 50 = \lambda_1\)</span>. With this one number Andi can already rank the places: the auditorium is the fastest and the cafeteria the slowest.</p>
+</div></div>
+<p>The sign of a component is free to choose. If your friend uses <span class="math inline">\(-\mathbf{v}_1\)</span>, all scores change sign, but the variance and the conclusions stay the same.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Direction of Spread (about 10 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Turn the line. At what angle is the variance largest? Compare it with the direction <span class="math inline">\((3, 1)\)</span>.</li>
+<li>Where is the direction with the smallest variance?</li>
+<li>Drag one point far away from the others. How strongly can a single point pull the first component?</li>
+</ol>
+<div class="sim" data-sim="sebaran"></div>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>Karl Pearson wrote about this idea in 1901, and Harold Hotelling developed it in 1933. At that time the calculations could only be done for very small data sets. PCA came into wide use decades later, once computers were everywhere <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016</a>)</span>.</p>
+</div></div>
+</section>
+<section id="sec-variansi" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-variansi"><span class="header-section-number">14.4</span> How many components are enough</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 14.4 (Explained variance)</div><div class="kotak-isi">
+<p>The <strong>explained variance</strong> of the first <span class="math inline">\(k\)</span> components is</p>
+<p><span class="math display">\[\frac{\lambda_1 + \lambda_2 + \dots + \lambda_k}{\lambda_1 + \lambda_2 + \dots + \lambda_n}.\]</span></p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, sec. 2</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.7 (Choosing k)</div><div class="kotak-isi">
+<p>(a) How much variance does one component explain in the WiFi data? (b) A data set with five variables has eigenvalues <span class="math inline">\(12\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(0.8\)</span>, and <span class="math inline">\(0.2\)</span>. How many components are needed to explain at least 90 percent of the variance?</p>
+<p><strong>Solution.</strong> (a) <span class="math inline">\(\frac{50}{60} \approx 0.833\)</span>, so about 83 percent. (b) The eigenvalues add up to <span class="math inline">\(20\)</span>. Add them from the largest:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;">Sum of the first <span class="math inline">\(k\)</span> eigenvalues</th>
+<th style="text-align: center;">Explained variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19\)</span></td>
+<td style="text-align: center;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19.8\)</span></td>
+<td style="text-align: center;">99%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>Two components are not enough and three are more than enough, so <span class="math inline">\(k = 3\)</span>.</p>
+</div></div>
+<p>No threshold is right for all data. Jolliffe and Cadima mention 70 percent as a common one, while warning that the number is subjective <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016</a>)</span>. For photos, our eyes usually ask for more.</p>
+<section id="reconstruction-and-error" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="reconstruction-and-error"><span class="header-section-number">14.4.1</span> Reconstruction and error</h3>
+<p>The original data can be rebuilt from the scores. If only some of the components are used, the result is an approximation.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 14.5 (Reconstruction)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(s_1, s_2, \dots, s_k\)</span> are the scores of an observation on the first <span class="math inline">\(k\)</span> components, the <strong>reconstruction</strong> of that observation is</p>
+<p><span class="math display">\[\hat{\mathbf{x}} = \bar{\mathbf{x}} + s_1\mathbf{v}_1 + s_2\mathbf{v}_2 + \dots + s_k\mathbf{v}_k.\]</span></p>
+<p>The difference <span class="math inline">\(\mathbf{x} - \hat{\mathbf{x}}\)</span> is called the reconstruction <strong>error</strong>.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 7.3</a>, pp.&nbsp;302–307)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(\hat{\mathbf{x}}\)</span> is read “x hat”. The hat marks an approximation, as in least squares in Chapter 10.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.8 (The WiFi data from one number)</div><div class="kotak-isi">
+<p>Rebuild the WiFi data from the scores on the first component alone. What is the sum of the squared errors?</p>
+<p><strong>Solution.</strong> For the auditorium the score is <span class="math inline">\(\frac{30}{\sqrt{10}}\)</span>, so <span class="math inline">\(s_1\mathbf{v}_1 = \frac{30}{10}(3, 1) = (9, 3)\)</span>. The reconstruction is <span class="math inline">\((50, 20) + (9, 3) = (59, 23)\)</span>. The other places work the same way.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Place</th>
+<th style="text-align: center;">Original</th>
+<th style="text-align: center;">Reconstruction</th>
+<th style="text-align: center;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cafeteria</td>
+<td style="text-align: center;"><span class="math inline">\((42, 14)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((41, 17)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, -3)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lobby</td>
+<td style="text-align: center;"><span class="math inline">\((46, 22)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((47, 19)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-1, 3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Library</td>
+<td style="text-align: center;"><span class="math inline">\((50, 20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((50, 20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lab</td>
+<td style="text-align: center;"><span class="math inline">\((52, 24)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((53, 21)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-1, 3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Auditorium</td>
+<td style="text-align: center;"><span class="math inline">\((60, 20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((59, 23)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, -3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Four of the errors have squared length <span class="math inline">\(1^2 + 3^2 = 10\)</span>, so the sum is <span class="math inline">\(40\)</span>. Compare it with <span class="math inline">\((m - 1)\lambda_2 = 4 \cdot 10 = 40\)</span>. All errors point along <span class="math inline">\(\mathbf{v}_2\)</span>, the component that was thrown away.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 14.3 (Error from the discarded components)</div><div class="kotak-isi">
+<p>The sum of the squared reconstruction errors with <span class="math inline">\(k\)</span> components is</p>
+<p><span class="math display">\[(m - 1)(\lambda_{k+1} + \lambda_{k+2} + \dots + \lambda_n).\]</span></p>
+<p>Source: derived from Property 14.1 and Definition 14.5.</p>
+</div></div>
+<p>The reason is that the error of each observation contains only the discarded components. The sum of the squared scores on component <span class="math inline">\(j\)</span> is <span class="math inline">\((m - 1)\lambda_j\)</span>, because <span class="math inline">\(\lambda_j\)</span> is their variance. So a small eigenvalue means a small error. That is why components are discarded starting from the last one.</p>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: how many components for at least 90 percent?">
+<script type="application/json">
+{"opsi": {"a": "1 component", "b": "2 components", "c": "3 components", "d": "4 components"},
+ "soal": [
+  {"q": "Eigenvalues 95 and 5", "a": "a", "why": "95 out of 100 is already 95 percent."},
+  {"q": "Eigenvalues 60, 35, and 5", "a": "b", "why": "One component gives 60 percent, two components 95 percent."},
+  {"q": "Eigenvalues 10, 10, 10, and 10", "a": "d", "why": "Three components reach only 75 percent. The data spread equally in every direction, so PCA does not help."},
+  {"q": "Eigenvalues 9 and 1", "a": "a", "why": "9 out of 10 is exactly 90 percent, and the condition is at least 90 percent."},
+  {"q": "Eigenvalues 5, 3, 1.5, and 0.5", "a": "c", "why": "The sum is 10. Two components give 80 percent, three components 95 percent."},
+  {"q": "Eigenvalues 7, 0, and 0", "a": "a", "why": "One component already gives 100 percent. All points lie on one line."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-kompresi" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-kompresi"><span class="header-section-number">14.5</span> Shrinking a photo</h2>
+<p>A black-and-white photo is already a matrix, so PCA can be used right away. Each row of pixels counts as one observation, and each column of pixels as one variable. Neighboring rows are usually alike, so a few components already explain most of the variance.</p>
+<p>Three things are stored: the mean, the components, and the scores (<a href="#fig-susun" class="quarto-xref">Figure&nbsp;<span>14.3</span></a>). From these three, the photo is rebuilt with Definition 14.5.</p>
+<div id="fig-susun" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A large rectangle labeled photo, m by n, is approximately equal to a thin row labeled mean, n numbers, plus the product of an upright rectangle labeled scores, m by k, and a horizontal rectangle labeled components, k by n.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-susun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-susun.svg" class="img-fluid figure-img" style="width:90.0%" alt="A large rectangle labeled photo, m by n, is approximately equal to a thin row labeled mean, n numbers, plus the product of an upright rectangle labeled scores, m by k, and a horizontal rectangle labeled components, k by n.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-susun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: A photo of size m by n is replaced by three smaller pieces. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 14.4 (Count of stored numbers)</div><div class="kotak-isi">
+<p>An <span class="math inline">\(m \times n\)</span> photo stored with <span class="math inline">\(k\)</span> components needs</p>
+<p><span class="math display">\[mk + nk + n = k(m + n) + n\]</span></p>
+<p>numbers: <span class="math inline">\(m \times k\)</span> scores, <span class="math inline">\(k\)</span> components of <span class="math inline">\(n\)</span> numbers each, and one mean vector.</p>
+<p>Source: derived from Definition 14.5. A similar count for the SVD is in <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.5</a>, pp.&nbsp;540–544)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.9 (Sinta’s photo)</div><div class="kotak-isi">
+<p>Calculate the count of numbers for a <span class="math inline">\(300 \times 451\)</span> photo with <span class="math inline">\(k = 20\)</span>, then compare several values of <span class="math inline">\(k\)</span>.</p>
+<p><strong>Solution.</strong> <span class="math inline">\(20 \cdot (300 + 451) + 451 = 15{,}020 + 451 = 15{,}471\)</span>. The original photo holds <span class="math inline">\(300 \cdot 451 = 135{,}300\)</span> numbers, so the size drops to <span class="math inline">\(\frac{15{,}471}{135{,}300} \approx 11.4\)</span> percent.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;">Numbers stored</th>
+<th style="text-align: center;">Compared with the original</th>
+<th style="text-align: center;">Explained variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1{,}202\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.9\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29.0\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4{,}206\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.1\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(66.9\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15{,}471\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11.4\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(91.4\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(38{,}001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28.1\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(97.3\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The last column was calculated by computer. From <span class="math inline">\(k = 20\)</span> to <span class="math inline">\(k = 50\)</span> the size more than doubles, while the explained variance rises only from 91.4 to 97.3 percent.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.10 (When does the result get larger?)</div><div class="kotak-isi">
+<p>What is the largest <span class="math inline">\(k\)</span> that still saves numbers for a <span class="math inline">\(300 \times 451\)</span> photo?</p>
+<p><strong>Solution.</strong> The condition is <span class="math inline">\(751k + 451 &lt; 135{,}300\)</span>, so <span class="math inline">\(k &lt; \frac{134{,}849}{751} \approx 179.6\)</span>. The largest value is <span class="math inline">\(k = 179\)</span>. With 180 components or more, we store more numbers than the original photo has.</p>
+</div></div>
+<section id="variance-and-the-eye" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="variance-and-the-eye"><span class="header-section-number">14.5.1</span> Variance and the eye</h3>
+<p>A chart of explained variance helps in choosing <span class="math inline">\(k\)</span> (<a href="#fig-variansi" class="quarto-xref">Figure&nbsp;<span>14.4</span></a>). For Sinta’s photo, 95 percent of the variance is reached with 33 components and 99 percent with 88 components. Past the bend, each extra component adds only a little.</p>
+<div id="fig-variansi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A curve that rises fast and then flattens. At 5 components the value is 67 percent, at 20 components 91 percent, and at 33 components 95 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variansi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-variansi.svg" class="img-fluid figure-img" style="width:78.0%" alt="A curve that rises fast and then flattens. At 5 components the value is 67 percent, at 20 components 91 percent, and at 33 components 95 percent.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variansi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of components. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>Numbers alone are not enough. Look at <a href="#fig-tebak" class="quarto-xref">Figure&nbsp;<span>14.1</span></a> again. With 20 components, 91 percent of the variance is explained, but the cat’s whiskers have almost vanished. Whiskers fill only a few pixels, so their variance is small, yet our eyes look for them. That is why the decision about <span class="math inline">\(k\)</span> needs three things: the explained variance, the count of numbers, and a look at the result with your own eyes.</p>
+<p>The JPG format uses a similar idea, which is to throw away the less important parts. The difference is that the directions used by JPG are fixed in advance and are not calculated from the photo <span class="citation" data-cites="gonzalez2018">(<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">Gonzalez and Woods 2018, chap. 8</a>)</span>.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: PCA Slider (about 10 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Start from the cat photo with <span class="math inline">\(k = 1\)</span>, then raise it slowly. When do you start to recognize the photo? When do the whiskers appear?</li>
+<li>Choose the tile image. How many components does a perfect result need, and why?</li>
+<li>Choose the random dots. Why does PCA not help here?</li>
+<li>Find a <span class="math inline">\(k\)</span> for which the numbers stored exceed the original photo.</li>
+</ol>
+<div class="sim" data-sim="penggeserpca"></div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Guess the Component (about 15 minutes)</div><div class="kotak-isi">
+<ol>
+<li>The lecturer shows a photo of a landscape or an object that the class has never seen, starting with 1 component, then 5, 20, and 50. Do not use photos of students’ faces.</li>
+<li>Everyone silently writes down the <span class="math inline">\(k\)</span> at which they start to feel sure about the content.</li>
+<li>Collect the notes and find the median. Compare it with the explained variance at that <span class="math inline">\(k\)</span>.</li>
+</ol>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-senang.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>My holiday memories are stored in 20 components. Only the queue for the boat was thrown away.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik14" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-praktik14"><span class="header-section-number">14.6</span> Practice: PCA from scratch</h2>
+<p>Open the skeleton <code>AL-P14-NIM.ipynb</code> shared in class, or create a new notebook with that name.</p>
+<section id="step-1-the-wifi-data" class="level3" data-number="14.6.1">
+<h3 data-number="14.6.1" class="anchored" data-anchor-id="step-1-the-wifi-data"><span class="header-section-number">14.6.1</span> Step 1: the WiFi data</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="dv">42</span>, <span class="dv">14</span>], [<span class="dv">46</span>, <span class="dv">22</span>], [<span class="dv">50</span>, <span class="dv">20</span>], [<span class="dv">52</span>, <span class="dv">24</span>], [<span class="dv">60</span>, <span class="dv">20</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>rata <span class="op">=</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> X <span class="op">-</span> rata</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> B.T <span class="op">@</span> B <span class="op">/</span> (<span class="bu">len</span>(X) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C, np.allclose(C, np.cov(X.T)))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>nilai, V <span class="op">=</span> np.linalg.eigh(C)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nilai, V <span class="op">=</span> nilai[::<span class="op">-</span><span class="dv">1</span>], V[:, ::<span class="op">-</span><span class="dv">1</span>]      <span class="co"># largest first</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nilai)                            <span class="co"># [50. 10.]</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(V <span class="op">*</span> np.sqrt(<span class="dv">10</span>))                  <span class="co"># multiples of (3, 1) and (1, -3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A covariance matrix is always symmetric, so use <code>eigh</code>, not <code>eig</code>. The function <code>eigh</code> returns real values, perpendicular vectors, and an order that starts from the smallest. That is why the order is reversed.</p>
+</section>
+<section id="step-2-a-function-for-any-data" class="level3" data-number="14.6.2">
+<h3 data-number="14.6.2" class="anchored" data-anchor-id="step-2-a-function-for-any-data"><span class="header-section-number">14.6.2</span> Step 2: a function for any data</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pca(X):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Mean, eigenvalues from the largest, and the components."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    rata <span class="op">=</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    B <span class="op">=</span> X <span class="op">-</span> rata</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    nilai, V <span class="op">=</span> np.linalg.eigh(B.T <span class="op">@</span> B <span class="op">/</span> (<span class="bu">len</span>(X) <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rata, nilai[::<span class="op">-</span><span class="dv">1</span>], V[:, ::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rekonstruksi(X, k):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    rata, _, V <span class="op">=</span> pca(X)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    skor <span class="op">=</span> (X <span class="op">-</span> rata) <span class="op">@</span> V[:, :k]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rata <span class="op">+</span> skor <span class="op">@</span> V[:, :k].T</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rekonstruksi(X, <span class="dv">1</span>))               <span class="co"># the same as Example 14.8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-3-a-photo" class="level3" data-number="14.6.3">
+<h3 data-number="14.6.3" class="anchored" data-anchor-id="step-3-a-photo"><span class="header-section-number">14.6.3</span> Step 3: a photo</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage <span class="im">import</span> data</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>foto <span class="op">=</span> data.chelsea() <span class="op">@</span> [<span class="fl">0.299</span>, <span class="fl">0.587</span>, <span class="fl">0.114</span>]      <span class="co"># black and white</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>m, n <span class="op">=</span> foto.shape</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>fig, sumbu <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">3</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s, k <span class="kw">in</span> <span class="bu">zip</span>(sumbu, [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">50</span>]):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    s.imshow(rekonstruksi(foto, k), cmap<span class="op">=</span><span class="st">"gray"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">255</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    angka <span class="op">=</span> k <span class="op">*</span> (m <span class="op">+</span> n) <span class="op">+</span> n</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    s.set_title(<span class="ss">f"k = </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> angka <span class="op">/</span> (m <span class="op">*</span> n)<span class="sc">:.1f}</span><span class="ss">%"</span>)<span class="op">;</span> s.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-4-choosing-k" class="level3" data-number="14.6.4">
+<h3 data-number="14.6.4" class="anchored" data-anchor-id="step-4-choosing-k"><span class="header-section-number">14.6.4</span> Step 4: choosing k</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>_, nilai, _ <span class="op">=</span> pca(foto)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>terjelaskan <span class="op">=</span> nilai.cumsum() <span class="op">/</span> nilai.<span class="bu">sum</span>()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"95 percent:"</span>, (terjelaskan <span class="op">&lt;</span> <span class="fl">0.95</span>).<span class="bu">sum</span>() <span class="op">+</span> <span class="dv">1</span>, <span class="st">"components"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>), <span class="dv">100</span> <span class="op">*</span> terjelaskan[:<span class="dv">100</span>])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">95</span>, ls<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span> plt.xlabel(<span class="st">"k"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"variansi (%)"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-5-two-checks" class="level3" data-number="14.6.5">
+<h3 data-number="14.6.5" class="anchored" data-anchor-id="step-5-two-checks"><span class="header-section-number">14.6.5</span> Step 5: two checks</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>galat <span class="op">=</span> foto <span class="op">-</span> rekonstruksi(foto, k)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((galat <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(), (m <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> nilai[k:].<span class="bu">sum</span>())     <span class="co"># Property 14.3</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(rekonstruksi(foto, n), foto))         <span class="co"># all components</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"typical error:"</span>, np.sqrt((galat <span class="op">**</span> <span class="dv">2</span>).mean()).<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first line must print two equal numbers. The second line must be <code>True</code>, because with all components nothing is thrown away. The last number is the root mean square error, on a scale from 0 to 255.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
+<ol>
+<li>Find the first principal component of <span class="math inline">\(C = \begin{bmatrix} 7 &amp; 3 \\ 3 &amp; 7 \end{bmatrix}\)</span> and its explained variance.</li>
+<li>Why must the data be centered first?</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri14" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="sec-mandiri14"><span class="header-section-number">14.7</span> Reading on your own</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<p>This section is not discussed at length in class, but its content may still appear in Misi tasks and helps with your Kasus Pilihan. The part on the SVD is enrichment. Read it slowly and work through every example.</p>
+</div></div>
+<section id="singular-value-decomposition" class="level3" data-number="14.7.1">
+<h3 data-number="14.7.1" class="anchored" data-anchor-id="singular-value-decomposition"><span class="header-section-number">14.7.1</span> Singular value decomposition</h3>
+<p>Eigenvectors exist only for square matrices. The singular value decomposition works for matrices of any size.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 14.5 (Singular value decomposition)</div><div class="kotak-isi">
+<p>Every <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(A\)</span> can be written as</p>
+<p><span class="math display">\[A = U\Sigma V^T\]</span></p>
+<p>where the columns of <span class="math inline">\(U\)</span> are perpendicular to each other and have length 1, and so do the columns of <span class="math inline">\(V\)</span>, while <span class="math inline">\(\Sigma\)</span> has only the nonnegative numbers <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \dots\)</span> on its main diagonal. The columns of <span class="math inline">\(V\)</span> are eigenvectors of <span class="math inline">\(A^TA\)</span>, and <span class="math inline">\(\sigma_j\)</span> is the square root of the matching eigenvalue. The number <span class="math inline">\(\sigma_j\)</span> is called a <strong>singular value</strong>, and this way of writing the matrix is called the <strong>singular value decomposition</strong> (SVD).</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.4</a>, pp.&nbsp;532–539)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.4</a>, pp.&nbsp;463–472)</span>.</p>
+</div></div>
+<p>The symbols <span class="math inline">\(\Sigma\)</span> and <span class="math inline">\(\sigma\)</span> are read “capital sigma” and “sigma”. The link to PCA is easy to see. If <span class="math inline">\(A\)</span> is replaced by the centered data <span class="math inline">\(B\)</span>, the columns of <span class="math inline">\(V\)</span> are its principal components, and <span class="math inline">\(\sigma_j^2 = (m - 1)\lambda_j\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.11 (Singular values of the WiFi data)</div><div class="kotak-isi">
+<p>Find the singular values of Andi’s centered data.</p>
+<p><strong>Solution.</strong> <span class="math inline">\(\sigma_1 = \sqrt{4 \cdot 50} = \sqrt{200} \approx 14.14\)</span> and <span class="math inline">\(\sigma_2 = \sqrt{4 \cdot 10} = \sqrt{40} \approx 6.32\)</span>. Check: the sum of their squares is <span class="math inline">\(240\)</span>, the same as the sum of the squares of all entries of <span class="math inline">\(B\)</span>, which is <span class="math inline">\(184 + 56\)</span>.</p>
+</div></div>
+<p>In NumPy, <code>np.linalg.svd(B, full_matrices=False)</code> returns all three without forming <span class="math inline">\(B^TB\)</span>. This is more accurate and is usually what ready-made PCA libraries use inside.</p>
+</section>
+<section id="eigenfaces" class="level3" data-number="14.7.2">
+<h3 data-number="14.7.2" class="anchored" data-anchor-id="eigenfaces"><span class="header-section-number">14.7.2</span> Eigenfaces</h3>
+<p>A <span class="math inline">\(64 \times 64\)</span> photo of a face can be read as one row of <span class="math inline">\(4{,}096\)</span> numbers. A collection of face photos becomes a data matrix, and its principal components, drawn as images again, look like faint faces. Turk and Pentland called them <strong>eigenfaces</strong> and used them to recognize people <span class="citation" data-cites="turk1991">(<a href="bab01.html#ref-turk1991" role="doc-biblioref">Turk and Pentland 1991</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.12 (A covariance matrix that is too large)</div><div class="kotak-isi">
+<p>The Olivetti data set contains 400 face photos of size <span class="math inline">\(64 \times 64\)</span> <span class="citation" data-cites="olivetti">(<a href="bab01.html#ref-olivetti" role="doc-biblioref"><span class="nocase">scikit-learn developers</span>, n.d.</a>)</span>. What is the size of its covariance matrix, and at most how many of its eigenvalues are nonzero?</p>
+<p><strong>Solution.</strong> There are <span class="math inline">\(4{,}096\)</span> variables, so <span class="math inline">\(C\)</span> has size <span class="math inline">\(4{,}096 \times 4{,}096\)</span> and contains <span class="math inline">\(16{,}777{,}216\)</span> entries. The centered data have 400 rows that add up to zero, so the rank is at most 399. The number of nonzero eigenvalues is also at most 399.</p>
+<p>There is a shortcut. Find the eigenvectors of <span class="math inline">\(BB^T\)</span>, whose size is only <span class="math inline">\(400 \times 400\)</span>. If <span class="math inline">\(BB^T\mathbf{w} = \mu\mathbf{w}\)</span>, multiply both sides by <span class="math inline">\(B^T\)</span> from the left: <span class="math inline">\(B^TB(B^T\mathbf{w}) = \mu(B^T\mathbf{w})\)</span>. So <span class="math inline">\(B^T\mathbf{w}\)</span> is an eigenvector of <span class="math inline">\(B^TB\)</span>.</p>
+</div></div>
+<p>A face is personal data. For practice, use a public data set such as Olivetti, not photos of your classmates.</p>
+</section>
+<section id="sensor-data-with-different-units" class="level3" data-number="14.7.3">
+<h3 data-number="14.7.3" class="anchored" data-anchor-id="sensor-data-with-different-units"><span class="header-section-number">14.7.3</span> Sensor data with different units</h3>
+<p>Downloads and uploads had the same unit. Sensor data often do not, and PCA is easily fooled by units.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 14.13 (Temperature and light)</div><div class="kotak-isi">
+<p>Temperature (°C) and light (lux) data from a room have the covariance matrix <span class="math inline">\(\begin{bmatrix} 4 &amp; 100 \\ 100 &amp; 10{,}000 \end{bmatrix}\)</span>. What goes wrong if PCA is used right away, and how do we fix it?</p>
+<p><strong>Solution.</strong> The largest eigenvalue is about <span class="math inline">\(10{,}001\)</span> out of a total variance of <span class="math inline">\(10{,}004\)</span>, so the first component seems to explain 99.97 percent. Its direction is almost exactly the light axis. That is only because lux values are large numbers, not because light matters more.</p>
+<p>The fix is to divide each centered column by the square root of its variance, which is <span class="math inline">\(2\)</span> for temperature and <span class="math inline">\(100\)</span> for light. The new covariance is <span class="math inline">\(\frac{100}{2 \cdot 100} = 0.5\)</span>, and both variances become 1:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0.5 \\ 0.5 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>The eigenvalues are <span class="math inline">\(1.5\)</span> and <span class="math inline">\(0.5\)</span>, with directions <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span>. The first component now explains 75 percent, and both temperature and light take part in it.</p>
+</div></div>
+<p>Dividing each centered column by the square root of its variance is called <strong>standardization</strong>. Do this when the variables have different units. If the units are the same, as with the pixels of a photo, centering alone is enough <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016, sec. 2</a>)</span>.</p>
+</section>
+</section>
+<section id="sec-rangkuman14" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="sec-rangkuman14"><span class="header-section-number">14.8</span> Summary</h2>
+<ul>
+<li>Data are written as a matrix with observations as rows and variables as columns. Before PCA, the mean is subtracted from each column.</li>
+<li>The covariance matrix <span class="math inline">\(C = \frac{1}{m - 1}B^TB\)</span> holds the variances on its diagonal and the covariances elsewhere.</li>
+<li>The principal components are the eigenvectors of <span class="math inline">\(C\)</span>, ordered from the largest eigenvalue. Each eigenvalue is the variance of the data along that direction.</li>
+<li>The number of components is chosen from the explained variance, the count of numbers stored, and a look at the result.</li>
+<li>The reconstruction error comes only from the discarded components.</li>
+<li>An <span class="math inline">\(m \times n\)</span> photo with <span class="math inline">\(k\)</span> components needs <span class="math inline">\(k(m + n) + n\)</span> numbers.</li>
+<li>If the variables have different units, standardize the data first.</li>
+</ul>
+<p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang14" class="quarto-xref">Table&nbsp;<span>14.1</span></a>.</p>
+<div id="tbl-lambang14" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.1: How to read the symbols in Chapter 14
+</figcaption>
+<div aria-describedby="tbl-lambang14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\bar{\mathbf{x}}\)</span></td>
+<td style="text-align: left;">x bar</td>
+<td style="text-align: left;">vector of column means</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">matrix of centered data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">covariance matrix</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{v}_j\)</span></td>
+<td style="text-align: left;">v j</td>
+<td style="text-align: left;">principal component number <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\lambda_j\)</span></td>
+<td style="text-align: left;">lambda j</td>
+<td style="text-align: left;">variance along component <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(s_j\)</span></td>
+<td style="text-align: left;">s j</td>
+<td style="text-align: left;">score on component <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\hat{\mathbf{x}}\)</span></td>
+<td style="text-align: left;">x hat</td>
+<td style="text-align: left;">reconstruction of <span class="math inline">\(\mathbf{x}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\Sigma\)</span>, <span class="math inline">\(\sigma_j\)</span></td>
+<td style="text-align: left;">capital sigma, sigma j</td>
+<td style="text-align: left;">matrix of singular values, singular value number <span class="math inline">\(j\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: data matrix (matriks data), centering (pemusatan), centered data (data terpusat), variance (variansi), covariance (kovarians), covariance matrix (matriks kovarians), total variance (variansi total), score (skor), principal component (komponen utama), principal component analysis (analisis komponen utama), explained variance (variansi terjelaskan), reconstruction (rekonstruksi), error (galat), singular value (nilai singular), singular value decomposition (dekomposisi nilai singular), eigenfaces (wajah eigen), standardization (standardisasi).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Compress a photo of your choice, not of a face, with PCA from scratch (Misi 4 part 2B).</label></li>
+<li><label><input type="checkbox">Show the results with 1, 5, 20, and 50 components, then draw the chart of explained variance.</label></li>
+<li><label><input type="checkbox">Choose <span class="math inline">\(k\)</span> and give your reasons with numbers: explained variance, count of numbers, and error.</label></li>
+<li><label><input type="checkbox">Finish Kasus Pilihan part 3 (Misi 4 part 2C) and the poster for Pameran Kasus 2.</label></li>
+<li><label><input type="checkbox">Upload Misi 4 and the poster no later than the day before meeting 15.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham14" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="sec-cek-paham14"><span class="header-section-number">14.9</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>The covariance of two variables is zero. Which way do the two principal components point?</li>
+<li>Your first component is <span class="math inline">\((0.95,\ 0.32)\)</span>, while your friend gets <span class="math inline">\((-0.95,\ -0.32)\)</span> from the same data. Who is right?</li>
+<li>A data set with five variables has an explained variance of 100 percent with only two components. What does that say about where the points lie?</li>
+<li>Why does a photo of grass need more components than a photo of a tiled floor?</li>
+<li>A friend adds 10 to every download speed. What changes in <span class="math inline">\(\bar{\mathbf{x}}\)</span>, in <span class="math inline">\(C\)</span>, and in the principal components?</li>
+<li>With 20 components, 91 percent of the variance of the photo is explained, but the cat’s whiskers have almost vanished. Did PCA go wrong?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>Along the coordinate axes. The matrix <span class="math inline">\(C\)</span> is already diagonal, so its eigenvectors are <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span>.</li>
+<li>Both are right. An eigenvector may be multiplied by <span class="math inline">\(-1\)</span>, and the line stays the same.</li>
+<li>All points lie in one two-dimensional plane through their mean. The other three eigenvalues are zero.</li>
+<li>The rows of the tiles are almost all alike, so a few patterns are enough. The rows of the grass differ from each other, so the variance is split over many components.</li>
+<li>The mean download speed rises by 10. The centered data do not change, so <span class="math inline">\(C\)</span> and the principal components do not change either.</li>
+<li>No.&nbsp;PCA puts variance first, while whiskers change only a few pixels. If the whiskers matter, <span class="math inline">\(k\)</span> has to be raised.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan14" class="level2" data-number="14.10">
+<h2 data-number="14.10" class="anchored" data-anchor-id="sec-latihan14"><span class="header-section-number">14.10</span> Exercises</h2>
+<p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 14 Exercises</div><div class="kotak-isi">
+<p>Data and covariance</p>
+<ol>
+<li>Center the data <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((4, 5)\)</span>, <span class="math inline">\((6, 3)\)</span>, <span class="math inline">\((8, 7)\)</span>, <span class="math inline">\((10, 9)\)</span>, then calculate the covariance matrix.</li>
+<li>Two columns of centered data are <span class="math inline">\((3, -1, -2)\)</span> and <span class="math inline">\((-6, 2, 4)\)</span>. Calculate the covariance matrix. How are the two columns related?</li>
+<li>Guess the sign of the covariance: (i) screen brightness and how long the battery lasts, (ii) the number of lines of code and the number of bugs in it, (iii) seat number and exam score.</li>
+<li>The download speeds in Andi’s data are converted from Mbps to kbps, so every number is multiplied by 1,000. What happens to the variance of the downloads and to the covariance?</li>
+<li>True or false? Give a reason. (i) A covariance matrix is always symmetric. (ii) An eigenvalue of a covariance matrix can be negative. (iii) The covariance matrix of 5 observations with 8 variables has at most 4 nonzero eigenvalues.</li>
+</ol>
+<p>Principal components</p>
+<ol start="6">
+<li>Find the principal components of the data in exercise 1 and their variances.</li>
+<li>Find the eigenvalues of the covariance matrix in exercise 2. What does a zero eigenvalue mean?</li>
+<li>Find the principal components of <span class="math inline">\(C = \begin{bmatrix} 6 &amp; 6 \\ 6 &amp; 11 \end{bmatrix}\)</span> and the variance explained by the first component.</li>
+<li>Find the principal components of <span class="math inline">\(C = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 9 \end{bmatrix}\)</span> without calculating.</li>
+<li>Calculate the variance of the WiFi data along <span class="math inline">\(\mathbf{u} = \frac{1}{5}(4, 3)\)</span>. Why can the result not exceed 50?</li>
+</ol>
+<p>Number of components</p>
+<ol start="11">
+<li>The eigenvalues of a data set are <span class="math inline">\(30\)</span>, <span class="math inline">\(12\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(1\)</span>. How many components are needed for at least 90 percent, and how many for at least 95 percent?</li>
+<li>All four eigenvalues of a data set are equal. Is PCA useful? Explain.</li>
+<li>Rebuild the five data points in exercise 1 with one component, then calculate the sum of the squared errors in two ways.</li>
+<li>A data set with 41 observations has eigenvalues <span class="math inline">\(8\)</span>, <span class="math inline">\(3\)</span>, and <span class="math inline">\(1\)</span>. What is the sum of the squared errors if only one component is kept?</li>
+</ol>
+<p>Photos</p>
+<ol start="15">
+<li>How many numbers are stored for a <span class="math inline">\(240 \times 320\)</span> photo with <span class="math inline">\(k = 25\)</span>, and what percentage of the original is that?</li>
+<li>What is the largest <span class="math inline">\(k\)</span> that still saves numbers for the photo in exercise 15?</li>
+<li>An image of a chessboard has only two kinds of rows. Show that one component is enough.</li>
+<li>A <span class="math inline">\(300 \times 451\)</span> color photo is compressed with <span class="math inline">\(k = 20\)</span> in each color channel. How many numbers are stored, and what percentage of the original is that?</li>
+</ol>
+<p>From the reading on your own</p>
+<ol start="19">
+<li>The singular values of centered data with 5 observations are <span class="math inline">\(6\)</span> and <span class="math inline">\(2\)</span>. Find the eigenvalues of the covariance matrix and the variance explained by the first component.</li>
+<li>The covariance matrix of two sensors with different units is <span class="math inline">\(\begin{bmatrix} 25 &amp; 12 \\ 12 &amp; 9 \end{bmatrix}\)</span>. Standardize first, then find the eigenvalues and the explained variance.</li>
+<li>Work through all six Quick Quiz questions in Section <a href="#sec-variansi" class="quarto-xref"><span>14.4</span></a> and write the reasons.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 14 Exercises</summary><div class="kotak-isi">
+<ol>
+<li>The mean is <span class="math inline">\((6, 5)\)</span>. The centered data are <span class="math inline">\((-4, -4)\)</span>, <span class="math inline">\((-2, 0)\)</span>, <span class="math inline">\((0, -2)\)</span>, <span class="math inline">\((2, 2)\)</span>, <span class="math inline">\((4, 4)\)</span>. The sum of squares of both columns is <span class="math inline">\(40\)</span> and their dot product is <span class="math inline">\(36\)</span>, so <span class="math inline">\(C = \begin{bmatrix} 10 &amp; 9 \\ 9 &amp; 10 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(C = \begin{bmatrix} 7 &amp; -14 \\ -14 &amp; 28 \end{bmatrix}\)</span>. The second column is <span class="math inline">\(-2\)</span> times the first column.</li>
+<li>(i) Negative. (ii) Positive. (iii) About zero.</li>
+<li>The variance is multiplied by <span class="math inline">\(1{,}000^2 = 1{,}000{,}000\)</span>, and the covariance is multiplied by <span class="math inline">\(1{,}000\)</span>.</li>
+<li>(i) True, because <span class="math inline">\((B^TB)^T = B^TB\)</span>. (ii) False. An eigenvalue is a variance along some direction, and a variance is never negative. (iii) True. Five rows of centered data add up to zero, so the rank of <span class="math inline">\(B\)</span> is at most 4.</li>
+<li><span class="math inline">\(\lambda^2 - 20\lambda + 19 = (\lambda - 19)(\lambda - 1)\)</span>. The first component is <span class="math inline">\(\frac{1}{\sqrt{2}}(1, 1)\)</span> with variance 19, and the second component is <span class="math inline">\(\frac{1}{\sqrt{2}}(1, -1)\)</span> with variance 1.</li>
+<li>The trace is 35 and the determinant is 0, so the eigenvalues are 35 and 0. A zero means that all points lie exactly on one line.</li>
+<li><span class="math inline">\(\lambda^2 - 17\lambda + 30 = (\lambda - 15)(\lambda - 2)\)</span>. For 15, the row <span class="math inline">\((-9, 6)\)</span> gives the direction <span class="math inline">\((2, 3)\)</span>. For 2, the row <span class="math inline">\((4, 6)\)</span> gives the direction <span class="math inline">\((3, -2)\)</span>. After dividing by their length, the components are <span class="math inline">\(\frac{1}{\sqrt{13}}(2, 3)\)</span> and <span class="math inline">\(\frac{1}{\sqrt{13}}(3, -2)\)</span>. The explained variance is <span class="math inline">\(\frac{15}{17} \approx 88\)</span> percent.</li>
+<li>The first component is <span class="math inline">\((0, 1)\)</span> with variance 9, and the second component is <span class="math inline">\((1, 0)\)</span> with variance 4.</li>
+<li><span class="math inline">\(C(4, 3) = (220, 90)\)</span>, so the variance is <span class="math inline">\(\frac{1}{25}(880 + 270) = 46\)</span>. By Property 14.2, no direction has a larger variance than <span class="math inline">\(\lambda_1 = 50\)</span>.</li>
+<li>The sum is 50. The explained variances are 60, 84, 94, 98, and 100 percent. So 3 components for 90 percent and 4 components for 95 percent.</li>
+<li>No.&nbsp;Each component explains only 25 percent, and no direction matters more than the others.</li>
+<li>The reconstructions are <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((5, 4)\)</span>, <span class="math inline">\((5, 4)\)</span>, <span class="math inline">\((8, 7)\)</span>, <span class="math inline">\((10, 9)\)</span>. The errors are zero except for the second and third points, where they are <span class="math inline">\((-1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span>. The sum of their squares is <span class="math inline">\(2 + 2 = 4\)</span>, the same as <span class="math inline">\(4 \cdot \lambda_2 = 4 \cdot 1\)</span>.</li>
+<li><span class="math inline">\(40 \cdot (3 + 1) = 160\)</span>.</li>
+<li><span class="math inline">\(25 \cdot 560 + 320 = 14{,}320\)</span> numbers out of <span class="math inline">\(76{,}800\)</span>, or about 18.6 percent.</li>
+<li><span class="math inline">\(560k + 320 &lt; 76{,}800\)</span> gives <span class="math inline">\(k &lt; 136.6\)</span>, so <span class="math inline">\(k = 136\)</span>.</li>
+<li>Let the two kinds of rows be <span class="math inline">\(\mathbf{p}\)</span> and <span class="math inline">\(\mathbf{q}\)</span>. The mean lies between them, so every centered row is a multiple of <span class="math inline">\(\mathbf{p} - \mathbf{q}\)</span>. The rank is 1, so only one eigenvalue is nonzero.</li>
+<li><span class="math inline">\(3 \cdot 15{,}471 = 46{,}413\)</span> numbers out of <span class="math inline">\(3 \cdot 135{,}300 = 405{,}900\)</span>, or about 11.4 percent. The percentage is the same as for a black-and-white photo.</li>
+<li><span class="math inline">\(\lambda_1 = \frac{36}{4} = 9\)</span> and <span class="math inline">\(\lambda_2 = \frac{4}{4} = 1\)</span>. The explained variance is 90 percent.</li>
+<li>The square roots of the variances are 5 and 3, so the new covariance is <span class="math inline">\(\frac{12}{15} = 0.8\)</span>. The matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; 0.8 \\ 0.8 &amp; 1 \end{bmatrix}\)</span> has eigenvalues <span class="math inline">\(1.8\)</span> and <span class="math inline">\(0.2\)</span>. The first component explains 90 percent.</li>
+<li>(1) One component, 95 percent. (2) Two components, 95 percent. (3) Four components, because three reach only 75 percent. (4) One component, exactly 90 percent. (5) Three components, 95 percent. (6) One component, 100 percent.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-15" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-15">Next in Chapter 15</h2>
+<p>There is no new material left. Chapter 15 ties the last six chapters and the earlier ones together into a single map, then tests whether you can choose the right tool without being told which chapter it comes from.</p>
+<p>Further reading: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, secs. 7.1, 7.4</a>, and 7.5)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 7.1</a> to 7.3, pp.&nbsp;287–307)</span>, <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.4</a> and 9.5)</span>, <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016</a>)</span>, and <span class="citation" data-cites="turk1991">Turk and Pentland (<a href="bab01.html#ref-turk1991" role="doc-biblioref">1991</a>)</span>.</p>
+</section>
+<section id="references-for-chapter-14" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-14">References for Chapter 14</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-gonzalez2018" class="csl-entry" role="listitem">
+Gonzalez, Rafael C., and Richard E. Woods. 2018. <em>Digital Image Processing</em>. 4th ed. Pearson.
+</div>
+<div id="ref-jolliffe2016" class="csl-entry" role="listitem">
+Jolliffe, Ian T., and Jorge Cadima. 2016. <span>“Principal Component Analysis: A Review and Recent Developments.”</span> <em>Philosophical Transactions of the Royal Society A</em> 374 (2065): 20150202. <a href="https://doi.org/10.1098/rsta.2015.0202">https://doi.org/10.1098/rsta.2015.0202</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, and Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, global edition. Pearson.
+</div>
+<div id="ref-olivetti" class="csl-entry" role="listitem">
+<span class="nocase">scikit-learn developers</span>. n.d. <em>The <span>Olivetti</span> Faces Dataset</em>. Scikit-learn User Guide. Accessed December 29, 2026. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_olivetti_faces.html">https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_olivetti_faces.html</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+<div id="ref-turk1991" class="csl-entry" role="listitem">
+Turk, Matthew, and Alex Pentland. 1991. <span>“Eigenfaces for Recognition.”</span> <em>Journal of Cognitive Neuroscience</em> 3 (1): 71–86. <a href="https://doi.org/10.1162/jocn.1991.3.1.71">https://doi.org/10.1162/jocn.1991.3.1.71</a>.
+</div>
+<div id="ref-vanderwalt2014" class="csl-entry" role="listitem">
+<span class="nocase">van der Walt, Stéfan, Johannes L. Schönberger, Juan Nunez-Iglesias, et al.</span> 2014. <span>“Scikit-Image: Image Processing in <span>Python</span>.”</span> <em>PeerJ</em> 2: e453. <a href="https://doi.org/10.7717/peerj.453">https://doi.org/10.7717/peerj.453</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab13.html" class="pagination-link" aria-label="Eigenvalues and Eigenvectors: The Stubborn Directions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab15.html" class="pagination-link" aria-label="The Big Map of Linear Algebra">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Linear Independence, Basis, and Rank – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab07.html" rel="next">
+<link href="./bab05.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab06.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-bebas" id="toc-sec-bebas" class="nav-link active" data-scroll-target="#sec-bebas"><span class="header-section-number">6.1</span> Linear independence and dependence</a>
+  <ul class="collapse">
+  <li><a href="#who-is-along-for-the-ride" id="toc-who-is-along-for-the-ride" class="nav-link" data-scroll-target="#who-is-along-for-the-ride"><span class="header-section-number">6.1.1</span> Who is along for the ride</a></li>
+  </ul></li>
+  <li><a href="#sec-basis" id="toc-sec-basis" class="nav-link" data-scroll-target="#sec-basis"><span class="header-section-number">6.2</span> Basis and dimension</a>
+  <ul class="collapse">
+  <li><a href="#dimension-the-number-that-never-changes" id="toc-dimension-the-number-that-never-changes" class="nav-link" data-scroll-target="#dimension-the-number-that-never-changes"><span class="header-section-number">6.2.1</span> Dimension: the number that never changes</a></li>
+  <li><a href="#coordinates-an-address-in-a-basis" id="toc-coordinates-an-address-in-a-basis" class="nav-link" data-scroll-target="#coordinates-an-address-in-a-basis"><span class="header-section-number">6.2.2</span> Coordinates: an address in a basis</a></li>
+  </ul></li>
+  <li><a href="#sec-tiga-ruang" id="toc-sec-tiga-ruang" class="nav-link" data-scroll-target="#sec-tiga-ruang"><span class="header-section-number">6.3</span> Three spaces inside one matrix</a></li>
+  <li><a href="#sec-rank" id="toc-sec-rank" class="nav-link" data-scroll-target="#sec-rank"><span class="header-section-number">6.4</span> Rank and the rank–nullity theorem</a>
+  <ul class="collapse">
+  <li><a href="#the-link-with-inverses" id="toc-the-link-with-inverses" class="nav-link" data-scroll-target="#the-link-with-inverses"><span class="header-section-number">6.4.1</span> The link with inverses</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik6" id="toc-sec-praktik6" class="nav-link" data-scroll-target="#sec-praktik6"><span class="header-section-number">6.5</span> Practice: hunting for redundant columns</a>
+  <ul class="collapse">
+  <li><a href="#step-1-testing-linear-independence" id="toc-step-1-testing-linear-independence" class="nav-link" data-scroll-target="#step-1-testing-linear-independence"><span class="header-section-number">6.5.1</span> Step 1: testing linear independence</a></li>
+  <li><a href="#step-2-eliminating-the-spreadsheet" id="toc-step-2-eliminating-the-spreadsheet" class="nav-link" data-scroll-target="#step-2-eliminating-the-spreadsheet"><span class="header-section-number">6.5.2</span> Step 2: eliminating the spreadsheet</a></li>
+  <li><a href="#step-3-choosing-a-basis-automatically" id="toc-step-3-choosing-a-basis-automatically" class="nav-link" data-scroll-target="#step-3-choosing-a-basis-automatically"><span class="header-section-number">6.5.3</span> Step 3: choosing a basis automatically</a></li>
+  <li><a href="#step-4-formulas-for-the-redundant-columns" id="toc-step-4-formulas-for-the-redundant-columns" class="nav-link" data-scroll-target="#step-4-formulas-for-the-redundant-columns"><span class="header-section-number">6.5.4</span> Step 4: formulas for the redundant columns</a></li>
+  <li><a href="#step-5-the-null-space-as-a-data-checker" id="toc-step-5-the-null-space-as-a-data-checker" class="nav-link" data-scroll-target="#step-5-the-null-space-as-a-data-checker"><span class="header-section-number">6.5.5</span> Step 5: the null space as a data checker</a></li>
+  <li><a href="#step-6-sensor-data-that-are-not-perfect" id="toc-step-6-sensor-data-that-are-not-perfect" class="nav-link" data-scroll-target="#step-6-sensor-data-that-are-not-perfect"><span class="header-section-number">6.5.6</span> Step 6: sensor data that are not perfect</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri6" id="toc-sec-mandiri6" class="nav-link" data-scroll-target="#sec-mandiri6"><span class="header-section-number">6.6</span> Reading on your own</a>
+  <ul class="collapse">
+  <li><a href="#why-all-bases-have-the-same-size" id="toc-why-all-bases-have-the-same-size" class="nav-link" data-scroll-target="#why-all-bases-have-the-same-size"><span class="header-section-number">6.6.1</span> Why all bases have the same size</a></li>
+  <li><a href="#change-of-basis-introduction" id="toc-change-of-basis-introduction" class="nav-link" data-scroll-target="#change-of-basis-introduction"><span class="header-section-number">6.6.2</span> Change of basis (introduction)</a></li>
+  <li><a href="#rank-in-data-redundant-features" id="toc-rank-in-data-redundant-features" class="nav-link" data-scroll-target="#rank-in-data-redundant-features"><span class="header-section-number">6.6.3</span> Rank in data: redundant features</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman6" id="toc-sec-rangkuman6" class="nav-link" data-scroll-target="#sec-rangkuman6"><span class="header-section-number">6.7</span> Summary</a></li>
+  <li><a href="#sec-cek-paham6" id="toc-sec-cek-paham6" class="nav-link" data-scroll-target="#sec-cek-paham6"><span class="header-section-number">6.8</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan6" id="toc-sec-latihan6" class="nav-link" data-scroll-target="#sec-latihan6"><span class="header-section-number">6.9</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-7" id="toc-next-in-chapter-7" class="nav-link" data-scroll-target="#next-in-chapter-7">Next in Chapter 7</a></li>
+  <li><a href="#references-for-chapter-6" id="toc-references-for-chapter-6" class="nav-link" data-scroll-target="#references-for-chapter-6">References for Chapter 6</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab6" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 6 Map</div><div class="kotak-isi">
+<p>Goal: after this chapter, you can explain what linear independence, basis, dimension, and rank mean, and explain how rank, the null space, and the rank–nullity theorem are related in data (Sub-CPMK 62, level C2, understanding).</p>
+<ul>
+<li>Theory in class (about 100 minutes): Sections <a href="#sec-bebas" class="quarto-xref"><span>6.1</span></a> to <a href="#sec-rank" class="quarto-xref"><span>6.4</span></a>.</li>
+<li>Practice in class (about 100 minutes): Section <a href="#sec-praktik6" class="quarto-xref"><span>6.5</span></a>, in Google Colab.</li>
+<li>Reading on your own (about 60 minutes): Section <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>.</li>
+<li>Result of this week: Misi 2 part 1C (data cleaner) and part 2A (model of your Kasus Pilihan) are finished. All of Misi 2 and the poster for Pameran Kasus 1 are submitted one day before meeting 7.</li>
+</ul>
+</div></div>
+<p>Dimas’s futsal team is about to enter a tournament between study programs, and Dimas has appointed himself data analyst. He spent the whole evening on a spreadsheet with five columns for every player. In the morning he turned his laptop toward Rani. “Five columns. Complete.”</p>
+<div id="tbl-futsal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-futsal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: The spreadsheet of Dimas’s futsal team. The Training column holds the number of training sessions attended this week
+</figcaption>
+<div aria-describedby="tbl-futsal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Player</th>
+<th style="text-align: center;">Goals</th>
+<th style="text-align: center;">Assists</th>
+<th style="text-align: center;">Points</th>
+<th style="text-align: center;">Training</th>
+<th style="text-align: center;">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dimas</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Andi</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fajar</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bima</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Rani looked at it for a moment. “That is only three columns.”</p>
+<p>“Five. Just count them.”</p>
+<p>“Three. The other two are only along for the ride.”</p>
+<p>Who is right? Both of them see the same table, but they count different things. Dimas counts the columns on the screen. Rani counts the columns that carry new information. At the end of Chapter 5 we saw that a vector that is already in a span adds nothing. This chapter gives you a way to find such vectors, throw them out, and count how many are left.</p>
+<section id="sec-bebas" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-bebas"><span class="header-section-number">6.1</span> Linear independence and dependence</h2>
+<p>Every column in <a href="#tbl-futsal" class="quarto-xref">Table&nbsp;<span>6.1</span></a> is a vector in R⁴, with one component for each player. Call the five columns <span class="math inline">\(\mathbf{g}\)</span> (Goals), <span class="math inline">\(\mathbf{a}\)</span> (Assists), <span class="math inline">\(\mathbf{p}\)</span> (Points), <span class="math inline">\(\mathbf{l}\)</span> (Training), and <span class="math inline">\(\mathbf{s}\)</span> (Score). The letters come from the Indonesian column names. Now look at the Points column. Its numbers are <span class="math inline">\(3 = 1 + 2\)</span>, then <span class="math inline">\(7 = 2 + 5\)</span>, then <span class="math inline">\(1 = 0 + 1\)</span>, and <span class="math inline">\(7 = 3 + 4\)</span>. In every row, Points equals Goals plus Assists:</p>
+<p><span class="math display">\[\mathbf{p} = \mathbf{g} + \mathbf{a}, \qquad \text{or} \qquad \mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}.\]</span></p>
+<p>The form on the left points at one column as the passenger. The form on the right is fairer: the three columns are tied together by one relation, and any one of them can be computed from the other two. The form on the right is the one used in the definition.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 6.1 (Linear independence and dependence)</div><div class="kotak-isi">
+<p>A set of vectors <span class="math inline">\(\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\}\)</span> is called <strong>linearly independent</strong> if the equation</p>
+<p><span class="math display">\[k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r = \mathbf{0}\]</span></p>
+<p>is satisfied only by <span class="math inline">\(k_1 = k_2 = \cdots = k_r = 0\)</span>. If the equation is also satisfied by coefficients that are not all zero, the set is called <strong>linearly dependent</strong>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 5.1</a>, pp.&nbsp;89–90)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.3</a>, pp.&nbsp;246–254)</span>.</p>
+</div></div>
+<p>Setting all the coefficients to zero always gives the zero vector. That tells us nothing, and we already know it as the trivial solution (Definition 3.7). So the real question is: is there any other way? If there is, the vectors are tied together by a relation. If there is not, every vector stands on its own.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.1 (Dimas’s two lamps)</div><div class="kotak-isi">
+<p>Check whether the orange lamp <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and the sky blue lamp <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span> from Chapter 5 are linearly independent.</p>
+<p><strong>Solution.</strong> The linear combination is <span class="math inline">\(k_1\mathbf{a} + k_2\mathbf{b} = (2k_1,\ k_1 + k_2,\ 2k_2)\)</span>. To get <span class="math inline">\((0, 0, 0)\)</span>, the first component asks for <span class="math inline">\(k_1 = 0\)</span> and the third component asks for <span class="math inline">\(k_2 = 0\)</span>. There is no other way, so the two lamps are linearly independent. In other words, neither lamp can be replaced by the other.</p>
+</div></div>
+<p>With more vectors, the relation is rarely visible at a glance. But the equation in Definition 6.1 is a homogeneous linear system, and elimination can solve it.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.2 (Three linearly dependent vectors)</div><div class="kotak-isi">
+<p>Check whether <span class="math inline">\(\mathbf{v}_1 = (1, 2, 1)\)</span>, <span class="math inline">\(\mathbf{v}_2 = (2, 5, 3)\)</span>, and <span class="math inline">\(\mathbf{v}_3 = (1, 1, 0)\)</span> are linearly independent.</p>
+<p><strong>Solution.</strong> The vectors become the columns of a matrix. The right side is always zero, so there is no need to write it.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 1 \\ 1 &amp; 3 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The columns are <span class="math inline">\(\mathbf{v}_1\)</span>, <span class="math inline">\(\mathbf{v}_2\)</span>, and <span class="math inline">\(\mathbf{v}_3\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; -1 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>The third column has no pivot, so <span class="math inline">\(k_3\)</span> is free. Set <span class="math inline">\(k_3 = 1\)</span>. Row 2 gives <span class="math inline">\(k_2 = 1\)</span>, and row 1 gives <span class="math inline">\(k_1 = -2 - 1 = -3\)</span>. So</p>
+<p><span class="math display">\[-3\mathbf{v}_1 + \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}, \qquad \text{so} \qquad \mathbf{v}_3 = 3\mathbf{v}_1 - \mathbf{v}_2.\]</span></p>
+<p>The three vectors are linearly dependent. Check: <span class="math inline">\(3(1, 2, 1) - (2, 5, 3) = (1, 1, 0)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.3 (One component changed)</div><div class="kotak-isi">
+<p>Replace <span class="math inline">\(\mathbf{v}_3\)</span> in Example 6.2 with <span class="math inline">\((1, 1, 1)\)</span>. Are the three vectors still linearly dependent?</p>
+<p><strong>Solution.</strong> The operations are the same:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 1 \\ 1 &amp; 3 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Now every column has a pivot. Row 3 asks for <span class="math inline">\(k_3 = 0\)</span>, then row 2 asks for <span class="math inline">\(k_2 = 0\)</span>, and row 1 asks for <span class="math inline">\(k_1 = 0\)</span>. Only the trivial solution exists, so the three vectors are linearly independent. Changing a single number was enough to break the relation.</p>
+</div></div>
+<p>These two examples show the test. We do not have to find the coefficients; we only have to see whether some column has no pivot.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.1 (Testing linear independence with pivots)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(A\)</span> be the matrix whose columns are <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. The following three statements mean the same thing.</p>
+<ol>
+<li>The vectors <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> are linearly independent.</li>
+<li>The homogeneous system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> has only the trivial solution.</li>
+<li>Every column of <span class="math inline">\(A\)</span> has a pivot in its row echelon form.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.4</a>, pp.&nbsp;115–128)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>.</p>
+</div></div>
+<p>Items 1 and 2 mean the same thing because <span class="math inline">\(A\mathbf{x}\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span> (Property 2.4). Items 2 and 3 mean the same thing because a column without a pivot means a free variable, and a free variable means a solution other than zero (Property 3.3).</p>
+<section id="who-is-along-for-the-ride" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="who-is-along-for-the-ride"><span class="header-section-number">6.1.1</span> Who is along for the ride</h3>
+<p>Definition 6.1 does not use words such as “passenger” or “redundant”. The following property connects them.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.2 (What linear dependence looks like)</div><div class="kotak-isi">
+<p>A set of two or more vectors is linearly dependent if and only if at least one of its vectors is a linear combination of the others.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.3</a>, pp.&nbsp;246–254)</span>.</p>
+</div></div>
+<p>The proof is written for three vectors to keep it short. Both directions must be shown.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Suppose <span class="math inline">\(k_1\mathbf{u} + k_2\mathbf{v} + k_3\mathbf{w} = \mathbf{0}\)</span> with <span class="math inline">\(k_3 \neq 0\)</span></td>
+<td style="text-align: left;">The set is linearly dependent, so some coefficient is not zero. We call that coefficient <span class="math inline">\(k_3\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{w} = -\frac{k_1}{k_3}\mathbf{u} - \frac{k_2}{k_3}\mathbf{v}\)</span></td>
+<td style="text-align: left;">All the other terms are moved over, then divided by <span class="math inline">\(k_3\)</span>. The division is allowed because <span class="math inline">\(k_3 \neq 0\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conversely, suppose <span class="math inline">\(\mathbf{w} = c_1\mathbf{u} + c_2\mathbf{v}\)</span></td>
+<td style="text-align: left;">One vector is a linear combination of the others.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_1\mathbf{u} + c_2\mathbf{v} - \mathbf{w} = \mathbf{0}\)</span></td>
+<td style="text-align: left;">The coefficient of <span class="math inline">\(\mathbf{w}\)</span> is <span class="math inline">\(-1\)</span>, so the coefficients are not all zero.</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-bebas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels. Left: u = (3, 1) and v = (1, 2) point in different directions. Middle: u = (2, 1) and v = (−4, −2) lie on one line. Right: u, v, and w = (4, 3); walking u, then v, then back along w returns to the origin.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-bebas.svg" class="img-fluid figure-img" alt="Three panels. Left: u = (3, 1) and v = (1, 2) point in different directions. Middle: u = (2, 1) and v = (−4, −2) lie on one line. Right: u, v, and w = (4, 3); walking u, then v, then back along w returns to the origin.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Left: two vectors in different directions are linearly independent. Middle: two vectors along the same line are linearly dependent. Right: three vectors in R² are always linearly dependent, and here they can be arranged into a walk that returns to the starting point. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>With only a few vectors, you can often tell the answer without elimination.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.3 (Three shortcuts)</div><div class="kotak-isi">
+<ol>
+<li>A set that contains the zero vector is always linearly dependent.</li>
+<li>Two vectors are linearly dependent if and only if one of them is a multiple of the other.</li>
+<li>In Rⁿ, a set of more than <span class="math inline">\(n\)</span> vectors is always linearly dependent.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>.</p>
+</div></div>
+<p>The reasons are short. For item 1, give the zero vector the coefficient 1 and the others the coefficient 0. The result is the zero vector, although one coefficient is not zero. Item 2 is Property 6.2 for two vectors. For item 3, the homogeneous system has more unknowns than equations, and by Property 3.4 such a system always has a solution other than zero.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.4 (Deciding without elimination)</div><div class="kotak-isi">
+<p>Decide whether each set is linearly independent: (i) <span class="math inline">\(\{(3, -1), (-6, 2)\}\)</span>, (ii) <span class="math inline">\(\{(1, 4, 0), (0, 0, 0), (2, 1, 5)\}\)</span>, (iii) <span class="math inline">\(\{(1, 0), (2, 3), (5, -1)\}\)</span>, and (iv) <span class="math inline">\(\{(1, 2, 0), (2, 1, 0)\}\)</span>.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Set</th>
+<th style="text-align: left;">Answer</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(i)</td>
+<td style="text-align: left;">linearly dependent</td>
+<td style="text-align: left;"><span class="math inline">\((-6, 2) = -2(3, -1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(ii)</td>
+<td style="text-align: left;">linearly dependent</td>
+<td style="text-align: left;">contains the zero vector</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(iii)</td>
+<td style="text-align: left;">linearly dependent</td>
+<td style="text-align: left;">three vectors in R²</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(iv)</td>
+<td style="text-align: left;">linearly independent</td>
+<td style="text-align: left;">two vectors, and neither is a multiple of the other</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: checking pair by pair</div><div class="kotak-isi">
+<p>No two of the vectors <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, and <span class="math inline">\((1, 1)\)</span> lie along the same line. Every pair is linearly independent. Even so, the three together are linearly dependent, because <span class="math inline">\((1, 1) = (1, 0) + (0, 1)\)</span>. The shortcut “one is a multiple of the other” only works for two vectors. For three vectors or more, check all of them at once.</p>
+</div></div>
+<p>This test also works in other vector spaces. For polynomials, the condition is checked on the coefficient of every power, as in Chapter 5.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.5 (Linear independence in a space of polynomials)</div><div class="kotak-isi">
+<p>Check whether <span class="math inline">\(1 + x\)</span>, <span class="math inline">\(1 - x\)</span>, and <span class="math inline">\(1 + x^2\)</span> are linearly independent in <span class="math inline">\(P_2\)</span>.</p>
+<p><strong>Solution.</strong> The linear combination is</p>
+<p><span class="math display">\[k_1(1 + x) + k_2(1 - x) + k_3(1 + x^2) = (k_1 + k_2 + k_3) + (k_1 - k_2)x + k_3x^2.\]</span></p>
+<p>For the result to be the zero polynomial, all three coefficients must be zero. The coefficient of <span class="math inline">\(x^2\)</span> gives <span class="math inline">\(k_3 = 0\)</span>. The coefficient of <span class="math inline">\(x\)</span> gives <span class="math inline">\(k_1 = k_2\)</span>. The constant term gives <span class="math inline">\(k_1 + k_2 = 0\)</span>, so <span class="math inline">\(2k_1 = 0\)</span> and <span class="math inline">\(k_1 = k_2 = 0\)</span>. The three polynomials are linearly independent.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Copycat Team (about 10 minutes)</div><div class="kotak-isi">
+<p>Four students come forward. Each holds a large card with one vector on it: <span class="math inline">\((1, 0, 3)\)</span>, <span class="math inline">\((0, 2, 1)\)</span>, <span class="math inline">\((1, 2, 4)\)</span>, and <span class="math inline">\((2, -2, 5)\)</span>.</p>
+<ol>
+<li>The class looks for one person whose card can be copied by combining the other cards. Say the formula, and that person may sit down.</li>
+<li>Repeat until nobody can be copied anymore. How many people are still standing?</li>
+<li>Start over, but this time a different person must sit down first. Are the remaining people the same? Is their number the same?</li>
+</ol>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: redundant or not?">
+<script type="application/json">
+{"opsi": {"a": "Something is redundant", "b": "Nothing is redundant"},
+ "soal": [
+  {"q": "(1, 2) and (3, 6)", "a": "a", "why": "(3, 6) is three times (1, 2)."},
+  {"q": "(1, 2) and (2, 1)", "a": "b", "why": "There are only two vectors, and neither is a multiple of the other."},
+  {"q": "(1, 0, 0), (0, 1, 0), and (1, 1, 1)", "a": "b", "why": "The first two vectors always give the third component 0, so (1, 1, 1) cannot be copied."},
+  {"q": "(1, 2), (0, 5), and (3, −4)", "a": "a", "why": "Three vectors in R² are always linearly dependent."},
+  {"q": "(1, −1, 0), (0, 1, −1), and (1, 0, −1)", "a": "a", "why": "The third vector is the sum of the first two."},
+  {"q": "(4, 0, 1) and (0, 0, 0)", "a": "a", "why": "The zero vector is 0 times (4, 0, 1), so it adds nothing."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-basis" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-basis"><span class="header-section-number">6.2</span> Basis and dimension</h2>
+<p>At the end of the Copycat Team game, the people still standing have two special qualities. None of them is redundant anymore. Their span is also still the span of the original four cards, because only people who could be copied sat down. A collection like this has a name.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 6.2 (Basis)</div><div class="kotak-isi">
+<p>A set of vectors <span class="math inline">\(B\)</span> in a vector space <span class="math inline">\(V\)</span> is called a <strong>basis</strong> for <span class="math inline">\(V\)</span> if the following two conditions are met.</p>
+<ol>
+<li><span class="math inline">\(B\)</span> is linearly independent.</li>
+<li><span class="math inline">\(B\)</span> spans <span class="math inline">\(V\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.5</a>, pp.&nbsp;238–247)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 5.2</a>, pp.&nbsp;91–94)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.3</a>, pp.&nbsp;246–254)</span>.</p>
+</div></div>
+<p>Condition 1 means not too many, and condition 2 means not too few. A basis is a collection of exactly the right size.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.6 (The standard basis)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span>, <span class="math inline">\(\mathbf{e}_2 = (0, 1, 0)\)</span>, and <span class="math inline">\(\mathbf{e}_3 = (0, 0, 1)\)</span> form a basis for R³.</p>
+<p><strong>Solution.</strong> The linear combination is <span class="math inline">\(k_1\mathbf{e}_1 + k_2\mathbf{e}_2 + k_3\mathbf{e}_3 = (k_1, k_2, k_3)\)</span>. The result is the zero vector only if all three coefficients are zero, so the three vectors are linearly independent. Every <span class="math inline">\((x, y, z)\)</span> can also be made, with the coefficients <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span>. Both conditions are met.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(\mathbf{e}_1\)</span> is read “e one”. The vectors <span class="math inline">\(\mathbf{e}_1, \dots, \mathbf{e}_n\)</span> in Rⁿ are called the <strong>standard basis</strong>. They are the columns of the identity matrix. The standard basis is the one used most often, but it is not the only one.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.7 (Another basis for R²)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> form a basis for R².</p>
+<p><strong>Solution.</strong> By Example 5.5, these two vectors span all of R². Neither is a multiple of the other, so they are linearly independent (Property 6.3 item 2). Both conditions are met. These are the two jumps of the picky knight in Chapter 5.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.8 (One too few and one too many)</div><div class="kotak-isi">
+<p>Explain why (i) <span class="math inline">\(\{(1, 0, 0), (0, 1, 0)\}\)</span> is not a basis for R³ and (ii) <span class="math inline">\(\{(1, 0), (0, 1), (1, 1)\}\)</span> is not a basis for R².</p>
+<p><strong>Solution.</strong> Set (i) is linearly independent, but it does not span R³. The third component is always 0, so <span class="math inline">\((0, 0, 1)\)</span> cannot be made. Set (ii) spans R², but it is linearly dependent, because its third vector is the sum of the first two. The first set has too few vectors, and the second has too many.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.9 (A basis of a subspace)</div><div class="kotak-isi">
+<p>Find a basis for the set of all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x + y - 2z = 0\)</span>.</p>
+<p><strong>Solution.</strong> In Example 5.19 this set was written as <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>, so the spanning condition is already met. The two vectors are not multiples of each other, so they are linearly independent. Therefore <span class="math inline">\(\{(-1, 1, 0), (2, 0, 1)\}\)</span> is a basis.</p>
+</div></div>
+<section id="dimension-the-number-that-never-changes" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="dimension-the-number-that-never-changes"><span class="header-section-number">6.2.1</span> Dimension: the number that never changes</h3>
+<p>One space can have many bases. In the Copycat Team game, the people who remain can differ, depending on who sits down first. But there are always two of them. This is no coincidence.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.4 (All bases have the same size)</div><div class="kotak-isi">
+<p>If a vector space <span class="math inline">\(V\)</span> has a basis of <span class="math inline">\(n\)</span> vectors, then every other basis of <span class="math inline">\(V\)</span> also has <span class="math inline">\(n\)</span> vectors.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.6</a>, pp.&nbsp;248–255)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<p>The proof is in Section <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>. Because the count is always the same, that number deserves a name.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 6.3 (Dimension)</div><div class="kotak-isi">
+<p>The <strong>dimension</strong> of a vector space <span class="math inline">\(V\)</span> is the number of vectors in a basis of <span class="math inline">\(V\)</span>, written <span class="math inline">\(\dim V\)</span>. A space that contains only the zero vector has dimension 0.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.6</a>, pp.&nbsp;248–255)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(\dim V\)</span> is read “the dimension of V”. This book only discusses spaces of finite dimension. The function space in Chapter 5 is not one of them, because no finite list of functions can span all of it.</p>
+<div id="tbl-dimensi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dimensi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.2: The dimension of some vector spaces
+</figcaption>
+<div aria-describedby="tbl-dimensi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Space</th>
+<th style="text-align: left;">Example of a basis</th>
+<th style="text-align: center;">Dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rⁿ</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a line through the origin</td>
+<td style="text-align: left;">one nonzero vector on the line</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">a plane through the origin</td>
+<td style="text-align: left;">two vectors in the plane in different directions</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1, x, x^2, \dots, x^n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n + 1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(M_{mn}\)</span></td>
+<td style="text-align: left;">the matrices with one entry equal to 1 and the others 0</td>
+<td style="text-align: center;"><span class="math inline">\(mn\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The dimension of <span class="math inline">\(P_2\)</span> is 3, not 2, because the constant term counts as well. The dimension of <span class="math inline">\(M_{23}\)</span> is 6, the number of its entries.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.10 (The dimension of the space of symmetric matrices)</div><div class="kotak-isi">
+<p>Find the dimension of the space of all symmetric <span class="math inline">\(2 \times 2\)</span> matrices.</p>
+<p><strong>Solution.</strong> In Example 5.20 this space was written as the span of three matrices:</p>
+<p><span class="math display">\[\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} = a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>The result is the zero matrix only if <span class="math inline">\(a = b = c = 0\)</span>, so the three matrices are linearly independent. The basis has three matrices, and the dimension is 3. Ordinary <span class="math inline">\(2 \times 2\)</span> matrices have dimension 4. The symmetry condition takes away one.</p>
+</div></div>
+<p>Once the dimension is known, checking a basis takes less work.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.5 (One condition is enough)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(\dim V = n\)</span>. A set of exactly <span class="math inline">\(n\)</span> vectors in <span class="math inline">\(V\)</span> is linearly independent if and only if it spans <span class="math inline">\(V\)</span>. So for <span class="math inline">\(n\)</span> vectors, one condition alone is enough to be sure of a basis.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.6</a>, pp.&nbsp;248–255)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.11 (Checking a basis of R³)</div><div class="kotak-isi">
+<p>Do <span class="math inline">\((1, 2, 1)\)</span>, <span class="math inline">\((2, 5, 3)\)</span>, and <span class="math inline">\((1, 1, 1)\)</span> form a basis for R³?</p>
+<p><strong>Solution.</strong> Yes. Example 6.3 shows that they are linearly independent. There are three of them, the same as the dimension of R³. By Property 6.5 they automatically span R³.</p>
+</div></div>
+</section>
+<section id="coordinates-an-address-in-a-basis" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="coordinates-an-address-in-a-basis"><span class="header-section-number">6.2.2</span> Coordinates: an address in a basis</h3>
+<p>Why must a basis be linearly independent? If the only aim is to span, one extra vector seems harmless. Example 5.10 shows the harm: with three vectors in R², one point can be written in infinitely many ways. With a basis there is only one way.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.6 (Only one way to write it)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(B = \{\mathbf{b}_1, \mathbf{b}_2, \dots, \mathbf{b}_n\}\)</span> be a basis for <span class="math inline">\(V\)</span>. Every vector <span class="math inline">\(\mathbf{v}\)</span> in <span class="math inline">\(V\)</span> can be written as a linear combination of <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span> in exactly one way.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.5</a>, pp.&nbsp;238–247)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.4</a>, pp.&nbsp;255–264)</span>.</p>
+</div></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n\)</span></td>
+<td style="text-align: left;">There is at least one way, because <span class="math inline">\(B\)</span> spans <span class="math inline">\(V\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v} = d_1\mathbf{b}_1 + \cdots + d_n\mathbf{b}_n\)</span></td>
+<td style="text-align: left;">Suppose there is a second way.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{0} = (c_1 - d_1)\mathbf{b}_1 + \cdots + (c_n - d_n)\mathbf{b}_n\)</span></td>
+<td style="text-align: left;">The first equation minus the second equation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_1 = d_1, \dots, c_n = d_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(B\)</span> is linearly independent, so all these coefficients must be zero. The two ways turn out to be the same.</td>
+</tr>
+</tbody>
+</table>
+<p>Because there is only one set of coefficients, the coefficients can serve as an address.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 6.4 (Coordinates)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> be a basis for <span class="math inline">\(V\)</span> with a fixed order, and let <span class="math inline">\(\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n\)</span>. The numbers <span class="math inline">\(c_1, \dots, c_n\)</span> are called the <strong>coordinates</strong> of <span class="math inline">\(\mathbf{v}\)</span> relative to the basis <span class="math inline">\(B\)</span>, written</p>
+<p><span class="math display">\[[\mathbf{v}]_B = (c_1, c_2, \dots, c_n).\]</span></p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.5</a>, pp.&nbsp;238–247)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.4</a>, pp.&nbsp;255–264)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\([\mathbf{v}]_B\)</span> is read “the coordinates of v relative to the basis B”. The components we have used since Chapter 1 are the coordinates relative to the standard basis.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.12 (One point, two addresses)</div><div class="kotak-isi">
+<p>Find the coordinates of <span class="math inline">\(\mathbf{p} = (4, 3)\)</span> relative to the basis <span class="math inline">\(B = \{(1, 2), (2, -1)\}\)</span>.</p>
+<p><strong>Solution.</strong> We look for <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> with <span class="math inline">\(c_1(1, 2) + c_2(2, -1) = (4, 3)\)</span>. Example 5.5 already gives the answer, <span class="math inline">\(c_1 = 2\)</span> and <span class="math inline">\(c_2 = 1\)</span>. So <span class="math inline">\([\mathbf{p}]_B = (2, 1)\)</span>. The point has not moved. Only the map has changed: from the origin, walk two steps along <span class="math inline">\((1, 2)\)</span> and one step along <span class="math inline">\((2, -1)\)</span> (<a href="#fig-koordinat" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>).</p>
+</div></div>
+<div id="fig-koordinat" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: an ordinary square grid, with a walk of 4 steps to the right and 3 steps up to the point p. Right: a slanted grid made by (1, 2) and (2, −1), with a walk of 2 steps along u and 1 step along v to the same point.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-koordinat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-koordinat.svg" class="img-fluid figure-img" style="width:88.0%" alt="Left: an ordinary square grid, with a walk of 4 steps to the right and 3 steps up to the point p. Right: a slanted grid made by (1, 2) and (2, −1), with a walk of 2 steps along u and 1 step along v to the same point.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-koordinat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: The same point on two maps. On the ordinary map its address is <span class="math inline">\((4, 3)\)</span>, and on the map of the basis <span class="math inline">\(B\)</span> its address is <span class="math inline">\((2, 1)\)</span>. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.13 (Coordinates of a polynomial)</div><div class="kotak-isi">
+<p>Find the coordinates of <span class="math inline">\(p = 4 + 3x + x^2\)</span> relative to the basis <span class="math inline">\(B = \{1,\ 1 + x,\ 1 + x + x^2\}\)</span> of <span class="math inline">\(P_2\)</span>.</p>
+<p><strong>Solution.</strong> Write <span class="math inline">\(c_1 + c_2(1 + x) + c_3(1 + x + x^2) = 4 + 3x + x^2\)</span>. Only the third term contains <span class="math inline">\(x^2\)</span>, so <span class="math inline">\(c_3 = 1\)</span>. The coefficient of <span class="math inline">\(x\)</span> gives <span class="math inline">\(c_2 + c_3 = 3\)</span>, so <span class="math inline">\(c_2 = 2\)</span>. The constant term gives <span class="math inline">\(c_1 + c_2 + c_3 = 4\)</span>, so <span class="math inline">\(c_1 = 1\)</span>. Therefore <span class="math inline">\([p]_B = (1, 2, 1)\)</span>.</p>
+</div></div>
+<p>The order of the basis matters too. If the vectors are swapped, the coordinates are swapped with them.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Two Addresses (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Drag the point P to several places and compare its two addresses. Where are the two addresses the same?</li>
+<li>Change the basis by dragging u and v. Find a basis that turns the address <span class="math inline">\((4, 3)\)</span> into <span class="math inline">\((1, 1)\)</span>.</li>
+<li>Make u and v point along the same line. Why does the map disappear?</li>
+</ol>
+<div class="sim" data-sim="alamat"></div>
+</div></div>
+<div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kedip.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>One point, two addresses, and both are right. If someone asks you tomorrow, “Where is this?”, answer politely, “In which basis?”</p>
+</div></div>
+</section>
+</section>
+<section id="sec-tiga-ruang" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-tiga-ruang"><span class="header-section-number">6.3</span> Three spaces inside one matrix</h2>
+<p>Now back to Dimas’s spreadsheet. Write it as a matrix, with a row for each player and the columns Goals, Assists, Points, Training, and Score:</p>
+<p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 2 &amp; 5 &amp; 7 &amp; 2 &amp; 11 \\ 0 &amp; 1 &amp; 1 &amp; 1 &amp; 2 \\ 3 &amp; 4 &amp; 7 &amp; 2 &amp; 12 \end{bmatrix}.\]</span></p>
+<p>Hidden inside one matrix like this are three vector spaces.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 6.5 (Column space, row space, and null space)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(m \times n\)</span> matrix.</p>
+<ol>
+<li>The <strong>column space</strong> of <span class="math inline">\(A\)</span> is the span of the columns of <span class="math inline">\(A\)</span>. It is a subspace of Rᵐ.</li>
+<li>The <strong>row space</strong> of <span class="math inline">\(A\)</span> is the span of the rows of <span class="math inline">\(A\)</span>. It is a subspace of Rⁿ.</li>
+<li>The <strong>null space</strong> of <span class="math inline">\(A\)</span> is the set of all solutions of the homogeneous system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. It is a subspace of Rⁿ.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.8</a>, pp.&nbsp;263–275)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
+</div></div>
+<p>In Dimas’s spreadsheet, these three spaces have a concrete meaning.</p>
+<div id="tbl-tiga-ruang" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tiga-ruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.3: What the three spaces mean in a data table
+</figcaption>
+<div aria-describedby="tbl-tiga-ruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 77%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Space</th>
+<th style="text-align: left;">Meaning in the table</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Column space</td>
+<td style="text-align: left;">all new columns that can be computed from the columns we have</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Row space</td>
+<td style="text-align: left;">all new rows that can be computed from the players’ rows, such as the team total</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Null space</td>
+<td style="text-align: left;">all formulas between columns that give zero in every row</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The null space is the most interesting one for us. The formula <span class="math inline">\(\mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}\)</span> means that <span class="math inline">\(A\)</span> times <span class="math inline">\((1, 1, -1, 0, 0)\)</span> gives the zero vector. So every relation between the columns is one member of the null space. Finding the columns that are along for the ride is the same as solving <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.14 (Eliminating Dimas’s spreadsheet)</div><div class="kotak-isi">
+<p>Carry out elimination on the matrix <span class="math inline">\(A\)</span> above, then find which columns have a pivot.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 1 &amp; 2 \\ 0 &amp; -2 &amp; -2 &amp; -1 &amp; -3 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_4 \leftarrow R_4 - 3R_1\)</span>. Row 3 already has its zero.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span> and <span class="math inline">\(R_4 \leftarrow R_4 + 2R_2\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_4 \leftarrow R_4 + R_3\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>The pivots are in columns 1, 2, and 4, that is, Goals, Assists, and Training. The Points and Score columns have no pivot.</p>
+</div></div>
+<p>There are three pivots. Rani wins. This row echelon form gives more than a count, because a basis for each of the three spaces can be read from it directly.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.7 (Reading bases from the row echelon form)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(R\)</span> be a row echelon form of the matrix <span class="math inline">\(A\)</span>.</p>
+<ol>
+<li>The nonzero rows of <span class="math inline">\(R\)</span> form a basis for the row space of <span class="math inline">\(A\)</span>.</li>
+<li>The columns of <span class="math inline">\(A\)</span> in the same positions as the pivot columns of <span class="math inline">\(R\)</span> form a basis for the column space of <span class="math inline">\(A\)</span>.</li>
+<li>Write the solution of <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> in parametric form. The vectors that multiply the free variables form a basis for the null space of <span class="math inline">\(A\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.8</a>, pp.&nbsp;263–275)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.4</a>, pp.&nbsp;115–128)</span>.</p>
+</div></div>
+<p>Why does item 1 use the rows of <span class="math inline">\(R\)</span>, while item 2 goes back to the columns of <span class="math inline">\(A\)</span>? Every row operation replaces a row with a linear combination of the old rows, and every row operation can be undone. So the span of the rows does not change. The columns are a different story. Row operations change what is in the columns, but they do not change the solutions of <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> (Property 3.1). What survives is not the columns themselves but the relations between them. If the fifth column of <span class="math inline">\(R\)</span> is a mixture of columns 1, 2, and 4, then the same is true in <span class="math inline">\(A\)</span>, with the same coefficients.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.15 (Bases of the three spaces)</div><div class="kotak-isi">
+<p>Find a basis for the column space, the row space, and the null space of Dimas’s spreadsheet.</p>
+<p><strong>Solution.</strong> The pivot columns are 1, 2, and 4. A basis for the column space is made of the original columns of <span class="math inline">\(A\)</span>:</p>
+<p><span class="math display">\[(1, 2, 0, 3), \quad (2, 5, 1, 4), \quad (1, 2, 1, 2).\]</span></p>
+<p>A basis for the row space is made of the three nonzero rows of the row echelon form: <span class="math inline">\((1, 2, 3, 1, 5)\)</span>, <span class="math inline">\((0, 1, 1, 0, 1)\)</span>, and <span class="math inline">\((0, 0, 0, 1, 1)\)</span>.</p>
+<p>For the null space, call the five unknowns <span class="math inline">\(x_1\)</span> to <span class="math inline">\(x_5\)</span>. Columns 3 and 5 have no pivot, so set <span class="math inline">\(x_3 = s\)</span> and <span class="math inline">\(x_5 = t\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_4 = -t\)</span></td>
+<td style="text-align: left;">Row 3 means <span class="math inline">\(x_4 + x_5 = 0\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_2 = -s - t\)</span></td>
+<td style="text-align: left;">Row 2 means <span class="math inline">\(x_2 + x_3 + x_5 = 0\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_1 = -2x_2 - 3x_3 - x_4 - 5x_5\)</span></td>
+<td style="text-align: left;">Row 1, solved for <span class="math inline">\(x_1\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_1 = (2s + 2t) - 3s + t - 5t = -s - 2t\)</span></td>
+<td style="text-align: left;">The known values are put in.</td>
+</tr>
+</tbody>
+</table>
+<p>Separate the part with <span class="math inline">\(s\)</span> from the part with <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[\mathbf{x} = s(-1, -1, 1, 0, 0) + t(-2, -1, 0, -1, 1).\]</span></p>
+<p>The two vectors on the right form a basis for the null space.</p>
+</div></div>
+<p>Now read these two vectors with the column names. The first vector says <span class="math inline">\(-\text{Goals} - \text{Assists} + \text{Points} = 0\)</span>, so Points equals Goals plus Assists. The second vector says</p>
+<p><span class="math display">\[\text{Score} = 2 \cdot \text{Goals} + \text{Assists} + \text{Training}.\]</span></p>
+<p>That turns out to be the formula Dimas used that evening. Nobody had to tell Rani, because the null space had already told the story (<a href="#fig-lembar" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>).</p>
+<div id="fig-lembar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A table with five columns. The Goals, Assists, and Training columns are green. The Points and Score columns are yellow. Below the table, arrows run from Goals and Assists to Points, and from Goals, Assists, and Training to Score.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-lembar.svg" class="img-fluid figure-img" style="width:82.0%" alt="A table with five columns. The Goals, Assists, and Training columns are green. The Points and Score columns are yellow. Below the table, arrows run from Goals and Assists to Points, and from Goals, Assists, and Training to Score.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Three columns carry information, and two columns are only derived from them. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: taking the columns from the echelon form</div><div class="kotak-isi">
+<p>The basis of the column space is taken from <span class="math inline">\(A\)</span>, not from <span class="math inline">\(R\)</span>. In Example 6.14, the pivot columns of the echelon form are <span class="math inline">\((1, 0, 0, 0)\)</span>, <span class="math inline">\((2, 1, 0, 0)\)</span>, and <span class="math inline">\((1, 0, 1, 0)\)</span>. Their fourth component is 0, so every linear combination of them ends with 0. The original Goals column ends with 3. These three vectors clearly cannot produce it. Use <span class="math inline">\(R\)</span> to find the positions, then take the columns from <span class="math inline">\(A\)</span> (<a href="#fig-pivot" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>).</p>
+</div></div>
+<div id="fig-pivot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Right: the row echelon form with circled pivots in columns 1, 2, and 4. Left: the original matrix with columns 1, 2, and 4 highlighted. Three arrows connect the columns in the same positions.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pivot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-pivot.svg" class="img-fluid figure-img" style="width:92.0%" alt="Right: the row echelon form with circled pivots in columns 1, 2, and 4. Left: the original matrix with columns 1, 2, and 4 highlighted. Three arrows connect the columns in the same positions.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: The row echelon form shows where the pivots are. The columns for the basis are taken from the original matrix. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.16 (A full exercise on a small matrix)</div><div class="kotak-isi">
+<p>Find a basis for each of the three spaces of <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 2 &amp; 4 &amp; 1 &amp; 4 \\ 3 &amp; 6 &amp; 2 &amp; 7 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong> The operations <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, give</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 2 &amp; 4 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>The pivots are in columns 1 and 3.</p>
+<ul>
+<li>Basis of the column space: <span class="math inline">\((1, 2, 3)\)</span> and <span class="math inline">\((0, 1, 2)\)</span>, taken from <span class="math inline">\(C\)</span>.</li>
+<li>Basis of the row space: <span class="math inline">\((1, 2, 0, 1)\)</span> and <span class="math inline">\((0, 0, 1, 2)\)</span>.</li>
+<li>Null space: set <span class="math inline">\(x_2 = s\)</span> and <span class="math inline">\(x_4 = t\)</span>. Row 2 gives <span class="math inline">\(x_3 = -2t\)</span>, and row 1 gives <span class="math inline">\(x_1 = -2s - t\)</span>. So <span class="math inline">\(\mathbf{x} = s(-2, 1, 0, 0) + t(-1, 0, -2, 1)\)</span>, and the basis is <span class="math inline">\((-2, 1, 0, 0)\)</span> and <span class="math inline">\((-1, 0, -2, 1)\)</span>.</li>
+</ul>
+<p>Check by reading the null space as formulas. The first vector says that column 2 is twice column 1. The second vector says that column 4 is column 1 plus two times column 3, that is, <span class="math inline">\((1, 2, 3) + 2(0, 1, 2) = (1, 4, 7)\)</span>. Both are true.</p>
+</div></div>
+</section>
+<section id="sec-rank" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-rank"><span class="header-section-number">6.4</span> Rank and the rank–nullity theorem</h2>
+<p>In both examples, the number of vectors in the basis of the column space equals the number of vectors in the basis of the row space. For Dimas’s spreadsheet both are 3, and for the matrix <span class="math inline">\(C\)</span> both are 2. This always happens, because both of them count pivots. Every pivot takes up one row and one column.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.8 (The row space and the column space have the same
+dimension)</div><div class="kotak-isi">
+<p>For every matrix <span class="math inline">\(A\)</span>, the dimension of the row space of <span class="math inline">\(A\)</span> equals the dimension of the column space of <span class="math inline">\(A\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.9</a>, pp.&nbsp;276–290)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.5</a>, pp.&nbsp;129–142)</span>.</p>
+</div></div>
+<p>Yet the two spaces live in different worlds. The columns of <span class="math inline">\(A\)</span> have four components and its rows have five. Only the dimension is the same, and that shared number is the most important measure of a matrix.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 6.6 (Rank and nullity)</div><div class="kotak-isi">
+<p>The <strong>rank</strong> of a matrix <span class="math inline">\(A\)</span> is the dimension of its column space, which equals the dimension of its row space. The <strong>nullity</strong> of <span class="math inline">\(A\)</span> is the dimension of its null space. They are written <span class="math inline">\(\operatorname{rank}(A)\)</span> and <span class="math inline">\(\operatorname{nullity}(A)\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.9</a>, pp.&nbsp;276–290)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<p>In practice, the rank is the number of pivots, and the nullity is the number of columns without a pivot. Every column is one or the other. This leads straight to the most famous property in this chapter.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.9 (The rank–nullity theorem)</div><div class="kotak-isi">
+<p>For every matrix <span class="math inline">\(A\)</span> with <span class="math inline">\(n\)</span> columns,</p>
+<p><span class="math display">\[\operatorname{rank}(A) + \operatorname{nullity}(A) = n.\]</span></p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.9</a>, pp.&nbsp;276–290)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.17 (The answer for Dimas and Rani)</div><div class="kotak-isi">
+<p>Find the rank and the nullity of Dimas’s spreadsheet, then explain what they mean.</p>
+<p><strong>Solution.</strong> There are three pivots, so the rank is 3 and the nullity is <span class="math inline">\(5 - 3 = 2\)</span>. The rank answers Rani’s question: three columns carry new information. The nullity answers the rest: there are two formulas between the columns, the Points formula and the Score formula. Dimas was not wrong either, because <span class="math inline">\(3 + 2 = 5\)</span> columns really were on his screen.</p>
+</div></div>
+<div id="tbl-arti-rank" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-arti-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.4: What rank and nullity mean in a data table
+</figcaption>
+<div aria-describedby="tbl-arti-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Number</th>
+<th style="text-align: left;">Meaning in a data table</th>
+<th style="text-align: center;">Dimas’s spreadsheet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">number of columns</td>
+<td style="text-align: left;">the columns you see</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rank</td>
+<td style="text-align: left;">the columns that carry new information</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nullity</td>
+<td style="text-align: left;">the columns that can be recomputed, or the number of formulas between columns</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.18 (Answering without seeing the entries)</div><div class="kotak-isi">
+<p>A matrix of size <span class="math inline">\(3 \times 7\)</span> has rank 3. What is its nullity? And what is the largest possible rank of a <span class="math inline">\(4 \times 6\)</span> matrix, and its smallest possible nullity?</p>
+<p><strong>Solution.</strong> The nullity of the first matrix is <span class="math inline">\(7 - 3 = 4\)</span>. For the second matrix, every pivot needs one row and one column. There are only 4 rows, so the largest rank is 4 and the smallest nullity is <span class="math inline">\(6 - 4 = 2\)</span>. A table with 4 rows and 6 columns always has at least two redundant columns, whatever it contains.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.19 (A rank that depends on one entry)</div><div class="kotak-isi">
+<p>Find the rank of the matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 7 \\ 1 &amp; 3 &amp; k \end{bmatrix}\)</span> for every value of <span class="math inline">\(k\)</span>.</p>
+<p><strong>Solution.</strong> The operations <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>, give</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; k - 3 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; k - 4 \end{bmatrix}.\]</span></p>
+<p>If <span class="math inline">\(k = 4\)</span>, there are two pivots and the rank is 2. At that value the third column is the sum of the first two. For any other value of <span class="math inline">\(k\)</span>, the rank is 3.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.20 (One typo)</div><div class="kotak-isi">
+<p>Dimas mistypes Bima’s Points. The 7 becomes an 8. What happens to the rank of his spreadsheet?</p>
+<p><strong>Solution.</strong> Row 4 is now <span class="math inline">\((3, 4, 8, 2, 12)\)</span>. The same operations as in Example 6.14 turn row 4 into <span class="math inline">\((0, 0, 1, -1, -1)\)</span>, while row 3 stays <span class="math inline">\((0, 0, 0, 1, 1)\)</span>. Swap these two rows:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>There are now four pivots. The rank goes up from 3 to 4, and the nullity goes down from 2 to 1. The Points formula no longer holds in every row, so it disappears from the null space. The Score formula survives.</p>
+</div></div>
+<p>This last example is useful in real life. If you know that a column should be derived from other columns, but the rank is higher than expected, there is a wrong number somewhere.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Column Detective (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Switch off the Points and Score columns. What is the rank now? Then try switching off only the Goals column, and explain why the rank does not drop.</li>
+<li>Find three columns other than Goals, Assists, and Training that still have rank 3.</li>
+<li>Press <strong>Make one typo</strong>. Which formula disappears?</li>
+</ol>
+<div class="sim" data-sim="kolom"></div>
+</div></div>
+<section id="the-link-with-inverses" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="the-link-with-inverses"><span class="header-section-number">6.4.1</span> The link with inverses</h3>
+<p>For square matrices, the rank gives one more way to recognize a matrix that has an inverse.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.10 (Square matrices that have an inverse)</div><div class="kotak-isi">
+<p>For a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(n \times n\)</span>, the following statements mean the same thing.</p>
+<ol>
+<li><span class="math inline">\(A\)</span> has an inverse.</li>
+<li><span class="math inline">\(\operatorname{rank}(A) = n\)</span>.</li>
+<li><span class="math inline">\(\operatorname{nullity}(A) = 0\)</span>.</li>
+<li>The columns of <span class="math inline">\(A\)</span> are linearly independent.</li>
+<li>The columns of <span class="math inline">\(A\)</span> form a basis for Rⁿ.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.9</a>, pp.&nbsp;276–290)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.21 (The matrix that flattens the plane)</div><div class="kotak-isi">
+<p>Find the rank, the nullity, and a basis of the null space of <span class="math inline">\(Q = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> from Chapter 4.</p>
+<p><strong>Solution.</strong> The operation <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> gives <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>. There is one pivot, so the rank is 1 and the nullity is 1. From <span class="math inline">\(x + y = 0\)</span> we get <span class="math inline">\(x = -y\)</span>, so a basis of the null space is <span class="math inline">\((-1, 1)\)</span>. The rank 1 explains why the whole plane is pressed into one line. The null space explains which direction is lost: two points whose difference is a multiple of <span class="math inline">\((-1, 1)\)</span>, such as <span class="math inline">\((2, 0)\)</span> and <span class="math inline">\((1, 1)\)</span>, are sent to the same place.</p>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>The word <em>rank</em> comes from the German word <em>Rang</em>, introduced by the mathematician Georg Frobenius in his 1879 paper on differential equations. In books written in English, the term only came into use at the beginning of the 20th century <span class="citation" data-cites="miller-rank">(<a href="bab01.html#ref-miller-rank" role="doc-biblioref">Miller, n.d.</a>)</span>.</p>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-senang.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>I checked my own memory. It has the columns “has eaten”, “has not eaten”, and “needs to eat”. The rank is one, and as a robot I need none of them.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik6" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-praktik6"><span class="header-section-number">6.5</span> Practice: hunting for redundant columns</h2>
+<p>Open the skeleton <code>AL-P06-NIM.ipynb</code> shared in class, or create a new notebook with that name. The functions <code>kurangi</code> and <code>koefisien_span</code> are used again.</p>
+<section id="step-1-testing-linear-independence" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="step-1-testing-linear-independence"><span class="header-section-number">6.5.1</span> Step 1: testing linear independence</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bebas_linear(vektor):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""True if all the vectors in the list are linearly independent."""</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.column_stack(vektor)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">bool</span>(np.linalg.matrix_rank(A) <span class="op">==</span> A.shape[<span class="dv">1</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bebas_linear([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]]))    <span class="co"># False, Example 6.2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bebas_linear([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>]]))    <span class="co"># True, Example 6.3</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bebas_linear([[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">5</span>, <span class="op">-</span><span class="dv">1</span>]]))            <span class="co"># False, Example 6.4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The function <code>np.linalg.matrix_rank</code> computes the rank. Our function compares it with the number of columns, as in Property 6.1.</p>
+</section>
+<section id="step-2-eliminating-the-spreadsheet" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="step-2-eliminating-the-spreadsheet"><span class="header-section-number">6.5.2</span> Step 2: eliminating the spreadsheet</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kurangi(M, i, m, j):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Row i minus m times row j."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    M[i] <span class="op">=</span> M[i] <span class="op">-</span> m <span class="op">*</span> M[j]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>nama <span class="op">=</span> [<span class="st">"Gol"</span>, <span class="st">"Assist"</span>, <span class="st">"Poin"</span>, <span class="st">"Latihan"</span>, <span class="st">"Skor"</span>]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">5</span>],</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">11</span>],</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">12</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> T.copy()</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">3</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(E)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linalg.matrix_rank(T)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, r, <span class="st">"| nulitas:"</span>, T.shape[<span class="dv">1</span>] <span class="op">-</span> r)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compare the result with Example 6.14. The column names in the code stay in Indonesian: Gol is Goals, Poin is Points, Latihan is Training, and Skor is Score. The command <code>T.copy()</code> makes a copy, so the original table does not change. We still need it to take the basis columns.</p>
+</section>
+<section id="step-3-choosing-a-basis-automatically" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="step-3-choosing-a-basis-automatically"><span class="header-section-number">6.5.3</span> Step 3: choosing a basis automatically</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pilih_basis(T, nama):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Names of the columns that raise the rank, checked from left to right."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    dipilih <span class="op">=</span> []</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(T.shape[<span class="dv">1</span>]):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        calon <span class="op">=</span> dipilih <span class="op">+</span> [j]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> np.linalg.matrix_rank(T[:, calon]) <span class="op">==</span> <span class="bu">len</span>(calon):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            dipilih <span class="op">=</span> calon</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [nama[j] <span class="cf">for</span> j <span class="kw">in</span> dipilih]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pilih_basis(T, nama))                  <span class="co"># ['Gol', 'Assist', 'Latihan']</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pilih_basis(T[:, ::<span class="op">-</span><span class="dv">1</span>], nama[::<span class="op">-</span><span class="dv">1</span>]))   <span class="co"># ['Skor', 'Latihan', 'Poin']</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This function plays Copycat Team. A new column is accepted only if it raises the rank. The last line checks the columns from right to left, and the basis changes. There are still three of them, as Property 6.4 says.</p>
+</section>
+<section id="step-4-formulas-for-the-redundant-columns" class="level3" data-number="6.5.4">
+<h3 data-number="6.5.4" class="anchored" data-anchor-id="step-4-formulas-for-the-redundant-columns"><span class="header-section-number">6.5.4</span> Step 4: formulas for the redundant columns</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> koefisien_span(vektor, target):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Coefficients that produce the target, or None if the target is outside the span."""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.column_stack(vektor).astype(<span class="bu">float</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> np.linalg.lstsq(A, target, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> c <span class="cf">if</span> np.allclose(A <span class="op">@</span> c, target) <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>basis <span class="op">=</span> pilih_basis(T, nama)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>kolom_basis <span class="op">=</span> [T[:, nama.index(n)] <span class="cf">for</span> n <span class="kw">in</span> basis]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> nama:</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="kw">not</span> <span class="kw">in</span> basis:</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> koefisien_span(kolom_basis, T[:, nama.index(n)])</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(n, <span class="st">"="</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(basis, np.<span class="bu">round</span>(c, <span class="dv">2</span>).tolist())))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The results are <code>Poin = {'Gol': 1.0, 'Assist': 1.0, 'Latihan': 0.0}</code> and <code>Skor = {'Gol': 2.0, 'Assist': 1.0, 'Latihan': 1.0}</code>. Some zeros may appear as <code>-0.0</code>, which is still zero.</p>
+</section>
+<section id="step-5-the-null-space-as-a-data-checker" class="level3" data-number="6.5.5">
+<h3 data-number="6.5.5" class="anchored" data-anchor-id="step-5-the-null-space-as-a-data-checker"><span class="header-section-number">6.5.5</span> Step 5: the null space as a data checker</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>              [<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]]).T</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(T <span class="op">@</span> N)                 <span class="co"># all zero</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>salah <span class="op">=</span> T.copy()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>salah[<span class="dv">3</span>, <span class="dv">2</span>] <span class="op">=</span> <span class="dv">8</span>              <span class="co"># the typo in Example 6.20</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(salah <span class="op">@</span> N)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, np.linalg.matrix_rank(salah))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every column of <code>N</code> is one formula. The result of <code>salah @ N</code> has one number that is not zero, in row 4 and column 1. The row points to Bima, and the column points to the Points formula. The null space has become a checking tool.</p>
+</section>
+<section id="step-6-sensor-data-that-are-not-perfect" class="level3" data-number="6.5.6">
+<h3 data-number="6.5.6" class="anchored" data-anchor-id="step-6-sensor-data-that-are-not-perfect"><span class="header-section-number">6.5.6</span> Step 6: sensor data that are not perfect</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>acak <span class="op">=</span> np.random.default_rng(<span class="dv">6</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>depan <span class="op">=</span> np.<span class="bu">round</span>(acak.uniform(<span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">8</span>), <span class="dv">1</span>)       <span class="co"># temperature at the front</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>belakang <span class="op">=</span> np.<span class="bu">round</span>(acak.uniform(<span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">8</span>), <span class="dv">1</span>)    <span class="co"># temperature at the back</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>rata <span class="op">=</span> np.<span class="bu">round</span>((depan <span class="op">+</span> belakang) <span class="op">/</span> <span class="dv">2</span>, <span class="dv">1</span>)         <span class="co"># average, rounded</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.column_stack([depan, belakang, rata])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S))                    <span class="co"># 3</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S, tol<span class="op">=</span><span class="fl">0.5</span>))           <span class="co"># 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The column <code>rata</code> is clearly derived from the other two columns, but the rank reads 3. The cause is rounding: a difference of 0.05 is enough to break an exact relation. The argument <code>tol</code> sets a tolerance, that is, how small a direction may be before it counts as zero. With measured data, the rank always needs this kind of judgment.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
+<ol>
+<li>A table has 6 columns and its rank is 4. What is its nullity, and what does it mean in that table?</li>
+<li>In one sentence, explain why the basis of the column space is taken from the original matrix and not from its echelon form.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri6" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-mandiri6"><span class="header-section-number">6.6</span> Reading on your own</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
+</div></div>
+<section id="why-all-bases-have-the-same-size" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="why-all-bases-have-the-same-size"><span class="header-section-number">6.6.1</span> Why all bases have the same size</h3>
+<p>Property 6.4 is used everywhere, so it is worth seeing where it comes from. The key is the following property.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 6.11 (More vectors than a basis means linear dependence)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(V\)</span> has a basis of <span class="math inline">\(n\)</span> vectors, then every set in <span class="math inline">\(V\)</span> with more than <span class="math inline">\(n\)</span> vectors is linearly dependent.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.6</a>, pp.&nbsp;248–255)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
+</div></div>
+<p>The proof is written for the basis <span class="math inline">\(\{\mathbf{b}_1, \mathbf{b}_2\}\)</span> and three vectors <span class="math inline">\(\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{w}_1 = p_1\mathbf{b}_1 + q_1\mathbf{b}_2\)</span>, and likewise <span class="math inline">\(\mathbf{w}_2\)</span> and <span class="math inline">\(\mathbf{w}_3\)</span></td>
+<td style="text-align: left;">The basis spans <span class="math inline">\(V\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k_1\mathbf{w}_1 + k_2\mathbf{w}_2 + k_3\mathbf{w}_3 = (p_1k_1 + p_2k_2 + p_3k_3)\mathbf{b}_1 + (q_1k_1 + q_2k_2 + q_3k_3)\mathbf{b}_2\)</span></td>
+<td style="text-align: left;">Terms with the same basis vector are combined.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_1k_1 + p_2k_2 + p_3k_3 = 0\)</span> and <span class="math inline">\(q_1k_1 + q_2k_2 + q_3k_3 = 0\)</span></td>
+<td style="text-align: left;">If these two equations hold, the result is the zero vector.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">There are <span class="math inline">\(k_1, k_2, k_3\)</span> that are not all zero</td>
+<td style="text-align: left;">A homogeneous system with two equations and three unknowns always has a solution other than zero (Property 3.4).</td>
+</tr>
+</tbody>
+</table>
+<p>Property 6.4 is now one step away. Suppose <span class="math inline">\(V\)</span> has a basis <span class="math inline">\(B\)</span> with <span class="math inline">\(n\)</span> vectors and a basis <span class="math inline">\(D\)</span> with <span class="math inline">\(m\)</span> vectors. Because <span class="math inline">\(D\)</span> is linearly independent, it cannot have more than <span class="math inline">\(n\)</span> vectors, so <span class="math inline">\(m \leq n\)</span>. Because <span class="math inline">\(B\)</span> is linearly independent too, the same reasoning gives <span class="math inline">\(n \leq m\)</span>. Both can only be true if <span class="math inline">\(m = n\)</span>.</p>
+</section>
+<section id="change-of-basis-introduction" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="change-of-basis-introduction"><span class="header-section-number">6.6.2</span> Change of basis (introduction)</h3>
+<p>In Example 6.12 we found the new address by solving a linear system. With many points, the same system would be solved over and over. A matrix can sum up that work.</p>
+<p>Let <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> be a basis for Rⁿ, and let <span class="math inline">\(P\)</span> be the matrix whose columns are <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span>. By Property 2.4,</p>
+<p><span class="math display">\[\mathbf{v} = P[\mathbf{v}]_B, \qquad \text{so} \qquad [\mathbf{v}]_B = P^{-1}\mathbf{v}.\]</span></p>
+<p>The matrix <span class="math inline">\(P\)</span> turns an address in <span class="math inline">\(B\)</span> into an ordinary address, and <span class="math inline">\(P^{-1}\)</span> does the reverse. The inverse always exists, because the columns of <span class="math inline">\(P\)</span> form a basis (Property 6.10). This process is called a <strong>change of basis</strong> <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.7</a>, pp.&nbsp;256–262)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.22 (The new address through the inverse)</div><div class="kotak-isi">
+<p>Recompute <span class="math inline">\([\mathbf{p}]_B\)</span> from Example 6.12 with the matrix <span class="math inline">\(P\)</span>.</p>
+<p><strong>Solution.</strong> The columns of <span class="math inline">\(P\)</span> are the basis vectors, and <span class="math inline">\(\det P = 1 \cdot (-1) - 2 \cdot 2 = -5\)</span>. The inverse formula in Chapter 4 gives</p>
+<p><span class="math display">\[P = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; -1 \end{bmatrix}, \qquad P^{-1} = \frac{1}{-5}\begin{bmatrix} -1 &amp; -2 \\ -2 &amp; 1 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; -1 \end{bmatrix}.\]</span></p>
+<p>So <span class="math inline">\([\mathbf{p}]_B = \frac{1}{5}(1 \cdot 4 + 2 \cdot 3,\ 2 \cdot 4 - 1 \cdot 3) = \frac{1}{5}(10, 5) = (2, 1)\)</span>, the same as before.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.23 (From the new address to the ordinary address)</div><div class="kotak-isi">
+<p>A point <span class="math inline">\(\mathbf{q}\)</span> has the coordinates <span class="math inline">\([\mathbf{q}]_B = (3, -1)\)</span> relative to the same basis. Where is it?</p>
+<p><strong>Solution.</strong> <span class="math inline">\(\mathbf{q} = P[\mathbf{q}]_B = 3(1, 2) - (2, -1) = (1, 7)\)</span>. This direction does not need an inverse.</p>
+</div></div>
+</section>
+<section id="rank-in-data-redundant-features" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="rank-in-data-redundant-features"><span class="header-section-number">6.6.3</span> Rank in data: redundant features</h3>
+<p>In machine learning, the columns of a table are called <strong>features</strong>. A feature that can be computed from other features adds no information. In some models such a feature even causes trouble. The coefficients of the model are no longer unique, for the same reason as in Example 5.10. That is why checking the rank of the table is often a first step before building a model.</p>
+<p>There is one trap that is often missed.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 6.24 (Celsius and Fahrenheit)</div><div class="kotak-isi">
+<p>A table records temperatures in Celsius, <span class="math inline">\(\mathbf{c} = (20, 25, 30)\)</span>, and the same temperatures in Fahrenheit, <span class="math inline">\(\mathbf{f} = (68, 77, 86)\)</span>. We know that Fahrenheit is computed from Celsius. Are the two columns linearly dependent?</p>
+<p><strong>Solution.</strong> No.&nbsp;The multiples are not the same: <span class="math inline">\(68 = 3.4 \cdot 20\)</span>, but <span class="math inline">\(77 = 3.08 \cdot 25\)</span>. So the rank of these two columns is 2. The formula is <span class="math inline">\(F = 1.8\,C + 32\)</span>, and the number 32 is the reason. Adding a constant is not a linear combination of <span class="math inline">\(\mathbf{c}\)</span> alone. Now add a column whose entries are all 1, <span class="math inline">\(\mathbf{j} = (1, 1, 1)\)</span>. Then <span class="math inline">\(\mathbf{f} = 32\mathbf{j} + 1.8\mathbf{c}\)</span>. The table with these three columns still has rank 2, so one of its columns is redundant.</p>
+</div></div>
+<p>Many models do always include a column whose entries are all 1. So the Celsius and Fahrenheit columns must not be used together, even though the rank of the two on their own looks safe. We will meet this column again when we fit a line to data.</p>
+</section>
+</section>
+<section id="sec-rangkuman6" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-rangkuman6"><span class="header-section-number">6.7</span> Summary</h2>
+<ul>
+<li>Vectors are linearly independent if the only way to produce the zero vector is with all coefficients equal to zero. If there is another way, the vectors are linearly dependent, and at least one of them can be computed from the others.</li>
+<li>To test linear independence, put the vectors in the columns of a matrix, carry out elimination, then check whether every column has a pivot.</li>
+<li>A basis is a set that is linearly independent and spans the space. All bases of a space have the same size, and that number is called the dimension.</li>
+<li>Every vector has exactly one list of coordinates relative to a basis.</li>
+<li>A matrix has a column space, a row space, and a null space. The null space contains all the formulas between the columns.</li>
+<li>A basis of the column space is taken from the columns of the original matrix. The row echelon form only shows their positions.</li>
+<li>The rank is the number of pivots. The rank plus the nullity equals the number of columns.</li>
+</ul>
+<p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang6" class="quarto-xref">Table&nbsp;<span>6.5</span></a>.</p>
+<div id="tbl-lambang6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.5: How to read the symbols in Chapter 6
+</figcaption>
+<div aria-describedby="tbl-lambang6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{e}_1, \mathbf{e}_2\)</span></td>
+<td style="text-align: left;">e one, e two</td>
+<td style="text-align: left;">the standard basis vectors</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">the basis B</td>
+<td style="text-align: left;">a set of vectors that forms a basis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\dim V\)</span></td>
+<td style="text-align: left;">the dimension of V</td>
+<td style="text-align: left;">the number of vectors in a basis of <span class="math inline">\(V\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\([\mathbf{v}]_B\)</span></td>
+<td style="text-align: left;">the coordinates of v relative to the basis B</td>
+<td style="text-align: left;">the coefficients of <span class="math inline">\(\mathbf{v}\)</span> as a linear combination of the basis vectors</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{rank}(A)\)</span></td>
+<td style="text-align: left;">the rank of A</td>
+<td style="text-align: left;">the number of pivots, or the dimension of the column space</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{nullity}(A)\)</span></td>
+<td style="text-align: left;">the nullity of A</td>
+<td style="text-align: left;">the dimension of the null space</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">P</td>
+<td style="text-align: left;">the matrix whose columns are the basis vectors</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linearly independent (bebas linear), linearly dependent (bergantung linear), basis (basis), standard basis (basis standar), dimension (dimensi), coordinates (koordinat), column space (ruang kolom), row space (ruang baris), null space (ruang null), rank (rank), nullity (nulitas), rank–nullity theorem (teorema rank–nulitas), change of basis (perubahan basis), feature (fitur).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>.</label></li>
+<li><label><input type="checkbox">Work on Misi 2 part 1C. Your table is generated from your NIM.</label></li>
+<li><label><input type="checkbox">Complete Misi 2 part 2A, including the rank of the model of your Kasus Pilihan.</label></li>
+<li><label><input type="checkbox">Prepare your poster and one-minute talk for Pameran Kasus 1. There is an example in Appendix <a href="panduan-pameran.html" class="quarto-xref"><span>B</span></a>.</label></li>
+<li><label><input type="checkbox">Upload Misi 2 and the poster for Pameran Kasus 1 no later than one day before meeting 7.</label></li>
+<li><label><input type="checkbox">Open Chapter 7 early if your Kasus Pilihan needs rotations or projections.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham6" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-cek-paham6"><span class="header-section-number">6.8</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>Why is a set that contains the zero vector never linearly independent?</li>
+<li>Two sets both span R². One has two vectors and the other has three. Which one is a basis?</li>
+<li>A vector space has a basis of four vectors. Can it have another basis of five vectors?</li>
+<li>What does a vector in the null space mean for a data table?</li>
+<li>A <span class="math inline">\(5 \times 3\)</span> matrix has rank 3. What is its nullity, and what does it mean for its columns?</li>
+<li>Why is the rank of a matrix never larger than its number of rows?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>The zero vector may get the coefficient 1 and the other vectors the coefficient 0. The result is the zero vector, although not all the coefficients are zero.</li>
+<li>The one with two vectors. The dimension of R² is 2, so three vectors are always linearly dependent (Property 6.3 item 3), while two vectors that span R² are automatically linearly independent (Property 6.5).</li>
+<li>No.&nbsp;All bases of a space have the same size (Property 6.4).</li>
+<li>One formula between the columns that gives zero in every row.</li>
+<li>The nullity is <span class="math inline">\(3 - 3 = 0\)</span>. The columns are linearly independent, so none of them is redundant.</li>
+<li>The rank is the number of pivots, and every row has at most one pivot.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan6" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-latihan6"><span class="header-section-number">6.9</span> Exercises</h2>
+<p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 6 Exercises</div><div class="kotak-isi">
+<p>Linear independence</p>
+<ol>
+<li>Use elimination to check whether each set is linearly independent: (i) <span class="math inline">\((1, 1, 2)\)</span>, <span class="math inline">\((2, 3, 1)\)</span>, <span class="math inline">\((1, 2, -1)\)</span> and (ii) <span class="math inline">\((1, 2, 0)\)</span>, <span class="math inline">\((0, 1, 3)\)</span>, <span class="math inline">\((1, 0, 1)\)</span>.</li>
+<li>Decide without elimination: (i) <span class="math inline">\((2, -4)\)</span> and <span class="math inline">\((-3, 6)\)</span>, (ii) <span class="math inline">\((5, 1)\)</span> and <span class="math inline">\((1, 5)\)</span>, (iii) <span class="math inline">\((1, 2, 3)\)</span> and <span class="math inline">\((0, 0, 0)\)</span>, (iv) four vectors in R³.</li>
+<li>For the set in number 1 (i), write one of the vectors as a linear combination of the other two.</li>
+<li>Find <span class="math inline">\(k\)</span> so that <span class="math inline">\((1, 3)\)</span> and <span class="math inline">\((2, k)\)</span> are linearly dependent.</li>
+<li>Check whether each set is linearly independent in <span class="math inline">\(P_2\)</span>: (i) <span class="math inline">\(1 + x^2\)</span>, <span class="math inline">\(1 - x^2\)</span>, <span class="math inline">\(x\)</span> and (ii) <span class="math inline">\(1 + x\)</span>, <span class="math inline">\(x + x^2\)</span>, <span class="math inline">\(1 - x^2\)</span>.</li>
+</ol>
+<p>Basis, dimension, and coordinates</p>
+<ol start="6">
+<li>Which of these are bases for R²: (i) <span class="math inline">\(\{(2, 1)\}\)</span>, (ii) <span class="math inline">\(\{(2, 1), (4, 2)\}\)</span>, (iii) <span class="math inline">\(\{(2, 1), (1, 3)\}\)</span>, (iv) <span class="math inline">\(\{(1, 0), (1, 1), (0, 2)\}\)</span>? Give your reasons.</li>
+<li>Find a basis and the dimension of the set of all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x = 2y - z\)</span>.</li>
+<li>Find the dimension of (i) the space of diagonal <span class="math inline">\(2 \times 2\)</span> matrices, (ii) <span class="math inline">\(M_{23}\)</span>, (iii) <span class="math inline">\(P_3\)</span>, and (iv) the line <span class="math inline">\(y = 5x\)</span>.</li>
+<li>Find the coordinates of <span class="math inline">\((9, -1)\)</span> relative to the basis <span class="math inline">\(\{(3, 1), (1, -1)\}\)</span>.</li>
+<li>Find the coordinates of <span class="math inline">\(p = 2 + 5x + 3x^2\)</span> relative to the basis <span class="math inline">\(\{1,\ 1 + x,\ 1 + x + x^2\}\)</span>.</li>
+</ol>
+<p>Column space, row space, null space, and rank</p>
+<ol start="11">
+<li>Find a basis for each of the three spaces, the rank, and the nullity of the matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 &amp; 1 \\ 2 &amp; 6 &amp; 3 \\ 1 &amp; 3 &amp; 2 \end{bmatrix}\)</span>.</li>
+<li>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(5 \times 8\)</span> and rank 5. What is its nullity? Explain why the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> always has a solution, whatever <span class="math inline">\(\mathbf{b}\)</span> is.</li>
+<li>A homogeneous linear system with 4 unknowns has a coefficient matrix of rank 4. How many solutions does it have?</li>
+<li>Find <span class="math inline">\(k\)</span> so that the rank of <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 4 &amp; k \end{bmatrix}\)</span> equals 1.</li>
+<li>A parking lot records motorcycles entering, motorcycles leaving, and the difference for three days: <span class="math inline">\((12, 8, 4)\)</span>, <span class="math inline">\((15, 10, 5)\)</span>, and <span class="math inline">\((9, 9, 0)\)</span>. Find the rank of the table and one vector in its null space, then explain what it means.</li>
+<li>Dimas adds a Difference column, Goals minus Assists, to <a href="#tbl-futsal" class="quarto-xref">Table&nbsp;<span>6.1</span></a>. Find the rank and the nullity of the new table without doing any elimination.</li>
+</ol>
+<p>Independent reading and reasoning</p>
+<ol start="17">
+<li>Let <span class="math inline">\(B = \{(2, 1), (1, 1)\}\)</span>. Find <span class="math inline">\(P\)</span> and <span class="math inline">\(P^{-1}\)</span>, then compute the coordinates of <span class="math inline">\((5, 3)\)</span> relative to <span class="math inline">\(B\)</span>.</li>
+<li>Suppose <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are linearly independent. Show with steps and reasons that <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> and <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> are linearly independent as well.</li>
+<li>A temperature in Kelvin is the temperature in Celsius plus 273. Find the rank of the table whose columns are (i) Celsius and Kelvin, and (ii) Celsius, Kelvin, and a column whose entries are all 1. Use the temperatures 20, 25, and 30 degrees Celsius.</li>
+<li>Do the six Quick Quiz questions in Section <a href="#sec-bebas" class="quarto-xref"><span>6.1</span></a> and write down the reasons.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 6 Exercises</summary><div class="kotak-isi">
+<ol>
+<li>(i) Linearly dependent. After elimination, the third row is zero and the third column has no pivot. (ii) Linearly independent. The last row is <span class="math inline">\((0, 0, 7)\)</span>, so all three columns have a pivot.</li>
+<li>(i) Linearly dependent, because <span class="math inline">\((-3, 6) = -\frac{3}{2}(2, -4)\)</span>. (ii) Linearly independent. (iii) Linearly dependent, because the set contains the zero vector. (iv) Linearly dependent.</li>
+<li><span class="math inline">\((1, 2, -1) = (2, 3, 1) - (1, 1, 2)\)</span>.</li>
+<li><span class="math inline">\(k = 6\)</span>, because <span class="math inline">\((2, 6) = 2(1, 3)\)</span>.</li>
+<li>(i) Linearly independent. (ii) Linearly dependent, because <span class="math inline">\((1 + x) - (x + x^2) = 1 - x^2\)</span>.</li>
+<li>Only (iii). Set (i) has one vector too few, (ii) is linearly dependent, and (iv) has one vector too many.</li>
+<li><span class="math inline">\((x, y, z) = y(2, 1, 0) + z(-1, 0, 1)\)</span>. A basis is <span class="math inline">\(\{(2, 1, 0), (-1, 0, 1)\}\)</span>, and the dimension is 2.</li>
+<li>The dimensions are 2, 6, 4, and 1, in that order.</li>
+<li><span class="math inline">\((2, 3)\)</span>, because <span class="math inline">\(2(3, 1) + 3(1, -1) = (9, -1)\)</span>.</li>
+<li><span class="math inline">\((-3, 2, 3)\)</span>, from <span class="math inline">\(c_3 = 3\)</span>, then <span class="math inline">\(c_2 = 5 - 3 = 2\)</span>, then <span class="math inline">\(c_1 = 2 - 2 - 3 = -3\)</span>.</li>
+<li>The echelon form has the rows <span class="math inline">\((1, 3, 1)\)</span>, <span class="math inline">\((0, 0, 1)\)</span>, and <span class="math inline">\((0, 0, 0)\)</span>, with pivots in columns 1 and 3. Basis of the column space: <span class="math inline">\((1, 2, 1)\)</span> and <span class="math inline">\((1, 3, 2)\)</span>. Basis of the row space: <span class="math inline">\((1, 3, 1)\)</span> and <span class="math inline">\((0, 0, 1)\)</span>. Basis of the null space: <span class="math inline">\((-3, 1, 0)\)</span>. The rank is 2 and the nullity is 1.</li>
+<li>The nullity is <span class="math inline">\(8 - 5 = 3\)</span>. The column space has dimension 5 inside R⁵, so it is all of R⁵. That is why every <span class="math inline">\(\mathbf{b}\)</span> is in the span of the columns of <span class="math inline">\(A\)</span> (Property 5.1).</li>
+<li>One, the trivial solution, because the nullity is <span class="math inline">\(4 - 4 = 0\)</span>.</li>
+<li><span class="math inline">\(k = 2\)</span>. At that value the second row is exactly twice the first row.</li>
+<li>The rank is 2. The vector <span class="math inline">\((1, -1, -1)\)</span> is in the null space, and it means that entering minus leaving minus the difference is always zero. So the difference column can be recomputed.</li>
+<li>The new column is a linear combination of Goals and Assists, so the rank is still 3. There are now 6 columns, so the nullity is 3.</li>
+<li><span class="math inline">\(P = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(P^{-1} = \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}\)</span>. The coordinates are <span class="math inline">\((5 - 3,\ -5 + 6) = (2, 1)\)</span>.</li>
+<li>Suppose <span class="math inline">\(k_1(\mathbf{u} + \mathbf{v}) + k_2(\mathbf{u} - \mathbf{v}) = \mathbf{0}\)</span>. Collect the terms into <span class="math inline">\((k_1 + k_2)\mathbf{u} + (k_1 - k_2)\mathbf{v} = \mathbf{0}\)</span>. Because <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are linearly independent, <span class="math inline">\(k_1 + k_2 = 0\)</span> and <span class="math inline">\(k_1 - k_2 = 0\)</span>. Add the two equations to get <span class="math inline">\(2k_1 = 0\)</span>, so <span class="math inline">\(k_1 = 0\)</span> and <span class="math inline">\(k_2 = 0\)</span>.</li>
+<li>(i) The rank is 2, because <span class="math inline">\((293, 298, 303)\)</span> is not a multiple of <span class="math inline">\((20, 25, 30)\)</span>. (ii) The rank is still 2, because Kelvin equals Celsius plus 273 times the column whose entries are all 1.</li>
+<li>Something, nothing, nothing, something, something, something.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-7" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-7">Next in Chapter 7</h2>
+<p>In this chapter we treated a matrix as a table. In Chapter 7 the matrix becomes a machine that moves points again, this time to rotate, reflect, and slant pictures. The null space and the column space will return in a new role.</p>
+<p>Further reading: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a> to 4.9)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.4</a> and 3.5)</span>, <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a> to 4.5)</span>, <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, chap. 5</a>)</span>, and the videos on basis and rank in <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="references-for-chapter-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-6">References for Chapter 6</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, and Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, global edition. Pearson.
+</div>
+<div id="ref-miller-rank" class="csl-entry" role="listitem">
+Miller, Jeff. n.d. <em>Earliest Known Uses of Some of the Words of Mathematics: <span>R</span></em>. MacTutor History of Mathematics, University of St Andrews. Accessed December 29, 2026. <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/r/">https://mathshistory.st-andrews.ac.uk/Miller/mathword/r/</a>.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Video Series]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab05.html" class="pagination-link" aria-label="Vector Spaces and Span">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab07.html" class="pagination-link" aria-label="Linear Transformations">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

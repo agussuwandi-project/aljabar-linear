@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Eigen untuk Data: PCA dan Kompresi Citra – Aljabar Linear</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab15.html" rel="next">
+<link href="./bab13.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab14.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aljabar Linear</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Aljabar-Linear.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cek Bekal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vektor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matriks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sistem Persamaan Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Invers Matriks dan Pesan Rahasia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Panduan Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Persiapan Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Menyusun Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Latihan dengan Angka Baru</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-data14" id="toc-sec-data14" class="nav-link active" data-scroll-target="#sec-data14"><span class="header-section-number">14.1</span> Data sebagai matriks</a></li>
+  <li><a href="#sec-kovarians" id="toc-sec-kovarians" class="nav-link" data-scroll-target="#sec-kovarians"><span class="header-section-number">14.2</span> Variansi dan kovarians</a></li>
+  <li><a href="#sec-pca" id="toc-sec-pca" class="nav-link" data-scroll-target="#sec-pca"><span class="header-section-number">14.3</span> Arah dengan sebaran terbesar</a></li>
+  <li><a href="#sec-variansi" id="toc-sec-variansi" class="nav-link" data-scroll-target="#sec-variansi"><span class="header-section-number">14.4</span> Berapa komponen yang cukup</a>
+  <ul class="collapse">
+  <li><a href="#rekonstruksi-dan-galat" id="toc-rekonstruksi-dan-galat" class="nav-link" data-scroll-target="#rekonstruksi-dan-galat"><span class="header-section-number">14.4.1</span> Rekonstruksi dan galat</a></li>
+  </ul></li>
+  <li><a href="#sec-kompresi" id="toc-sec-kompresi" class="nav-link" data-scroll-target="#sec-kompresi"><span class="header-section-number">14.5</span> Mengecilkan foto</a>
+  <ul class="collapse">
+  <li><a href="#variansi-dan-mata" id="toc-variansi-dan-mata" class="nav-link" data-scroll-target="#variansi-dan-mata"><span class="header-section-number">14.5.1</span> Variansi dan mata</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik14" id="toc-sec-praktik14" class="nav-link" data-scroll-target="#sec-praktik14"><span class="header-section-number">14.6</span> Praktik: PCA dari awal</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-data-wifi" id="toc-langkah-1-data-wifi" class="nav-link" data-scroll-target="#langkah-1-data-wifi"><span class="header-section-number">14.6.1</span> Langkah 1: data WiFi</a></li>
+  <li><a href="#langkah-2-fungsi-untuk-data-apa-pun" id="toc-langkah-2-fungsi-untuk-data-apa-pun" class="nav-link" data-scroll-target="#langkah-2-fungsi-untuk-data-apa-pun"><span class="header-section-number">14.6.2</span> Langkah 2: fungsi untuk data apa pun</a></li>
+  <li><a href="#langkah-3-foto" id="toc-langkah-3-foto" class="nav-link" data-scroll-target="#langkah-3-foto"><span class="header-section-number">14.6.3</span> Langkah 3: foto</a></li>
+  <li><a href="#langkah-4-memilih-k" id="toc-langkah-4-memilih-k" class="nav-link" data-scroll-target="#langkah-4-memilih-k"><span class="header-section-number">14.6.4</span> Langkah 4: memilih k</a></li>
+  <li><a href="#langkah-5-dua-pemeriksaan" id="toc-langkah-5-dua-pemeriksaan" class="nav-link" data-scroll-target="#langkah-5-dua-pemeriksaan"><span class="header-section-number">14.6.5</span> Langkah 5: dua pemeriksaan</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri14" id="toc-sec-mandiri14" class="nav-link" data-scroll-target="#sec-mandiri14"><span class="header-section-number">14.7</span> Baca mandiri</a>
+  <ul class="collapse">
+  <li><a href="#dekomposisi-nilai-singular" id="toc-dekomposisi-nilai-singular" class="nav-link" data-scroll-target="#dekomposisi-nilai-singular"><span class="header-section-number">14.7.1</span> Dekomposisi nilai singular</a></li>
+  <li><a href="#wajah-eigen" id="toc-wajah-eigen" class="nav-link" data-scroll-target="#wajah-eigen"><span class="header-section-number">14.7.2</span> Wajah eigen</a></li>
+  <li><a href="#data-sensor-dengan-satuan-berbeda" id="toc-data-sensor-dengan-satuan-berbeda" class="nav-link" data-scroll-target="#data-sensor-dengan-satuan-berbeda"><span class="header-section-number">14.7.3</span> Data sensor dengan satuan berbeda</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman14" id="toc-sec-rangkuman14" class="nav-link" data-scroll-target="#sec-rangkuman14"><span class="header-section-number">14.8</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham14" id="toc-sec-cek-paham14" class="nav-link" data-scroll-target="#sec-cek-paham14"><span class="header-section-number">14.9</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan14" id="toc-sec-latihan14" class="nav-link" data-scroll-target="#sec-latihan14"><span class="header-section-number">14.10</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-15" id="toc-selanjutnya-di-bab-15" class="nav-link" data-scroll-target="#selanjutnya-di-bab-15">Selanjutnya di Bab 15</a></li>
+  <li><a href="#daftar-pustaka-bab-14" id="toc-daftar-pustaka-bab-14" class="nav-link" data-scroll-target="#daftar-pustaka-bab-14">Daftar Pustaka Bab 14</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab14" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 14</div><div class="kotak-isi">
+<p>Tujuan: setelah mempelajari bab ini, kamu mampu menerapkan PCA untuk meringkas data atau mengecilkan foto, dan menentukan banyaknya komponen yang perlu disimpan (Sub-CPMK 64, tingkat C3, menerapkan).</p>
+<ul>
+<li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-data14" class="quarto-xref"><span>14.1</span></a> sampai <a href="#sec-kompresi" class="quarto-xref"><span>14.5</span></a>.</li>
+<li>Praktik di kelas (sekitar 100 menit): Subbab <a href="#sec-praktik14" class="quarto-xref"><span>14.6</span></a>, di Google Colab.</li>
+<li>Baca mandiri (sekitar 60 menit): Subbab <a href="#sec-mandiri14" class="quarto-xref"><span>14.7</span></a>.</li>
+<li>Hasil minggu ini: kompresi foto untuk Misi 4 bagian 2B. Misi 4 dan poster Pameran Kasus 2 dikumpulkan sehari sebelum pertemuan ke-15.</li>
+</ul>
+</div></div>
+<p>Dewi sedang di kapal menuju Tanjungpinang, dan sinyalnya tinggal satu garis. Sinta ingin mengirim sebuah foto. Ia tidak mengirim semua pikselnya. Ia mengirim bagian yang paling penting dahulu, lalu menambahnya sedikit demi sedikit (<a href="#fig-tebak" class="quarto-xref">Gambar&nbsp;<span>14.1</span></a>).</p>
+<p>“Ini foto tirai?” tanya Dewi setelah kiriman pertama.</p>
+<p>“Tunggu.”</p>
+<p>Setelah kiriman kelima, Dewi menulis lagi. “Ada yang menatapku.”</p>
+<div id="fig-tebak" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Empat versi sebuah foto kucing. Versi 1 komponen hanya garis tegak dan mendatar. Versi 5 komponen menampakkan dua mata yang kabur. Versi 20 komponen jelas seekor kucing. Versi 50 komponen tajam sampai ke kumisnya.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tebak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tebak.svg" class="img-fluid figure-img" style="width:80.0%" alt="Empat versi sebuah foto kucing. Versi 1 komponen hanya garis tegak dan mendatar. Versi 5 komponen menampakkan dua mata yang kabur. Versi 20 komponen jelas seekor kucing. Versi 50 komponen tajam sampai ke kumisnya.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tebak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya adalah banyaknya angka yang dikirim dibandingkan dengan foto aslinya. Foto: Chelsea oleh Stéfan van der Walt (CC0), dari pustaka scikit-image <span class="citation" data-cites="vanderwalt2014">(<a href="bab01.html#ref-vanderwalt2014" role="doc-biblioref"><span class="nocase">van der Walt dkk.</span> 2014</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Pada panel ke berapa kamu mulai yakin? Foto aslinya 300 kali 451 piksel, jadi berisi 135.300 angka. Versi dengan 20 komponen hanya memerlukan 15.471 angka. Bab ini menjelaskan apa itu komponen, bagaimana mencarinya, dan berapa banyak yang perlu disimpan. Alatnya sudah kamu miliki sejak Bab 13, yaitu vektor eigen dari matriks simetris.</p>
+<section id="sec-data14" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-data14"><span class="header-section-number">14.1</span> Data sebagai matriks</h2>
+<p>Kita mulai dari data kecil yang masih bisa dihitung dengan tangan. Andi mengukur kecepatan WiFi di lima tempat di kampus. Angkanya rekaan.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tempat</th>
+<th style="text-align: center;">Unduh (Mbps)</th>
+<th style="text-align: center;">Unggah (Mbps)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kantin</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lobi</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perpustakaan</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lab</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aula</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">20</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 14.1 (Matriks data dan pemusatan)</div><div class="kotak-isi">
+<p><strong>Matriks data</strong> <span class="math inline">\(X\)</span> berukuran <span class="math inline">\(m \times n\)</span> memuat <span class="math inline">\(m\)</span> pengamatan sebagai baris dan <span class="math inline">\(n\)</span> peubah sebagai kolom. Vektor <span class="math inline">\(\bar{\mathbf{x}}\)</span> berisi rata-rata setiap kolom. <strong>Pemusatan</strong> (<em>centering</em>) mengurangi setiap baris <span class="math inline">\(X\)</span> dengan <span class="math inline">\(\bar{\mathbf{x}}\)</span>. Hasilnya matriks <strong>data terpusat</strong> <span class="math inline">\(B\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, bag. 2</a>)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\bar{\mathbf{x}}\)</span> dibaca “x bar”. Buku Lay menaruh pengamatan sebagai kolom. Di sini pengamatan ditaruh sebagai baris, sama dengan tabel di spreadsheet dan kebiasaan di NumPy.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.1 (Memusatkan data WiFi)</div><div class="kotak-isi">
+<p>Pusatkan data Andi.</p>
+<p><strong>Penyelesaian.</strong> Rata-rata unduhnya <span class="math inline">\(\frac{42 + 46 + 50 + 52 + 60}{5} = 50\)</span>. Rata-rata unggahnya <span class="math inline">\(\frac{14 + 22 + 20 + 24 + 20}{5} = 20\)</span>. Jadi <span class="math inline">\(\bar{\mathbf{x}} = (50, 20)\)</span>, dan setiap baris dikurangi vektor ini:</p>
+<p><span class="math display">\[X = \begin{bmatrix} 42 &amp; 14 \\ 46 &amp; 22 \\ 50 &amp; 20 \\ 52 &amp; 24 \\ 60 &amp; 20 \end{bmatrix}, \qquad B = \begin{bmatrix} -8 &amp; -6 \\ -4 &amp; 2 \\ 0 &amp; 0 \\ 2 &amp; 4 \\ 10 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>Cek: setiap kolom <span class="math inline">\(B\)</span> berjumlah nol, yaitu <span class="math inline">\(-8 - 4 + 0 + 2 + 10 = 0\)</span> dan <span class="math inline">\(-6 + 2 + 0 + 4 + 0 = 0\)</span>.</p>
+</div></div>
+<p>Pemusatan menggeser semua titik sehingga pusatnya berada di titik asal. Bentuk sebarannya tidak berubah. Geseran ini perlu karena garis-garis yang akan kita cari selalu melalui titik asal.</p>
+</section>
+<section id="sec-kovarians" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-kovarians"><span class="header-section-number">14.2</span> Variansi dan kovarians</h2>
+<p>Setelah dipusatkan, dua hal bisa diukur: seberapa lebar setiap peubah menyebar, dan apakah dua peubah naik turun bersama.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 14.2 (Variansi dan kovarians)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(\mathbf{b}\)</span> dan <span class="math inline">\(\mathbf{c}\)</span> dua kolom dari data terpusat dengan <span class="math inline">\(m\)</span> pengamatan. <strong>Variansi</strong> (<em>variance</em>) kolom <span class="math inline">\(\mathbf{b}\)</span> dan <strong>kovarians</strong> (<em>covariance</em>) kedua kolom itu adalah</p>
+<p><span class="math display">\[\frac{\mathbf{b} \cdot \mathbf{b}}{m - 1} \qquad \text{dan} \qquad \frac{\mathbf{b} \cdot \mathbf{c}}{m - 1}.\]</span></p>
+<p><strong>Matriks kovarians</strong> (<em>covariance matrix</em>) mengumpulkan semuanya:</p>
+<p><span class="math display">\[C = \frac{1}{m - 1}B^TB.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 7.3, hlm. 302–307)</span>.</p>
+</div></div>
+<p>Diagonal <span class="math inline">\(C\)</span> berisi variansi, dan entri lainnya berisi kovarians. Matriks ini selalu simetris, karena <span class="math inline">\(\mathbf{b} \cdot \mathbf{c} = \mathbf{c} \cdot \mathbf{b}\)</span>. Jumlah entri diagonalnya disebut <strong>variansi total</strong>.</p>
+<p>Pembaginya <span class="math inline">\(m - 1\)</span>, bukan <span class="math inline">\(m\)</span>, karena rata-ratanya dihitung dari data yang sama. Sebagian buku memakai <span class="math inline">\(m\)</span>, antara lain <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 3.3, hlm. 52–55)</span>. Pilihan ini mengubah besar nilai eigennya, tetapi tidak mengubah arah vektor eigennya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.2 (Matriks kovarians data WiFi)</div><div class="kotak-isi">
+<p>Hitung matriks kovarians data Andi, lalu tafsirkan setiap entrinya.</p>
+<p><strong>Penyelesaian.</strong> Kolom pertama <span class="math inline">\(B\)</span> adalah <span class="math inline">\(\mathbf{b} = (-8, -4, 0, 2, 10)\)</span> dan kolom keduanya <span class="math inline">\(\mathbf{c} = (-6, 2, 0, 4, 0)\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Hasil kali titik</th>
+<th style="text-align: center;">Hitungan</th>
+<th style="text-align: center;">Dibagi <span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{b} \cdot \mathbf{b}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(64 + 16 + 0 + 4 + 100 = 184\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(46\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{c} \cdot \mathbf{c}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(36 + 4 + 0 + 16 + 0 = 56\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(14\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{b} \cdot \mathbf{c}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(48 - 8 + 0 + 8 + 0 = 48\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Jadi</p>
+<p><span class="math display">\[C = \begin{bmatrix} 46 &amp; 12 \\ 12 &amp; 14 \end{bmatrix}.\]</span></p>
+<p>Unduh menyebar lebih lebar daripada unggah, karena <span class="math inline">\(46 &gt; 14\)</span>. Kovariansnya positif, jadi tempat yang unduhnya cepat cenderung cepat juga unggahnya. Variansi totalnya <span class="math inline">\(46 + 14 = 60\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.3 (Menebak tanda kovarians)</div><div class="kotak-isi">
+<p>Tebak tanda kovarians setiap pasangan: (i) suhu udara dan tagihan AC, (ii) jarak ke router dan kecepatan WiFi, (iii) nomor kursi dan tinggi badan.</p>
+<p><strong>Penyelesaian.</strong> (i) Positif, karena keduanya naik bersama. (ii) Negatif, karena makin jauh makin lambat. (iii) Kira-kira nol, karena nomor kursi tidak berhubungan dengan tinggi badan.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: lupa memusatkan</div><div class="kotak-isi">
+<p>Rumus <span class="math inline">\(B^TB\)</span> memakai data terpusat. Kalau yang dipakai <span class="math inline">\(X^TX\)</span>, arah pertamanya hampir selalu menunjuk ke rata-rata data, bukan ke arah sebarannya. Tanda bahwa kamu lupa: jumlah setiap kolomnya bukan nol.</p>
+</div></div>
+</section>
+<section id="sec-pca" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-pca"><span class="header-section-number">14.3</span> Arah dengan sebaran terbesar</h2>
+<p>Andi ingin meringkas setiap tempat menjadi satu angka. Kalau ia hanya memakai unduh, semua keterangan tentang unggah hilang. Mungkin ada arah lain yang menyimpan lebih banyak.</p>
+<p>Caranya, pilih sebuah arah <span class="math inline">\(\mathbf{u}\)</span> yang panjangnya 1, lalu proyeksikan setiap titik ke arah itu. Hasil kali titik antara baris data terpusat dan <span class="math inline">\(\mathbf{u}\)</span> disebut <strong>skor</strong>. Skor semua baris sekaligus adalah <span class="math inline">\(B\mathbf{u}\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 14.1 (Variansi sepanjang suatu arah)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(\mathbf{u}\)</span> vektor satuan, maka variansi dari semua skor pada arah <span class="math inline">\(\mathbf{u}\)</span> adalah <span class="math inline">\(\mathbf{u}^TC\mathbf{u}\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, bag. 2</a>)</span>.</p>
+</div></div>
+<p>Alasannya, jumlah kuadrat skornya <span class="math inline">\((B\mathbf{u}) \cdot (B\mathbf{u}) = \mathbf{u}^TB^TB\mathbf{u}\)</span>. Setelah dibagi <span class="math inline">\(m - 1\)</span>, bagian tengahnya menjadi <span class="math inline">\(C\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.4 (Tiga arah dibandingkan)</div><div class="kotak-isi">
+<p>Bandingkan variansi data WiFi pada arah <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, dan <span class="math inline">\(\frac{1}{\sqrt{10}}(3, 1)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Arah pertama hanya melihat unduh, jadi variansinya <span class="math inline">\(46\)</span>. Arah kedua hanya melihat unggah, jadi variansinya <span class="math inline">\(14\)</span>.</p>
+<p>Untuk arah ketiga, <span class="math inline">\(C(3, 1) = (138 + 12,\ 36 + 14) = (150, 50)\)</span>. Maka</p>
+<p><span class="math display">\[\mathbf{u}^TC\mathbf{u} = \frac{1}{10}(3, 1) \cdot (150, 50) = \frac{450 + 50}{10} = 50.\]</span></p>
+<p>Arah serong ini menyimpan lebih banyak daripada unduh saja.</p>
+</div></div>
+<p>Perhatikan hitungan di tengah tadi: <span class="math inline">\(C(3, 1) = (150, 50) = 50(3, 1)\)</span>. Arah terbaik itu ternyata vektor eigen, dan variansinya sama dengan nilai eigennya. Ini bukan kebetulan.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 14.3 (Komponen utama)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n\)</span> nilai eigen matriks kovarians <span class="math inline">\(C\)</span>, dan <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\)</span> vektor eigennya yang panjangnya 1 dan saling tegak lurus. Vektor <span class="math inline">\(\mathbf{v}_1\)</span> disebut <strong>komponen utama</strong> (<em>principal component</em>) pertama, <span class="math inline">\(\mathbf{v}_2\)</span> komponen utama kedua, dan seterusnya. Mencari komponen utama sebuah data disebut <strong>analisis komponen utama</strong> (<em>principal component analysis</em>, PCA).</p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 7.3, hlm. 302–307)</span>.</p>
+</div></div>
+<p>Vektor eigen seperti itu selalu ada, karena <span class="math inline">\(C\)</span> simetris (Sifat 13.8). Nilai eigennya tidak pernah negatif, karena semuanya variansi.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 14.2 (Mengapa vektor eigen)</div><div class="kotak-isi">
+<p>Di antara semua arah, variansi terbesar terjadi pada <span class="math inline">\(\mathbf{v}_1\)</span>, dan besarnya <span class="math inline">\(\lambda_1\)</span>. Di antara semua arah yang tegak lurus dengan <span class="math inline">\(\mathbf{v}_1\)</span>, variansi terbesar terjadi pada <span class="math inline">\(\mathbf{v}_2\)</span>, dan besarnya <span class="math inline">\(\lambda_2\)</span>. Begitu seterusnya. Jumlah semua nilai eigen sama dengan variansi total.</p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, bag. 2</a>)</span>.</p>
+</div></div>
+<p>Untuk dua peubah, alasannya pendek. Setiap arah bisa ditulis <span class="math inline">\(\mathbf{u} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2\)</span> dengan <span class="math inline">\(c_1^2 + c_2^2 = 1\)</span>. Karena <span class="math inline">\(\mathbf{v}_1\)</span> dan <span class="math inline">\(\mathbf{v}_2\)</span> tegak lurus,</p>
+<p><span class="math display">\[\mathbf{u}^TC\mathbf{u} = c_1^2\lambda_1 + c_2^2\lambda_2 \leq c_1^2\lambda_1 + c_2^2\lambda_1 = \lambda_1.\]</span></p>
+<p>Nilainya sama dengan <span class="math inline">\(\lambda_1\)</span> tepat saat <span class="math inline">\(c_2 = 0\)</span>, yaitu saat <span class="math inline">\(\mathbf{u}\)</span> searah dengan <span class="math inline">\(\mathbf{v}_1\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.5 (PCA dari awal sampai akhir)</div><div class="kotak-isi">
+<p>Tentukan kedua komponen utama data WiFi, lalu jelaskan artinya.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda^2 - 60\lambda + 500 = 0\)</span></td>
+<td style="text-align: left;">Trace <span class="math inline">\(C\)</span> adalah <span class="math inline">\(60\)</span> dan determinannya <span class="math inline">\(46 \cdot 14 - 12^2 = 500\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((\lambda - 50)(\lambda - 10) = 0\)</span></td>
+<td style="text-align: left;">Nilai eigennya <span class="math inline">\(\lambda_1 = 50\)</span> dan <span class="math inline">\(\lambda_2 = 10\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(-4v_1 + 12v_2 = 0\)</span></td>
+<td style="text-align: left;">Baris pertama <span class="math inline">\(C - 50I\)</span>. Vektor eigennya <span class="math inline">\((3, 1)\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(36v_1 + 12v_2 = 0\)</span></td>
+<td style="text-align: left;">Baris pertama <span class="math inline">\(C - 10I\)</span>. Vektor eigennya <span class="math inline">\((1, -3)\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Panjang keduanya <span class="math inline">\(\sqrt{10}\)</span>, jadi <span class="math inline">\(\mathbf{v}_1 = \frac{1}{\sqrt{10}}(3, 1)\)</span> dan <span class="math inline">\(\mathbf{v}_2 = \frac{1}{\sqrt{10}}(1, -3)\)</span>. Cek: <span class="math inline">\(50 + 10 = 60\)</span>, sama dengan variansi total.</p>
+<p>Komponen pertama berkata, kalau unduh naik 3 Mbps, unggah biasanya naik 1 Mbps. Skornya bisa dibaca sebagai kecepatan umum tempat itu. Komponen kedua membandingkan keduanya: skornya besar kalau unduhnya cepat tetapi unggahnya lambat (<a href="#fig-arah" class="quarto-xref">Gambar&nbsp;<span>14.2</span></a>).</p>
+</div></div>
+<div id="fig-arah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lima titik di sekitar titik asal. Garis merah serong landai ke kanan atas adalah komponen pertama, dan garis hijau yang tegak lurus dengannya adalah komponen kedua. Garis putus-putus pendek menghubungkan setiap titik ke garis merah.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-arah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-arah.svg" class="img-fluid figure-img" style="width:74.0%" alt="Lima titik di sekitar titik asal. Garis merah serong landai ke kanan atas adalah komponen pertama, dan garis hijau yang tegak lurus dengannya adalah komponen kedua. Garis putus-putus pendek menghubungkan setiap titik ke garis merah.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.2: Data WiFi yang sudah dipusatkan beserta kedua komponen utamanya. Garis putus-putus memproyeksikan setiap titik ke komponen pertama. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.6 (Skor setiap tempat)</div><div class="kotak-isi">
+<p>Hitung skor kelima tempat pada komponen pertama, lalu periksa variansinya.</p>
+<p><strong>Penyelesaian.</strong> Skornya <span class="math inline">\(\frac{1}{\sqrt{10}}(3b + c)\)</span> untuk baris <span class="math inline">\((b, c)\)</span> dari <span class="math inline">\(B\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tempat</th>
+<th style="text-align: center;">Data terpusat</th>
+<th style="text-align: center;"><span class="math inline">\(3b + c\)</span></th>
+<th style="text-align: center;">Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kantin</td>
+<td style="text-align: center;"><span class="math inline">\((-8, -6)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-9{,}49\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lobi</td>
+<td style="text-align: center;"><span class="math inline">\((-4, 2)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-3{,}16\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perpustakaan</td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lab</td>
+<td style="text-align: center;"><span class="math inline">\((2, 4)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}16\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aula</td>
+<td style="text-align: center;"><span class="math inline">\((10, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(9{,}49\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Kuadrat skornya <span class="math inline">\(90\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(10\)</span>, dan <span class="math inline">\(90\)</span>. Jumlahnya <span class="math inline">\(200\)</span>, dan <span class="math inline">\(\frac{200}{4} = 50 = \lambda_1\)</span>. Dengan satu angka ini Andi sudah bisa mengurutkan tempatnya: Aula paling cepat dan Kantin paling lambat.</p>
+</div></div>
+<p>Tanda komponen bebas dipilih. Kalau temanmu memakai <span class="math inline">\(-\mathbf{v}_1\)</span>, semua skornya berganti tanda, tetapi variansi dan kesimpulannya sama.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Arah Sebaran (sekitar 10 menit)</div><div class="kotak-isi">
+<ol>
+<li>Putar garisnya. Pada sudut berapa variansinya paling besar? Bandingkan dengan arah <span class="math inline">\((3, 1)\)</span>.</li>
+<li>Di mana letak arah dengan variansi paling kecil?</li>
+<li>Geser salah satu titik jauh dari yang lain. Seberapa kuat satu titik bisa membelokkan komponen pertama?</li>
+</ol>
+<div class="sim" data-sim="sebaran"></div>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<p>Karl Pearson menulis tentang gagasan ini pada tahun 1901, dan Harold Hotelling mengembangkannya pada tahun 1933. Waktu itu hitungannya hanya sanggup dikerjakan untuk data yang sangat kecil. PCA baru dipakai luas puluhan tahun kemudian, setelah komputer tersedia di mana-mana <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe dan Cadima 2016</a>)</span>.</p>
+</div></div>
+</section>
+<section id="sec-variansi" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-variansi"><span class="header-section-number">14.4</span> Berapa komponen yang cukup</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 14.4 (Variansi terjelaskan)</div><div class="kotak-isi">
+<p><strong>Variansi terjelaskan</strong> (<em>explained variance</em>) oleh <span class="math inline">\(k\)</span> komponen pertama adalah</p>
+<p><span class="math display">\[\frac{\lambda_1 + \lambda_2 + \dots + \lambda_k}{\lambda_1 + \lambda_2 + \dots + \lambda_n}.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, bag. 2</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.7 (Memilih k)</div><div class="kotak-isi">
+<p>(a) Berapa variansi terjelaskan oleh satu komponen pada data WiFi? (b) Sebuah data dengan lima peubah punya nilai eigen <span class="math inline">\(12\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(0{,}8\)</span>, dan <span class="math inline">\(0{,}2\)</span>. Berapa komponen yang diperlukan supaya paling sedikit 90 persen variansinya terjelaskan?</p>
+<p><strong>Penyelesaian.</strong> (a) <span class="math inline">\(\frac{50}{60} \approx 0{,}833\)</span>, jadi sekitar 83 persen. (b) Jumlah nilai eigennya <span class="math inline">\(20\)</span>. Jumlahkan dari yang terbesar:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;">Jumlah <span class="math inline">\(k\)</span> nilai eigen pertama</th>
+<th style="text-align: center;">Variansi terjelaskan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19\)</span></td>
+<td style="text-align: center;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19{,}8\)</span></td>
+<td style="text-align: center;">99%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>Dua komponen belum cukup dan tiga komponen sudah lebih, jadi <span class="math inline">\(k = 3\)</span>.</p>
+</div></div>
+<p>Tidak ada batas yang benar untuk semua data. Jolliffe dan Cadima menyebut 70 persen sebagai batas yang umum, sambil mengingatkan bahwa angka itu subjektif <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe dan Cadima 2016</a>)</span>. Untuk foto, mata kita biasanya meminta lebih.</p>
+<section id="rekonstruksi-dan-galat" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="rekonstruksi-dan-galat"><span class="header-section-number">14.4.1</span> Rekonstruksi dan galat</h3>
+<p>Dari skor, data aslinya bisa disusun kembali. Kalau hanya sebagian komponen yang dipakai, hasilnya hampiran.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 14.5 (Rekonstruksi)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(s_1, s_2, \dots, s_k\)</span> skor sebuah pengamatan pada <span class="math inline">\(k\)</span> komponen pertama, <strong>rekonstruksi</strong> (<em>reconstruction</em>) pengamatan itu adalah</p>
+<p><span class="math display">\[\hat{\mathbf{x}} = \bar{\mathbf{x}} + s_1\mathbf{v}_1 + s_2\mathbf{v}_2 + \dots + s_k\mathbf{v}_k.\]</span></p>
+<p>Selisih <span class="math inline">\(\mathbf{x} - \hat{\mathbf{x}}\)</span> disebut <strong>galat</strong> (<em>error</em>) rekonstruksi.</p>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 7.3, hlm. 302–307)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\hat{\mathbf{x}}\)</span> dibaca “x topi”. Topinya menandakan hampiran, seperti pada kuadrat terkecil di Bab 10.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.8 (Data WiFi dari satu angka)</div><div class="kotak-isi">
+<p>Susun kembali data WiFi hanya dari skor komponen pertama. Berapa jumlah kuadrat galatnya?</p>
+<p><strong>Penyelesaian.</strong> Untuk Aula, skornya <span class="math inline">\(\frac{30}{\sqrt{10}}\)</span>, jadi <span class="math inline">\(s_1\mathbf{v}_1 = \frac{30}{10}(3, 1) = (9, 3)\)</span>. Rekonstruksinya <span class="math inline">\((50, 20) + (9, 3) = (59, 23)\)</span>. Tempat lain dikerjakan dengan cara yang sama.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tempat</th>
+<th style="text-align: center;">Asli</th>
+<th style="text-align: center;">Rekonstruksi</th>
+<th style="text-align: center;">Galat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kantin</td>
+<td style="text-align: center;"><span class="math inline">\((42, 14)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((41, 17)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, -3)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lobi</td>
+<td style="text-align: center;"><span class="math inline">\((46, 22)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((47, 19)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-1, 3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perpustakaan</td>
+<td style="text-align: center;"><span class="math inline">\((50, 20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((50, 20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lab</td>
+<td style="text-align: center;"><span class="math inline">\((52, 24)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((53, 21)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-1, 3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aula</td>
+<td style="text-align: center;"><span class="math inline">\((60, 20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((59, 23)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, -3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Empat galatnya punya kuadrat panjang <span class="math inline">\(1^2 + 3^2 = 10\)</span>, jadi jumlahnya <span class="math inline">\(40\)</span>. Bandingkan dengan <span class="math inline">\((m - 1)\lambda_2 = 4 \cdot 10 = 40\)</span>. Semua galatnya searah dengan <span class="math inline">\(\mathbf{v}_2\)</span>, komponen yang dibuang.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 14.3 (Galat dari komponen yang dibuang)</div><div class="kotak-isi">
+<p>Jumlah kuadrat galat rekonstruksi dengan <span class="math inline">\(k\)</span> komponen adalah</p>
+<p><span class="math display">\[(m - 1)(\lambda_{k+1} + \lambda_{k+2} + \dots + \lambda_n).\]</span></p>
+<p>Sumber: diturunkan dari Sifat 14.1 dan Definisi 14.5.</p>
+</div></div>
+<p>Alasannya, galat setiap pengamatan hanya berisi komponen yang dibuang. Jumlah kuadrat skor pada komponen ke-<span class="math inline">\(j\)</span> adalah <span class="math inline">\((m - 1)\lambda_j\)</span>, karena <span class="math inline">\(\lambda_j\)</span> variansinya. Jadi nilai eigen yang kecil berarti galat yang kecil. Itulah alasan komponen dibuang mulai dari yang terakhir.</p>
+<div class="sim" data-kuis="umum" data-judul="Kuis Kilat: berapa komponen untuk paling sedikit 90 persen?">
+<script type="application/json">
+{"opsi": {"a": "1 komponen", "b": "2 komponen", "c": "3 komponen", "d": "4 komponen"},
+ "soal": [
+  {"q": "Nilai eigen 95 dan 5", "a": "a", "why": "95 dari 100 sudah 95 persen."},
+  {"q": "Nilai eigen 60, 35, dan 5", "a": "b", "why": "Satu komponen 60 persen, dua komponen 95 persen."},
+  {"q": "Nilai eigen 10, 10, 10, dan 10", "a": "d", "why": "Tiga komponen baru 75 persen. Data ini menyebar sama lebar ke semua arah, jadi PCA tidak menolong."},
+  {"q": "Nilai eigen 9 dan 1", "a": "a", "why": "9 dari 10 tepat 90 persen, dan syaratnya paling sedikit 90 persen."},
+  {"q": "Nilai eigen 5, 3, 1,5, dan 0,5", "a": "c", "why": "Jumlahnya 10. Dua komponen 80 persen, tiga komponen 95 persen."},
+  {"q": "Nilai eigen 7, 0, dan 0", "a": "a", "why": "Satu komponen sudah 100 persen. Semua titiknya berada pada satu garis."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-kompresi" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-kompresi"><span class="header-section-number">14.5</span> Mengecilkan foto</h2>
+<p>Foto hitam putih sudah berupa matriks, jadi PCA bisa langsung dipakai. Setiap baris piksel dianggap satu pengamatan, dan setiap kolom piksel dianggap satu peubah. Baris-baris yang berdekatan biasanya mirip, sehingga sedikit komponen sudah menjelaskan sebagian besar variansinya.</p>
+<p>Yang disimpan ada tiga: rata-rata, komponen, dan skor (<a href="#fig-susun" class="quarto-xref">Gambar&nbsp;<span>14.3</span></a>). Dari ketiganya, fotonya disusun kembali dengan Definisi 14.5.</p>
+<div id="fig-susun" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sebuah persegi panjang besar bertuliskan foto, m kali n, kira-kira sama dengan sebuah baris tipis bertuliskan rata-rata, n angka, ditambah hasil kali persegi panjang tegak bertuliskan skor, m kali k, dan persegi panjang mendatar bertuliskan komponen, k kali n.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-susun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-susun.svg" class="img-fluid figure-img" style="width:90.0%" alt="Sebuah persegi panjang besar bertuliskan foto, m kali n, kira-kira sama dengan sebuah baris tipis bertuliskan rata-rata, n angka, ditambah hasil kali persegi panjang tegak bertuliskan skor, m kali k, dan persegi panjang mendatar bertuliskan komponen, k kali n.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-susun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.3: Foto berukuran m kali n diganti dengan tiga bagian yang lebih kecil. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 14.4 (Banyaknya angka yang disimpan)</div><div class="kotak-isi">
+<p>Foto <span class="math inline">\(m \times n\)</span> yang disimpan dengan <span class="math inline">\(k\)</span> komponen memerlukan</p>
+<p><span class="math display">\[mk + nk + n = k(m + n) + n\]</span></p>
+<p>angka, yaitu <span class="math inline">\(m \times k\)</span> skor, <span class="math inline">\(k\)</span> komponen yang masing-masing berisi <span class="math inline">\(n\)</span> angka, dan satu vektor rata-rata.</p>
+<p>Sumber: diturunkan dari Definisi 14.5. Penghitungan serupa untuk SVD ada di <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.5, hlm. 540–544)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.9 (Foto Sinta)</div><div class="kotak-isi">
+<p>Hitung banyaknya angka untuk foto <span class="math inline">\(300 \times 451\)</span> dengan <span class="math inline">\(k = 20\)</span>, lalu bandingkan beberapa nilai <span class="math inline">\(k\)</span>.</p>
+<p><strong>Penyelesaian.</strong> <span class="math inline">\(20 \cdot (300 + 451) + 451 = 15.020 + 451 = 15.471\)</span>. Foto aslinya berisi <span class="math inline">\(300 \cdot 451 = 135.300\)</span> angka, jadi ukurannya tinggal <span class="math inline">\(\frac{15.471}{135.300} \approx 11{,}4\)</span> persen.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;">Angka yang disimpan</th>
+<th style="text-align: center;">Dibandingkan aslinya</th>
+<th style="text-align: center;">Variansi terjelaskan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.202\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0{,}9\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29{,}0\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4.206\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}1\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(66{,}9\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15.471\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11{,}4\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(91{,}4\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(38.001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28{,}1\%\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(97{,}3\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Kolom terakhir dihitung dengan komputer. Dari <span class="math inline">\(k = 20\)</span> ke <span class="math inline">\(k = 50\)</span>, ukurannya naik lebih dari dua kali lipat, sedangkan variansi terjelaskannya hanya naik dari 91,4 menjadi 97,3 persen.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.10 (Kapan hasilnya malah lebih besar?)</div><div class="kotak-isi">
+<p>Berapa <span class="math inline">\(k\)</span> terbesar yang masih menghemat untuk foto <span class="math inline">\(300 \times 451\)</span>?</p>
+<p><strong>Penyelesaian.</strong> Syaratnya <span class="math inline">\(751k + 451 &lt; 135.300\)</span>, jadi <span class="math inline">\(k &lt; \frac{134.849}{751} \approx 179{,}6\)</span>. Nilai terbesarnya <span class="math inline">\(k = 179\)</span>. Dengan 180 komponen atau lebih, yang disimpan malah lebih banyak daripada foto aslinya.</p>
+</div></div>
+<section id="variansi-dan-mata" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="variansi-dan-mata"><span class="header-section-number">14.5.1</span> Variansi dan mata</h3>
+<p>Grafik variansi terjelaskan membantu memilih <span class="math inline">\(k\)</span> (<a href="#fig-variansi" class="quarto-xref">Gambar&nbsp;<span>14.4</span></a>). Untuk foto Sinta, 95 persen variansi tercapai dengan 33 komponen dan 99 persen dengan 88 komponen. Setelah tikungannya, setiap komponen tambahan hanya menambah sedikit.</p>
+<div id="fig-variansi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kurva yang naik cepat lalu mendatar. Pada 5 komponen nilainya 67 persen, pada 20 komponen 91 persen, dan pada 33 komponen 95 persen.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variansi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-variansi.svg" class="img-fluid figure-img" style="width:78.0%" alt="Kurva yang naik cepat lalu mendatar. Pada 5 komponen nilainya 67 persen, pada 20 komponen 91 persen, dan pada 33 komponen 95 persen.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variansi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Angka saja tidak cukup. Lihat lagi <a href="#fig-tebak" class="quarto-xref">Gambar&nbsp;<span>14.1</span></a>. Dengan 20 komponen, 91 persen variansinya sudah terjelaskan, tetapi kumis kucingnya hampir hilang. Kumis hanya mengisi sedikit piksel, jadi variansinya kecil, padahal mata kita mencarinya. Karena itu keputusan tentang <span class="math inline">\(k\)</span> perlu tiga hal: variansi terjelaskan, banyaknya angka, dan hasil yang dilihat sendiri.</p>
+<p>Format JPG memakai gagasan yang mirip, yaitu membuang bagian yang kurang penting. Bedanya, arah-arah yang dipakai JPG sudah ditetapkan sebelumnya dan tidak dihitung dari fotonya <span class="citation" data-cites="gonzalez2018">(<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">Gonzalez dan Woods 2018, bb. 8</a>)</span>.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Penggeser PCA (sekitar 10 menit)</div><div class="kotak-isi">
+<ol>
+<li>Mulai dari foto kucing dengan <span class="math inline">\(k = 1\)</span>, lalu naikkan pelan-pelan. Kapan kamu mulai mengenalinya? Kapan kumisnya muncul?</li>
+<li>Pilih gambar ubin. Berapa komponen yang diperlukan supaya hasilnya sempurna, dan mengapa?</li>
+<li>Pilih gambar bintik acak. Mengapa PCA tidak menolong di sini?</li>
+<li>Cari <span class="math inline">\(k\)</span> yang membuat angka yang disimpan melebihi foto aslinya.</li>
+</ol>
+<div class="sim" data-sim="penggeserpca"></div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Tebak Komponen (sekitar 15 menit)</div><div class="kotak-isi">
+<ol>
+<li>Dosen menampilkan foto pemandangan atau benda yang belum pernah dilihat kelas, mulai dari 1 komponen, lalu 5, 20, dan 50. Jangan memakai foto wajah mahasiswa.</li>
+<li>Setiap orang mencatat <span class="math inline">\(k\)</span> saat ia mulai yakin tentang isinya, tanpa bersuara.</li>
+<li>Kumpulkan catatannya dan cari nilai tengahnya. Bandingkan dengan variansi terjelaskan pada <span class="math inline">\(k\)</span> itu.</li>
+</ol>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Kenangan liburanku tersimpan dalam 20 komponen. Yang terbuang cuma bagian antre kapalnya.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik14" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-praktik14"><span class="header-section-number">14.6</span> Praktik: PCA dari awal</h2>
+<p>Buka kerangka <code>AL-P14-NIM.ipynb</code> yang dibagikan di kelas, atau buat notebook baru dengan nama itu.</p>
+<section id="langkah-1-data-wifi" class="level3" data-number="14.6.1">
+<h3 data-number="14.6.1" class="anchored" data-anchor-id="langkah-1-data-wifi"><span class="header-section-number">14.6.1</span> Langkah 1: data WiFi</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.array([[<span class="dv">42</span>, <span class="dv">14</span>], [<span class="dv">46</span>, <span class="dv">22</span>], [<span class="dv">50</span>, <span class="dv">20</span>], [<span class="dv">52</span>, <span class="dv">24</span>], [<span class="dv">60</span>, <span class="dv">20</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>rata <span class="op">=</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> X <span class="op">-</span> rata</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> B.T <span class="op">@</span> B <span class="op">/</span> (<span class="bu">len</span>(X) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C, np.allclose(C, np.cov(X.T)))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>nilai, V <span class="op">=</span> np.linalg.eigh(C)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nilai, V <span class="op">=</span> nilai[::<span class="op">-</span><span class="dv">1</span>], V[:, ::<span class="op">-</span><span class="dv">1</span>]      <span class="co"># dari yang terbesar</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nilai)                            <span class="co"># [50. 10.]</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(V <span class="op">*</span> np.sqrt(<span class="dv">10</span>))                  <span class="co"># kelipatan (3, 1) dan (1, -3)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Matriks kovarians selalu simetris, jadi pakai <code>eigh</code>, bukan <code>eig</code>. Fungsi <code>eigh</code> memberi nilai real, vektor yang saling tegak lurus, dan urutan dari yang terkecil. Karena itu urutannya dibalik.</p>
+</section>
+<section id="langkah-2-fungsi-untuk-data-apa-pun" class="level3" data-number="14.6.2">
+<h3 data-number="14.6.2" class="anchored" data-anchor-id="langkah-2-fungsi-untuk-data-apa-pun"><span class="header-section-number">14.6.2</span> Langkah 2: fungsi untuk data apa pun</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pca(X):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Rata-rata, nilai eigen dari yang terbesar, dan komponennya."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    rata <span class="op">=</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    B <span class="op">=</span> X <span class="op">-</span> rata</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    nilai, V <span class="op">=</span> np.linalg.eigh(B.T <span class="op">@</span> B <span class="op">/</span> (<span class="bu">len</span>(X) <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rata, nilai[::<span class="op">-</span><span class="dv">1</span>], V[:, ::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rekonstruksi(X, k):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    rata, _, V <span class="op">=</span> pca(X)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    skor <span class="op">=</span> (X <span class="op">-</span> rata) <span class="op">@</span> V[:, :k]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rata <span class="op">+</span> skor <span class="op">@</span> V[:, :k].T</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rekonstruksi(X, <span class="dv">1</span>))               <span class="co"># sama dengan Contoh 14.8</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="langkah-3-foto" class="level3" data-number="14.6.3">
+<h3 data-number="14.6.3" class="anchored" data-anchor-id="langkah-3-foto"><span class="header-section-number">14.6.3</span> Langkah 3: foto</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage <span class="im">import</span> data</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>foto <span class="op">=</span> data.chelsea() <span class="op">@</span> [<span class="fl">0.299</span>, <span class="fl">0.587</span>, <span class="fl">0.114</span>]      <span class="co"># hitam putih</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>m, n <span class="op">=</span> foto.shape</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>fig, sumbu <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">3</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s, k <span class="kw">in</span> <span class="bu">zip</span>(sumbu, [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">50</span>]):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    s.imshow(rekonstruksi(foto, k), cmap<span class="op">=</span><span class="st">"gray"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">255</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    angka <span class="op">=</span> k <span class="op">*</span> (m <span class="op">+</span> n) <span class="op">+</span> n</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    s.set_title(<span class="ss">f"k = </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> angka <span class="op">/</span> (m <span class="op">*</span> n)<span class="sc">:.1f}</span><span class="ss">%"</span>)<span class="op">;</span> s.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="langkah-4-memilih-k" class="level3" data-number="14.6.4">
+<h3 data-number="14.6.4" class="anchored" data-anchor-id="langkah-4-memilih-k"><span class="header-section-number">14.6.4</span> Langkah 4: memilih k</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>_, nilai, _ <span class="op">=</span> pca(foto)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>terjelaskan <span class="op">=</span> nilai.cumsum() <span class="op">/</span> nilai.<span class="bu">sum</span>()</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"95 persen:"</span>, (terjelaskan <span class="op">&lt;</span> <span class="fl">0.95</span>).<span class="bu">sum</span>() <span class="op">+</span> <span class="dv">1</span>, <span class="st">"komponen"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>), <span class="dv">100</span> <span class="op">*</span> terjelaskan[:<span class="dv">100</span>])</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">95</span>, ls<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span> plt.xlabel(<span class="st">"k"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"variansi (%)"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="langkah-5-dua-pemeriksaan" class="level3" data-number="14.6.5">
+<h3 data-number="14.6.5" class="anchored" data-anchor-id="langkah-5-dua-pemeriksaan"><span class="header-section-number">14.6.5</span> Langkah 5: dua pemeriksaan</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>galat <span class="op">=</span> foto <span class="op">-</span> rekonstruksi(foto, k)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((galat <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(), (m <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> nilai[k:].<span class="bu">sum</span>())     <span class="co"># Sifat 14.3</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(rekonstruksi(foto, n), foto))         <span class="co"># semua komponen</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"galat rata-rata:"</span>, np.sqrt((galat <span class="op">**</span> <span class="dv">2</span>).mean()).<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Baris pertama harus mencetak dua angka yang sama. Baris kedua harus <code>True</code>, karena dengan semua komponen tidak ada yang dibuang. Angka terakhir adalah akar rata-rata kuadrat galat, pada skala 0 sampai 255.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
+<ol>
+<li>Tentukan komponen utama pertama dari <span class="math inline">\(C = \begin{bmatrix} 7 &amp; 3 \\ 3 &amp; 7 \end{bmatrix}\)</span> dan variansi terjelaskannya.</li>
+<li>Mengapa data harus dipusatkan dahulu?</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri14" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="sec-mandiri14"><span class="header-section-number">14.7</span> Baca mandiri</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di Misi dan membantu saat memilih Kasus Pilihan. Bagian SVD adalah pengayaan. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
+</div></div>
+<section id="dekomposisi-nilai-singular" class="level3" data-number="14.7.1">
+<h3 data-number="14.7.1" class="anchored" data-anchor-id="dekomposisi-nilai-singular"><span class="header-section-number">14.7.1</span> Dekomposisi nilai singular</h3>
+<p>Vektor eigen hanya ada untuk matriks persegi. Dekomposisi nilai singular bekerja untuk matriks berukuran berapa pun.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 14.5 (Dekomposisi nilai singular)</div><div class="kotak-isi">
+<p>Setiap matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m \times n\)</span> bisa ditulis sebagai</p>
+<p><span class="math display">\[A = U\Sigma V^T\]</span></p>
+<p>dengan kolom-kolom <span class="math inline">\(U\)</span> saling tegak lurus dan panjangnya 1, begitu juga kolom-kolom <span class="math inline">\(V\)</span>, sedangkan <span class="math inline">\(\Sigma\)</span> hanya berisi bilangan tak negatif <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \dots\)</span> pada diagonal utamanya. Kolom <span class="math inline">\(V\)</span> adalah vektor eigen <span class="math inline">\(A^TA\)</span>, dan <span class="math inline">\(\sigma_j\)</span> adalah akar kuadrat nilai eigennya. Bilangan <span class="math inline">\(\sigma_j\)</span> disebut <strong>nilai singular</strong> (<em>singular value</em>), dan penulisan ini disebut <strong>dekomposisi nilai singular</strong> (<em>singular value decomposition</em>, SVD).</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.4, hlm. 532–539)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.4, hlm. 463–472)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\Sigma\)</span> dan <span class="math inline">\(\sigma\)</span> dibaca “sigma besar” dan “sigma”. Hubungannya dengan PCA langsung terlihat. Kalau <span class="math inline">\(A\)</span> diganti data terpusat <span class="math inline">\(B\)</span>, kolom-kolom <span class="math inline">\(V\)</span> adalah komponen utamanya, dan <span class="math inline">\(\sigma_j^2 = (m - 1)\lambda_j\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.11 (Nilai singular data WiFi)</div><div class="kotak-isi">
+<p>Tentukan nilai singular data terpusat Andi.</p>
+<p><strong>Penyelesaian.</strong> <span class="math inline">\(\sigma_1 = \sqrt{4 \cdot 50} = \sqrt{200} \approx 14{,}14\)</span> dan <span class="math inline">\(\sigma_2 = \sqrt{4 \cdot 10} = \sqrt{40} \approx 6{,}32\)</span>. Cek: jumlah kuadratnya <span class="math inline">\(240\)</span>, sama dengan jumlah kuadrat semua entri <span class="math inline">\(B\)</span>, yaitu <span class="math inline">\(184 + 56\)</span>.</p>
+</div></div>
+<p>Di NumPy, <code>np.linalg.svd(B, full_matrices=False)</code> memberi ketiganya tanpa membentuk <span class="math inline">\(B^TB\)</span>. Cara ini lebih teliti dan biasanya dipakai di dalam pustaka PCA yang siap pakai.</p>
+</section>
+<section id="wajah-eigen" class="level3" data-number="14.7.2">
+<h3 data-number="14.7.2" class="anchored" data-anchor-id="wajah-eigen"><span class="header-section-number">14.7.2</span> Wajah eigen</h3>
+<p>Satu foto wajah berukuran <span class="math inline">\(64 \times 64\)</span> bisa dibaca sebagai satu baris berisi <span class="math inline">\(4.096\)</span> angka. Kumpulan foto wajah menjadi matriks data, dan komponen utamanya kalau digambar lagi menyerupai wajah yang samar. Turk dan Pentland menyebutnya <strong>wajah eigen</strong> (<em>eigenfaces</em>) dan memakainya untuk mengenali orang <span class="citation" data-cites="turk1991">(<a href="bab01.html#ref-turk1991" role="doc-biblioref">Turk dan Pentland 1991</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.12 (Matriks kovarians yang terlalu besar)</div><div class="kotak-isi">
+<p>Kumpulan data Olivetti berisi 400 foto wajah berukuran <span class="math inline">\(64 \times 64\)</span> <span class="citation" data-cites="olivetti">(<a href="bab01.html#ref-olivetti" role="doc-biblioref"><span class="nocase">scikit-learn developers</span>, t.t.</a>)</span>. Berapa ukuran matriks kovariansnya, dan berapa paling banyak nilai eigennya yang tidak nol?</p>
+<p><strong>Penyelesaian.</strong> Peubahnya <span class="math inline">\(4.096\)</span>, jadi <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(4.096 \times 4.096\)</span> dan berisi <span class="math inline">\(16.777.216\)</span> entri. Data terpusatnya punya 400 baris yang jumlahnya nol, jadi rank-nya paling besar 399. Nilai eigen yang tidak nol juga paling banyak 399.</p>
+<p>Ada jalan pintasnya. Cari vektor eigen dari <span class="math inline">\(BB^T\)</span> yang hanya berukuran <span class="math inline">\(400 \times 400\)</span>. Kalau <span class="math inline">\(BB^T\mathbf{w} = \mu\mathbf{w}\)</span>, kalikan kedua ruas dengan <span class="math inline">\(B^T\)</span> dari kiri: <span class="math inline">\(B^TB(B^T\mathbf{w}) = \mu(B^T\mathbf{w})\)</span>. Jadi <span class="math inline">\(B^T\mathbf{w}\)</span> adalah vektor eigen dari <span class="math inline">\(B^TB\)</span>.</p>
+</div></div>
+<p>Wajah adalah data pribadi. Untuk latihan, pakai kumpulan data publik seperti Olivetti, bukan foto teman sekelas.</p>
+</section>
+<section id="data-sensor-dengan-satuan-berbeda" class="level3" data-number="14.7.3">
+<h3 data-number="14.7.3" class="anchored" data-anchor-id="data-sensor-dengan-satuan-berbeda"><span class="header-section-number">14.7.3</span> Data sensor dengan satuan berbeda</h3>
+<p>Unduh dan unggah tadi satuannya sama. Data sensor sering tidak begitu, dan PCA mudah tertipu oleh satuan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 14.13 (Suhu dan cahaya)</div><div class="kotak-isi">
+<p>Data suhu (°C) dan cahaya (lux) dari sebuah ruangan punya matriks kovarians <span class="math inline">\(\begin{bmatrix} 4 &amp; 100 \\ 100 &amp; 10.000 \end{bmatrix}\)</span>. Apa yang salah kalau PCA langsung dipakai, dan bagaimana memperbaikinya?</p>
+<p><strong>Penyelesaian.</strong> Nilai eigen terbesarnya sekitar <span class="math inline">\(10.001\)</span> dari variansi total <span class="math inline">\(10.004\)</span>, jadi komponen pertama tampak menjelaskan 99,97 persen. Arahnya hampir tepat ke sumbu cahaya. Itu hanya karena angka lux besar, bukan karena cahaya lebih penting.</p>
+<p>Perbaikannya, bagi setiap kolom terpusat dengan akar variansinya, yaitu <span class="math inline">\(2\)</span> untuk suhu dan <span class="math inline">\(100\)</span> untuk cahaya. Kovarians barunya <span class="math inline">\(\frac{100}{2 \cdot 100} = 0{,}5\)</span>, dan kedua variansinya menjadi 1:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0{,}5 \\ 0{,}5 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Nilai eigennya <span class="math inline">\(1{,}5\)</span> dan <span class="math inline">\(0{,}5\)</span>, dengan arah <span class="math inline">\((1, 1)\)</span> dan <span class="math inline">\((1, -1)\)</span>. Komponen pertama sekarang menjelaskan 75 persen, dan suhu maupun cahaya sama-sama ikut.</p>
+</div></div>
+<p>Membagi setiap kolom terpusat dengan akar variansinya disebut <strong>standardisasi</strong> (<em>standardization</em>). Lakukan ini kalau satuan peubahnya berbeda. Kalau satuannya sama, seperti pada piksel foto, pemusatan saja sudah cukup <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe dan Cadima 2016, bag. 2</a>)</span>.</p>
+</section>
+</section>
+<section id="sec-rangkuman14" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="sec-rangkuman14"><span class="header-section-number">14.8</span> Rangkuman</h2>
+<ul>
+<li>Data ditulis sebagai matriks dengan pengamatan sebagai baris dan peubah sebagai kolom. Sebelum PCA, setiap kolom dikurangi rata-ratanya.</li>
+<li>Matriks kovarians <span class="math inline">\(C = \frac{1}{m - 1}B^TB\)</span> berisi variansi pada diagonalnya dan kovarians di tempat lain.</li>
+<li>Komponen utama adalah vektor eigen <span class="math inline">\(C\)</span>, diurutkan dari nilai eigen terbesar. Nilai eigennya adalah variansi data pada arah itu.</li>
+<li>Banyaknya komponen dipilih dari variansi terjelaskan, banyaknya angka yang disimpan, dan hasil yang dilihat sendiri.</li>
+<li>Galat rekonstruksi hanya berasal dari komponen yang dibuang.</li>
+<li>Foto <span class="math inline">\(m \times n\)</span> dengan <span class="math inline">\(k\)</span> komponen memerlukan <span class="math inline">\(k(m + n) + n\)</span> angka.</li>
+<li>Kalau satuan peubahnya berbeda, standardisasi dahulu datanya.</li>
+</ul>
+<p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang14" class="quarto-xref">Tabel&nbsp;<span>14.1</span></a>.</p>
+<div id="tbl-lambang14" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;14.1: Cara membaca lambang di Bab 14
+</figcaption>
+<div aria-describedby="tbl-lambang14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\bar{\mathbf{x}}\)</span></td>
+<td style="text-align: left;">x bar</td>
+<td style="text-align: left;">vektor rata-rata setiap kolom</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">matriks data terpusat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">matriks kovarians</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{v}_j\)</span></td>
+<td style="text-align: left;">v j</td>
+<td style="text-align: left;">komponen utama ke-<span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\lambda_j\)</span></td>
+<td style="text-align: left;">lambda j</td>
+<td style="text-align: left;">variansi pada komponen ke-<span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(s_j\)</span></td>
+<td style="text-align: left;">s j</td>
+<td style="text-align: left;">skor pada komponen ke-<span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\hat{\mathbf{x}}\)</span></td>
+<td style="text-align: left;">x topi</td>
+<td style="text-align: left;">rekonstruksi dari <span class="math inline">\(\mathbf{x}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\Sigma\)</span>, <span class="math inline">\(\sigma_j\)</span></td>
+<td style="text-align: left;">sigma besar, sigma j</td>
+<td style="text-align: left;">matriks nilai singular, nilai singular ke-<span class="math inline">\(j\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: matriks data, pemusatan, data terpusat, variansi, kovarians, matriks kovarians, variansi total, skor, komponen utama, analisis komponen utama, variansi terjelaskan, rekonstruksi, galat, nilai singular, dekomposisi nilai singular, wajah eigen, standardisasi.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Kompres foto pilihanmu yang bukan wajah dengan PCA dari awal (Misi 4 bagian 2B).</label></li>
+<li><label><input type="checkbox">Tampilkan hasil dengan 1, 5, 20, dan 50 komponen, lalu gambar grafik variansi terjelaskannya.</label></li>
+<li><label><input type="checkbox">Pilih <span class="math inline">\(k\)</span> dan tulis alasannya dengan angka: variansi terjelaskan, banyaknya angka, dan galat.</label></li>
+<li><label><input type="checkbox">Selesaikan Kasus Pilihan bagian 3 (Misi 4 bagian 2C) dan poster Pameran Kasus 2.</label></li>
+<li><label><input type="checkbox">Unggah Misi 4 dan poster paling lambat sehari sebelum pertemuan ke-15.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham14" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="sec-cek-paham14"><span class="header-section-number">14.9</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Kovarians dua peubah nol. Ke arah mana kedua komponen utamanya?</li>
+<li>Komponen pertamamu <span class="math inline">\((0{,}95;\ 0{,}32)\)</span>, sedangkan temanmu mendapat <span class="math inline">\((-0{,}95;\ -0{,}32)\)</span> dari data yang sama. Siapa yang benar?</li>
+<li>Data dengan lima peubah punya variansi terjelaskan 100 persen hanya dengan dua komponen. Apa artinya untuk letak titik-titiknya?</li>
+<li>Mengapa foto rumput memerlukan lebih banyak komponen daripada foto lantai ubin?</li>
+<li>Seorang teman menambahkan 10 ke semua angka unduh. Apa yang berubah pada <span class="math inline">\(\bar{\mathbf{x}}\)</span>, <span class="math inline">\(C\)</span>, dan komponen utamanya?</li>
+<li>Dengan 20 komponen, 91 persen variansi foto sudah terjelaskan, tetapi kumis kucingnya hampir hilang. Apakah PCA-nya salah?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<ol>
+<li>Ke arah sumbu-sumbu koordinat. Matriks <span class="math inline">\(C\)</span> sudah diagonal, jadi vektor eigennya <span class="math inline">\((1, 0)\)</span> dan <span class="math inline">\((0, 1)\)</span>.</li>
+<li>Keduanya benar. Vektor eigen boleh dikalikan <span class="math inline">\(-1\)</span>, dan garisnya tetap sama.</li>
+<li>Semua titik berada pada satu bidang dua dimensi yang melalui rata-ratanya. Tiga nilai eigen lainnya nol.</li>
+<li>Baris-baris ubin hampir semuanya mirip, jadi sedikit pola sudah cukup. Baris-baris rumput berbeda satu sama lain, sehingga variansinya terbagi ke banyak komponen.</li>
+<li>Rata-rata unduhnya naik 10. Data terpusatnya tidak berubah, jadi <span class="math inline">\(C\)</span> dan komponen utamanya juga tidak berubah.</li>
+<li>Tidak. PCA mengutamakan variansi, sedangkan kumis hanya mengubah sedikit piksel. Kalau kumis itu penting, <span class="math inline">\(k\)</span> perlu dinaikkan.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan14" class="level2" data-number="14.10">
+<h2 data-number="14.10" class="anchored" data-anchor-id="sec-latihan14"><span class="header-section-number">14.10</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 14</div><div class="kotak-isi">
+<p>Data dan kovarians</p>
+<ol>
+<li>Pusatkan data <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((4, 5)\)</span>, <span class="math inline">\((6, 3)\)</span>, <span class="math inline">\((8, 7)\)</span>, <span class="math inline">\((10, 9)\)</span>, lalu hitung matriks kovariansnya.</li>
+<li>Dua kolom data terpusat adalah <span class="math inline">\((3, -1, -2)\)</span> dan <span class="math inline">\((-6, 2, 4)\)</span>. Hitung matriks kovariansnya. Apa hubungan kedua kolom itu?</li>
+<li>Tebak tanda kovariansnya: (i) kecerahan layar dan lama baterai bertahan, (ii) banyaknya baris kode dan banyaknya kesalahan di dalamnya, (iii) nomor kursi dan nilai ujian.</li>
+<li>Unduh pada data Andi diubah satuannya dari Mbps menjadi kbps, jadi semua angkanya dikalikan 1.000. Apa yang terjadi pada variansi unduh dan pada kovariansnya?</li>
+<li>Benar atau salah? Beri alasan. (i) Matriks kovarians selalu simetris. (ii) Nilai eigen matriks kovarians bisa negatif. (iii) Matriks kovarians dari 5 pengamatan dengan 8 peubah punya paling banyak 4 nilai eigen yang tidak nol.</li>
+</ol>
+<p>Komponen utama</p>
+<ol start="6">
+<li>Tentukan komponen utama dan variansinya untuk data pada soal nomor 1.</li>
+<li>Tentukan nilai eigen matriks kovarians pada soal nomor 2. Apa arti nilai eigen yang nol?</li>
+<li>Tentukan komponen utama dari <span class="math inline">\(C = \begin{bmatrix} 6 &amp; 6 \\ 6 &amp; 11 \end{bmatrix}\)</span> beserta variansi terjelaskan oleh komponen pertama.</li>
+<li>Tentukan komponen utama dari <span class="math inline">\(C = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 9 \end{bmatrix}\)</span> tanpa menghitung.</li>
+<li>Hitung variansi data WiFi pada arah <span class="math inline">\(\mathbf{u} = \frac{1}{5}(4, 3)\)</span>. Mengapa hasilnya tidak mungkin melebihi 50?</li>
+</ol>
+<p>Banyaknya komponen</p>
+<ol start="11">
+<li>Nilai eigen sebuah data adalah <span class="math inline">\(30\)</span>, <span class="math inline">\(12\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(2\)</span>, dan <span class="math inline">\(1\)</span>. Berapa komponen yang diperlukan untuk paling sedikit 90 persen dan untuk paling sedikit 95 persen?</li>
+<li>Keempat nilai eigen sebuah data sama besar. Apakah PCA berguna? Jelaskan.</li>
+<li>Susun kembali kelima data pada soal nomor 1 dengan satu komponen, lalu hitung jumlah kuadrat galatnya dengan dua cara.</li>
+<li>Data dengan 41 pengamatan punya nilai eigen <span class="math inline">\(8\)</span>, <span class="math inline">\(3\)</span>, dan <span class="math inline">\(1\)</span>. Berapa jumlah kuadrat galatnya kalau hanya satu komponen yang disimpan?</li>
+</ol>
+<p>Foto</p>
+<ol start="15">
+<li>Berapa angka yang disimpan untuk foto <span class="math inline">\(240 \times 320\)</span> dengan <span class="math inline">\(k = 25\)</span>, dan berapa persen dari aslinya?</li>
+<li>Berapa <span class="math inline">\(k\)</span> terbesar yang masih menghemat untuk foto pada soal nomor 15?</li>
+<li>Sebuah gambar papan catur punya baris yang hanya dua macam. Tunjukkan bahwa satu komponen sudah cukup.</li>
+<li>Foto berwarna <span class="math inline">\(300 \times 451\)</span> dikompres dengan <span class="math inline">\(k = 20\)</span> pada setiap kanal warna. Berapa angka yang disimpan, dan berapa persen dari aslinya?</li>
+</ol>
+<p>Dari bacaan mandiri</p>
+<ol start="19">
+<li>Nilai singular data terpusat dengan 5 pengamatan adalah <span class="math inline">\(6\)</span> dan <span class="math inline">\(2\)</span>. Tentukan nilai eigen matriks kovariansnya dan variansi terjelaskan oleh komponen pertama.</li>
+<li>Matriks kovarians dua sensor dengan satuan berbeda adalah <span class="math inline">\(\begin{bmatrix} 25 &amp; 12 \\ 12 &amp; 9 \end{bmatrix}\)</span>. Standardisasi dahulu, lalu tentukan nilai eigen dan variansi terjelaskannya.</li>
+<li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-variansi" class="quarto-xref"><span>14.4</span></a> dan tulis alasannya.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 14</summary><div class="kotak-isi">
+<ol>
+<li>Rata-ratanya <span class="math inline">\((6, 5)\)</span>. Data terpusatnya <span class="math inline">\((-4, -4)\)</span>, <span class="math inline">\((-2, 0)\)</span>, <span class="math inline">\((0, -2)\)</span>, <span class="math inline">\((2, 2)\)</span>, <span class="math inline">\((4, 4)\)</span>. Jumlah kuadrat kedua kolomnya <span class="math inline">\(40\)</span> dan hasil kali titiknya <span class="math inline">\(36\)</span>, jadi <span class="math inline">\(C = \begin{bmatrix} 10 &amp; 9 \\ 9 &amp; 10 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(C = \begin{bmatrix} 7 &amp; -14 \\ -14 &amp; 28 \end{bmatrix}\)</span>. Kolom kedua adalah <span class="math inline">\(-2\)</span> kali kolom pertama.</li>
+<li>(i) Negatif. (ii) Positif. (iii) Kira-kira nol.</li>
+<li>Variansinya dikalikan <span class="math inline">\(1.000^2 = 1.000.000\)</span>, dan kovariansnya dikalikan <span class="math inline">\(1.000\)</span>.</li>
+<li>(i) Benar, karena <span class="math inline">\((B^TB)^T = B^TB\)</span>. (ii) Salah. Nilai eigennya variansi pada suatu arah, dan variansi tidak pernah negatif. (iii) Benar. Lima baris data terpusat berjumlah nol, jadi rank <span class="math inline">\(B\)</span> paling besar 4.</li>
+<li><span class="math inline">\(\lambda^2 - 20\lambda + 19 = (\lambda - 19)(\lambda - 1)\)</span>. Komponen pertama <span class="math inline">\(\frac{1}{\sqrt{2}}(1, 1)\)</span> dengan variansi 19, dan komponen kedua <span class="math inline">\(\frac{1}{\sqrt{2}}(1, -1)\)</span> dengan variansi 1.</li>
+<li>Trace-nya 35 dan determinannya 0, jadi nilai eigennya 35 dan 0. Nilai nol berarti semua titik berada tepat pada satu garis.</li>
+<li><span class="math inline">\(\lambda^2 - 17\lambda + 30 = (\lambda - 15)(\lambda - 2)\)</span>. Untuk 15, baris <span class="math inline">\((-9, 6)\)</span> memberi arah <span class="math inline">\((2, 3)\)</span>. Untuk 2, baris <span class="math inline">\((4, 6)\)</span> memberi arah <span class="math inline">\((3, -2)\)</span>. Setelah dibagi panjangnya, komponennya <span class="math inline">\(\frac{1}{\sqrt{13}}(2, 3)\)</span> dan <span class="math inline">\(\frac{1}{\sqrt{13}}(3, -2)\)</span>. Variansi terjelaskannya <span class="math inline">\(\frac{15}{17} \approx 88\)</span> persen.</li>
+<li>Komponen pertama <span class="math inline">\((0, 1)\)</span> dengan variansi 9, dan komponen kedua <span class="math inline">\((1, 0)\)</span> dengan variansi 4.</li>
+<li><span class="math inline">\(C(4, 3) = (220, 90)\)</span>, jadi variansinya <span class="math inline">\(\frac{1}{25}(880 + 270) = 46\)</span>. Menurut Sifat 14.2, tidak ada arah dengan variansi lebih besar daripada <span class="math inline">\(\lambda_1 = 50\)</span>.</li>
+<li>Jumlahnya 50. Variansi terjelaskannya berturut-turut 60, 84, 94, 98, dan 100 persen. Jadi 3 komponen untuk 90 persen dan 4 komponen untuk 95 persen.</li>
+<li>Tidak. Setiap komponen hanya menjelaskan 25 persen, dan tidak ada arah yang lebih penting daripada yang lain.</li>
+<li>Rekonstruksinya <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((5, 4)\)</span>, <span class="math inline">\((5, 4)\)</span>, <span class="math inline">\((8, 7)\)</span>, <span class="math inline">\((10, 9)\)</span>. Galatnya nol kecuali pada data kedua dan ketiga, yaitu <span class="math inline">\((-1, 1)\)</span> dan <span class="math inline">\((1, -1)\)</span>. Jumlah kuadratnya <span class="math inline">\(2 + 2 = 4\)</span>, sama dengan <span class="math inline">\(4 \cdot \lambda_2 = 4 \cdot 1\)</span>.</li>
+<li><span class="math inline">\(40 \cdot (3 + 1) = 160\)</span>.</li>
+<li><span class="math inline">\(25 \cdot 560 + 320 = 14.320\)</span> angka dari <span class="math inline">\(76.800\)</span>, atau sekitar 18,6 persen.</li>
+<li><span class="math inline">\(560k + 320 &lt; 76.800\)</span> memberi <span class="math inline">\(k &lt; 136{,}6\)</span>, jadi <span class="math inline">\(k = 136\)</span>.</li>
+<li>Misalkan kedua macam barisnya <span class="math inline">\(\mathbf{p}\)</span> dan <span class="math inline">\(\mathbf{q}\)</span>. Rata-ratanya berada di antara keduanya, jadi setiap baris terpusat adalah kelipatan <span class="math inline">\(\mathbf{p} - \mathbf{q}\)</span>. Rank-nya 1, sehingga hanya satu nilai eigen yang tidak nol.</li>
+<li><span class="math inline">\(3 \cdot 15.471 = 46.413\)</span> angka dari <span class="math inline">\(3 \cdot 135.300 = 405.900\)</span>, atau sekitar 11,4 persen. Persentasenya sama dengan foto hitam putih.</li>
+<li><span class="math inline">\(\lambda_1 = \frac{36}{4} = 9\)</span> dan <span class="math inline">\(\lambda_2 = \frac{4}{4} = 1\)</span>. Variansi terjelaskannya 90 persen.</li>
+<li>Akar variansinya 5 dan 3, jadi kovarians barunya <span class="math inline">\(\frac{12}{15} = 0{,}8\)</span>. Matriks <span class="math inline">\(\begin{bmatrix} 1 &amp; 0{,}8 \\ 0{,}8 &amp; 1 \end{bmatrix}\)</span> punya nilai eigen <span class="math inline">\(1{,}8\)</span> dan <span class="math inline">\(0{,}2\)</span>. Komponen pertama menjelaskan 90 persen.</li>
+<li>(1) Satu komponen, 95 persen. (2) Dua komponen, 95 persen. (3) Empat komponen, karena tiga baru 75 persen. (4) Satu komponen, tepat 90 persen. (5) Tiga komponen, 95 persen. (6) Satu komponen, 100 persen.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-15" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-15">Selanjutnya di Bab 15</h2>
+<p>Tidak ada materi baru lagi. Bab 15 merangkai enam bab terakhir dengan bab-bab sebelumnya menjadi satu peta, lalu menguji apakah kamu bisa memilih alat yang tepat tanpa diberi tahu babnya.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.1, 7.4, dan 7.5)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 7.1 sampai 7.3, hlm. 287–307)</span>, <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.4 dan 9.5)</span>, <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016</a>)</span>, dan <span class="citation" data-cites="turk1991">Turk dan Pentland (<a href="bab01.html#ref-turk1991" role="doc-biblioref">1991</a>)</span>.</p>
+</section>
+<section id="daftar-pustaka-bab-14" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-14">Daftar Pustaka Bab 14</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, dan Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12 ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, dan Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-gonzalez2018" class="csl-entry" role="listitem">
+Gonzalez, Rafael C., dan Richard E. Woods. 2018. <em>Digital Image Processing</em>. 4 ed. Pearson.
+</div>
+<div id="ref-jolliffe2016" class="csl-entry" role="listitem">
+Jolliffe, Ian T., dan Jorge Cadima. 2016. <span>“Principal Component Analysis: A Review and Recent Developments.”</span> <em>Philosophical Transactions of the Royal Society A</em> 374 (2065): 20150202. <a href="https://doi.org/10.1098/rsta.2015.0202">https://doi.org/10.1098/rsta.2015.0202</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, dan Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, edisi global. Pearson.
+</div>
+<div id="ref-olivetti" class="csl-entry" role="listitem">
+<span class="nocase">scikit-learn developers</span>. t.t. <em>The <span>Olivetti</span> Faces Dataset</em>. Scikit-learn User Guide. Diakses 29 Desember 2026. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_olivetti_faces.html">https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_olivetti_faces.html</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6 ed. Wellesley-Cambridge Press.
+</div>
+<div id="ref-turk1991" class="csl-entry" role="listitem">
+Turk, Matthew, dan Alex Pentland. 1991. <span>“Eigenfaces for Recognition.”</span> <em>Journal of Cognitive Neuroscience</em> 3 (1): 71–86. <a href="https://doi.org/10.1162/jocn.1991.3.1.71">https://doi.org/10.1162/jocn.1991.3.1.71</a>.
+</div>
+<div id="ref-vanderwalt2014" class="csl-entry" role="listitem">
+<span class="nocase">van der Walt, Stéfan, Johannes L. Schönberger, Juan Nunez-Iglesias, dkk.</span> 2014. <span>“scikit-image: Image Processing in <span>Python</span>.”</span> <em>PeerJ</em> 2: e453. <a href="https://doi.org/10.7717/peerj.453">https://doi.org/10.7717/peerj.453</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/bidang2d.js" defer=""></script>
+<script src="assets/js/warna.js" defer=""></script>
+<script src="assets/js/jodoh.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/foto.js" defer=""></script>
+<script src="assets/js/kali.js" defer=""></script>
+<script src="assets/js/pengubah.js" defer=""></script>
+<script src="assets/js/pecahan.js" defer=""></script>
+<script src="assets/js/obe.js" defer=""></script>
+<script src="assets/js/duagaris.js" defer=""></script>
+<script src="assets/js/bidang3d.js" defer=""></script>
+<script src="assets/js/batal.js" defer=""></script>
+<script src="assets/js/sandi.js" defer=""></script>
+<script src="assets/js/span2d.js" defer=""></script>
+<script src="assets/js/kuda.js" defer=""></script>
+<script src="assets/js/kubus.js" defer=""></script>
+<script src="assets/js/alamat.js" defer=""></script>
+<script src="assets/js/kolom.js" defer=""></script>
+<script src="assets/js/duatitik.js" defer=""></script>
+<script src="assets/js/kamera.js" defer=""></script>
+<script src="assets/js/tujuhkunci.js" defer=""></script>
+<script src="assets/js/jalan.js" defer=""></script>
+<script src="assets/js/pelupa.js" defer=""></script>
+<script src="assets/js/mesininvers.js" defer=""></script>
+<script src="assets/js/undo.js" defer=""></script>
+<script src="assets/js/garisterbaik.js" defer=""></script>
+<script src="assets/js/penggaris.js" defer=""></script>
+<script src="assets/js/kofaktor.js" defer=""></script>
+<script src="assets/js/sutradara.js" defer=""></script>
+<script src="assets/js/mejafoto.js" defer=""></script>
+<script src="assets/js/pemburu.js" defer=""></script>
+<script src="assets/js/ramalan.js" defer=""></script>
+<script src="assets/js/sebaran.js" defer=""></script>
+<script src="assets/js/penggeserpca.js" defer=""></script>
+<script src="assets/js/kartumatriks.js" defer=""></script>
+<script src="assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab13.html" class="pagination-link" aria-label="Nilai dan Vektor Eigen: Arah yang Keras Kepala">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab15.html" class="pagination-link" aria-label="Peta Besar Aljabar Linear">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Aljabar Linear · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

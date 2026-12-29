@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Vector Spaces and Span – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab06.html" rel="next">
+<link href="./bab04.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab05.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-span" id="toc-sec-span" class="nav-link active" data-scroll-target="#sec-span"><span class="header-section-number">5.1</span> Linear combinations and span</a>
+  <ul class="collapse">
+  <li><a href="#the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space" id="toc-the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space" class="nav-link" data-scroll-target="#the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space"><span class="header-section-number">5.1.1</span> The shape of a span: a point, a line, a plane, or the whole space</a></li>
+  <li><a href="#the-picky-chess-knight" id="toc-the-picky-chess-knight" class="nav-link" data-scroll-target="#the-picky-chess-knight"><span class="header-section-number">5.1.2</span> The picky chess knight</a></li>
+  </ul></li>
+  <li><a href="#sec-keanggotaan" id="toc-sec-keanggotaan" class="nav-link" data-scroll-target="#sec-keanggotaan"><span class="header-section-number">5.2</span> Checking whether a vector is in a span</a></li>
+  <li><a href="#sec-ruang-vektor" id="toc-sec-ruang-vektor" class="nav-link" data-scroll-target="#sec-ruang-vektor"><span class="header-section-number">5.3</span> Vector spaces: the world where vectors live</a></li>
+  <li><a href="#sec-subruang" id="toc-sec-subruang" class="nav-link" data-scroll-target="#sec-subruang"><span class="header-section-number">5.4</span> Subspaces: a small world inside a big world</a></li>
+  <li><a href="#sec-praktik5" id="toc-sec-praktik5" class="nav-link" data-scroll-target="#sec-praktik5"><span class="header-section-number">5.5</span> Practice: seeing a span with NumPy</a>
+  <ul class="collapse">
+  <li><a href="#step-1-scattering-linear-combinations" id="toc-step-1-scattering-linear-combinations" class="nav-link" data-scroll-target="#step-1-scattering-linear-combinations"><span class="header-section-number">5.5.1</span> Step 1: scattering linear combinations</a></li>
+  <li><a href="#step-2-membership-by-elimination" id="toc-step-2-membership-by-elimination" class="nav-link" data-scroll-target="#step-2-membership-by-elimination"><span class="header-section-number">5.5.2</span> Step 2: membership by elimination</a></li>
+  <li><a href="#step-3-one-function-for-every-target" id="toc-step-3-one-function-for-every-target" class="nav-link" data-scroll-target="#step-3-one-function-for-every-target"><span class="header-section-number">5.5.3</span> Step 3: one function for every target</a></li>
+  <li><a href="#step-4-a-map-of-the-two-lamp-mixtures" id="toc-step-4-a-map-of-the-two-lamp-mixtures" class="nav-link" data-scroll-target="#step-4-a-map-of-the-two-lamp-mixtures"><span class="header-section-number">5.5.4</span> Step 4: a map of the two-lamp mixtures</a></li>
+  <li><a href="#step-5-the-plane-inside-the-color-cube" id="toc-step-5-the-plane-inside-the-color-cube" class="nav-link" data-scroll-target="#step-5-the-plane-inside-the-color-cube"><span class="header-section-number">5.5.5</span> Step 5: the plane inside the color cube</a></li>
+  <li><a href="#step-6-looking-for-a-violated-subspace-condition" id="toc-step-6-looking-for-a-violated-subspace-condition" class="nav-link" data-scroll-target="#step-6-looking-for-a-violated-subspace-condition"><span class="header-section-number">5.5.6</span> Step 6: looking for a violated subspace condition</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri5" id="toc-sec-mandiri5" class="nav-link" data-scroll-target="#sec-mandiri5"><span class="header-section-number">5.6</span> Reading on your own</a>
+  <ul class="collapse">
+  <li><a href="#the-full-list-of-ten-axioms" id="toc-the-full-list-of-ten-axioms" class="nav-link" data-scroll-target="#the-full-list-of-ten-axioms"><span class="header-section-number">5.6.1</span> The full list of ten axioms</a></li>
+  <li><a href="#sets-that-are-not-vector-spaces" id="toc-sets-that-are-not-vector-spaces" class="nav-link" data-scroll-target="#sets-that-are-not-vector-spaces"><span class="header-section-number">5.6.2</span> Sets that are not vector spaces</a></li>
+  <li><a href="#enrichment-functions-are-vectors-too" id="toc-enrichment-functions-are-vectors-too" class="nav-link" data-scroll-target="#enrichment-functions-are-vectors-too"><span class="header-section-number">5.6.3</span> Enrichment: functions are vectors too</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman5" id="toc-sec-rangkuman5" class="nav-link" data-scroll-target="#sec-rangkuman5"><span class="header-section-number">5.7</span> Summary</a></li>
+  <li><a href="#sec-cek-paham5" id="toc-sec-cek-paham5" class="nav-link" data-scroll-target="#sec-cek-paham5"><span class="header-section-number">5.8</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan5" id="toc-sec-latihan5" class="nav-link" data-scroll-target="#sec-latihan5"><span class="header-section-number">5.9</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-6" id="toc-next-in-chapter-6" class="nav-link" data-scroll-target="#next-in-chapter-6">Next in Chapter 6</a></li>
+  <li><a href="#references-for-chapter-5" id="toc-references-for-chapter-5" class="nav-link" data-scroll-target="#references-for-chapter-5">References for Chapter 5</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab5" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 5 Map</div><div class="kotak-isi">
+<p>Goal: after this chapter, you can explain the conditions for a vector space and a subspace with examples and counterexamples, and explain what linear combinations and span mean, including how to check whether a vector is in a span (Sub-CPMK 62, level C2, understanding).</p>
+<ul>
+<li>Theory in class (about 100 minutes): Sections <a href="#sec-span" class="quarto-xref"><span>5.1</span></a> to <a href="#sec-subruang" class="quarto-xref"><span>5.4</span></a>.</li>
+<li>Practice in class (about 100 minutes): Section <a href="#sec-praktik5" class="quarto-xref"><span>5.5</span></a>, in Google Colab.</li>
+<li>Reading on your own (about 60 minutes): Section <a href="#sec-mandiri5" class="quarto-xref"><span>5.6</span></a>.</li>
+<li>Result of this week: Quiz 2 is taken on Edlink. You start Misi 2 part 1A (color mixer) and part 1B (subspace test). All of Misi 2 is submitted one day before meeting 7.</li>
+</ul>
+</div></div>
+<p>The birthday present from Rani and Sinta turned out to be two colored lamps for Dimas’s room. The first lamp shines orange and the second shines sky blue. A dial sets how bright each lamp is. That night Dimas turned both dials by the same amount, and the wall of his room became white. From orange and blue! Dimas felt like a scientist at once.</p>
+<p>His hopes went up. He wanted a green wall, the color of his futsal team’s shirt. Half an hour later he had turned both dials every way he could. All he got was pale orange, pale blue, and many kinds of white. Green never appeared. Rani, who had been reading in the corner all along, said without looking up, “You could go on until tomorrow morning and still not find it.”</p>
+<p>How could Rani know that without touching the dials? With two lamps, which colors can you make, and which colors are impossible? You already have the tools to answer this: linear combinations from Chapter 1 and Gaussian elimination from Chapter 3. The collection of all the mixtures turns out to have a neat shape, and that shape is the way into a bigger idea: the vector space.</p>
+<section id="sec-span" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-span"><span class="header-section-number">5.1</span> Linear combinations and span</h2>
+<p>A color is a vector (red, green, blue) in R³. To keep the numbers small, in this chapter one unit of brightness is worth 50 on the scale from 0 to 255. At setting 1, Dimas’s orange lamp is <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and his sky blue lamp is <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span>. If the first dial is set to <span class="math inline">\(c_1\)</span> and the second dial to <span class="math inline">\(c_2\)</span>, the light that reaches the wall is the sum of the two:</p>
+<p><span class="math display">\[c_1\mathbf{a} + c_2\mathbf{b} = c_1(2, 1, 0) + c_2(0, 1, 2) = (2c_1,\ c_1 + c_2,\ 2c_2).\]</span></p>
+<p>This is a linear combination of <span class="math inline">\(\mathbf{a}\)</span> and <span class="math inline">\(\mathbf{b}\)</span> (Definition 1.3). The numbers <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> are read “c one” and “c two”, and both are called coefficients.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.1 (Three lamp settings)</div><div class="kotak-isi">
+<p>Find the color of the wall for these settings <span class="math inline">\((c_1, c_2)\)</span>: <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((2, 1)\)</span>, and <span class="math inline">\((0.5,\ 2)\)</span>.</p>
+<p><strong>Solution.</strong> The setting <span class="math inline">\((1, 1)\)</span> gives <span class="math inline">\((2, 1, 0) + (0, 1, 2) = (2, 2, 2)\)</span>. The three components are equal, so the color is a dim white. The setting <span class="math inline">\((2, 1)\)</span> gives <span class="math inline">\((4, 2, 0) + (0, 1, 2) = (4, 3, 2)\)</span>, a pale orange. The setting <span class="math inline">\((0.5,\ 2)\)</span> gives <span class="math inline">\((1,\ 0.5,\ 0) + (0, 2, 4) = (1,\ 2.5,\ 4)\)</span>, a blue. On the scale from 0 to 255 they are <span class="math inline">\((100, 100, 100)\)</span>, <span class="math inline">\((200, 150, 100)\)</span>, and <span class="math inline">\((50, 125, 200)\)</span>.</p>
+</div></div>
+<div id="fig-dua-lampu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a 6 by 6 color map. The orange lamp gets brighter to the right, the sky blue lamp gets brighter upward. The diagonal goes from gray to white. Right: a green square and a purple square, both crossed out.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dua-lampu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-dua-lampu.svg" class="img-fluid figure-img" style="width:88.0%" alt="Left: a 6 by 6 color map. The orange lamp gets brighter to the right, the sky blue lamp gets brighter upward. The diagonal goes from gray to white. Right: a green square and a purple square, both crossed out.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dua-lampu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: All the mixtures of Dimas’s two lamps for settings from 0 to 2.5. Green and purple are nowhere to be found. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>In Chapter 1 we made one mixture. Now we ask about all of them at once. The collection of all these mixtures has a name.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.1 (Span)</div><div class="kotak-isi">
+<p>The <strong>span</strong> of the vectors <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> is the set of all their linear combinations:</p>
+<p><span class="math display">\[\operatorname{span}\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\} = \{k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r : k_1, k_2, \dots, k_r \in \mathbb{R}\}.\]</span></p>
+<p>We also say that these vectors <strong>span</strong> that set.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.3</a>, pp.&nbsp;220–227)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.3</a>, pp.&nbsp;50–60)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(\operatorname{span}\{\mathbf{a}, \mathbf{b}\}\)</span> is read “the span of a and b”. Curly brackets mean a set, and the colon inside them is read “such that”. The symbol <span class="math inline">\(\mathbb{R}\)</span> is the set of real numbers, and <span class="math inline">\(k_1 \in \mathbb{R}\)</span> is read “k one is a member of the set of real numbers”. So the coefficients can be anything, including fractions, zero, and negative numbers. The ingredients are only two vectors, but there are infinitely many results.</p>
+<p>Now we can find out Rani’s secret.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.2 (The hidden rule of the two lamps)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(\operatorname{span}\{\mathbf{a}, \mathbf{b}\}\)</span> contains exactly the colors <span class="math inline">\((x, y, z)\)</span> that satisfy <span class="math inline">\(x + z = 2y\)</span>. Then explain why green <span class="math inline">\((0, 3, 0)\)</span> is impossible.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((x, y, z) = (2c_1,\ c_1 + c_2,\ 2c_2)\)</span></td>
+<td style="text-align: left;">The form of every mixture.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x + z = 2c_1 + 2c_2 = 2(c_1 + c_2) = 2y\)</span></td>
+<td style="text-align: left;">So every mixture satisfies the rule.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Take <span class="math inline">\(c_1 = \frac{x}{2}\)</span> and <span class="math inline">\(c_2 = \frac{z}{2}\)</span></td>
+<td style="text-align: left;">Conversely, suppose <span class="math inline">\(x + z = 2y\)</span>. This choice makes the red and blue components right.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_1 + c_2 = \frac{x + z}{2} = y\)</span></td>
+<td style="text-align: left;">The green component is then right as well, so the color can be made.</td>
+</tr>
+</tbody>
+</table>
+<p>For green, <span class="math inline">\(x + z = 0\)</span> while <span class="math inline">\(2y = 6\)</span>. The rule is broken, so green is outside the span.</p>
+</div></div>
+<p>Rani was not guessing. She saw that the green component is always exactly halfway between the red and the blue components. Green shining on its own can never satisfy that rule, whatever the settings are.</p>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>In 1853 Hermann Grassmann stated the laws of mixing colored light. According to these laws, mixed lights follow the rules of addition <span class="citation" data-cites="grassmann1853">(<a href="bab01.html#ref-grassmann1853" role="doc-biblioref">Grassmann 1853</a>)</span>. Nine years earlier, the same person had published a book that contained many of the basic ideas of linear algebra. The book was hard to read and received almost no attention <span class="citation" data-cites="dorier1995">(<a href="bab01.html#ref-dorier1995" role="doc-biblioref">Dorier 1995, 241–45</a>)</span>.</p>
+</div></div>
+<section id="the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space"><span class="header-section-number">5.1.1</span> The shape of a span: a point, a line, a plane, or the whole space</h3>
+<p>The span of the two lamps may sound like a random collection. In the color cube, its shape is a flat plane (<a href="#fig-bidang-warna" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>). To see why, we start with one vector.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.3 (The span of one vector)</div><div class="kotak-isi">
+<p>Draw <span class="math inline">\(\operatorname{span}\{(3, 1)\}\)</span> in R². Are <span class="math inline">\((-6, -2)\)</span> and <span class="math inline">\((3, 2)\)</span> in it?</p>
+<p><strong>Solution.</strong> The linear combinations of one vector are just its multiples, <span class="math inline">\(k(3, 1) = (3k, k)\)</span>. All these multiples lie on one line through the origin and <span class="math inline">\((3, 1)\)</span>. The vector <span class="math inline">\((-6, -2)\)</span> is included, because it equals <span class="math inline">\(-2(3, 1)\)</span>. The vector <span class="math inline">\((3, 2)\)</span> is not. Its first component asks for <span class="math inline">\(k = 1\)</span>, but its second component asks for <span class="math inline">\(k = 2\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.4 (Two vectors in the same direction)</div><div class="kotak-isi">
+<p>Find the shape of <span class="math inline">\(\operatorname{span}\{(3, 1), (-6, -2)\}\)</span>.</p>
+<p><strong>Solution.</strong> The second vector is <span class="math inline">\(-2\)</span> times the first vector, so</p>
+<p><span class="math display">\[k_1(3, 1) + k_2(-6, -2) = k_1(3, 1) - 2k_2(3, 1) = (k_1 - 2k_2)(3, 1).\]</span></p>
+<p>The result is always a multiple of <span class="math inline">\((3, 1)\)</span>. The span is still the same line as in Example 5.3. The second vector adds nothing.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.5 (Two vectors in different directions)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> span all of R². Then write <span class="math inline">\((4, 3)\)</span> as a linear combination of them.</p>
+<p><strong>Solution.</strong> Take any vector <span class="math inline">\((x, y)\)</span>. We look for <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> that satisfy <span class="math inline">\(c_1 + 2c_2 = x\)</span> and <span class="math inline">\(2c_1 - c_2 = y\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(-5c_2 = y - 2x\)</span></td>
+<td style="text-align: left;">The second equation minus 2 times the first equation.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_2 = \frac{2x - y}{5}\)</span></td>
+<td style="text-align: left;">Both sides are divided by <span class="math inline">\(-5\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c_1 = x - 2c_2 = \frac{x + 2y}{5}\)</span></td>
+<td style="text-align: left;">The value of <span class="math inline">\(c_2\)</span> is put into the first equation.</td>
+</tr>
+</tbody>
+</table>
+<p>Both coefficients can always be computed, whatever <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are. So every point of the plane is a linear combination of <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span>. For <span class="math inline">\((4, 3)\)</span> we get <span class="math inline">\(c_1 = \frac{10}{5} = 2\)</span> and <span class="math inline">\(c_2 = \frac{5}{5} = 1\)</span>. Check: <span class="math inline">\(2(1, 2) + (2, -1) = (4, 3)\)</span>.</p>
+</div></div>
+<p>The pattern is now visible. The first vector opens one direction. The second vector opens a new direction only if it does not point along the first one. The same holds in R³ (<a href="#fig-bentuk-span" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> and <a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>).</p>
+<div id="fig-bentuk-span" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: one vector spans a line. Middle: two vectors in different directions span a plane. Right: three vectors that do not lie in one plane span the whole space, drawn as a solid cube.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-bentuk-span.svg" class="img-fluid figure-img" alt="Left: one vector spans a line. Middle: two vectors in different directions span a plane. Right: three vectors that do not lie in one plane span the whole space, drawn as a solid cube.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Three shapes of a span in R³. All of them pass through the origin. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-bentuk-span" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: Shapes of a span in R² and R³. “The same direction” here includes opposite directions
+</figcaption>
+<div aria-describedby="tbl-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">The spanning vectors</th>
+<th style="text-align: left;">Shape of the span</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">only the zero vector</td>
+<td style="text-align: left;">one point, the origin</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">one nonzero vector, or several vectors that all have the same direction</td>
+<td style="text-align: left;">a line through the origin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">two vectors in different directions</td>
+<td style="text-align: left;">a plane through the origin (in R², this is all of R²)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">three vectors in R³ that do not lie in one plane</td>
+<td style="text-align: left;">all of R³</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Every shape in the table passes through the origin. The reason is simple: all the coefficients may be zero, and the result is the zero vector.</p>
+<div id="fig-bidang-warna" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A cube with red, green, and blue axes. A colored parallelogram stretches from the black corner to the white corner, with an orange side and a sky blue side. The green point is to the right of the plane and the purple point is to its left.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bidang-warna-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-bidang-warna.svg" class="img-fluid figure-img" style="width:62.0%" alt="A cube with red, green, and blue axes. A colored parallelogram stretches from the black corner to the white corner, with an orange side and a sky blue side. The green point is to the right of the plane and the purple point is to its left.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bidang-warna-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: The span of Dimas’s two lamps inside the color cube is a plane. Green and purple are outside that plane. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Span Explorer (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>With <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span>, move <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> until the tip of the arrow is exactly on the target. Do three targets.</li>
+<li>Press <strong>Scatter 400 mixtures</strong>. What shape appears?</li>
+<li>Drag the tip of <span class="math inline">\(\mathbf{v}\)</span> until it points along <span class="math inline">\(\mathbf{u}\)</span>, then scatter again. What happens to the target you could reach before?</li>
+</ol>
+<div class="sim" data-sim="span2d"></div>
+</div></div>
+</section>
+<section id="the-picky-chess-knight" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="the-picky-chess-knight"><span class="header-section-number">5.1.2</span> The picky chess knight</h3>
+<p>A knight jumps two squares in one direction and one square in the other. So its jumps are vectors such as <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, -1)\)</span>. Imagine a knight that is only willing to use these two jumps and their reverses. Can it get to the square right next to it, <span class="math inline">\((1, 0)\)</span>?</p>
+<p>By Example 5.5, the span of these two vectors is all of R², so <span class="math inline">\((1, 0)\)</span> must be in it. Its coefficients are <span class="math inline">\(c_1 = \frac{1}{5}\)</span> and <span class="math inline">\(c_2 = \frac{2}{5}\)</span>. Here is the problem: no knight can make one fifth of a jump. A span allows every real number as a coefficient, while a knight only knows whole numbers. As a result this picky knight reaches only one out of every five squares (<a href="#fig-kuda" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>, left).</p>
+<p>A real knight may use all eight of its jumps, and</p>
+<p><span class="math display">\[(1, 2) + (2, -1) + (-2, -1) = (1, 0).\]</span></p>
+<p>With three jumps it gets to the next square. Since the next square can always be reached, every square on a large enough board can be reached too, one after another.</p>
+<div id="fig-kuda" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two 9 by 9 boards. Left: only 17 of the 81 squares are marked, spread out evenly. Right: every square holds a number from 0 to 4.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kuda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kuda.svg" class="img-fluid figure-img" style="width:88.0%" alt="Two 9 by 9 boards. Left: only 17 of the 81 squares are marked, spread out evenly. Right: every square holds a number from 0 to 4.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kuda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: The squares a knight reaches from the middle square. Left: with only two jumps and their reverses. Right: with all eight jumps, together with the smallest number of jumps. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Knight Board (about 5 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Choose <strong>Two jumps</strong>, then raise the number of jumps one by one. Guess first which squares will light up next.</li>
+<li>Choose <strong>All eight jumps</strong>. How many jumps are needed to light up the whole board?</li>
+</ol>
+<div class="sim" data-sim="kuda"></div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The Human Knight (about 10 minutes)</div><div class="kotak-isi">
+<p>The tiled classroom floor becomes a chessboard, and one student is the knight at the origin.</p>
+<ol>
+<li>The class names a square. The knight may only use the jumps <span class="math inline">\((1, 2)\)</span>, <span class="math inline">\((2, -1)\)</span>, and their reverses. Before the knight moves, everyone computes <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> on paper.</li>
+<li>If both coefficients are whole numbers, the knight jumps and proves it. If they are not, the class explains why the knight will never get there.</li>
+<li>Repeat with one extra jump. Which jump makes every square reachable?</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-keanggotaan" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-keanggotaan"><span class="header-section-number">5.2</span> Checking whether a vector is in a span</h2>
+<p>The rule <span class="math inline">\(x + z = 2y\)</span> only works for Dimas’s two lamps. For other vectors we need a method that always works. You already know it, because finding the coefficients of a linear combination is the same as solving a system of linear equations.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.1 (Span membership and linear systems)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(A\)</span> be the matrix whose columns are <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. The vector <span class="math inline">\(\mathbf{b}\)</span> is in <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_r\}\)</span> if and only if the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is consistent. Every solution is a set of coefficients that produces <span class="math inline">\(\mathbf{b}\)</span>.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.3</a>, pp.&nbsp;50–60)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.3</a>, pp.&nbsp;220–227)</span>.</p>
+</div></div>
+<p>The reason comes straight from Property 2.4: <span class="math inline">\(A\mathbf{x}\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span>, with the components of <span class="math inline">\(\mathbf{x}\)</span> as its coefficients. So “there is an <span class="math inline">\(\mathbf{x}\)</span> with <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>” and “there are coefficients that produce <span class="math inline">\(\mathbf{b}\)</span>” are two ways of saying the same thing. Remember, a consistent system is a system that has a solution.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.6 (A target that can be made)</div><div class="kotak-isi">
+<p>Dimas wants light blue <span class="math inline">\((2, 3, 4)\)</span>. Check whether this color is in the span of his two lamps. If it is, find the settings.</p>
+<p><strong>Solution.</strong> The lamp vectors become the columns, and the target becomes the right side.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|c} 2 &amp; 0 &amp; 2 \\ 1 &amp; 1 &amp; 3 \\ 0 &amp; 2 &amp; 4 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Column 1 is <span class="math inline">\(\mathbf{a}\)</span>, column 2 is <span class="math inline">\(\mathbf{b}\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|c} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 2 &amp; 4 \end{array}\right]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow \frac{1}{2}R_1\)</span>, then <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|c} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \end{array}\right]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>No row is contradictory, so the system is consistent and the target is in the span. The settings are <span class="math inline">\(c_1 = 1\)</span> and <span class="math inline">\(c_2 = 2\)</span>. Check: <span class="math inline">\((2, 1, 0) + 2(0, 1, 2) = (2, 3, 4)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.7 (An impossible target)</div><div class="kotak-isi">
+<p>After failing to make green, Dimas tried purple <span class="math inline">\((4, 0, 4)\)</span>. Check it with elimination.</p>
+<p><strong>Solution.</strong> The operations are exactly the same as in Example 5.6, because the columns are the same:</p>
+<p><span class="math display">\[\left[\begin{array}{cc|c} 2 &amp; 0 &amp; 4 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 2 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 8 \end{array}\right].\]</span></p>
+<p>The last row means <span class="math inline">\(0 = 8\)</span>, so the system has no solution and purple is outside the span. The first two rows ask for <span class="math inline">\(c_1 = 2\)</span> and <span class="math inline">\(c_2 = -2\)</span>. With these coefficients the blue component becomes <span class="math inline">\(-4\)</span>, while the target needs 4.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: stopping before every equation is checked</div><div class="kotak-isi">
+<p>The first two equations in Example 5.7 do have a solution. If you stop there, you will think purple can be made. The coefficients you find must satisfy every equation, including the last one. So always carry the elimination through to the end, or put the coefficients back into every component.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.8 (Vectors that are not colors)</div><div class="kotak-isi">
+<p>Check whether <span class="math inline">\(\mathbf{w} = (4, -1, 5)\)</span> is in the span of <span class="math inline">\(\mathbf{u} = (1, -1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, 1, 1)\)</span>.</p>
+<p><strong>Solution.</strong> The columns are <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span>. The operations <span class="math inline">\(R_2 \leftarrow R_2 + R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - 2R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span>, give</p>
+<p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 4 \\ -1 &amp; 1 &amp; -1 \\ 2 &amp; 1 &amp; 5 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 4 \\ 0 &amp; 3 &amp; 3 \\ 0 &amp; -3 &amp; -3 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 4 \\ 0 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
+<p>The system is consistent, so <span class="math inline">\(\mathbf{w}\)</span> is in the span. From row 2, <span class="math inline">\(c_2 = 1\)</span>, and from row 1, <span class="math inline">\(c_1 = 4 - 2 = 2\)</span>. Check: <span class="math inline">\(2(1, -1, 2) + (2, 1, 1) = (4, -1, 5)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.9 (Finding the missing component)</div><div class="kotak-isi">
+<p>Find <span class="math inline">\(k\)</span> so that <span class="math inline">\((2, k, 8)\)</span> is in <span class="math inline">\(\operatorname{span}\{(1, 2, 1), (0, 1, 3)\}\)</span>.</p>
+<p><strong>Solution.</strong> The first component gives <span class="math inline">\(c_1 = 2\)</span>. The third component gives <span class="math inline">\(c_1 + 3c_2 = 8\)</span>, so <span class="math inline">\(c_2 = 2\)</span>. Both coefficients are now fixed, so the second component must be <span class="math inline">\(k = 2c_1 + c_2 = 4 + 2 = 6\)</span>. For any other value of <span class="math inline">\(k\)</span>, the vector leaves the span.</p>
+</div></div>
+<p>In all the examples above there was only one pair of coefficients. That is not always the case.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.10 (More than one way)</div><div class="kotak-isi">
+<p>Write <span class="math inline">\((4, 2)\)</span> as a linear combination of <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((1, -1)\)</span>, and <span class="math inline">\((2, 0)\)</span>. How many ways are there?</p>
+<p><strong>Solution.</strong> The operation <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> gives</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; 4 \\ 1 &amp; -1 &amp; 0 &amp; 2 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; 4 \\ 0 &amp; -2 &amp; -2 &amp; -2 \end{array}\right].\]</span></p>
+<p>The third column has no pivot, so the third coefficient is free. Set <span class="math inline">\(k_3 = t\)</span>. Row 2 gives <span class="math inline">\(k_2 = 1 - t\)</span>, and row 1 gives <span class="math inline">\(k_1 = 4 - (1 - t) - 2t = 3 - t\)</span>. For <span class="math inline">\(t = 0\)</span> we get <span class="math inline">\(3(1, 1) + (1, -1) = (4, 2)\)</span>, and for <span class="math inline">\(t = 1\)</span> we get <span class="math inline">\(2(1, 1) + (2, 0) = (4, 2)\)</span>. There are infinitely many ways.</p>
+</div></div>
+<p>Three vectors turn out to be too many for the plane R². One of them is redundant. How to find and remove the redundant ones is the subject of Chapter 6. For now, just read the result of the elimination with the help of <a href="#tbl-baca-span" class="quarto-xref">Table&nbsp;<span>5.2</span></a>.</p>
+<div id="tbl-baca-span" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-baca-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: Reading span membership from the result of elimination. This table is Property 3.3 told in the language of span
+</figcaption>
+<div aria-describedby="tbl-baca-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Result of eliminating <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span></th>
+<th style="text-align: left;">Position of <span class="math inline">\(\mathbf{b}\)</span></th>
+<th style="text-align: left;">Number of ways to write <span class="math inline">\(\mathbf{b}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">there is a row <span class="math inline">\((0, \dots, 0 \mid c)\)</span> with <span class="math inline">\(c \neq 0\)</span></td>
+<td style="text-align: left;">outside the span</td>
+<td style="text-align: left;">none</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">consistent, and every column of <span class="math inline">\(A\)</span> has a pivot</td>
+<td style="text-align: left;">in the span</td>
+<td style="text-align: left;">exactly one</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">consistent, and some column of <span class="math inline">\(A\)</span> has no pivot</td>
+<td style="text-align: left;">in the span</td>
+<td style="text-align: left;">infinitely many</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.11 (Spanning all of R³)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\((1, 0, 0)\)</span>, <span class="math inline">\((1, 1, 0)\)</span>, and <span class="math inline">\((1, 1, 1)\)</span> span R³.</p>
+<p><strong>Solution.</strong> We must show that every <span class="math inline">\((x, y, z)\)</span> can be made, not just one target. The system is <span class="math inline">\(k_1 + k_2 + k_3 = x\)</span>, <span class="math inline">\(k_2 + k_3 = y\)</span>, and <span class="math inline">\(k_3 = z\)</span>. Its coefficient matrix is already in row echelon form and every row has a pivot, so a contradictory row can never appear. Back substitution gives <span class="math inline">\(k_3 = z\)</span>, <span class="math inline">\(k_2 = y - z\)</span>, and <span class="math inline">\(k_1 = x - y\)</span>. For example, <span class="math inline">\((5, 2, 1) = 3(1, 0, 0) + 1(1, 1, 0) + 1(1, 1, 1)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Color Cube (about 10 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Rotate the cube until the plane of mixtures looks like a line. On which side are green and purple?</li>
+<li>Choose the target <strong>light blue</strong>, then compare the coefficients with Example 5.6.</li>
+<li>Change the colors of the two lamps and look for a pair that can make green. Can it make purple as well?</li>
+</ol>
+<div class="sim" data-sim="kubus"></div>
+</div></div>
+<div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kedip.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Elimination says, “For purple, take <span class="math inline">\(c_2 = -2\)</span>.” I imagine Dimas turning the dial down to minus two and his room getting darker than dark. The span does not mind, but the lamp does. The difference between the two is waiting for you in Misi 2 part 1A.</p>
+</div></div>
+</section>
+<section id="sec-ruang-vektor" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-ruang-vektor"><span class="header-section-number">5.3</span> Vector spaces: the world where vectors live</h2>
+<p>So far a vector has always been a list of numbers. Now look at what we really used to talk about span. Just two things: vectors can be added, and vectors can be multiplied by a scalar. We never used the fact that a vector is an arrow.</p>
+<p>Other things can do the same. Two photos of the same size can be added pixel by pixel. Two sound recordings can be layered into one. If the rules of the game are the same as the rules in Rⁿ, everything we have learned about vectors holds for them too. Those rules are collected in one definition.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.2 (Vector space)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(V\)</span> be a nonempty set whose members can be added and can be multiplied by scalars. <span class="math inline">\(V\)</span> is called a <strong>vector space</strong> if the following three things hold.</p>
+<ol>
+<li>If <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are in <span class="math inline">\(V\)</span>, then <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is also in <span class="math inline">\(V\)</span>. We say that <span class="math inline">\(V\)</span> is closed under addition.</li>
+<li>If <span class="math inline">\(\mathbf{u}\)</span> is in <span class="math inline">\(V\)</span> and <span class="math inline">\(k\)</span> is a scalar, then <span class="math inline">\(k\mathbf{u}\)</span> is also in <span class="math inline">\(V\)</span>. We say that <span class="math inline">\(V\)</span> is closed under scalar multiplication.</li>
+<li>The two operations satisfy the eight rules in Property 1.1.</li>
+</ol>
+<p>The members of <span class="math inline">\(V\)</span> are called vectors, whatever they look like.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.1</a>, pp.&nbsp;85–92)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
+</div></div>
+<p>The word <strong>closed</strong> means that the result never leaves the set. The set of even numbers is closed under addition, because the sum of two even numbers is always even. The set of odd numbers is not, because <span class="math inline">\(3 + 5 = 8\)</span>. The eight rules in item 3 are called axioms, and the full list is in Section <a href="#sec-mandiri5" class="quarto-xref"><span>5.6</span></a>.</p>
+<p>The following four worlds are all vector spaces.</p>
+<div id="tbl-empat-dunia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-empat-dunia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.3: Four vector spaces that are used often
+</figcaption>
+<div aria-describedby="tbl-empat-dunia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Vector space</th>
+<th style="text-align: left;">Example of a member</th>
+<th style="text-align: left;">Its zero vector</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rⁿ, the lists of <span class="math inline">\(n\)</span> numbers</td>
+<td style="text-align: left;">the color <span class="math inline">\((4, 3, 2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0, 0, \dots, 0)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(M_{mn}\)</span>, the <span class="math inline">\(m \times n\)</span> matrices</td>
+<td style="text-align: left;">a black-and-white photo</td>
+<td style="text-align: left;">the matrix whose entries are all zero</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P_n\)</span>, the polynomials of degree at most <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1 + 2x - x^2\)</span></td>
+<td style="text-align: left;">the polynomial whose coefficients are all zero</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">signals with <span class="math inline">\(n\)</span> samples</td>
+<td style="text-align: left;">a piece of a sound recording</td>
+<td style="text-align: left;">a silent recording</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The symbol <span class="math inline">\(M_{23}\)</span> is read “M two three” and means the set of all <span class="math inline">\(2 \times 3\)</span> matrices. The symbol <span class="math inline">\(P_2\)</span> is read “P two”. A polynomial is an expression such as <span class="math inline">\(1 + 2x - x^2\)</span>, and its degree is the highest power of <span class="math inline">\(x\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.12 (Matrices as vectors)</div><div class="kotak-isi">
+<p>Given <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 3 &amp; 1 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 4 \end{bmatrix}\)</span> in <span class="math inline">\(M_{23}\)</span>. Compute <span class="math inline">\(2A - B\)</span>, then find the zero vector of <span class="math inline">\(M_{23}\)</span>.</p>
+<p><strong>Solution.</strong> The computation goes entry by entry (Definition 2.4):</p>
+<p><span class="math display">\[2A - B = \begin{bmatrix} 2 &amp; 0 &amp; 4 \\ 6 &amp; 2 &amp; 0 \end{bmatrix} - \begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 4 \end{bmatrix} = \begin{bmatrix} 2 &amp; -2 &amp; 3 \\ 5 &amp; 2 &amp; -4 \end{bmatrix}.\]</span></p>
+<p>The result is still a <span class="math inline">\(2 \times 3\)</span> matrix, so it does not leave <span class="math inline">\(M_{23}\)</span>. The zero vector is the member that changes nothing when it is added. Here that is the <span class="math inline">\(2 \times 3\)</span> zero matrix, not the number 0.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.13 (Polynomials as vectors)</div><div class="kotak-isi">
+<p>Given <span class="math inline">\(p = 1 + 2x - x^2\)</span> and <span class="math inline">\(q = 3 - x + 4x^2\)</span> in <span class="math inline">\(P_2\)</span>. Compute <span class="math inline">\(2p + q\)</span>.</p>
+<p><strong>Solution.</strong> Terms with the same power are combined:</p>
+<p><span class="math display">\[2p + q = (2 + 4x - 2x^2) + (3 - x + 4x^2) = 5 + 3x + 2x^2.\]</span></p>
+<p>Now write only the coefficients, starting from power zero. The polynomial <span class="math inline">\(p\)</span> becomes <span class="math inline">\((1, 2, -1)\)</span> and <span class="math inline">\(q\)</span> becomes <span class="math inline">\((3, -1, 4)\)</span>. The computation in R³ gives <span class="math inline">\(2(1, 2, -1) + (3, -1, 4) = (5, 3, 2)\)</span>, the coefficients of the result above. Polynomials in <span class="math inline">\(P_2\)</span> behave exactly like vectors in R³.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.14 (Signals as vectors)</div><div class="kotak-isi">
+<p>A signal stores the displacement of a sound wave at certain moments. The guitar recording is <span class="math inline">\(\mathbf{g} = (0, 2, 0, -2, 0)\)</span> and the recording of the singer is <span class="math inline">\(\mathbf{s} = (1, 1, -1, -1, 1)\)</span>. Find the signal when both are played together, and when the guitar is turned down to one half.</p>
+<p><strong>Solution.</strong> Sounds that are played together are added: <span class="math inline">\(\mathbf{g} + \mathbf{s} = (1, 3, -1, -3, 1)\)</span>. If the guitar is turned down, <span class="math inline">\(\frac{1}{2}\mathbf{g} + \mathbf{s} = (1, 2, -1, -2, 1)\)</span>. The volume slider in a music app is a coefficient of a linear combination. The zero vector is <span class="math inline">\((0, 0, 0, 0, 0)\)</span>, which is silence (<a href="#fig-sinyal" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>).</p>
+</div></div>
+<div id="fig-sinyal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three stem plots with five samples. Guitar: 0, 2, 0, −2, 0. Singer: 1, 1, −1, −1, 1. Their sum: 1, 3, −1, −3, 1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sinyal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-sinyal.svg" class="img-fluid figure-img" style="width:92.0%" alt="Three stem plots with five samples. Guitar: 0, 2, 0, −2, 0. Singer: 1, 1, −1, −1, 1. Their sum: 1, 3, −1, −3, 1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sinyal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>Because polynomials are vectors, span and span membership also apply to polynomials, and the way to check does not change.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.15 (Span in a space of polynomials)</div><div class="kotak-isi">
+<p>Check whether <span class="math inline">\(r = 5 + x + 4x^2\)</span> is in the span of <span class="math inline">\(p = 1 + x\)</span> and <span class="math inline">\(q = 1 - x + 2x^2\)</span>.</p>
+<p><strong>Solution.</strong> We look for <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> with <span class="math inline">\(c_1(1 + x) + c_2(1 - x + 2x^2) = 5 + x + 4x^2\)</span>. Two polynomials are equal if the coefficients of equal powers are equal:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Power</th>
+<th style="text-align: left;">Equation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">constant</td>
+<td style="text-align: left;"><span class="math inline">\(c_1 + c_2 = 5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(c_1 - c_2 = 1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2c_2 = 4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The third equation gives <span class="math inline">\(c_2 = 2\)</span>, and the first equation gives <span class="math inline">\(c_1 = 3\)</span>. The second equation holds as well, because <span class="math inline">\(3 - 2 = 1\)</span>. So <span class="math inline">\(r = 3p + 2q\)</span>, and <span class="math inline">\(r\)</span> is in the span.</p>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>The definition of a vector space as a list of rules was first written by Giuseppe Peano in 1888. Peano condensed the ideas of Grassmann, which had long been neglected. His definition was not followed up quickly either. The theory of vector spaces only really developed after 1920 <span class="citation" data-cites="dorier1995">(<a href="bab01.html#ref-dorier1995" role="doc-biblioref">Dorier 1995, 228</a> and 246–247)</span>.</p>
+</div></div>
+</section>
+<section id="sec-subruang" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-subruang"><span class="header-section-number">5.4</span> Subspaces: a small world inside a big world</h2>
+<p>The plane of Dimas’s lamp mixtures is a subset of R³. If two colors from the plane are added, the result stays in the plane. If one is multiplied by a scalar, the result stays there too. So the plane is a complete world of its own, only smaller.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.3 (Subspace)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(W\)</span> be a subset of a vector space <span class="math inline">\(V\)</span>. <span class="math inline">\(W\)</span> is called a <strong>subspace</strong> of <span class="math inline">\(V\)</span> if <span class="math inline">\(W\)</span> is itself a vector space with the same addition and scalar multiplication as in <span class="math inline">\(V\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.1</a>, pp.&nbsp;85–92)</span>.</p>
+</div></div>
+<p>To check this, do we have to test all the rules again? Fortunately not. The eight rules in Property 1.1 hold for all vectors in <span class="math inline">\(V\)</span>, so they automatically hold for the vectors in <span class="math inline">\(W\)</span>. The only open question is whether the results stay in <span class="math inline">\(W\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.2 (The three-condition test for a subspace)</div><div class="kotak-isi">
+<p>A subset <span class="math inline">\(W\)</span> of a vector space <span class="math inline">\(V\)</span> is a subspace of <span class="math inline">\(V\)</span> if and only if the following three conditions are met.</p>
+<ol>
+<li>The zero vector <span class="math inline">\(\mathbf{0}\)</span> is in <span class="math inline">\(W\)</span>.</li>
+<li>If <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are in <span class="math inline">\(W\)</span>, then <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(W\)</span>.</li>
+<li>If <span class="math inline">\(\mathbf{u}\)</span> is in <span class="math inline">\(W\)</span> and <span class="math inline">\(k\)</span> is a scalar, then <span class="math inline">\(k\mathbf{u}\)</span> is in <span class="math inline">\(W\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
+</div></div>
+<p>The test is not used in a balanced way. To show that <span class="math inline">\(W\)</span> is a subspace, all three conditions must be proved for all its members. To show that <span class="math inline">\(W\)</span> is not a subspace, one counterexample is enough.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.16 (A line through the origin)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(W\)</span>, the set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x - 3y = 0\)</span>, is a subspace of R².</p>
+<p><strong>Solution.</strong> Take any two members of <span class="math inline">\(W\)</span>, say <span class="math inline">\(\mathbf{u} = (u_1, u_2)\)</span> and <span class="math inline">\(\mathbf{v} = (v_1, v_2)\)</span>. They satisfy <span class="math inline">\(u_1 - 3u_2 = 0\)</span> and <span class="math inline">\(v_1 - 3v_2 = 0\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Contains the zero vector</td>
+<td style="text-align: left;"><span class="math inline">\(0 - 3 \cdot 0 = 0\)</span>, so <span class="math inline">\((0, 0)\)</span> is in <span class="math inline">\(W\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Closed under addition</td>
+<td style="text-align: left;"><span class="math inline">\((u_1 + v_1) - 3(u_2 + v_2) = (u_1 - 3u_2) + (v_1 - 3v_2) = 0 + 0 = 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Closed under scalar multiplication</td>
+<td style="text-align: left;"><span class="math inline">\(ku_1 - 3ku_2 = k(u_1 - 3u_2) = k \cdot 0 = 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>All three hold for every <span class="math inline">\(\mathbf{u}\)</span>, <span class="math inline">\(\mathbf{v}\)</span>, and <span class="math inline">\(k\)</span>, so <span class="math inline">\(W\)</span> is a subspace.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.17 (A line that misses the origin)</div><div class="kotak-isi">
+<p>Is the set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(2x - y = 5\)</span> a subspace of R²?</p>
+<p><strong>Solution.</strong> No.&nbsp;For <span class="math inline">\((0, 0)\)</span>, the left side is <span class="math inline">\(2 \cdot 0 - 0 = 0\)</span>, not 5. Condition 1 fails, so the other two conditions need not be checked.</p>
+</div></div>
+<p>Condition 1 is the fastest filter. But be careful: a set that contains the zero vector is not automatically a subspace.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.18 (Contains zero, but not a subspace)</div><div class="kotak-isi">
+<p>Check these two subsets of R²: (i) all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(|x| = |y|\)</span>, and (ii) all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> whole numbers.</p>
+<p><strong>Solution.</strong> Both contain <span class="math inline">\((0, 0)\)</span>.</p>
+<p>Set (i) consists of two lines that cross at the origin. The vectors <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> are in it, but their sum is <span class="math inline">\((2, 0)\)</span>, and <span class="math inline">\(|2| \neq |0|\)</span>. Condition 2 fails, so this set is not a subspace.</p>
+<p>Set (ii) is the set of chessboard points. The sum of two whole numbers is always whole, so condition 2 holds. But <span class="math inline">\(\frac{1}{2}(1, 0) = \left(\frac{1}{2}, 0\right)\)</span> is no longer whole. Condition 3 fails, so this set is not a subspace either.</p>
+</div></div>
+<div id="fig-subruang" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four panels. First: the line x − 3y = 0 through the origin, a subspace. Second: the line 2x − y = 5 does not contain (0, 0). Third: two crossing lines, the sum of (1, 1) and (1, −1) lands at (2, 0) off the lines. Fourth: grid points, half of (1, 0) lands between two points.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-subruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-subruang.svg" class="img-fluid figure-img" alt="Four panels. First: the line x − 3y = 0 through the origin, a subspace. Second: the line 2x − y = 5 does not contain (0, 0). Third: two crossing lines, the sum of (1, 1) and (1, −1) lands at (2, 0) off the lines. Fourth: grid points, half of (1, 0) lands between two points.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red marks show what goes wrong. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>Now back to span. Every span passes all three conditions, and we can prove it once and for all.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.3 (A span is always a subspace)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> are vectors in a vector space <span class="math inline">\(V\)</span>, then <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_r\}\)</span> is a subspace of <span class="math inline">\(V\)</span>. The span is also the smallest subspace that contains all these vectors.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.3</a>, pp.&nbsp;220–227)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
+</div></div>
+<p>The proof is written for two vectors to keep it short. Take two members of the span, say <span class="math inline">\(\mathbf{p} = c_1\mathbf{v}_1 + c_2\mathbf{v}_2\)</span> and <span class="math inline">\(\mathbf{q} = d_1\mathbf{v}_1 + d_2\mathbf{v}_2\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Contains the zero vector</td>
+<td style="text-align: left;"><span class="math inline">\(0\mathbf{v}_1 + 0\mathbf{v}_2 = \mathbf{0}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Closed under addition</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{p} + \mathbf{q} = (c_1 + d_1)\mathbf{v}_1 + (c_2 + d_2)\mathbf{v}_2\)</span>, which is again a linear combination of <span class="math inline">\(\mathbf{v}_1\)</span> and <span class="math inline">\(\mathbf{v}_2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Closed under scalar multiplication</td>
+<td style="text-align: left;"><span class="math inline">\(k\mathbf{p} = (kc_1)\mathbf{v}_1 + (kc_2)\mathbf{v}_2\)</span>, which is again a linear combination of <span class="math inline">\(\mathbf{v}_1\)</span> and <span class="math inline">\(\mathbf{v}_2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Why the smallest? A subspace that contains <span class="math inline">\(\mathbf{v}_1\)</span> and <span class="math inline">\(\mathbf{v}_2\)</span> must be closed under both operations, so all their linear combinations are forced in as well. In other words, any subspace that contains both vectors must contain the whole span.</p>
+<p>This property gives a shortcut. If a set can be written as a span, it must be a subspace, and the three conditions need not be checked again.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.19 (Writing a subspace as a span)</div><div class="kotak-isi">
+<p>Write the set of all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x + y - 2z = 0\)</span> as a span.</p>
+<p><strong>Solution.</strong> The equation is a system with one equation and three unknowns. The pivot is in the <span class="math inline">\(x\)</span> column, so <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> are free. Set <span class="math inline">\(y = s\)</span> and <span class="math inline">\(z = t\)</span>, so <span class="math inline">\(x = -s + 2t\)</span>. Separate the part with <span class="math inline">\(s\)</span> from the part with <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[(x, y, z) = (-s + 2t,\ s,\ t) = s(-1, 1, 0) + t(2, 0, 1).\]</span></p>
+<p>Since <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> can be anything, the set is <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>. By Property 5.3 it is a subspace of R³, and its shape is a plane through the origin.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.20 (Symmetric matrices)</div><div class="kotak-isi">
+<p>Show that the set of all symmetric <span class="math inline">\(2 \times 2\)</span> matrices is a subspace of <span class="math inline">\(M_{22}\)</span>.</p>
+<p><strong>Solution.</strong> A symmetric <span class="math inline">\(2 \times 2\)</span> matrix always has the form</p>
+<p><span class="math display">\[\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} = a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>So the set is the span of the three matrices on the right, and by Property 5.3 it is a subspace.</p>
+</div></div>
+<p>There are not many shapes of subspaces in R² and R³. In R² there are only the set that contains just the origin, lines through the origin, and R² itself. In R³ the list gets one more item, planes through the origin <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>. Compare this with <a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>. The lists are exactly the same.</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: mixing up span and subspace</div><div class="kotak-isi">
+<p>Span is a way of making a set: take all the linear combinations of certain vectors. Subspace is a property of a set: it passes the three-condition test. We may say “this plane is a subspace”, and we may say “this plane is the span of two vectors”. The sentence “this vector is a subspace” has no meaning.</p>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: subspace or not?">
+<script type="application/json">
+{"opsi": {"a": "Subspace", "b": "Not a subspace"},
+ "soal": [
+  {"q": "All (x, y) with y = −4x", "a": "a", "why": "This is a line through the origin, the span of (1, −4)."},
+  {"q": "All (x, y) with x + y = 1", "a": "b", "why": "The point (0, 0) does not satisfy x + y = 1, so condition 1 fails."},
+  {"q": "All (x, y, z) with x = 0", "a": "a", "why": "This is a plane through the origin, the span of (0, 1, 0) and (0, 0, 1)."},
+  {"q": "All (x, y) with y = |x|", "a": "b", "why": "(1, 1) and (−1, 1) are in it, but their sum (0, 2) is not. Condition 2 fails."},
+  {"q": "All 2 × 2 matrices whose entries add up to 0", "a": "a", "why": "The zero matrix is included. If the entries of two matrices add up to 0, so do the entries of their sum and of their multiples."},
+  {"q": "All polynomials in P₂ whose value is 1 at x = 0", "a": "b", "why": "The zero polynomial has the value 0 at x = 0, so the zero vector is not included."}
+ ]}
+</script>
+</div>
+<div class="oto oto-bangga maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-bangga.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Condition 1 is like checking a card at the door: no zero vector, no entry. But having a card does not make someone a good guest. Also make sure they do not run off when they are added and do not vanish when they are multiplied.</p>
+</div></div>
+</section>
+<section id="sec-praktik5" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-praktik5"><span class="header-section-number">5.5</span> Practice: seeing a span with NumPy</h2>
+<p>Open the skeleton <code>AL-P05-NIM.ipynb</code> shared in class, or create a new notebook with that name. The function <code>kurangi</code> from meeting 3 is used again.</p>
+<section id="step-1-scattering-linear-combinations" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="step-1-scattering-linear-combinations"><span class="header-section-number">5.5.1</span> Step 1: scattering linear combinations</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>acak <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sebar_span(u, v, banyak<span class="op">=</span><span class="dv">2000</span>):</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Draw many linear combinations of u and v with random coefficients."""</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> acak.uniform(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, size<span class="op">=</span>(<span class="dv">2</span>, banyak))    <span class="co"># two rows: c1 and c2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    titik <span class="op">=</span> np.column_stack([u, v]) <span class="op">@</span> c          <span class="co"># each column is one mixture</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    plt.figure(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">5</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    plt.scatter(titik[<span class="dv">0</span>], titik[<span class="dv">1</span>], s<span class="op">=</span><span class="dv">3</span>, color<span class="op">=</span><span class="st">"teal"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>)<span class="op">;</span> plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    plt.axis(<span class="st">"equal"</span>)<span class="op">;</span> plt.grid(<span class="va">True</span>)<span class="op">;</span> plt.show()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>sebar_span(np.array([<span class="dv">1</span>, <span class="dv">2</span>]), np.array([<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>]))     <span class="co"># fills the plane</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>sebar_span(np.array([<span class="dv">3</span>, <span class="dv">1</span>]), np.array([<span class="op">-</span><span class="dv">6</span>, <span class="op">-</span><span class="dv">2</span>]))    <span class="co"># only a line</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The command <code>np.column_stack</code> places the two vectors as columns. One matrix multiplication then produces 2,000 mixtures at once, because each column of the result is a linear combination of the columns of the left matrix (Property 2.4). The first picture stops at an edge because the coefficients are limited from <span class="math inline">\(-3\)</span> to 3. The real span has no edge.</p>
+</section>
+<section id="step-2-membership-by-elimination" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="step-2-membership-by-elimination"><span class="header-section-number">5.5.2</span> Step 2: membership by elimination</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kurangi(M, i, m, j):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Row i minus m times row j."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    M[i] <span class="op">=</span> M[i] <span class="op">-</span> m <span class="op">*</span> M[j]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>ungu <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">4</span>])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.column_stack([a, b, ungu]).astype(<span class="bu">float</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>kurangi(M, <span class="dv">1</span>, <span class="fl">0.5</span>, <span class="dv">0</span>)     <span class="co"># row 2 minus 0.5 times row 1</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>kurangi(M, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>)       <span class="co"># row 3 minus 2 times row 2</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(M)                  <span class="co"># last row [0. 0. 8.]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The last row says <span class="math inline">\(0 = 8\)</span>, the same as in Example 5.7. Replace <code>ungu</code> with <code>np.array([2, 3, 4])</code>, then read the last row again.</p>
+</section>
+<section id="step-3-one-function-for-every-target" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="step-3-one-function-for-every-target"><span class="header-section-number">5.5.3</span> Step 3: one function for every target</h3>
+<p>The function <code>np.linalg.solve</code> only accepts square matrices, while our matrix has size <span class="math inline">\(3 \times 2\)</span>. We use <code>np.linalg.lstsq</code> instead. This function finds the coefficients whose result is closest to the target. If even the closest result is not equal to the target, the target is outside the span.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> koefisien_span(vektor, target):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Coefficients that produce the target, or None if the target is outside the span."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.column_stack(vektor).astype(<span class="bu">float</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> np.linalg.lstsq(A, target, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> c <span class="cf">if</span> np.allclose(A <span class="op">@</span> c, target) <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(koefisien_span([a, b], [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]))     <span class="co"># [1. 2.]</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(koefisien_span([a, b], [<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">4</span>]))     <span class="co"># None</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(koefisien_span([a, b], [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">0</span>]))     <span class="co"># None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check Example 5.8 with this function too. Then try the polynomials in Example 5.15 by writing their coefficients as vectors.</p>
+</section>
+<section id="step-4-a-map-of-the-two-lamp-mixtures" class="level3" data-number="5.5.4">
+<h3 data-number="5.5.4" class="anchored" data-anchor-id="step-4-a-map-of-the-two-lamp-mixtures"><span class="header-section-number">5.5.4</span> Step 4: a map of the two-lamp mixtures</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> peta_campuran(a, b, maks<span class="op">=</span><span class="fl">2.5</span>, n<span class="op">=</span><span class="dv">60</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Picture of all mixtures of two lamps for settings from 0 to maks."""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> np.linspace(<span class="dv">0</span>, maks, n)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    c1, c2 <span class="op">=</span> np.meshgrid(s, s)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    warna <span class="op">=</span> np.multiply.outer(c1, a) <span class="op">+</span> np.multiply.outer(c2, b)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    plt.imshow(np.clip(<span class="dv">50</span> <span class="op">*</span> warna, <span class="dv">0</span>, <span class="dv">255</span>).astype(np.uint8),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>               origin<span class="op">=</span><span class="st">"lower"</span>, extent<span class="op">=</span>[<span class="dv">0</span>, maks, <span class="dv">0</span>, maks])</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"setelan lampu pertama"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"setelan lampu kedua"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>peta_campuran(a, b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The command <code>np.meshgrid</code> makes all pairs of settings, and <code>np.multiply.outer(c1, a)</code> multiplies every setting by the three components of the lamp. The picture is a smooth version of <a href="#fig-dua-lampu" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>.</p>
+</section>
+<section id="step-5-the-plane-inside-the-color-cube" class="level3" data-number="5.5.5">
+<h3 data-number="5.5.5" class="anchored" data-anchor-id="step-5-the-plane-inside-the-color-cube"><span class="header-section-number">5.5.5</span> Step 5: the plane inside the color cube</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>titik <span class="op">=</span> np.column_stack([a, b]) <span class="op">@</span> acak.uniform(<span class="dv">0</span>, <span class="fl">2.5</span>, size<span class="op">=</span>(<span class="dv">2</span>, <span class="dv">1500</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>)).add_subplot(projection<span class="op">=</span><span class="st">"3d"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="op">*</span>titik, c<span class="op">=</span>np.clip(titik.T <span class="op">/</span> <span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">1</span>), s<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax.scatter(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">0</span>, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"x"</span>, s<span class="op">=</span><span class="dv">90</span>)       <span class="co"># the green target</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"merah"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"hijau"</span>)<span class="op">;</span> ax.set_zlabel(<span class="st">"biru"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>ax.view_init(elev<span class="op">=</span><span class="dv">20</span>, azim<span class="op">=-</span><span class="dv">60</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Change the two angles in <code>view_init</code> until all the points seem to line up on one line. From that direction you can clearly see that the green cross is not on the line.</p>
+</section>
+<section id="step-6-looking-for-a-violated-subspace-condition" class="level3" data-number="5.5.6">
+<h3 data-number="5.5.6" class="anchored" data-anchor-id="step-6-looking-for-a-violated-subspace-condition"><span class="header-section-number">5.5.6</span> Step 6: looking for a violated subspace condition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cari_pelanggaran(anggota, contoh, percobaan<span class="op">=</span><span class="dv">1000</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Look for a random pair that violates a subspace condition."""</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> anggota(np.zeros(<span class="dv">2</span>)):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"vektor nol tidak termasuk"</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(percobaan):</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        u, v, k <span class="op">=</span> contoh(), contoh(), acak.integers(<span class="op">-</span><span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> anggota(u <span class="op">+</span> v):</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"penjumlahan gagal: </span><span class="sc">{</span>u<span class="sc">}</span><span class="ss"> dan </span><span class="sc">{</span>v<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> anggota(k <span class="op">*</span> u):</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"perkalian skalar gagal: </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss"> kali </span><span class="sc">{</span>u<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"tidak ditemukan pelanggaran"</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> di_garis(v):              <span class="co"># the set in Example 5.16</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> v[<span class="dv">0</span>] <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> v[<span class="dv">1</span>] <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> contoh_garis():           <span class="co"># one random member</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> acak.integers(<span class="op">-</span><span class="dv">5</span>, <span class="dv">6</span>) <span class="op">*</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> di_silang(v):             <span class="co"># set (i) in Example 5.18</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">abs</span>(v[<span class="dv">0</span>]) <span class="op">==</span> <span class="bu">abs</span>(v[<span class="dv">1</span>])</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> contoh_silang():</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> acak.integers(<span class="op">-</span><span class="dv">5</span>, <span class="dv">6</span>) <span class="op">*</span> np.array([<span class="dv">1</span>, acak.choice([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>])])</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cari_pelanggaran(di_garis, contoh_garis))</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cari_pelanggaran(di_silang, contoh_silang))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The function <code>cari_pelanggaran</code> takes two other functions: the first checks whether a vector is a member, and the second makes one random member. The first line prints <code>tidak ditemukan pelanggaran</code> (no violation found), and the second line prints a pair of vectors whose sum leaves the set. The two answers are not equally strong. One violation already proves that a set is not a subspace. A thousand successful trials, on the other hand, prove nothing, because trial number 1,001 might fail. To be sure, you still need a proof like the one in Example 5.16.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
+<ol>
+<li>The span of two vectors in R³ turns out to be only a line. What can you conclude about the two vectors?</li>
+<li>In one sentence, explain why a line that misses the origin can never be a span.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri5" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-mandiri5"><span class="header-section-number">5.6</span> Reading on your own</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
+</div></div>
+<section id="the-full-list-of-ten-axioms" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="the-full-list-of-ten-axioms"><span class="header-section-number">5.6.1</span> The full list of ten axioms</h3>
+<p>Definition 5.2 names two closure properties and eight rules. Written out one by one, there are ten in total. A rule that is accepted as a requirement like this is called an <strong>axiom</strong>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.4 (The ten axioms of a vector space)</div><div class="kotak-isi">
+<p><span class="math inline">\(V\)</span> is a vector space if for all <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in <span class="math inline">\(V\)</span> and all scalars <span class="math inline">\(a, b\)</span>:</p>
+<ol>
+<li><span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(V\)</span>;</li>
+<li><span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span>;</li>
+<li><span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span>;</li>
+<li>there is a vector <span class="math inline">\(\mathbf{0}\)</span> in <span class="math inline">\(V\)</span> such that <span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span>;</li>
+<li>every <span class="math inline">\(\mathbf{u}\)</span> has a negative <span class="math inline">\(-\mathbf{u}\)</span> in <span class="math inline">\(V\)</span> such that <span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span>;</li>
+<li><span class="math inline">\(a\mathbf{u}\)</span> is in <span class="math inline">\(V\)</span>;</li>
+<li><span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span>;</li>
+<li><span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span>;</li>
+<li><span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span>;</li>
+<li><span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
+</div></div>
+<p>Many other facts can be derived from these ten axioms. Some of them look so natural that we rarely notice they need a proof.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.4 (Consequences of the axioms)</div><div class="kotak-isi">
+<p>For every vector <span class="math inline">\(\mathbf{u}\)</span> in a vector space <span class="math inline">\(V\)</span> and every scalar <span class="math inline">\(k\)</span>:</p>
+<ol>
+<li><span class="math inline">\(0\mathbf{u} = \mathbf{0}\)</span>;</li>
+<li><span class="math inline">\(k\mathbf{0} = \mathbf{0}\)</span>;</li>
+<li><span class="math inline">\((-1)\mathbf{u} = -\mathbf{u}\)</span>;</li>
+<li>if <span class="math inline">\(k\mathbf{u} = \mathbf{0}\)</span>, then <span class="math inline">\(k = 0\)</span> or <span class="math inline">\(\mathbf{u} = \mathbf{0}\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>.</p>
+</div></div>
+<p>In item 1, the 0 on the left is a number, while <span class="math inline">\(\mathbf{0}\)</span> on the right is a vector. In <span class="math inline">\(M_{23}\)</span>, for example, the item says that the number 0 times a matrix gives the zero matrix. The proof uses only the axioms, so it holds for all vector spaces at once.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0\mathbf{u} = (0 + 0)\mathbf{u}\)</span></td>
+<td style="text-align: left;">For numbers, <span class="math inline">\(0 = 0 + 0\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0\mathbf{u} = 0\mathbf{u} + 0\mathbf{u}\)</span></td>
+<td style="text-align: left;">Axiom 8.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0\mathbf{u} + (-0\mathbf{u}) = 0\mathbf{u} + 0\mathbf{u} + (-0\mathbf{u})\)</span></td>
+<td style="text-align: left;">The negative of <span class="math inline">\(0\mathbf{u}\)</span> is added to both sides. It exists by axiom 5.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{0} = 0\mathbf{u}\)</span></td>
+<td style="text-align: left;">Axioms 3, 5, and 4.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sets-that-are-not-vector-spaces" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="sets-that-are-not-vector-spaces"><span class="header-section-number">5.6.2</span> Sets that are not vector spaces</h3>
+<p>A set can fail to be a vector space for two reasons. The results of its operations leave the set, or the operations themselves break the rules.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.21 (The result leaves the set)</div><div class="kotak-isi">
+<p>Is the set of all polynomials of degree exactly 2 a vector space?</p>
+<p><strong>Solution.</strong> No.&nbsp;Take <span class="math inline">\(p = x^2 + 1\)</span> and <span class="math inline">\(q = -x^2 + x\)</span>. Both have degree 2, but <span class="math inline">\(p + q = 1 + x\)</span> has degree 1. Axiom 1 fails. The zero polynomial is not in the set either, so axiom 4 fails too. This is why <span class="math inline">\(P_2\)</span> is defined with degree “at most 2”, not “exactly 2”.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.22 (A strange operation)</div><div class="kotak-isi">
+<p>In the set of all <span class="math inline">\((x, y)\)</span>, addition is as usual, but scalar multiplication is replaced by <span class="math inline">\(k(x, y) = (kx, 0)\)</span>. Which axiom fails?</p>
+<p><strong>Solution.</strong> The results of both operations are still pairs of numbers, so axioms 1 and 6 hold. Now check axiom 10 with <span class="math inline">\(\mathbf{u} = (3, 5)\)</span>. By the new rule, <span class="math inline">\(1\mathbf{u} = (1 \cdot 3,\ 0) = (3, 0)\)</span>, which is not equal to <span class="math inline">\(\mathbf{u}\)</span>. Axiom 10 fails, so the set with this operation is not a vector space.</p>
+</div></div>
+<p>Example 5.22 explains why an axiom that looks trivial, such as <span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span>, must still be written down. Without it, an operation that erases the second component would pass as well.</p>
+</section>
+<section id="enrichment-functions-are-vectors-too" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="enrichment-functions-are-vectors-too"><span class="header-section-number">5.6.3</span> Enrichment: functions are vectors too</h3>
+<p>The fourth world in <a href="#tbl-empat-dunia" class="quarto-xref">Table&nbsp;<span>5.3</span></a>, signals, records a sound only at a few moments. What if the sound is recorded at every moment? Such a record is a function. Two functions can be added and multiplied by a scalar point by point:</p>
+<p><span class="math display">\[(f + g)(x) = f(x) + g(x), \qquad (kf)(x) = k \cdot f(x).\]</span></p>
+<p>With these two operations, the set of all functions defined for every real number is a vector space <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>. This set is called a <strong>function space</strong>. Its zero vector is the function whose value is always 0.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.23 (A shifted wave)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(\sin(x + \pi/4)\)</span> is in <span class="math inline">\(\operatorname{span}\{\sin x, \cos x\}\)</span>.</p>
+<p><strong>Solution.</strong> The angle sum formula from high school gives</p>
+<p><span class="math display">\[\sin\left(x + \frac{\pi}{4}\right) = \sin x \cos\frac{\pi}{4} + \cos x \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}\sin x + \frac{\sqrt{2}}{2}\cos x.\]</span></p>
+<p>The right side is a linear combination of <span class="math inline">\(\sin x\)</span> and <span class="math inline">\(\cos x\)</span> with both coefficients equal to <span class="math inline">\(\frac{\sqrt{2}}{2}\)</span>. So a shifted wave can still be made from the same two basic waves.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.24 (A function outside a span)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(x^2\)</span> is not in <span class="math inline">\(\operatorname{span}\{1, x\}\)</span>.</p>
+<p><strong>Solution.</strong> Suppose <span class="math inline">\(x^2 = c_1 \cdot 1 + c_2 x\)</span> for every <span class="math inline">\(x\)</span>. The equation must be true for any value of <span class="math inline">\(x\)</span>, so we may choose values that are easy. For <span class="math inline">\(x = 0\)</span> we get <span class="math inline">\(c_1 = 0\)</span>. For <span class="math inline">\(x = 1\)</span> we get <span class="math inline">\(1 = c_2\)</span>. But for <span class="math inline">\(x = 2\)</span> the left side is 4 and the right side is <span class="math inline">\(0 + 2 = 2\)</span>. These contradict each other, so no such coefficients exist.</p>
+</div></div>
+<p>Example 5.23 has a real use. A steady tone can be approximated by a linear combination of a few sine and cosine waves, so only the coefficients need to be stored.</p>
+</section>
+</section>
+<section id="sec-rangkuman5" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-rangkuman5"><span class="header-section-number">5.7</span> Summary</h2>
+<ul>
+<li>The span of some vectors is the set of all their linear combinations, with any real numbers as coefficients.</li>
+<li>In R² and R³, a span is always the origin, a line through the origin, a plane through the origin, or the whole space. A new vector enlarges the span only if it is not already in it.</li>
+<li>The vector <span class="math inline">\(\mathbf{b}\)</span> is in the span of the columns of <span class="math inline">\(A\)</span> if and only if the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is consistent. The solution is the set of coefficients of the linear combination.</li>
+<li>A vector space is a set that is closed under addition and scalar multiplication, with operations that satisfy the same rules as in Rⁿ. Matrices, polynomials, signals, and functions are vectors too.</li>
+<li>A subspace is a vector space inside a vector space. The test has three parts: it contains the zero vector, it is closed under addition, and it is closed under scalar multiplication.</li>
+<li>To prove that a set is not a subspace, one counterexample is enough.</li>
+<li>A span is always a subspace. Writing a set as a span is a quick way to prove that the set is a subspace.</li>
+</ul>
+<p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang5" class="quarto-xref">Table&nbsp;<span>5.4</span></a>.</p>
+<div id="tbl-lambang5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.4: How to read the symbols in Chapter 5
+</figcaption>
+<div aria-describedby="tbl-lambang5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(c_1, c_2\)</span></td>
+<td style="text-align: left;">c one, c two</td>
+<td style="text-align: left;">the coefficients of a linear combination</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{span}\{\mathbf{u}, \mathbf{v}\}\)</span></td>
+<td style="text-align: left;">the span of u and v</td>
+<td style="text-align: left;">the set of all linear combinations of <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbb{R}\)</span></td>
+<td style="text-align: left;">the set of real numbers</td>
+<td style="text-align: left;">where the coefficients are chosen from</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\in\)</span></td>
+<td style="text-align: left;">is a member of</td>
+<td style="text-align: left;"><span class="math inline">\(k \in \mathbb{R}\)</span> means that <span class="math inline">\(k\)</span> is a real number</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\{\ \dots : \dots\ \}\)</span></td>
+<td style="text-align: left;">the set of all … such that …</td>
+<td style="text-align: left;">a way to write a set with a condition</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span></td>
+<td style="text-align: left;">V, W</td>
+<td style="text-align: left;">a vector space and its subspace</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{0}\)</span></td>
+<td style="text-align: left;">the zero vector</td>
+<td style="text-align: left;">the member that changes nothing when it is added</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(-\mathbf{u}\)</span></td>
+<td style="text-align: left;">the negative of u</td>
+<td style="text-align: left;">the vector that gives <span class="math inline">\(\mathbf{0}\)</span> when it is added to <span class="math inline">\(\mathbf{u}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(M_{mn}\)</span></td>
+<td style="text-align: left;">M m n</td>
+<td style="text-align: left;">the space of all <span class="math inline">\(m \times n\)</span> matrices</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P_n\)</span></td>
+<td style="text-align: left;">P n</td>
+<td style="text-align: left;">the space of all polynomials of degree at most <span class="math inline">\(n\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linear combination (kombinasi linear), coefficient (koefisien), span (span, rentang), to span (merentang), vector space (ruang vektor), closed (tertutup), polynomial (polinom), signal (sinyal), subspace (subruang), axiom (aksioma), function space (ruang fungsi).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri5" class="quarto-xref"><span>5.6</span></a>.</label></li>
+<li><label><input type="checkbox">Take Quiz 2 on Edlink. The quiz covers the material of this chapter.</label></li>
+<li><label><input type="checkbox">Start Misi 2 part 1A with two lamp colors of your own choice, and part 1B about the subspace test.</label></li>
+<li><label><input type="checkbox">Tidy up the model of your Kasus Pilihan from Misi 1 part 2D. You continue with it in Misi 2 part 2A.</label></li>
+<li><label><input type="checkbox">Keep the functions <code>koefisien_span</code> and <code>peta_campuran</code>, because both are used again in Misi 2.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham5" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-cek-paham5"><span class="header-section-number">5.8</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>Why does a span always contain the zero vector?</li>
+<li>When is the span of two vectors in R³ a plane, and when is it only a line?</li>
+<li>The elimination of <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span> contains the row <span class="math inline">\((0, 0 \mid -3)\)</span>. What does that mean for <span class="math inline">\(\mathbf{b}\)</span>?</li>
+<li>A set contains the zero vector. Is it certain to be a subspace?</li>
+<li>Why may a black-and-white photo of size <span class="math inline">\(2 \times 3\)</span> be called a vector?</li>
+<li>Your friend checks ten pairs of vectors, and all of them pass the addition condition. Has the condition been proved?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>All the coefficients may be zero, and <span class="math inline">\(0\mathbf{v}_1 + \cdots + 0\mathbf{v}_r = \mathbf{0}\)</span>.</li>
+<li>A plane if the two vectors have different directions. A line if one is a multiple of the other, as long as they are not both zero (<a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>).</li>
+<li>The system has no solution, so <span class="math inline">\(\mathbf{b}\)</span> is not in the span of the columns of <span class="math inline">\(A\)</span> (Property 5.1).</li>
+<li>Not certain. The set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(|x| = |y|\)</span> contains the zero vector, but it is not closed under addition (Example 5.18).</li>
+<li>The photo is a member of <span class="math inline">\(M_{23}\)</span>. Photos can be added and multiplied by scalars with the same rules as vectors in Rⁿ, and that is what Definition 5.2 asks for.</li>
+<li>Not yet. The condition must hold for all pairs, so the proof uses arbitrary vectors as in Example 5.16. Ten pairs only give a guess.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan5" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-latihan5"><span class="header-section-number">5.9</span> Exercises</h2>
+<p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 5 Exercises</div><div class="kotak-isi">
+<p>Linear combinations and the shape of a span</p>
+<ol>
+<li>With Dimas’s lamps, <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span>, find the colors for the settings <span class="math inline">\((2, 2)\)</span>, <span class="math inline">\((1,\ 0.5)\)</span>, and <span class="math inline">\((0, 2)\)</span>.</li>
+<li>Write (i) <span class="math inline">\((1, 7)\)</span> and (ii) <span class="math inline">\((5, 1)\)</span> as linear combinations of <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, -1)\)</span>. Which square can the picky knight reach?</li>
+<li>Find the shape of the span of (i) <span class="math inline">\((4, -2)\)</span>, (ii) <span class="math inline">\((4, -2)\)</span> and <span class="math inline">\((-2, 1)\)</span>, (iii) <span class="math inline">\((4, -2)\)</span> and <span class="math inline">\((1, 1)\)</span>, (iv) <span class="math inline">\((1, -1, 3)\)</span> and <span class="math inline">\((-2, 2, -6)\)</span>, and (v) <span class="math inline">\((0, 0)\)</span>.</li>
+<li>Find three knight jumps whose sum is <span class="math inline">\((0, 1)\)</span>.</li>
+</ol>
+<p>Span membership</p>
+<ol start="5">
+<li>Use elimination to check whether the colors <span class="math inline">\((5, 4, 3)\)</span> and <span class="math inline">\((1, 3, 1)\)</span> are in the span of Dimas’s two lamps.</li>
+<li>Let <span class="math inline">\(\mathbf{u} = (1, 2, -1)\)</span> and <span class="math inline">\(\mathbf{v} = (3, 1, 2)\)</span>. Check whether (i) <span class="math inline">\((-1, 3, -4)\)</span> and (ii) <span class="math inline">\((4, 3, 2)\)</span> are in <span class="math inline">\(\operatorname{span}\{\mathbf{u}, \mathbf{v}\}\)</span>.</li>
+<li>Find <span class="math inline">\(k\)</span> so that <span class="math inline">\((3, k, 1)\)</span> is in <span class="math inline">\(\operatorname{span}\{(1, 1, 1), (1, 0, -1)\}\)</span>.</li>
+<li>Show that <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((3, 5)\)</span> span R² by finding the coefficients for an arbitrary <span class="math inline">\((x, y)\)</span>.</li>
+<li>Write <span class="math inline">\((3, 1)\)</span> in two different ways as a linear combination of <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, and <span class="math inline">\((1, 1)\)</span>.</li>
+</ol>
+<p>Vector spaces</p>
+<ol start="10">
+<li>Let <span class="math inline">\(p = 2 - x + 3x^2\)</span> and <span class="math inline">\(q = 1 + 4x - x^2\)</span>. Compute <span class="math inline">\(3p - 2q\)</span>, then compare it with the computation on the coefficient vectors.</li>
+<li>Let <span class="math inline">\(E = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(F = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span>. Check whether (i) <span class="math inline">\(\begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}\)</span> and (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 1 \end{bmatrix}\)</span> are in <span class="math inline">\(\operatorname{span}\{E, F\}\)</span>.</li>
+<li>Which of these are closed under addition: (i) the multiples of 4, (ii) the odd numbers, (iii) the real numbers from 0 to 10, (iv) the symmetric <span class="math inline">\(2 \times 2\)</span> matrices? For the ones that are not, give one counterexample.</li>
+</ol>
+<p>Subspaces</p>
+<ol start="13">
+<li>Decide whether each set is a subspace. Give a reason or a counterexample. (i) All <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(5x + y = 0\)</span>. (ii) All <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x - y = 3\)</span>. (iii) All <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(z = 3x - y\)</span>. (iv) All <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(xyz = 0\)</span>. (v) All <span class="math inline">\(2 \times 2\)</span> matrices whose entry in row 1 column 1 is zero.</li>
+<li>Write as a span: (i) all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x = 4y\)</span>, and (ii) all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x + 3y - 2z = 0\)</span>.</li>
+<li>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(m \times n\)</span> matrix. Show that the set of all solutions of the homogeneous system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> is a subspace of Rⁿ. Then explain why the solution set of <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> with <span class="math inline">\(\mathbf{b} \neq \mathbf{0}\)</span> is not a subspace.</li>
+</ol>
+<p>Independent reading and reasoning</p>
+<ol start="16">
+<li>Prove Property 5.4 item 3, <span class="math inline">\((-1)\mathbf{u} = -\mathbf{u}\)</span>, by showing that <span class="math inline">\(\mathbf{u} + (-1)\mathbf{u} = \mathbf{0}\)</span>.</li>
+<li>In the set of all <span class="math inline">\((x, y)\)</span>, addition is as usual, but scalar multiplication is <span class="math inline">\(k(x, y) = (kx, y)\)</span>. Show that axiom 8 fails.</li>
+<li>Show that <span class="math inline">\(\cos x\)</span> is not in <span class="math inline">\(\operatorname{span}\{\sin x\}\)</span>.</li>
+<li>Suppose <span class="math inline">\(\mathbf{w}\)</span> is in <span class="math inline">\(\operatorname{span}\{\mathbf{u}, \mathbf{v}\}\)</span>. Explain why <span class="math inline">\(\operatorname{span}\{\mathbf{u}, \mathbf{v}, \mathbf{w}\} = \operatorname{span}\{\mathbf{u}, \mathbf{v}\}\)</span>.</li>
+<li>Do the six Quick Quiz questions in Section <a href="#sec-subruang" class="quarto-xref"><span>5.4</span></a> and write down the reasons.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 5 Exercises</summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\((4, 4, 4)\)</span>, <span class="math inline">\((2,\ 1.5,\ 1)\)</span>, and <span class="math inline">\((0, 2, 4)\)</span>.</li>
+<li>With the formulas in Example 5.5: (i) <span class="math inline">\(c_1 = 3\)</span> and <span class="math inline">\(c_2 = -1\)</span>; (ii) <span class="math inline">\(c_1 = \frac{7}{5}\)</span> and <span class="math inline">\(c_2 = \frac{9}{5}\)</span>. The knight can only reach <span class="math inline">\((1, 7)\)</span>, because its coefficients are whole numbers.</li>
+<li>(i) A line. (ii) The same line, because <span class="math inline">\((-2, 1) = -\frac{1}{2}(4, -2)\)</span>. (iii) All of R². (iv) A line in R³, because the second vector is <span class="math inline">\(-2\)</span> times the first vector. (v) Only the origin.</li>
+<li>One answer is <span class="math inline">\((2, 1) + (-1, 2) + (-1, -2) = (0, 1)\)</span>.</li>
+<li><span class="math inline">\((5, 4, 3)\)</span> is in the span with <span class="math inline">\(c_1 = \frac{5}{2}\)</span> and <span class="math inline">\(c_2 = \frac{3}{2}\)</span>. For <span class="math inline">\((1, 3, 1)\)</span>, the elimination ends with the row <span class="math inline">\((0, 0 \mid -4)\)</span>, so the color is outside the span.</li>
+<li>(i) Yes, with <span class="math inline">\(c_1 = 2\)</span> and <span class="math inline">\(c_2 = -1\)</span>. (ii) No.&nbsp;The first two components ask for <span class="math inline">\(c_1 = 1\)</span> and <span class="math inline">\(c_2 = 1\)</span>, but the third component becomes <span class="math inline">\(-1 + 2 = 1\)</span>, not 2.</li>
+<li>The first and third components give <span class="math inline">\(c_1 + c_2 = 3\)</span> and <span class="math inline">\(c_1 - c_2 = 1\)</span>, so <span class="math inline">\(c_1 = 2\)</span> and <span class="math inline">\(c_2 = 1\)</span>. Hence <span class="math inline">\(k = c_1 = 2\)</span>.</li>
+<li>The system is <span class="math inline">\(c_1 + 3c_2 = x\)</span> and <span class="math inline">\(2c_1 + 5c_2 = y\)</span>. Elimination gives <span class="math inline">\(c_2 = 2x - y\)</span> and <span class="math inline">\(c_1 = -5x + 3y\)</span>. Both always exist, so every <span class="math inline">\((x, y)\)</span> can be made.</li>
+<li>For example, <span class="math inline">\(3(1, 0) + 1(0, 1) + 0(1, 1)\)</span> and <span class="math inline">\(2(1, 0) + 0(0, 1) + 1(1, 1)\)</span>.</li>
+<li><span class="math inline">\(3p - 2q = (6 - 3x + 9x^2) - (2 + 8x - 2x^2) = 4 - 11x + 11x^2\)</span>. The coefficient vectors give <span class="math inline">\(3(2, -1, 3) - 2(1, 4, -1) = (4, -11, 11)\)</span>.</li>
+<li>(i) Yes, <span class="math inline">\(3E + F\)</span>. (ii) No.&nbsp;Every <span class="math inline">\(c_1E + c_2F\)</span> has two equal entries off the main diagonal, while this matrix has 2 and 3.</li>
+<li>(i) and (iv) are closed. For (ii), <span class="math inline">\(1 + 3 = 4\)</span>. For (iii), <span class="math inline">\(6 + 7 = 13\)</span>.</li>
+<li>(i) A subspace, the span of <span class="math inline">\((1, -5)\)</span>. (ii) Not a subspace, because <span class="math inline">\(0 - 0 \neq 3\)</span>. (iii) A subspace, because <span class="math inline">\((x, y, 3x - y) = x(1, 0, 3) + y(0, 1, -1)\)</span>. (iv) Not a subspace, because <span class="math inline">\((1, 1, 0)\)</span> and <span class="math inline">\((0, 0, 1)\)</span> are included, but their sum <span class="math inline">\((1, 1, 1)\)</span> is not. (v) A subspace, because all three conditions hold: that entry stays zero after addition and after multiplication by a scalar.</li>
+<li>(i) <span class="math inline">\((4y, y, z)\)</span> equals <span class="math inline">\(y(4, 1, 0) + z(0, 0, 1)\)</span>, so the set is the span of <span class="math inline">\((4, 1, 0)\)</span> and <span class="math inline">\((0, 0, 1)\)</span>. (ii) <span class="math inline">\(x = -3y + 2z\)</span>, so the set is the span of <span class="math inline">\((-3, 1, 0)\)</span> and <span class="math inline">\((2, 0, 1)\)</span>.</li>
+<li>Condition 1: <span class="math inline">\(A\mathbf{0} = \mathbf{0}\)</span>. Condition 2: if <span class="math inline">\(A\mathbf{p} = \mathbf{0}\)</span> and <span class="math inline">\(A\mathbf{q} = \mathbf{0}\)</span>, then <span class="math inline">\(A(\mathbf{p} + \mathbf{q}) = A\mathbf{p} + A\mathbf{q} = \mathbf{0}\)</span>. Condition 3: <span class="math inline">\(A(k\mathbf{p}) = kA\mathbf{p} = \mathbf{0}\)</span>. For <span class="math inline">\(\mathbf{b} \neq \mathbf{0}\)</span>, the zero vector is not a solution because <span class="math inline">\(A\mathbf{0} = \mathbf{0} \neq \mathbf{b}\)</span>, so condition 1 fails.</li>
+<li><span class="math inline">\(\mathbf{u} + (-1)\mathbf{u} = 1\mathbf{u} + (-1)\mathbf{u}\)</span> (axiom 10), then <span class="math inline">\(= (1 - 1)\mathbf{u} = 0\mathbf{u}\)</span> (axiom 8), and <span class="math inline">\(0\mathbf{u} = \mathbf{0}\)</span> (Property 5.4 item 1). So <span class="math inline">\((-1)\mathbf{u}\)</span> is the negative of <span class="math inline">\(\mathbf{u}\)</span>.</li>
+<li>Take <span class="math inline">\(\mathbf{u} = (1, 1)\)</span> and <span class="math inline">\(a = b = 1\)</span>. The left side is <span class="math inline">\(2(1, 1) = (2, 1)\)</span>, while the right side is <span class="math inline">\((1, 1) + (1, 1) = (2, 2)\)</span>. They are different.</li>
+<li>Suppose <span class="math inline">\(\cos x = k \sin x\)</span> for every <span class="math inline">\(x\)</span>. For <span class="math inline">\(x = 0\)</span> we get <span class="math inline">\(1 = k \cdot 0 = 0\)</span>, which is impossible.</li>
+<li>Write <span class="math inline">\(\mathbf{w} = c_1\mathbf{u} + c_2\mathbf{v}\)</span>. Every linear combination of <span class="math inline">\(\mathbf{u}\)</span>, <span class="math inline">\(\mathbf{v}\)</span>, and <span class="math inline">\(\mathbf{w}\)</span> can be rewritten without <span class="math inline">\(\mathbf{w}\)</span>, because <span class="math inline">\(\mathbf{w}\)</span> can simply be replaced by <span class="math inline">\(c_1\mathbf{u} + c_2\mathbf{v}\)</span>. Conversely, a linear combination of <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> is also a linear combination of all three, with the coefficient of <span class="math inline">\(\mathbf{w}\)</span> equal to zero.</li>
+<li>Subspace, not, subspace, not, subspace, not.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-6">Next in Chapter 6</h2>
+<p>Exercise 19 says that a vector that is already in the span adds nothing. Next week we hunt for those redundant vectors. What is the smallest number of vectors needed to span a space? That number has a name, the dimension, and it will tell us which columns of a data table can actually be deleted.</p>
+<p>Further reading: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.1</a> to 4.3, pp.&nbsp;202–227)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.1</a>, pp.&nbsp;85–92)</span>, <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.3</a> and 4.1)</span>, and the videos on linear combinations and span in <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="references-for-chapter-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-5">References for Chapter 5</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-dorier1995" class="csl-entry" role="listitem">
+Dorier, Jean-Luc. 1995. <span>“A General Outline of the Genesis of Vector Space Theory.”</span> <em>Historia Mathematica</em> 22 (3): 227–61. <a href="https://doi.org/10.1006/hmat.1995.1024">https://doi.org/10.1006/hmat.1995.1024</a>.
+</div>
+<div id="ref-grassmann1853" class="csl-entry" role="listitem">
+Grassmann, Hermann. 1853. <span>“Zur Theorie Der Farbenmischung.”</span> <em>Annalen Der Physik Und Chemie</em> 89: 69–84.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, and Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, global edition. Pearson.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Video Series]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab04.html" class="pagination-link" aria-label="Matrix Inverses and Secret Messages">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab06.html" class="pagination-link" aria-label="Linear Independence, Basis, and Rank">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

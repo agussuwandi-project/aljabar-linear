@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Transformasi Linear dalam Aksi: Grafika dan Citra – Aljabar Linear</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab13.html" rel="next">
+<link href="./bab11.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab12.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aljabar Linear</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Aljabar-Linear.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cek Bekal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vektor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matriks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sistem Persamaan Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Invers Matriks dan Pesan Rahasia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Panduan Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Persiapan Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Menyusun Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Latihan dengan Angka Baru</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-afin" id="toc-sec-afin" class="nav-link active" data-scroll-target="#sec-afin"><span class="header-section-number">12.1</span> Menggeser dengan matriks</a>
+  <ul class="collapse">
+  <li><a href="#memilih-titik-yang-diam" id="toc-memilih-titik-yang-diam" class="nav-link" data-scroll-target="#memilih-titik-yang-diam"><span class="header-section-number">12.1.1</span> Memilih titik yang diam</a></li>
+  </ul></li>
+  <li><a href="#sec-urutan12" id="toc-sec-urutan12" class="nav-link" data-scroll-target="#sec-urutan12"><span class="header-section-number">12.2</span> Yang berubah dan yang tidak</a></li>
+  <li><a href="#sec-balik" id="toc-sec-balik" class="nav-link" data-scroll-target="#sec-balik"><span class="header-section-number">12.3</span> Pertanyaan Rani</a></li>
+  <li><a href="#sec-warna12" id="toc-sec-warna12" class="nav-link" data-scroll-target="#sec-warna12"><span class="header-section-number">12.4</span> Warna juga vektor</a>
+  <ul class="collapse">
+  <li><a href="#filter-yang-rapuh" id="toc-filter-yang-rapuh" class="nav-link" data-scroll-target="#filter-yang-rapuh"><span class="header-section-number">12.4.1</span> Filter yang rapuh</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik12" id="toc-sec-praktik12" class="nav-link" data-scroll-target="#sec-praktik12"><span class="header-section-number">12.5</span> Praktik: meja foto dan ikan yang berenang</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-matriks-3-3" id="toc-langkah-1-matriks-3-3" class="nav-link" data-scroll-target="#langkah-1-matriks-3-3"><span class="header-section-number">12.5.1</span> Langkah 1: matriks 3 × 3</a></li>
+  <li><a href="#langkah-2-pemetaan-balik" id="toc-langkah-2-pemetaan-balik" class="nav-link" data-scroll-target="#langkah-2-pemetaan-balik"><span class="header-section-number">12.5.2</span> Langkah 2: pemetaan balik</a></li>
+  <li><a href="#langkah-3-foto-sungguhan" id="toc-langkah-3-foto-sungguhan" class="nav-link" data-scroll-target="#langkah-3-foto-sungguhan"><span class="header-section-number">12.5.3</span> Langkah 3: foto sungguhan</a></li>
+  <li><a href="#langkah-4-sepia" id="toc-langkah-4-sepia" class="nav-link" data-scroll-target="#langkah-4-sepia"><span class="header-section-number">12.5.4</span> Langkah 4: sepia</a></li>
+  <li><a href="#langkah-5-ikan-yang-berenang" id="toc-langkah-5-ikan-yang-berenang" class="nav-link" data-scroll-target="#langkah-5-ikan-yang-berenang"><span class="header-section-number">12.5.5</span> Langkah 5: ikan yang berenang</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri12" id="toc-sec-mandiri12" class="nav-link" data-scroll-target="#sec-mandiri12"><span class="header-section-number">12.6</span> Baca mandiri</a>
+  <ul class="collapse">
+  <li><a href="#dari-mana-datangnya-lubang" id="toc-dari-mana-datangnya-lubang" class="nav-link" data-scroll-target="#dari-mana-datangnya-lubang"><span class="header-section-number">12.6.1</span> Dari mana datangnya lubang</a></li>
+  <li><a href="#rotasi-di-ruang" id="toc-rotasi-di-ruang" class="nav-link" data-scroll-target="#rotasi-di-ruang"><span class="header-section-number">12.6.2</span> Rotasi di ruang</a></li>
+  <li><a href="#menggambar-benda-3d-di-layar" id="toc-menggambar-benda-3d-di-layar" class="nav-link" data-scroll-target="#menggambar-benda-3d-di-layar"><span class="header-section-number">12.6.3</span> Menggambar benda 3D di layar</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman12" id="toc-sec-rangkuman12" class="nav-link" data-scroll-target="#sec-rangkuman12"><span class="header-section-number">12.7</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham12" id="toc-sec-cek-paham12" class="nav-link" data-scroll-target="#sec-cek-paham12"><span class="header-section-number">12.8</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan12" id="toc-sec-latihan12" class="nav-link" data-scroll-target="#sec-latihan12"><span class="header-section-number">12.9</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-13" id="toc-selanjutnya-di-bab-13" class="nav-link" data-scroll-target="#selanjutnya-di-bab-13">Selanjutnya di Bab 13</a></li>
+  <li><a href="#daftar-pustaka-bab-12" id="toc-daftar-pustaka-bab-12" class="nav-link" data-scroll-target="#daftar-pustaka-bab-12">Daftar Pustaka Bab 12</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab12" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 12</div><div class="kotak-isi">
+<p>Tujuan: setelah mempelajari bab ini, kamu mampu menerapkan matriks transformasi geometri dan transformasi warna pada sebuah gambar, lalu menentukan efeknya, termasuk pengaruh urutannya (Sub-CPMK 64, tingkat C3, menerapkan).</p>
+<ul>
+<li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-afin" class="quarto-xref"><span>12.1</span></a> sampai <a href="#sec-warna12" class="quarto-xref"><span>12.4</span></a>.</li>
+<li>Praktik di kelas (sekitar 100 menit): Subbab <a href="#sec-praktik12" class="quarto-xref"><span>12.5</span></a>, di Google Colab.</li>
+<li>Baca mandiri (sekitar 60 menit): Subbab <a href="#sec-mandiri12" class="quarto-xref"><span>12.6</span></a>.</li>
+<li>Hasil minggu ini: fungsi pengubah foto untuk Misi 4 bagian 1A.</li>
+</ul>
+</div></div>
+<p>Foto pantai Sinta miring 10 derajat. Cakrawalanya menurun, seolah-olah lautnya mau tumpah. Dimas menawarkan diri membuat programnya sendiri. Rencananya sederhana: ambil setiap piksel, putar letaknya dengan matriks rotasi, lalu taruh di tempat yang baru (<a href="#fig-lubang" class="quarto-xref">Gambar&nbsp;<span>12.1</span></a>).</p>
+<p>“Lautnya sudah lurus,” kata Sinta. “Kenapa ada bintik hitam di mana-mana?”</p>
+<p>“Itu gaya film lama.”</p>
+<p>Rani membaca kodenya sebentar. “Kamu bertanya setiap piksel pergi ke mana. Coba dibalik. Setiap tempat kosong ini diisi dari mana?”</p>
+<div id="fig-lubang" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga foto pantai. Foto kiri miring. Foto tengah sudah lurus tetapi penuh bintik hitam yang tersusun teratur. Foto kanan lurus tanpa bintik.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lubang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-lubang.svg" class="img-fluid figure-img" alt="Tiga foto pantai. Foto kiri miring. Foto tengah sudah lurus tetapi penuh bintik hitam yang tersusun teratur. Foto kanan lurus tanpa bintik.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lubang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.1: Kiri: foto Sinta yang miring. Tengah: hasil program Dimas, dengan tempat-tempat yang tidak terisi. Kanan: hasil setelah pertanyaannya dibalik. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Pertanyaan Rani hanya mengganti sebuah matriks dengan inversnya, dan semua bintik itu hilang. Bab ini menjelaskan alasannya. Sebelum itu ada satu urusan yang belum selesai dari Bab 7: memutar foto berarti memutarnya terhadap titik tengahnya, bukan terhadap titik asal.</p>
+<section id="sec-afin" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-afin"><span class="header-section-number">12.1</span> Menggeser dengan matriks</h2>
+<p>Translasi tidak linear, jadi tidak ada matriks <span class="math inline">\(2 \times 2\)</span> yang bisa mengerjakannya (Contoh 7.4). Jalan keluarnya koordinat homogen dari Definisi 7.6: titik <span class="math inline">\((x, y)\)</span> ditulis <span class="math inline">\((x, y, 1)\)</span>. Dengan cara ini, transformasi <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> menjadi satu matriks <span class="math inline">\(3 \times 3\)</span>. Bagian kiri atasnya <span class="math inline">\(A\)</span>, kolom terakhirnya <span class="math inline">\(\mathbf{b}\)</span>, dan baris terakhirnya <span class="math inline">\((0, 0, 1)\)</span>.</p>
+<div id="tbl-afin" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-afin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.1: Transformasi di bidang dalam koordinat homogen <span class="citation" data-cites="lay2021">(<a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay dkk. 2021</a>, Subbab 2.7, hlm. 171–178)</span>
+</figcaption>
+<div aria-describedby="tbl-afin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 53%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformasi</th>
+<th style="text-align: center;">Matriks <span class="math inline">\(3 \times 3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">geser sejauh <span class="math inline">\((a, b)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; a \\ 0 &amp; 1 &amp; b \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">skala dengan faktor <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} a &amp; 0 &amp; 0 \\ 0 &amp; b &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rotasi sebesar <span class="math inline">\(\theta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">geser miring mendatar</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; k &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cermin terhadap sumbu <span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} -1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Keuntungannya baru terasa saat beberapa gerakan digabung. Semuanya sekarang perkalian matriks, jadi seluruh rangkaian gerakan bisa diringkas menjadi satu matriks.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.1 (Perbesar lalu geser, atau sebaliknya)</div><div class="kotak-isi">
+<p>Ikan Dimas diperbesar 2 kali dan digeser sejauh <span class="math inline">\((4, 1)\)</span>. Di mana hidungnya, yang semula di <span class="math inline">\((3, 1)\)</span>? Bandingkan kedua urutannya.</p>
+<p><strong>Penyelesaian.</strong> Matriks yang bekerja lebih dahulu ditulis di kanan (Sifat 7.4).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 65%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Urutan</th>
+<th style="text-align: center;">Matriks gabungan</th>
+<th style="text-align: center;">Hidungnya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">perbesar, lalu geser</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 4 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 2 &amp; 0 &amp; 4 \\ 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((10, 3)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">geser, lalu perbesar</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 0 &amp; 4 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 2 &amp; 0 &amp; 8 \\ 0 &amp; 2 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((14, 4)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Bagian kiri atasnya sama. Yang berbeda hanya kolom terakhirnya, karena pada urutan kedua pergeserannya ikut diperbesar.</p>
+</div></div>
+<p>Pola pada contoh itu berlaku umum.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 12.1 (Gabungan dan pembatal transformasi afin)</div><div class="kotak-isi">
+<ol>
+<li>Jika <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> dilanjutkan dengan <span class="math inline">\(G(\mathbf{x}) = C\mathbf{x} + \mathbf{d}\)</span>, hasilnya <span class="math inline">\(CA\mathbf{x} + (C\mathbf{b} + \mathbf{d})\)</span>.</li>
+<li>Jika <span class="math inline">\(A\)</span> punya invers, pembatal <span class="math inline">\(F\)</span> adalah <span class="math inline">\(F^{-1}(\mathbf{x}) = A^{-1}\mathbf{x} - A^{-1}\mathbf{b}\)</span>.</li>
+</ol>
+<p>Sumber: diturunkan dari Definisi 7.6; lihat juga <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7, hlm. 171–178)</span>.</p>
+</div></div>
+<p>Butir 1 diperoleh dengan memasukkan <span class="math inline">\(A\mathbf{x} + \mathbf{b}\)</span> ke dalam <span class="math inline">\(G\)</span>. Butir 2 diperoleh dengan menyelesaikan <span class="math inline">\(\mathbf{y} = A\mathbf{x} + \mathbf{b}\)</span>: kurangi dahulu dengan <span class="math inline">\(\mathbf{b}\)</span>, lalu kalikan dengan <span class="math inline">\(A^{-1}\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.2 (Mengembalikan ikan ke tempat semula)</div><div class="kotak-isi">
+<p>Tentukan pembatal transformasi pertama pada Contoh 12.1, lalu periksa dengan hidung ikan.</p>
+<p><strong>Penyelesaian.</strong> Bagian linearnya <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}\)</span> dan <span class="math inline">\(\mathbf{b} = (4, 1)\)</span>. Inversnya <span class="math inline">\(A^{-1} = \begin{bmatrix} \frac{1}{2} &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span> dan <span class="math inline">\(-A^{-1}\mathbf{b} = \left(-2, -\frac{1}{2}\right)\)</span>. Jadi matriks pembatalnya</p>
+<p><span class="math display">\[\begin{bmatrix} \frac{1}{2} &amp; 0 &amp; -2 \\ 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Cek: <span class="math inline">\((10, 3)\)</span> dikirim ke <span class="math inline">\(\left(5 - 2,\ \frac{3}{2} - \frac{1}{2}\right) = (3, 1)\)</span>.</p>
+</div></div>
+<section id="memilih-titik-yang-diam" class="level3" data-number="12.1.1">
+<h3 data-number="12.1.1" class="anchored" data-anchor-id="memilih-titik-yang-diam"><span class="header-section-number">12.1.1</span> Memilih titik yang diam</h3>
+<p>Skala dan rotasi selalu membiarkan titik asal diam. Aplikasi foto membiarkan titik tengah foto yang diam. Di Contoh 7.23 caranya tiga langkah: geser titik itu ke titik asal, kerjakan transformasinya, lalu kembalikan.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 12.2 (Transformasi dengan pusat tertentu)</div><div class="kotak-isi">
+<p>Transformasi linear <span class="math inline">\(A\)</span> yang dikerjakan dengan pusat <span class="math inline">\(\mathbf{p}\)</span> adalah</p>
+<p><span class="math display">\[F(\mathbf{x}) = A(\mathbf{x} - \mathbf{p}) + \mathbf{p} = A\mathbf{x} + (\mathbf{p} - A\mathbf{p}).\]</span></p>
+<p>Titik <span class="math inline">\(\mathbf{p}\)</span> tidak berpindah.</p>
+<p>Sumber: disesuaikan dari <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7, hlm. 171–178)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.3 (Memperbesar dari tengah layar)</div><div class="kotak-isi">
+<p>Layar gim Dimas berpusat di <span class="math inline">\((5, 2)\)</span>. Tentukan matriks <span class="math inline">\(3 \times 3\)</span> yang memperbesar 3 kali dengan pusat itu.</p>
+<p><strong>Penyelesaian.</strong> <span class="math inline">\(A = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span> dan <span class="math inline">\(\mathbf{p} - A\mathbf{p} = (5, 2) - (15, 6) = (-10, -4)\)</span>. Matriksnya</p>
+<p><span class="math display">\[\begin{bmatrix} 3 &amp; 0 &amp; -10 \\ 0 &amp; 3 &amp; -4 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Cek: <span class="math inline">\((5, 2)\)</span> dikirim ke <span class="math inline">\((15 - 10,\ 6 - 4) = (5, 2)\)</span>, jadi pusatnya memang diam. Titik <span class="math inline">\((6, 2)\)</span>, yang jaraknya 1 dari pusat, dikirim ke <span class="math inline">\((8, 2)\)</span>, yang jaraknya 3.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: menulis matriks sesuai urutan bercerita</div><div class="kotak-isi">
+<p>Kalimat “putar, lalu geser” membuat banyak orang menulis matriks putar di kiri. Yang benar sebaliknya, karena matriks yang paling dekat dengan vektor bekerja lebih dahulu. Kalau ragu, uji dengan satu titik yang mudah, misalnya titik asal.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-urutan12" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-urutan12"><span class="header-section-number">12.2</span> Yang berubah dan yang tidak</h2>
+<p>Urutan yang berbeda memberi hasil yang berbeda. Apakah semuanya berbeda? Contoh berikut memperlihatkan bahwa ada yang tetap.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.4 (Cermin dan geser miring)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(C = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> dan <span class="math inline">\(K = \begin{bmatrix} 1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Bandingkan kedua urutannya pada hidung ikan <span class="math inline">\((3, 1)\)</span>, lalu bandingkan determinannya.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 32%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Urutan</th>
+<th style="text-align: center;">Matriks</th>
+<th style="text-align: center;">Hidungnya</th>
+<th style="text-align: center;">Determinan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">geser miring, lalu cermin</td>
+<td style="text-align: center;"><span class="math inline">\(CK = \begin{bmatrix} -1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left(-3, \frac{5}{2}\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cermin, lalu geser miring</td>
+<td style="text-align: center;"><span class="math inline">\(KC = \begin{bmatrix} -1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left(-3, -\frac{1}{2}\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Letak dan bentuknya berbeda (<a href="#fig-urutan12" class="quarto-xref">Gambar&nbsp;<span>12.2</span></a>). Determinannya sama. Kedua ikan itu sama-sama terbalik, dan luasnya sama-sama 330 sentimeter persegi.</p>
+</div></div>
+<div id="fig-urutan12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua panel. Di panel kiri ikan merah menghadap ke kiri dan menanjak. Di panel kanan ikan merah menghadap ke kiri dan menurun.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-urutan12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-urutan12.svg" class="img-fluid figure-img" style="width:84.0%" alt="Dua panel. Di panel kiri ikan merah menghadap ke kiri dan menanjak. Di panel kanan ikan merah menghadap ke kiri dan menurun.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-urutan12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.2: Kiri: geser miring lalu cermin. Kanan: cermin lalu geser miring. Garis putus-putus adalah ikan asli. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Determinannya sama bukan karena kebetulan. Menurut Sifat 11.6, <span class="math inline">\(\det(CK) = \det C \cdot \det K\)</span>, dan perkalian dua bilangan boleh ditukar. Bagaimana dengan translasi? Translasi memindahkan semua titik sama jauh, jadi luas dan arah hadapnya tidak terpengaruh.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 12.3 (Luas pada transformasi afin)</div><div class="kotak-isi">
+<p>Transformasi <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> mengalikan luas dengan <span class="math inline">\(\lvert \det A \rvert\)</span> dan membalik gambar tepat ketika <span class="math inline">\(\det A &lt; 0\)</span>. Untuk rangkaian beberapa transformasi, determinannya hasil kali semua determinan, dan urutannya tidak berpengaruh.</p>
+<p>Sumber: diturunkan dari Sifat 11.1 dan Sifat 11.6.</p>
+</div></div>
+<p>Sifat ini berguna untuk memeriksa hasil. Kalau dua orang memakai urutan yang berbeda dan luas gambarnya juga berbeda, salah satunya pasti keliru menghitung.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.5 (Tiga langkah untuk satu adegan)</div><div class="kotak-isi">
+<p>Dalam satu adegan, ikan diperkecil menjadi setengahnya, diputar 90° berlawanan arah jarum jam, lalu digeser sejauh <span class="math inline">\((6, 1)\)</span>. Tentukan satu matriks untuk ketiganya, letak hidungnya, dan luas ikannya.</p>
+<p><strong>Penyelesaian.</strong> Dua langkah pertama digabung lebih dahulu:</p>
+<p><span class="math display">\[A = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} \frac{1}{2} &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix} = \begin{bmatrix} 0 &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; 0 \end{bmatrix}.\]</span></p>
+<p>Pergeserannya dikerjakan terakhir, jadi langsung masuk ke kolom ketiga:</p>
+<p><span class="math display">\[M = \begin{bmatrix} 0 &amp; -\frac{1}{2} &amp; 6 \\ \frac{1}{2} &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Hidung <span class="math inline">\((3, 1)\)</span> dikirim ke <span class="math inline">\(\left(-\frac{1}{2} + 6,\ \frac{3}{2} + 1\right) = (5{,}5;\ 2{,}5)\)</span>. Determinannya <span class="math inline">\(\frac{1}{4}\)</span>, jadi luasnya <span class="math inline">\(\frac{1}{4} \cdot 330 = 82{,}5\)</span> sentimeter persegi, dan arah hadapnya tetap.</p>
+</div></div>
+<p>Animasi adalah pekerjaan yang sama, diulang untuk setiap gambar dengan angka yang sedikit berubah (<a href="#fig-adegan" class="quarto-xref">Gambar&nbsp;<span>12.3</span></a>).</p>
+<div id="fig-adegan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lima ikan kecil di sepanjang lintasan melengkung. Arah hidungnya mengikuti lintasan, dan ukurannya makin besar dari kiri ke kanan.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-adegan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-adegan.svg" class="img-fluid figure-img" alt="Lima ikan kecil di sepanjang lintasan melengkung. Arah hidungnya mengikuti lintasan, dan ukurannya makin besar dari kiri ke kanan.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adegan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.3: Lima gambar dari sebuah animasi. Setiap ikan diperoleh dari ikan yang sama dengan satu matriks 3 kali 3. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Sutradara Ikan (sekitar 10 menit)</div><div class="kotak-isi">
+<ol>
+<li>Tekan ketiga langkah dalam urutan pilihanmu, lalu amati animasinya. Catat matriks akhirnya.</li>
+<li>Ulangi dengan urutan lain. Angka mana yang berubah, dan angka mana yang selalu sama?</li>
+<li>Tekan <strong>Tantangan</strong>. Tebak urutan yang membawa ikan ke bayangan merah.</li>
+</ol>
+<div class="sim" data-sim="sutradara"></div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Kuis Kilat: berpengaruhkah urutannya?">
+<script type="application/json">
+{"opsi": {"a": "Hasilnya sama", "b": "Hasilnya bisa berbeda"},
+ "soal": [
+  {"q": "Geser sejauh (5, 0), lalu geser sejauh (0, 3)", "a": "a", "why": "Kedua pergeseran dijumlahkan, dan penjumlahan boleh ditukar."},
+  {"q": "Putar 90°, lalu geser sejauh (5, 0)", "a": "b", "why": "Kalau digeser lebih dahulu, arah pergeserannya ikut berputar."},
+  {"q": "Putar 20°, lalu putar 50°, keduanya dengan pusat titik asal", "a": "a", "why": "Keduanya menjadi putaran 70°."},
+  {"q": "Perbesar 2 kali ke semua arah, lalu putar 30°", "a": "a", "why": "Matriks perbesarannya 2I, dan 2I bisa ditukar dengan matriks apa pun."},
+  {"q": "Lebarkan 2 kali mendatar saja, lalu putar 30°", "a": "b", "why": "Setelah diputar, arah mendatar gambar sudah berbeda."},
+  {"q": "Putar 30° dengan pusat titik asal, lalu putar 30° dengan pusat (4, 0)", "a": "b", "why": "Pusatnya berbeda, jadi ada pergeseran yang ikut berputar."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-balik" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-balik"><span class="header-section-number">12.3</span> Pertanyaan Rani</h2>
+<p>Ikan Dimas hanya punya sembilan titik sudut, dan bagian dalamnya diwarnai belakangan. Foto tidak begitu. Foto adalah kisi piksel, dan setiap pikselnya punya warna sendiri. Letak sebuah piksel ditulis <span class="math inline">\((x, y)\)</span>, dengan <span class="math inline">\(x\)</span> nomor kolom dan <span class="math inline">\(y\)</span> nomor baris, keduanya dihitung dari 0.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 12.1 (Pemetaan maju dan pemetaan balik)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(M\)</span> matriks sebuah transformasi foto.</p>
+<ul>
+<li><strong>Pemetaan maju</strong> (<em>forward mapping</em>): setiap piksel asal di <span class="math inline">\(\mathbf{p}\)</span> ditaruh di <span class="math inline">\(M\mathbf{p}\)</span>.</li>
+<li><strong>Pemetaan balik</strong> (<em>inverse mapping</em>): setiap piksel hasil di <span class="math inline">\(\mathbf{q}\)</span> mengambil warnanya dari <span class="math inline">\(M^{-1}\mathbf{q}\)</span> pada foto asal.</li>
+</ul>
+<p>Sumber: <span class="citation" data-cites="gonzalez2018">Gonzalez dan Woods (<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">2018</a>, Subbab 2.6)</span>.</p>
+</div></div>
+<p>Dimas memakai pemetaan maju. Tempat yang tidak didatangi piksel mana pun tetap hitam. Pada pemetaan balik hal itu tidak mungkin terjadi, karena setiap tempat bertanya sendiri dan pasti memperoleh jawaban (<a href="#fig-balik" class="quarto-xref">Gambar&nbsp;<span>12.4</span></a>).</p>
+<div id="fig-balik" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua kisi piksel. Sebuah piksel di kisi kanan dihubungkan dengan panah ke sebuah titik di kisi kiri yang terletak di antara beberapa piksel. Piksel yang paling dekat dengan titik itu diberi garis tebal.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-balik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-balik.svg" class="img-fluid figure-img" style="width:88.0%" alt="Dua kisi piksel. Sebuah piksel di kisi kanan dihubungkan dengan panah ke sebuah titik di kisi kiri yang terletak di antara beberapa piksel. Piksel yang paling dekat dengan titik itu diberi garis tebal.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-balik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.4: Kiri: foto asal. Kanan: foto hasil. Setiap piksel hasil bertanya dari mana warnanya, dan jawabannya jarang tepat di tengah sebuah piksel. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Masih ada satu masalah. Letak <span class="math inline">\(M^{-1}\mathbf{q}\)</span> biasanya bukan bilangan bulat, sedangkan foto hanya punya warna di letak yang bulat.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 12.2 (Tetangga terdekat)</div><div class="kotak-isi">
+<p><strong>Interpolasi tetangga terdekat</strong> (<em>nearest neighbor interpolation</em>) memberi sebuah letak warna dari piksel yang paling dekat, yaitu dengan membulatkan kedua koordinatnya. Letak yang berada di luar foto diberi warna latar, misalnya hitam.</p>
+<p>Sumber: <span class="citation" data-cites="gonzalez2018">Gonzalez dan Woods (<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">2018</a>, Subbab 2.4)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.6 (Enam piksel dari empat piksel)</div><div class="kotak-isi">
+<p>Satu baris foto berisi empat piksel dengan kecerahan 10, 40, 70, dan 90. Baris itu diperlebar <span class="math inline">\(\frac{5}{3}\)</span> kali menjadi enam piksel. Bandingkan pemetaan maju dan pemetaan balik.</p>
+<p><strong>Penyelesaian.</strong> Pada pemetaan maju, kolom 0, 1, 2, 3 pergi ke <span class="math inline">\(0\)</span>, <span class="math inline">\(\frac{5}{3}\)</span>, <span class="math inline">\(\frac{10}{3}\)</span>, dan <span class="math inline">\(5\)</span>. Setelah dibulatkan menjadi 0, 2, 3, dan 5. Kolom 1 dan 4 tidak kebagian.</p>
+<p>Pada pemetaan balik, setiap kolom hasil <span class="math inline">\(q\)</span> mengambil warna dari kolom <span class="math inline">\(\frac{3}{5}q\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kolom hasil</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pemetaan maju</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">kosong</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">kosong</td>
+<td style="text-align: center;">90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">asalnya, <span class="math inline">\(\frac{3}{5}q\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,6</td>
+<td style="text-align: center;">1,2</td>
+<td style="text-align: center;">1,8</td>
+<td style="text-align: center;">2,4</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dibulatkan</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pemetaan balik</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">90</td>
+</tr>
+</tbody>
+</table>
+<p>Semua kolom terisi. Kolom 1 dan 2 berwarna sama karena keduanya bertanya kepada piksel yang sama.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.7 (Foto tiga kali tiga)</div><div class="kotak-isi">
+<p>Foto <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{bmatrix}\)</span> ditransformasikan dengan <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> yang berpusat di piksel tengahnya, <span class="math inline">\((1, 1)\)</span>. Tentukan hasilnya dengan pemetaan balik.</p>
+<p><strong>Penyelesaian.</strong> Menurut Sifat 12.2, <span class="math inline">\(\mathbf{p} - A\mathbf{p} = (1, 1) - (-1, 1) = (2, 0)\)</span>. Jadi <span class="math inline">\((x, y)\)</span> dikirim ke <span class="math inline">\((-y + 2,\ x)\)</span>. Pembatalnya mengirim <span class="math inline">\((u, v)\)</span> ke <span class="math inline">\((v,\ 2 - u)\)</span>.</p>
+<p>Baris 0 pada hasil memuat piksel <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, dan <span class="math inline">\((2, 0)\)</span>. Asalnya <span class="math inline">\((0, 2)\)</span>, <span class="math inline">\((0, 1)\)</span>, dan <span class="math inline">\((0, 0)\)</span>, yaitu kolom 0 pada baris 2, 1, dan 0. Warnanya 7, 4, dan 1. Dengan cara yang sama untuk baris lainnya, hasilnya</p>
+<p><span class="math display">\[\begin{bmatrix} 7 &amp; 4 &amp; 1 \\ 8 &amp; 5 &amp; 2 \\ 9 &amp; 6 &amp; 3 \end{bmatrix}.\]</span></p>
+<p>Semua asalnya bulat, jadi tidak ada yang perlu dibulatkan.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: foto berputar ke arah sebaliknya</div><div class="kotak-isi">
+<p>Matriks pada Contoh 12.7 memutar bidang berlawanan arah jarum jam, tetapi fotonya berputar searah jarum jam. Penyebabnya, nomor baris bertambah ke bawah, sedangkan sumbu <span class="math inline">\(y\)</span> pada bidang koordinat mengarah ke atas. Untuk foto, pakailah <span class="math inline">\(-\theta\)</span> kalau kamu ingin putaran berlawanan arah jarum jam.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.8 (Pojok yang hitam)</div><div class="kotak-isi">
+<p>Foto dengan lebar 200 dan tinggi 150 piksel diputar dengan matriks pada Contoh 12.7, tetapi berpusat di <span class="math inline">\((100, 75)\)</span>. Dari mana warna piksel hasil <span class="math inline">\((10, 20)\)</span>?</p>
+<p><strong>Penyelesaian.</strong> Kurangi dengan pusatnya: <span class="math inline">\((10 - 100,\ 20 - 75) = (-90, -55)\)</span>. Invers matriksnya <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}\)</span>, jadi <span class="math inline">\((-90, -55)\)</span> menjadi <span class="math inline">\((-55, 90)\)</span>. Tambahkan kembali pusatnya: <span class="math inline">\((45, 165)\)</span>.</p>
+<p>Baris terakhir foto bernomor 149, jadi baris 165 tidak ada. Piksel itu diberi warna hitam. Inilah sebabnya foto yang diputar biasanya punya pojok hitam.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Meja Foto (sekitar 12 menit)</div><div class="kotak-isi">
+<ol>
+<li>Putar fotonya 10° dengan pemetaan maju, lalu ganti dengan pemetaan balik.</li>
+<li>Kembali ke pemetaan maju, lalu perbesar 2 kali. Berapa bagian foto yang kosong? Bandingkan dengan determinannya.</li>
+<li>Carilah pengaturan dengan determinan 1 yang tetap mengubah bentuk orang di pantai.</li>
+</ol>
+<div class="sim" data-sim="mejafoto"></div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Foto manusia (sekitar 15 menit)</div><div class="kotak-isi">
+<ol>
+<li>Dua belas mahasiswa berdiri membentuk kisi 3 baris dan 4 kolom. Masing-masing memegang satu kertas warna dan nomor letaknya.</li>
+<li>Dosen menyebut sebuah matriks. Pada putaran pertama, setiap mahasiswa menghitung tempat barunya lalu pindah. Catat tempat yang kosong atau berebut.</li>
+<li>Pada putaran kedua, dosen menunjuk satu tempat kosong, dan kelas menghitung siapa yang harus mengisinya.</li>
+</ol>
+</div></div>
+</section>
+<section id="sec-warna12" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-warna12"><span class="header-section-number">12.4</span> Warna juga vektor</h2>
+<p>Transformasi sebelumnya mengubah letak piksel. Filter mengubah warnanya. Karena satu warna adalah vektor <span class="math inline">\((r, g, b)\)</span> di R³, filter linear adalah matriks <span class="math inline">\(3 \times 3\)</span>. Di Bab 10 kamu sudah memakai filter senja dan filter hitam-putih. Satu lagi yang terkenal adalah <strong>sepia</strong>, warna kecokelatan seperti foto lama.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.9 (Satu piksel menjadi sepia)</div><div class="kotak-isi">
+<p>Standar untuk peramban web memakai matriks sepia berikut <span class="citation" data-cites="w3cfilter">(<a href="bab01.html#ref-w3cfilter" role="doc-biblioref">World Wide Web Consortium 2018</a>)</span>:</p>
+<p><span class="math display">\[S = \begin{bmatrix} 0{,}393 &amp; 0{,}769 &amp; 0{,}189 \\ 0{,}349 &amp; 0{,}686 &amp; 0{,}168 \\ 0{,}272 &amp; 0{,}534 &amp; 0{,}131 \end{bmatrix}.\]</span></p>
+<p>Hitung hasilnya untuk biru langit <span class="math inline">\((100, 150, 200)\)</span> dan untuk putih <span class="math inline">\((255, 255, 255)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Untuk biru langit, merahnya menjadi <span class="math inline">\(39{,}3 + 115{,}35 + 37{,}8 = 192{,}45\)</span>. Hijaunya <span class="math inline">\(34{,}9 + 102{,}9 + 33{,}6 = 171{,}4\)</span>, dan birunya <span class="math inline">\(27{,}2 + 80{,}1 + 26{,}2 = 133{,}5\)</span>. Langit yang biru berubah menjadi cokelat muda.</p>
+<p>Untuk putih, setiap entri tinggal dijumlahkan menurut baris: <span class="math inline">\(1{,}351 \cdot 255 \approx 344{,}5\)</span>, lalu <span class="math inline">\(1{,}203 \cdot 255 \approx 306{,}8\)</span>, dan <span class="math inline">\(0{,}937 \cdot 255 \approx 238{,}9\)</span>. Dua angka pertama melewati 255, jadi dipotong. Hasilnya sekitar <span class="math inline">\((255, 255, 239)\)</span>, yaitu putih yang agak kekuningan.</p>
+</div></div>
+<section id="filter-yang-rapuh" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="filter-yang-rapuh"><span class="header-section-number">12.4.1</span> Filter yang rapuh</h3>
+<p>Bab 11 memberi satu alat untuk menilai filter. Kalau determinannya nol, filternya tidak bisa dibatalkan. Bagaimana kalau determinannya bukan nol, tetapi hampir nol?</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.10 (Secara teori bisa dibatalkan)</div><div class="kotak-isi">
+<p>Filter kusam menarik ketiga warna hampir ke rata-ratanya:</p>
+<p><span class="math display">\[K = \begin{bmatrix} 0{,}34 &amp; 0{,}33 &amp; 0{,}33 \\ 0{,}33 &amp; 0{,}34 &amp; 0{,}33 \\ 0{,}33 &amp; 0{,}33 &amp; 0{,}34 \end{bmatrix}, \qquad K^{-1} = \begin{bmatrix} 67 &amp; -33 &amp; -33 \\ -33 &amp; 67 &amp; -33 \\ -33 &amp; -33 &amp; 67 \end{bmatrix}.\]</span></p>
+<p>Pakai filter ini pada merah bata <span class="math inline">\((200, 60, 40)\)</span>, simpan hasilnya sebagai bilangan bulat, lalu batalkan.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">kalikan dengan <span class="math inline">\(K\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((101;\ 99{,}6;\ 99{,}4)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bulatkan</td>
+<td style="text-align: left;"><span class="math inline">\((101, 100, 99)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kalikan dengan <span class="math inline">\(K^{-1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((200, 100, 0)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">warna yang benar</td>
+<td style="text-align: left;"><span class="math inline">\((200, 60, 40)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Pembulatannya hanya <span class="math inline">\(0{,}4\)</span>, tetapi kesalahan akhirnya 40. Entri <span class="math inline">\(K^{-1}\)</span> yang besar ikut memperbesar galat pembulatan.</p>
+</div></div>
+<p>Determinan <span class="math inline">\(K\)</span> hanya <span class="math inline">\(0{,}0001\)</span>. Rumus <span class="math inline">\(A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)\)</span> pada Sifat 11.8 menjelaskan hubungannya: kalau entri-entri <span class="math inline">\(A\)</span> berukuran biasa dan determinannya sangat kecil, pembagian itu membuat entri inversnya besar. Filter seperti ini punya invers, tetapi rapuh. <a href="#fig-filter12" class="quarto-xref">Gambar&nbsp;<span>12.5</span></a> memperlihatkan akibatnya pada foto.</p>
+<div id="fig-filter12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga foto pantai. Foto kiri berwarna normal. Foto tengah hampir seluruhnya abu-abu. Foto kanan kembali berwarna, tetapi warnanya pecah menjadi belang-belang yang kasar.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-filter12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-filter12.svg" class="img-fluid figure-img" alt="Tiga foto pantai. Foto kiri berwarna normal. Foto tengah hampir seluruhnya abu-abu. Foto kanan kembali berwarna, tetapi warnanya pecah menjadi belang-belang yang kasar.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-filter12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.5: Dari kiri: foto asli, filter kusam, dan hasil pembatalan setelah foto kusam disimpan sebagai bilangan bulat. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 43%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Determinan filter</th>
+<th style="text-align: left;">Bisa dibatalkan?</th>
+<th style="text-align: left;">Contohnya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">nol</td>
+<td style="text-align: left;">Tidak. Ada warna yang menjadi sama.</td>
+<td style="text-align: left;">hitam-putih</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hampir nol</td>
+<td style="text-align: left;">Bisa di atas kertas, tetapi galat kecil diperbesar.</td>
+<td style="text-align: left;">kusam</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jauh dari nol</td>
+<td style="text-align: left;">Bisa, selama angkanya tidak dipotong.</td>
+<td style="text-align: left;">senja</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<p>Gambar digital pertama dibuat pada tahun 1957 oleh Russell Kirsch dan rekan-rekannya di Amerika Serikat. Isinya foto Walden, anaknya yang berumur tiga bulan. Fotonya berukuran 5 kali 5 sentimeter <span class="citation" data-cites="nist2007">(<a href="bab01.html#ref-nist2007" role="doc-biblioref">National Institute of Standards and Technology 2007</a>)</span>. Foto sekecil itu pun sudah berupa tabel angka, jadi semua transformasi di bab ini bisa dikerjakan padanya.</p>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Aku punya kamera, tetapi yang kulihat hanya tabel angka. Untung matriks juga tabel angka.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik12" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-praktik12"><span class="header-section-number">12.5</span> Praktik: meja foto dan ikan yang berenang</h2>
+<p>Buka kerangka <code>AL-P12-NIM.ipynb</code> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Siapkan satu foto yang sisi terpanjangnya paling besar 400 piksel.</p>
+<section id="langkah-1-matriks-3-3" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="langkah-1-matriks-3-3"><span class="header-section-number">12.5.1</span> Langkah 1: matriks 3 × 3</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image, ImageDraw</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> geser(a, b):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>, a], [<span class="dv">0</span>, <span class="dv">1</span>, b], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> skala(a, b):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[a, <span class="dv">0</span>, <span class="dv">0</span>], [<span class="dv">0</span>, b, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> putar(derajat):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.radians(derajat)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[np.cos(t), <span class="op">-</span>np.sin(t), <span class="dv">0</span>],</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                     [np.sin(t),  np.cos(t), <span class="dv">0</span>],</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                     [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>]])</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dengan_pusat(M, px, py):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Transformasi M yang membiarkan titik (px, py) diam."""</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> geser(px, py) <span class="op">@</span> M <span class="op">@</span> geser(<span class="op">-</span>px, <span class="op">-</span>py)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dengan_pusat(skala(<span class="dv">3</span>, <span class="dv">3</span>), <span class="dv">5</span>, <span class="dv">2</span>))      <span class="co"># cocokkan dengan Contoh 12.3</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(geser(<span class="dv">4</span>, <span class="dv">1</span>) <span class="op">@</span> skala(<span class="dv">2</span>, <span class="dv">2</span>) <span class="op">@</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>])    <span class="co"># [10.  3.  1.]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="langkah-2-pemetaan-balik" class="level3" data-number="12.5.2">
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="langkah-2-pemetaan-balik"><span class="header-section-number">12.5.2</span> Langkah 2: pemetaan balik</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> transformasi_citra(foto, M):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Pemetaan balik dengan tetangga terdekat."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    tinggi, lebar <span class="op">=</span> foto.shape[:<span class="dv">2</span>]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    hasil <span class="op">=</span> np.zeros_like(foto)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    balik <span class="op">=</span> np.linalg.inv(M)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> baris <span class="kw">in</span> <span class="bu">range</span>(tinggi):</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> kolom <span class="kw">in</span> <span class="bu">range</span>(lebar):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            x, y, _ <span class="op">=</span> balik <span class="op">@</span> [kolom, baris, <span class="dv">1</span>]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            x, y <span class="op">=</span> <span class="bu">int</span>(np.rint(x)), <span class="bu">int</span>(np.rint(y))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="dv">0</span> <span class="op">&lt;=</span> x <span class="op">&lt;</span> lebar <span class="kw">and</span> <span class="dv">0</span> <span class="op">&lt;=</span> y <span class="op">&lt;</span> tinggi:</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                hasil[baris, kolom] <span class="op">=</span> foto[y, x]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hasil</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>kecil <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">10</span>).reshape(<span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(transformasi_citra(kecil, dengan_pusat(putar(<span class="dv">90</span>), <span class="dv">1</span>, <span class="dv">1</span>)))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Hasilnya harus sama dengan Contoh 12.7. Uji juga dengan matriks identitas <code>np.eye(3)</code>, karena hasilnya harus persis sama dengan foto asal. Pengujian seperti ini murah dan menangkap banyak kesalahan.</p>
+</section>
+<section id="langkah-3-foto-sungguhan" class="level3" data-number="12.5.3">
+<h3 data-number="12.5.3" class="anchored" data-anchor-id="langkah-3-foto-sungguhan"><span class="header-section-number">12.5.3</span> Langkah 3: foto sungguhan</h3>
+<p>Unggah fotomu ke Colab, lalu ganti nama filenya di baris pertama.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>foto <span class="op">=</span> np.array(Image.<span class="bu">open</span>(<span class="st">"foto.jpg"</span>).convert(<span class="st">"RGB"</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>tinggi, lebar <span class="op">=</span> foto.shape[:<span class="dv">2</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> dengan_pusat(putar(<span class="op">-</span><span class="dv">10</span>), lebar <span class="op">/</span> <span class="dv">2</span>, tinggi <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pemetaan_maju(foto, M):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Cara Dimas. Setiap piksel asal dikirim ke tempat barunya."""</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    tinggi, lebar <span class="op">=</span> foto.shape[:<span class="dv">2</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    hasil <span class="op">=</span> np.zeros_like(foto)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> baris <span class="kw">in</span> <span class="bu">range</span>(tinggi):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> kolom <span class="kw">in</span> <span class="bu">range</span>(lebar):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            x, y, _ <span class="op">=</span> M <span class="op">@</span> [kolom, baris, <span class="dv">1</span>]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            x, y <span class="op">=</span> <span class="bu">int</span>(np.rint(x)), <span class="bu">int</span>(np.rint(y))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="dv">0</span> <span class="op">&lt;=</span> x <span class="op">&lt;</span> lebar <span class="kw">and</span> <span class="dv">0</span> <span class="op">&lt;=</span> y <span class="op">&lt;</span> tinggi:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                hasil[y, x] <span class="op">=</span> foto[baris, kolom]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hasil</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">4</span>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].imshow(foto)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].imshow(pemetaan_maju(foto, M))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">2</span>].imshow(transformasi_citra(foto, M))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kedua fungsi hanya berbeda pada dua hal, yaitu matriks yang dipakai dan ruas mana yang diisi. Foto 400 kali 300 piksel memerlukan sekitar satu detik. Jangan mencoba foto ponsel ukuran penuh dengan perulangan seperti ini.</p>
+</section>
+<section id="langkah-4-sepia" class="level3" data-number="12.5.4">
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="langkah-4-sepia"><span class="header-section-number">12.5.4</span> Langkah 4: sepia</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.array([[<span class="fl">0.393</span>, <span class="fl">0.769</span>, <span class="fl">0.189</span>],</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">0.349</span>, <span class="fl">0.686</span>, <span class="fl">0.168</span>],</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>              [<span class="fl">0.272</span>, <span class="fl">0.534</span>, <span class="fl">0.131</span>]])</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>sepia <span class="op">=</span> np.clip(foto <span class="op">@</span> S.T, <span class="dv">0</span>, <span class="dv">255</span>).astype(np.uint8)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.imshow(sepia)<span class="op">;</span> plt.show()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(S <span class="op">@</span> [<span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>])                  <span class="co"># [192.45 171.4  133.5 ]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Apakah sepia bisa dibatalkan? Pertanyaan itu menunggumu di Misi 4 bagian 1B.</p>
+</section>
+<section id="langkah-5-ikan-yang-berenang" class="level3" data-number="12.5.5">
+<h3 data-number="12.5.5" class="anchored" data-anchor-id="langkah-5-ikan-yang-berenang"><span class="header-section-number">12.5.5</span> Langkah 5: ikan yang berenang</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ikan <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="fl">.8</span>, <span class="fl">1.8</span>, <span class="dv">3</span>, <span class="fl">2.2</span>, <span class="fl">1.7</span>, <span class="fl">1.4</span>, <span class="fl">.8</span>, <span class="dv">0</span>],</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                 [<span class="dv">0</span>, <span class="fl">.7</span>, <span class="fl">.2</span>, <span class="dv">1</span>, <span class="fl">1.6</span>, <span class="fl">2.2</span>, <span class="fl">1.6</span>, <span class="fl">1.3</span>, <span class="dv">2</span>]])</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>titik <span class="op">=</span> np.vstack([ikan, np.ones(<span class="dv">9</span>)])           <span class="co"># koordinat homogen</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>gambar <span class="op">=</span> []</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> k <span class="op">/</span> <span class="dv">24</span>                                  <span class="co"># dari 0 sampai hampir 1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ayun <span class="op">=</span> <span class="dv">15</span> <span class="op">*</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> t)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> geser(<span class="dv">40</span> <span class="op">+</span> <span class="dv">300</span> <span class="op">*</span> t, <span class="dv">100</span>) <span class="op">@</span> putar(ayun) <span class="op">@</span> skala(<span class="dv">25</span>, <span class="op">-</span><span class="dv">25</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    x, y, _ <span class="op">=</span> M <span class="op">@</span> titik</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    layar <span class="op">=</span> Image.new(<span class="st">"RGB"</span>, (<span class="dv">400</span>, <span class="dv">200</span>), (<span class="dv">223</span>, <span class="dv">240</span>, <span class="dv">250</span>))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    ImageDraw.Draw(layar).polygon(<span class="bu">list</span>(<span class="bu">zip</span>(x, y)), fill<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">140</span>, <span class="dv">110</span>))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    gambar.append(layar)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>gambar[<span class="dv">0</span>].save(<span class="st">"ikan.gif"</span>, save_all<span class="op">=</span><span class="va">True</span>, append_images<span class="op">=</span>gambar[<span class="dv">1</span>:],</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>               duration<span class="op">=</span><span class="dv">60</span>, loop<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Baris yang berisi tiga matriks itulah adegannya. Tanda minus pada <code>skala(25, -25)</code> membalik ikannya supaya siripnya tetap di atas, karena baris foto bertambah ke bawah. Coba tukar <code>geser</code> dan <code>putar</code>, lalu jelaskan mengapa ikannya sekarang berayun jauh lebih lebar.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
+<ol>
+<li>Mengapa pemetaan balik tidak pernah meninggalkan lubang di dalam gambar?</li>
+<li>Dua orang memutar dan memperbesar foto yang sama dengan urutan yang berbeda. Besaran apa yang pasti sama?</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri12" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-mandiri12"><span class="header-section-number">12.6</span> Baca mandiri</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
+</div></div>
+<section id="dari-mana-datangnya-lubang" class="level3" data-number="12.6.1">
+<h3 data-number="12.6.1" class="anchored" data-anchor-id="dari-mana-datangnya-lubang"><span class="header-section-number">12.6.1</span> Dari mana datangnya lubang</h3>
+<p>Pemetaan maju bisa berlubang karena dua sebab. Sebab pertama adalah jumlah. Kalau gambarnya membesar, tempat yang harus diisi lebih banyak daripada piksel yang tersedia.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.11 (Tiga perempat kosong)</div><div class="kotak-isi">
+<p>Foto berukuran 100 kali 80 piksel diperbesar 2 kali ke semua arah dengan pemetaan maju. Berapa bagian hasilnya yang kosong?</p>
+<p><strong>Penyelesaian.</strong> Foto asal punya <span class="math inline">\(100 \cdot 80 = 8.000\)</span> piksel. Hasilnya berukuran 200 kali 160, jadi ada <span class="math inline">\(32.000\)</span> tempat, yaitu <span class="math inline">\(\det A = 4\)</span> kali lipat. Setiap piksel hanya mengisi satu tempat, sehingga <span class="math inline">\(24.000\)</span> tempat kosong. Itu 75 persen dari hasilnya.</p>
+</div></div>
+<p>Sebab kedua adalah pembulatan. Pada rotasi, determinannya 1, jadi jumlah pikselnya cukup. Tetapi setelah dibulatkan, dua piksel bisa berebut tempat yang sama, dan tempat lain menjadi kosong.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.12 (Dua piksel berebut tempat)</div><div class="kotak-isi">
+<p>Foto diputar 45° dengan pusat titik asal. Ke mana piksel <span class="math inline">\((1, 0)\)</span> dan <span class="math inline">\((2, 0)\)</span> pergi?</p>
+<p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(\cos 45° = \sin 45° \approx 0{,}71\)</span>, piksel <span class="math inline">\((1, 0)\)</span> pergi ke <span class="math inline">\((0{,}71;\ 0{,}71)\)</span> dan piksel <span class="math inline">\((2, 0)\)</span> pergi ke <span class="math inline">\((1{,}41;\ 1{,}41)\)</span>. Keduanya dibulatkan menjadi <span class="math inline">\((1, 1)\)</span>. Satu warna menimpa warna yang lain. Karena jumlah pikselnya tetap, pasti ada tempat di dalam gambar yang tidak didatangi siapa pun.</p>
+</div></div>
+<p>Pada pemetaan balik, setiap tempat hasil mengerjakan satu perhitungan dan memperoleh satu warna. Dua tempat boleh bertanya kepada piksel yang sama, dan itu tidak meninggalkan lubang.</p>
+</section>
+<section id="rotasi-di-ruang" class="level3" data-number="12.6.2">
+<h3 data-number="12.6.2" class="anchored" data-anchor-id="rotasi-di-ruang"><span class="header-section-number">12.6.2</span> Rotasi di ruang</h3>
+<p>Benda tiga dimensi berputar terhadap sebuah sumbu. Rotasi terhadap sumbu <span class="math inline">\(z\)</span> memutar <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> seperti biasa, dan membiarkan <span class="math inline">\(z\)</span> tetap.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 12.4 (Rotasi terhadap sumbu koordinat)</div><div class="kotak-isi">
+<p>Matriks rotasi sebesar <span class="math inline">\(\theta\)</span> terhadap sumbu <span class="math inline">\(x\)</span>, sumbu <span class="math inline">\(y\)</span>, dan sumbu <span class="math inline">\(z\)</span> berturut-turut</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\theta &amp; -\sin\theta \\ 0 &amp; \sin\theta &amp; \cos\theta \end{bmatrix}, \quad \begin{bmatrix} \cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 1 &amp; 0 \\ -\sin\theta &amp; 0 &amp; \cos\theta \end{bmatrix}, \quad \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Determinan ketiganya 1.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.6, hlm. 493–508)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7, hlm. 171–178)</span>.</p>
+</div></div>
+<p>Kita menulis ketiganya <span class="math inline">\(R_x\)</span>, <span class="math inline">\(R_y\)</span>, dan <span class="math inline">\(R_z\)</span>. Di bidang, dua rotasi dengan pusat yang sama boleh ditukar. Di ruang tidak.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.13 (Urutan rotasi di ruang)</div><div class="kotak-isi">
+<p>Vektor <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span> diputar 90° terhadap sumbu <span class="math inline">\(x\)</span> dan 90° terhadap sumbu <span class="math inline">\(z\)</span>. Bandingkan kedua urutannya.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Urutan</th>
+<th style="text-align: center;">Setelah langkah pertama</th>
+<th style="text-align: center;">Setelah langkah kedua</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_z\)</span>, lalu <span class="math inline">\(R_x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 0, 1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_x\)</span>, lalu <span class="math inline">\(R_z\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, 0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1, 0)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Hasilnya berbeda. Kamu bisa mencobanya dengan sebuah buku: putar ke depan lalu ke samping, kemudian ulangi dengan urutan terbalik.</p>
+</div></div>
+</section>
+<section id="menggambar-benda-3d-di-layar" class="level3" data-number="12.6.3">
+<h3 data-number="12.6.3" class="anchored" data-anchor-id="menggambar-benda-3d-di-layar"><span class="header-section-number">12.6.3</span> Menggambar benda 3D di layar</h3>
+<p>Layar hanya punya dua koordinat. Cara paling sederhana adalah membuang salah satu koordinat.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 12.3 (Proyeksi ortografis)</div><div class="kotak-isi">
+<p><strong>Proyeksi ortografis</strong> (<em>orthographic projection</em>) ke bidang <span class="math inline">\(xy\)</span> mengirim <span class="math inline">\((x, y, z)\)</span> ke <span class="math inline">\((x, y)\)</span>. Matriksnya <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\)</span>.</p>
+<p>Sumber: disesuaikan dari <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7, hlm. 171–178)</span>.</p>
+</div></div>
+<p>Untuk melihat benda dari sudut lain, bendanya diputar dahulu, baru diproyeksikan (<a href="#fig-kubus12" class="quarto-xref">Gambar&nbsp;<span>12.6</span></a>).</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 12.14 (Melihat dari samping)</div><div class="kotak-isi">
+<p>Titik <span class="math inline">\((1, 2, 3)\)</span> diputar 90° terhadap sumbu <span class="math inline">\(y\)</span>, lalu diproyeksikan ke bidang <span class="math inline">\(xy\)</span>. Di mana letaknya di layar? Titik mana lagi yang tampak di tempat yang sama?</p>
+<p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(\cos 90° = 0\)</span> dan <span class="math inline">\(\sin 90° = 1\)</span>, titik itu pergi ke <span class="math inline">\((3, 2, -1)\)</span>. Setelah koordinat ketiganya dibuang, letaknya di layar <span class="math inline">\((3, 2)\)</span>.</p>
+<p>Titik lain tampak di tempat yang sama kalau selisihnya berada di kernel (Sifat 7.5). Kernel proyeksinya sumbu <span class="math inline">\(z\)</span>, dan sebelum diputar arah itu adalah sumbu <span class="math inline">\(x\)</span>. Jadi semua titik <span class="math inline">\((t, 2, 3)\)</span> tampak di <span class="math inline">\((3, 2)\)</span>.</p>
+</div></div>
+<div id="fig-kubus12" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga gambar kubus. Yang pertama tampak sebagai persegi. Yang kedua memperlihatkan dua sisi. Yang ketiga memperlihatkan tiga sisi.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kubus12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kubus12.svg" class="img-fluid figure-img" style="width:84.0%" alt="Tiga gambar kubus. Yang pertama tampak sebagai persegi. Yang kedua memperlihatkan dua sisi. Yang ketiga memperlihatkan tiga sisi.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kubus12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.6: Kubus yang sama dilihat lurus dari depan, setelah diputar terhadap sumbu <span class="math inline">\(y\)</span>, dan setelah diputar lagi terhadap sumbu <span class="math inline">\(x\)</span>. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-rangkuman12" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-rangkuman12"><span class="header-section-number">12.7</span> Rangkuman</h2>
+<ul>
+<li>Dalam koordinat homogen, transformasi linear dan translasi sama-sama menjadi perkalian matriks <span class="math inline">\(3 \times 3\)</span>, sehingga serangkaian gerakan bisa diringkas menjadi satu matriks.</li>
+<li>Transformasi <span class="math inline">\(A\)</span> dengan pusat <span class="math inline">\(\mathbf{p}\)</span> adalah <span class="math inline">\(A\mathbf{x} + (\mathbf{p} - A\mathbf{p})\)</span>.</li>
+<li>Urutan komposisi memengaruhi letak dan bentuk, tetapi tidak memengaruhi determinan. Luas dan arah hadapnya sama untuk urutan apa pun.</li>
+<li>Foto diubah dengan pemetaan balik: setiap piksel hasil mengambil warna dari <span class="math inline">\(M^{-1}\mathbf{q}\)</span>, lalu letaknya dibulatkan ke tetangga terdekat.</li>
+<li>Filter warna linear adalah matriks <span class="math inline">\(3 \times 3\)</span>. Determinan nol berarti tidak bisa dibatalkan, dan determinan yang hampir nol berarti rapuh.</li>
+</ul>
+<p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang12" class="quarto-xref">Tabel&nbsp;<span>12.2</span></a>.</p>
+<div id="tbl-lambang12" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.2: Cara membaca lambang di Bab 12
+</figcaption>
+<div aria-describedby="tbl-lambang12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((x, y, 1)\)</span></td>
+<td style="text-align: left;">x, y, satu</td>
+<td style="text-align: left;">titik <span class="math inline">\((x, y)\)</span> dalam koordinat homogen</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{p} - A\mathbf{p}\)</span></td>
+<td style="text-align: left;">p kurang A p</td>
+<td style="text-align: left;">pergeseran supaya <span class="math inline">\(\mathbf{p}\)</span> diam</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(M\mathbf{p}\)</span></td>
+<td style="text-align: left;">M p</td>
+<td style="text-align: left;">tempat baru piksel <span class="math inline">\(\mathbf{p}\)</span> (pemetaan maju)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(M^{-1}\mathbf{q}\)</span></td>
+<td style="text-align: left;">invers M kali q</td>
+<td style="text-align: left;">asal warna piksel <span class="math inline">\(\mathbf{q}\)</span> (pemetaan balik)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(R_x\)</span>, <span class="math inline">\(R_y\)</span>, <span class="math inline">\(R_z\)</span></td>
+<td style="text-align: left;">R x, R y, R z</td>
+<td style="text-align: left;">rotasi terhadap sumbu <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, atau <span class="math inline">\(z\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: koordinat homogen, transformasi afin, pusat transformasi, komposisi, pemetaan maju, pemetaan balik, tetangga terdekat, filter warna, sepia, proyeksi ortografis.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Uji <code>transformasi_citra</code> dengan matriks identitas, lalu putar fotomu dengan kedua cara pemetaan (Misi 4 bagian 1A).</label></li>
+<li><label><input type="checkbox">Terapkan rotasi, perbesaran, dan geser miring dengan angka dari NIM-mu, lalu hubungkan setiap determinan dengan luasnya (Misi 4 bagian 1A).</label></li>
+<li><label><input type="checkbox">Terapkan tiga filter warna dan tentukan mana yang bisa dibatalkan (Misi 4 bagian 1B).</label></li>
+<li><label><input type="checkbox">Bandingkan dua urutan komposisi pada satu poligon (Misi 4 bagian 1C).</label></li>
+<li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri12" class="quarto-xref"><span>12.6</span></a>.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham12" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="sec-cek-paham12"><span class="header-section-number">12.8</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa translasi memerlukan matriks <span class="math inline">\(3 \times 3\)</span>, padahal gambarnya hanya dua dimensi?</li>
+<li>Matriks <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 &amp; 7 \\ 1 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span> mengubah sebuah gambar. Tanpa menghitung satu titik pun, apa yang bisa kamu katakan tentang luas dan arah hadapnya?</li>
+<li>Pada pemetaan balik, mengapa matriksnya harus punya invers? Apa yang terjadi kalau tidak?</li>
+<li>Dua piksel hasil mengambil warna dari piksel asal yang sama. Apakah itu kesalahan?</li>
+<li>Sebuah filter punya determinan <span class="math inline">\(0{,}00002\)</span> dan entrinya antara 0 dan 1. Apa risikonya kalau filter itu dibatalkan?</li>
+<li>Kamu memperbesar foto 2 kali dengan pusat titik asal, dan fotonya keluar dari layar. Apa yang harus diubah?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<ol>
+<li>Perkalian dengan matriks <span class="math inline">\(2 \times 2\)</span> selalu membiarkan titik asal diam, sedangkan translasi memindahkannya. Komponen ketiga yang bernilai 1 membawa masuk pergeserannya.</li>
+<li>Bagian linearnya punya determinan <span class="math inline">\(0 - 1 = -1\)</span>. Luasnya tetap, dan gambarnya terbalik.</li>
+<li>Setiap piksel hasil memerlukan <span class="math inline">\(M^{-1}\)</span> untuk mencari asalnya. Tanpa invers, gambarnya gepeng menjadi garis atau titik, jadi tidak ada foto yang bisa ditampilkan.</li>
+<li>Bukan. Itu wajar saat gambarnya diperbesar, karena satu piksel asal harus mengisi beberapa tempat.</li>
+<li>Entri inversnya sangat besar, sehingga galat pembulatan yang kecil menjadi kesalahan warna yang besar.</li>
+<li>Pusatnya. Pakai titik tengah foto sebagai pusat, yaitu dengan menambahkan <span class="math inline">\(\mathbf{p} - A\mathbf{p}\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan12" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="sec-latihan12"><span class="header-section-number">12.9</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 12</div><div class="kotak-isi">
+<p>Matriks 3 × 3</p>
+<ol>
+<li>Tuliskan matriks <span class="math inline">\(3 \times 3\)</span> untuk: (i) geser sejauh <span class="math inline">\((-6, 3)\)</span>, (ii) cermin terhadap sumbu <span class="math inline">\(x\)</span>, (iii) cermin terhadap sumbu <span class="math inline">\(x\)</span> yang dilanjutkan geser sejauh <span class="math inline">\((0, 8)\)</span>.</li>
+<li>Titik <span class="math inline">\((2, 5)\)</span> diputar 90° berlawanan arah jarum jam, lalu digeser sejauh <span class="math inline">\((3, -1)\)</span>. Di mana letak akhirnya? Bagaimana kalau urutannya ditukar?</li>
+<li>Tentukan satu matriks untuk: perkecil menjadi setengahnya, lalu geser sejauh <span class="math inline">\((1, 4)\)</span>. Tentukan juga pembatalnya.</li>
+<li>Tentukan matriks rotasi 180° dengan pusat <span class="math inline">\((4, 3)\)</span>. Ke mana titik <span class="math inline">\((4, 5)\)</span> pergi?</li>
+<li>Sebuah transformasi afin mengirim <span class="math inline">\((0, 0)\)</span> ke <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((1, 0)\)</span> ke <span class="math inline">\((5, 1)\)</span>, dan <span class="math inline">\((0, 1)\)</span> ke <span class="math inline">\((2, 3)\)</span>. Tentukan matriksnya.</li>
+</ol>
+<p>Urutan dan luas</p>
+<ol start="6">
+<li>Untuk <span class="math inline">\(D = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> dan <span class="math inline">\(C = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, hitung <span class="math inline">\(CD\)</span> dan <span class="math inline">\(DC\)</span>. Apakah hasilnya sama? Apakah determinannya sama?</li>
+<li>Sebuah logo dengan luas 12 satuan diperkecil menjadi <span class="math inline">\(\frac{1}{2}\)</span> kali ke semua arah, dicerminkan, digeser miring dengan <span class="math inline">\(k = 3\)</span>, lalu digeser sejauh <span class="math inline">\((9, 9)\)</span>. Berapa luasnya sekarang? Apakah logonya terbalik?</li>
+<li>Benar atau salah? Beri alasan. (i) Kalau <span class="math inline">\(\det(PQ) = \det(QP)\)</span>, maka <span class="math inline">\(PQ = QP\)</span>. (ii) Translasi tidak pernah mengubah luas. (iii) Dua cermin yang dikerjakan berurutan bisa menjadi sebuah putaran.</li>
+</ol>
+<p>Pemetaan balik</p>
+<ol start="9">
+<li>Satu baris berisi piksel 20, 50, dan 80. Baris itu diperlebar <span class="math inline">\(\frac{7}{3}\)</span> kali, dan hasilnya enam piksel. Tentukan hasilnya dengan pemetaan balik dan tetangga terdekat.</li>
+<li>Pada soal nomor 9, kolom mana yang kosong kalau kamu memakai pemetaan maju?</li>
+<li>Foto <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{bmatrix}\)</span> dicerminkan kiri dan kanan dengan pusat kolom tengahnya. Tuliskan aturan <span class="math inline">\((x, y)\)</span> menjadi apa, lalu tentukan hasilnya.</li>
+<li>Foto selebar 300 dan setinggi 200 piksel diperbesar 2 kali dengan pusat <span class="math inline">\((150, 100)\)</span>. Dari mana warna piksel hasil <span class="math inline">\((0, 0)\)</span> dan <span class="math inline">\((250, 60)\)</span>?</li>
+</ol>
+<p>Warna</p>
+<ol start="13">
+<li>Hitung hasil filter sepia pada hitam <span class="math inline">\((0, 0, 0)\)</span> dan pada merah <span class="math inline">\((200, 0, 0)\)</span>.</li>
+<li>Filter <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\)</span> membuang satu warna. Warna apa, dan apakah filter ini bisa dibatalkan?</li>
+<li>Filter pelangi <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \end{bmatrix}\)</span> dipakai tiga kali berturut-turut. Apa yang terjadi pada warna <span class="math inline">\((10, 20, 30)\)</span> setelah setiap langkah?</li>
+<li>Filter <span class="math inline">\(F = \begin{bmatrix} 0{,}6 &amp; 0{,}5 \\ 0{,}5 &amp; 0{,}4 \end{bmatrix}\)</span> dipakai pada foto dua warna. Tentukan determinan dan inversnya. Kalau hasilnya meleset <span class="math inline">\(0{,}5\)</span> karena pembulatan pada warna pertama saja, seberapa jauh warna yang dikembalikan meleset?</li>
+</ol>
+<p>Dari bacaan mandiri</p>
+<ol start="17">
+<li>Foto berukuran 60 kali 40 piksel diperbesar 3 kali ke semua arah dengan pemetaan maju. Berapa persen tempat yang kosong?</li>
+<li>Putar <span class="math inline">\((2, 0, 5)\)</span> sebesar 90° terhadap sumbu <span class="math inline">\(z\)</span>, lalu 90° terhadap sumbu <span class="math inline">\(x\)</span>.</li>
+<li>Titik <span class="math inline">\((4, 1, 2)\)</span> diputar 90° terhadap sumbu <span class="math inline">\(x\)</span>, lalu diproyeksikan ke bidang <span class="math inline">\(xy\)</span>. Di mana letaknya di layar?</li>
+<li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-urutan12" class="quarto-xref"><span>12.2</span></a> dan tulis alasannya.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 12</summary><div class="kotak-isi">
+<ol>
+<li>(i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; -6 \\ 0 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 8 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>.</li>
+<li>Putar menjadi <span class="math inline">\((-5, 2)\)</span>, lalu geser menjadi <span class="math inline">\((-2, 1)\)</span>. Kalau ditukar, geser menjadi <span class="math inline">\((5, 4)\)</span>, lalu putar menjadi <span class="math inline">\((-4, 5)\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} \frac{1}{2} &amp; 0 &amp; 1 \\ 0 &amp; \frac{1}{2} &amp; 4 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Pembatalnya <span class="math inline">\(\begin{bmatrix} 2 &amp; 0 &amp; -2 \\ 0 &amp; 2 &amp; -8 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(\mathbf{p} - A\mathbf{p} = (4, 3) + (4, 3) = (8, 6)\)</span>, jadi matriksnya <span class="math inline">\(\begin{bmatrix} -1 &amp; 0 &amp; 8 \\ 0 &amp; -1 &amp; 6 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Titik <span class="math inline">\((4, 5)\)</span> pergi ke <span class="math inline">\((4, 1)\)</span>.</li>
+<li>Pergeserannya <span class="math inline">\((2, 1)\)</span>. Kolom <span class="math inline">\(A\)</span> adalah <span class="math inline">\((5, 1) - (2, 1) = (3, 0)\)</span> dan <span class="math inline">\((2, 3) - (2, 1) = (0, 2)\)</span>. Matriksnya <span class="math inline">\(\begin{bmatrix} 3 &amp; 0 &amp; 2 \\ 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(CD = \begin{bmatrix} 0 &amp; 1 \\ 4 &amp; 0 \end{bmatrix}\)</span> dan <span class="math inline">\(DC = \begin{bmatrix} 0 &amp; 4 \\ 1 &amp; 0 \end{bmatrix}\)</span>. Matriksnya berbeda, tetapi determinannya sama, yaitu <span class="math inline">\(-4\)</span>.</li>
+<li>Determinannya <span class="math inline">\(\frac{1}{4} \cdot (-1) \cdot 1 = -\frac{1}{4}\)</span>, dan translasi tidak berpengaruh. Luasnya <span class="math inline">\(\frac{1}{4} \cdot 12 = 3\)</span> satuan, dan logonya terbalik.</li>
+<li>(i) Salah. Soal nomor 6 adalah contohnya. (ii) Benar. Semua titik berpindah sama jauh. (iii) Benar. Cermin terhadap sumbu <span class="math inline">\(x\)</span> dilanjutkan cermin terhadap sumbu <span class="math inline">\(y\)</span> sama dengan putaran 180°. Determinannya <span class="math inline">\((-1) \cdot (-1) = 1\)</span>.</li>
+<li>Kolom hasil <span class="math inline">\(q\)</span> bertanya ke <span class="math inline">\(\frac{3}{7}q\)</span>, yaitu 0; 0,43; 0,86; 1,29; 1,71; dan 2,14. Setelah dibulatkan menjadi 0, 0, 1, 1, 2, 2. Hasilnya 20, 20, 50, 50, 80, 80.</li>
+<li>Kolom 0, 1, 2 pergi ke 0; 2,33; dan 4,67, yang dibulatkan menjadi 0, 2, dan 5. Kolom 1, 3, dan 4 kosong.</li>
+<li><span class="math inline">\((x, y)\)</span> menjadi <span class="math inline">\((2 - x,\ y)\)</span>. Hasilnya <span class="math inline">\(\begin{bmatrix} 3 &amp; 2 &amp; 1 \\ 6 &amp; 5 &amp; 4 \\ 9 &amp; 8 &amp; 7 \end{bmatrix}\)</span>.</li>
+<li>Pembatalnya mengirim <span class="math inline">\(\mathbf{q}\)</span> ke <span class="math inline">\(\frac{1}{2}(\mathbf{q} - \mathbf{p}) + \mathbf{p}\)</span>. Piksel <span class="math inline">\((0, 0)\)</span> mengambil warna dari <span class="math inline">\((75, 50)\)</span>, dan piksel <span class="math inline">\((250, 60)\)</span> dari <span class="math inline">\((200, 80)\)</span>.</li>
+<li>Hitam tetap hitam. Merah menjadi <span class="math inline">\((78{,}6;\ 69{,}8;\ 54{,}4)\)</span>, yaitu cokelat tua.</li>
+<li>Warna biru, karena baris ketiganya nol. Determinannya 0, jadi filter ini tidak bisa dibatalkan.</li>
+<li>Berturut-turut <span class="math inline">\((20, 30, 10)\)</span>, <span class="math inline">\((30, 10, 20)\)</span>, dan <span class="math inline">\((10, 20, 30)\)</span>. Setelah tiga kali, warnanya kembali seperti semula.</li>
+<li><span class="math inline">\(\det F = 0{,}24 - 0{,}25 = -0{,}01\)</span> dan <span class="math inline">\(F^{-1} = \begin{bmatrix} -40 &amp; 50 \\ 50 &amp; -60 \end{bmatrix}\)</span>. Kesalahan <span class="math inline">\((0{,}5;\ 0)\)</span> menjadi <span class="math inline">\((-20, 25)\)</span>.</li>
+<li>Tempatnya 9 kali lipat, dan yang terisi hanya <span class="math inline">\(\frac{1}{9}\)</span>. Yang kosong <span class="math inline">\(\frac{8}{9}\)</span>, yaitu sekitar 89 persen.</li>
+<li>Setelah putaran terhadap sumbu <span class="math inline">\(z\)</span>, titiknya <span class="math inline">\((0, 2, 5)\)</span>. Setelah putaran terhadap sumbu <span class="math inline">\(x\)</span>, titiknya <span class="math inline">\((0, -5, 2)\)</span>.</li>
+<li>Titik itu pergi ke <span class="math inline">\((4, -2, 1)\)</span>, jadi letaknya di layar <span class="math inline">\((4, -2)\)</span>.</li>
+<li>(1) Sama, pergeserannya dijumlahkan. (2) Bisa berbeda, arah pergeserannya ikut berputar. (3) Sama, sudutnya dijumlahkan. (4) Sama, <span class="math inline">\(2I\)</span> bisa ditukar dengan matriks apa pun. (5) Bisa berbeda, seperti pada Contoh 7.13. (6) Bisa berbeda, karena pusatnya tidak sama.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-13" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-13">Selanjutnya di Bab 13</h2>
+<p>Hampir semua vektor berubah arah saat dikalikan sebuah matriks. Ada beberapa yang keras kepala: arahnya tetap, hanya panjangnya yang berubah. Bab 13 mencari vektor-vektor itu, dan memakainya untuk meramal cuaca Batam serta mengurutkan halaman web.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7)</span>, <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.6)</span>, <span class="citation" data-cites="gonzalez2018">Gonzalez dan Woods (<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">2018</a>, Subbab 2.4 dan 2.6)</span>, serta video tentang transformasi linear di <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="daftar-pustaka-bab-12" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-12">Daftar Pustaka Bab 12</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, dan Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12 ed. Wiley.
+</div>
+<div id="ref-gonzalez2018" class="csl-entry" role="listitem">
+Gonzalez, Rafael C., dan Richard E. Woods. 2018. <em>Digital Image Processing</em>. 4 ed. Pearson.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, dan Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, edisi global. Pearson.
+</div>
+<div id="ref-nist2007" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. 2007. <em>Fiftieth Anniversary of First Digital Image Marked</em>. Siaran pers. NIST. <a href="https://www.nist.gov/node/406506">https://www.nist.gov/node/406506</a>.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Seri video]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-w3cfilter" class="csl-entry" role="listitem">
+World Wide Web Consortium. 2018. <em>Filter Effects Module Level 1</em>. W3C Working Draft. W3C. <a href="https://www.w3.org/TR/filter-effects-1/">https://www.w3.org/TR/filter-effects-1/</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/bidang2d.js" defer=""></script>
+<script src="assets/js/warna.js" defer=""></script>
+<script src="assets/js/jodoh.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/foto.js" defer=""></script>
+<script src="assets/js/kali.js" defer=""></script>
+<script src="assets/js/pengubah.js" defer=""></script>
+<script src="assets/js/pecahan.js" defer=""></script>
+<script src="assets/js/obe.js" defer=""></script>
+<script src="assets/js/duagaris.js" defer=""></script>
+<script src="assets/js/bidang3d.js" defer=""></script>
+<script src="assets/js/batal.js" defer=""></script>
+<script src="assets/js/sandi.js" defer=""></script>
+<script src="assets/js/span2d.js" defer=""></script>
+<script src="assets/js/kuda.js" defer=""></script>
+<script src="assets/js/kubus.js" defer=""></script>
+<script src="assets/js/alamat.js" defer=""></script>
+<script src="assets/js/kolom.js" defer=""></script>
+<script src="assets/js/duatitik.js" defer=""></script>
+<script src="assets/js/kamera.js" defer=""></script>
+<script src="assets/js/tujuhkunci.js" defer=""></script>
+<script src="assets/js/jalan.js" defer=""></script>
+<script src="assets/js/pelupa.js" defer=""></script>
+<script src="assets/js/mesininvers.js" defer=""></script>
+<script src="assets/js/undo.js" defer=""></script>
+<script src="assets/js/garisterbaik.js" defer=""></script>
+<script src="assets/js/penggaris.js" defer=""></script>
+<script src="assets/js/kofaktor.js" defer=""></script>
+<script src="assets/js/sutradara.js" defer=""></script>
+<script src="assets/js/mejafoto.js" defer=""></script>
+<script src="assets/js/pemburu.js" defer=""></script>
+<script src="assets/js/ramalan.js" defer=""></script>
+<script src="assets/js/sebaran.js" defer=""></script>
+<script src="assets/js/penggeserpca.js" defer=""></script>
+<script src="assets/js/kartumatriks.js" defer=""></script>
+<script src="assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab11.html" class="pagination-link" aria-label="Determinan dan Aturan Cramer">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab13.html" class="pagination-link" aria-label="Nilai dan Vektor Eigen: Arah yang Keras Kepala">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Aljabar Linear · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

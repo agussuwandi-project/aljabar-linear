@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Gauss–Jordan: Large Systems and Computers – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab10.html" rel="next">
+<link href="./bab08.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab09.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-rref" id="toc-sec-rref" class="nav-link active" data-scroll-target="#sec-rref"><span class="header-section-number">9.1</span> Elimination all the way</a></li>
+  <li><a href="#sec-parametrik" id="toc-sec-parametrik" class="nav-link" data-scroll-target="#sec-parametrik"><span class="header-section-number">9.2</span> When there are infinitely many solutions</a>
+  <ul class="collapse">
+  <li><a href="#two-parameters-in-one-line" id="toc-two-parameters-in-one-line" class="nav-link" data-scroll-target="#two-parameters-in-one-line"><span class="header-section-number">9.2.1</span> Two parameters in one line</a></li>
+  <li><a href="#homogeneous-systems-and-systems-without-a-solution" id="toc-homogeneous-systems-and-systems-without-a-solution" class="nav-link" data-scroll-target="#homogeneous-systems-and-systems-without-a-solution"><span class="header-section-number">9.2.2</span> Homogeneous systems and systems without a solution</a></li>
+  </ul></li>
+  <li><a href="#sec-pivot" id="toc-sec-pivot" class="nav-link" data-scroll-target="#sec-pivot"><span class="header-section-number">9.3</span> A forgetful computer</a></li>
+  <li><a href="#sec-biaya" id="toc-sec-biaya" class="nav-link" data-scroll-target="#sec-biaya"><span class="header-section-number">9.4</span> How much work is it?</a></li>
+  <li><a href="#sec-praktik9" id="toc-sec-praktik9" class="nav-link" data-scroll-target="#sec-praktik9"><span class="header-section-number">9.5</span> Practice: a linear system solver</a>
+  <ul class="collapse">
+  <li><a href="#step-1-the-race" id="toc-step-1-the-race" class="nav-link" data-scroll-target="#step-1-the-race"><span class="header-section-number">9.5.1</span> Step 1: the race</a></li>
+  <li><a href="#step-2-your-own-gaussjordan" id="toc-step-2-your-own-gaussjordan" class="nav-link" data-scroll-target="#step-2-your-own-gaussjordan"><span class="header-section-number">9.5.2</span> Step 2: your own Gauss–Jordan</a></li>
+  <li><a href="#step-3-ranis-map" id="toc-step-3-ranis-map" class="nav-link" data-scroll-target="#step-3-ranis-map"><span class="header-section-number">9.5.3</span> Step 3: Rani’s map</a></li>
+  <li><a href="#step-4-a-matrix-that-sets-a-trap" id="toc-step-4-a-matrix-that-sets-a-trap" class="nav-link" data-scroll-target="#step-4-a-matrix-that-sets-a-trap"><span class="header-section-number">9.5.4</span> Step 4: a matrix that sets a trap</a></li>
+  <li><a href="#step-5-is-it-really-the-cube" id="toc-step-5-is-it-really-the-cube" class="nav-link" data-scroll-target="#step-5-is-it-really-the-cube"><span class="header-section-number">9.5.5</span> Step 5: is it really the cube?</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri9" id="toc-sec-mandiri9" class="nav-link" data-scroll-target="#sec-mandiri9"><span class="header-section-number">9.6</span> Reading on your own</a>
+  <ul class="collapse">
+  <li><a href="#a-curve-through-every-point" id="toc-a-curve-through-every-point" class="nav-link" data-scroll-target="#a-curve-through-every-point"><span class="header-section-number">9.6.1</span> A curve through every point</a></li>
+  <li><a href="#balancing-chemical-reactions" id="toc-balancing-chemical-reactions" class="nav-link" data-scroll-target="#balancing-chemical-reactions"><span class="header-section-number">9.6.2</span> Balancing chemical reactions</a></li>
+  <li><a href="#lu-factorization-enrichment" id="toc-lu-factorization-enrichment" class="nav-link" data-scroll-target="#lu-factorization-enrichment"><span class="header-section-number">9.6.3</span> LU factorization (enrichment)</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman9" id="toc-sec-rangkuman9" class="nav-link" data-scroll-target="#sec-rangkuman9"><span class="header-section-number">9.7</span> Summary</a></li>
+  <li><a href="#sec-cek-paham9" id="toc-sec-cek-paham9" class="nav-link" data-scroll-target="#sec-cek-paham9"><span class="header-section-number">9.8</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan9" id="toc-sec-latihan9" class="nav-link" data-scroll-target="#sec-latihan9"><span class="header-section-number">9.9</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-10" id="toc-next-in-chapter-10" class="nav-link" data-scroll-target="#next-in-chapter-10">Next in Chapter 10</a></li>
+  <li><a href="#references-for-chapter-9" id="toc-references-for-chapter-9" class="nav-link" data-scroll-target="#references-for-chapter-9">References for Chapter 9</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab9" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 9 Map</div><div class="kotak-isi">
+<p>Goal: after this chapter, you can solve a linear system with Gauss–Jordan elimination, write its parametric solution, and interpret that solution in its context (Sub-CPMK 63, level C3, applying).</p>
+<ul>
+<li>Theory in class (about 100 minutes): Sections <a href="#sec-rref" class="quarto-xref"><span>9.1</span></a> to <a href="#sec-biaya" class="quarto-xref"><span>9.4</span></a>.</li>
+<li>Practice in class (about 100 minutes): Section <a href="#sec-praktik9" class="quarto-xref"><span>9.5</span></a>, in Google Colab.</li>
+<li>Reading on your own (about 60 minutes): Section <a href="#sec-mandiri9" class="quarto-xref"><span>9.6</span></a>.</li>
+<li>Result of this week: you start Misi 3 part 1A (your own system solver) and part 1B (a traffic network).</li>
+</ul>
+</div></div>
+<p>Rani is an intern at the city transportation office. Her first day starts with a map of the market area: four intersections, five one-way roads, and five question marks (<a href="#fig-pasar" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>). The traffic into and out of the area has been counted, but the traffic on the five roads has not.</p>
+<p>“How many traffic counters do we have to install?” asks the head of her division.</p>
+<p>“Five,” says Rani. There are five roads, after all.</p>
+<p>“We only have three.”</p>
+<p>That night Rani calls Dimas. He scribbles for a while, then laughs. “Three is one too many.”</p>
+<div id="fig-pasar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four intersections A, B, C, D form a rectangle. 60 enter A, 10 enter B, 50 leave C, 20 leave D. Road x1 goes from A to B, x2 from A to D, x3 from B to C, x4 from D to C, x5 from B to D.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pasar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-pasar.svg" class="img-fluid figure-img" style="width:72.0%" alt="Four intersections A, B, C, D form a rectangle. 60 enter A, 10 enter B, 50 leave C, 20 leave D. Road x1 goes from A to B, x2 from A to D, x3 from B to C, x4 from D to C, x5 from B to D.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pasar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: The market area. The numbers on the arrows are vehicles per minute that have been counted, and <span class="math inline">\(x_1\)</span> to <span class="math inline">\(x_5\)</span> are unknown. Source: made by the author, fictional data.
+</figcaption>
+</figure>
+</div>
+<p>Dimas is right, and in this chapter we will see why. We have known the tool since Chapter 3: elimination. This time we carry the elimination all the way through and then hand it over to a computer. We will also see that a computer, if nobody keeps an eye on it, can answer 0 to a problem whose answer is 1.</p>
+<section id="sec-rref" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-rref"><span class="header-section-number">9.1</span> Elimination all the way</h2>
+<p>In Chapter 3, Gaussian elimination stopped as soon as the augmented matrix reached row echelon form. The values of the unknowns were then computed one by one from the bottom, by back substitution. Back substitution can also be done with row operations: you simply make the entries above each pivot zero as well. The final form has its own name.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 9.1 (Reduced row echelon form)</div><div class="kotak-isi">
+<p>A matrix is in <strong>reduced row echelon form</strong> (<em>bentuk eselon baris tereduksi</em>), or RREF for short, if</p>
+<ol>
+<li>it is in row echelon form (Definition 3.5);</li>
+<li>every pivot equals 1;</li>
+<li>every pivot is the only nonzero entry in its column.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, pp.&nbsp;37–49)</span>.</p>
+</div></div>
+<p>The abbreviation RREF is read letter by letter: “R, R, E, F”. The two extra conditions only concern the pivots. Entries in a column without a pivot may be any number (<a href="#fig-rref" class="quarto-xref">Figure&nbsp;<span>9.2</span></a>).</p>
+<div id="fig-rref" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two 3 by 5 matrices. In the left matrix, the pivots are squares holding nonzero numbers, with stars above them. In the right matrix, every pivot is 1 and all other entries in its column are zero.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rref-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rref.svg" class="img-fluid figure-img" style="width:88.0%" alt="Two 3 by 5 matrices. In the left matrix, the pivots are squares holding nonzero numbers, with stars above them. In the right matrix, every pivot is 1 and all other entries in its column are zero.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rref-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on the right. Squares mark the pivots, and a star may be any number. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.1 (Recognizing RREF)</div><div class="kotak-isi">
+<p>Which of these are already in reduced row echelon form?</p>
+<p><span class="math display">\[P = \begin{bmatrix} 1 &amp; 0 &amp; 6 \\ 0 &amp; 1 &amp; 7 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}, \quad Q = \begin{bmatrix} 1 &amp; 5 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 1 &amp; 4 \end{bmatrix}, \quad S = \begin{bmatrix} 1 &amp; 0 &amp; 3 \\ 0 &amp; 2 &amp; 8 \end{bmatrix}, \quad T = \begin{bmatrix} 1 &amp; 4 &amp; 0 \\ 0 &amp; 1 &amp; 9 \end{bmatrix}.\]</span></p>
+<p><strong>Solution.</strong></p>
+<ul>
+<li><span class="math inline">\(P\)</span> is. Its pivots are the 1 in column 1 and the 1 in column 2, and the other entries of those columns are zero. Column 3 has no pivot, so its entries are free.</li>
+<li><span class="math inline">\(Q\)</span> is. Its pivots are in columns 1 and 3. The 5 is in column 2, which has no pivot, so it does not break any condition.</li>
+<li><span class="math inline">\(S\)</span> is not, because the pivot of row 2 is 2. Multiply row 2 by <span class="math inline">\(\frac{1}{2}\)</span>.</li>
+<li><span class="math inline">\(T\)</span> is not, because there is still a 4 above the pivot of row 2. Subtract 4 times row 2 from row 1.</li>
+</ul>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 9.2 (Gauss–Jordan elimination)</div><div class="kotak-isi">
+<p><strong>Gauss–Jordan elimination</strong> (<em>eliminasi Gauss–Jordan</em>) solves a linear system by turning its augmented matrix into reduced row echelon form with row operations and then reading the solution directly from the result.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>.</p>
+</div></div>
+<p>Repeat these steps for every variable column, from left to right.</p>
+<ol>
+<li>Find a row with a nonzero entry in that column, starting from the first row that has no pivot yet and going down. If there is none, move on to the next column.</li>
+<li>Swap that row into the pivot position.</li>
+<li>Divide the row by its pivot, so that the pivot becomes 1.</li>
+<li>Make all other entries in the column zero, both below and above the pivot.</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.2 (Continuing the three purchases)</div><div class="kotak-isi">
+<p>In Example 3.9, the elimination stopped at the row echelon form below. Continue until you reach the RREF.</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 5 &amp; 10 \end{array}\right]\]</span></p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow \frac{1}{5}R_3\)</span></td>
+<td style="text-align: left;">The third pivot becomes 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Row 3 already says <span class="math inline">\(z = 2\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 + R_3\)</span> and <span class="math inline">\(R_1 \leftarrow R_1 - R_3\)</span></td>
+<td style="text-align: left;">Make the entries above the third pivot zero.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 8 \\ 0 &amp; 1 &amp; 0 &amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 2 \end{array}\right]\)</span></td>
+<td style="text-align: left;">This is the same as putting <span class="math inline">\(z = 2\)</span> into rows 1 and 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span></td>
+<td style="text-align: left;">Make the entry above the second pivot zero.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 0 &amp; 5 \\ 0 &amp; 1 &amp; 0 &amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 2 \end{array}\right]\)</span></td>
+<td style="text-align: left;">The RREF is reached.</td>
+</tr>
+</tbody>
+</table>
+<p>Every row now contains only one unknown: <span class="math inline">\(x = 5\)</span>, <span class="math inline">\(y = 3\)</span>, and <span class="math inline">\(z = 2\)</span>. The result is the same as with back substitution in Chapter 3, as it should be. Every row operation above is one step of back substitution, written as a matrix.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.3 (From the start to the RREF)</div><div class="kotak-isi">
+<p>Solve the system <span class="math inline">\(2x + 4y - 2z = 6\)</span>, <span class="math inline">\(x + 3y + z = 8\)</span>, and <span class="math inline">\(3x + 5y - 4z = 6\)</span> with Gauss–Jordan elimination.</p>
+<p><strong>Solution.</strong> Work column by column. Once a column is finished, it does not change anymore.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 2 &amp; 4 &amp; -2 &amp; 6 \\ 1 &amp; 3 &amp; 1 &amp; 8 \\ 3 &amp; 5 &amp; -4 &amp; 6 \end{array}\right]\)</span></td>
+<td style="text-align: left;">The augmented matrix.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow \frac{1}{2}R_1\)</span></td>
+<td style="text-align: left;">The first pivot becomes 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span></td>
+<td style="text-align: left;">The multipliers are the entries of column 1, namely 1 and 3.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 3 \\ 0 &amp; 1 &amp; 2 &amp; 5 \\ 0 &amp; -1 &amp; -1 &amp; -3 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Column 1 is finished. The second pivot is already 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - 2R_2\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span></td>
+<td style="text-align: left;">We clear the entries above and below the pivot.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; -5 &amp; -7 \\ 0 &amp; 1 &amp; 2 &amp; 5 \\ 0 &amp; 0 &amp; 1 &amp; 2 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Column 2 is finished. The third pivot is already 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 + 5R_3\)</span> and <span class="math inline">\(R_2 \leftarrow R_2 - 2R_3\)</span></td>
+<td style="text-align: left;">The multipliers are the entries of column 3, namely <span class="math inline">\(-5\)</span> and 2.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 0 &amp; 3 \\ 0 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \end{array}\right]\)</span></td>
+<td style="text-align: left;">The RREF is reached.</td>
+</tr>
+</tbody>
+</table>
+<p>The solution is <span class="math inline">\((3, 1, 2)\)</span>. Check the third equation: <span class="math inline">\(3 \cdot 3 + 5 \cdot 1 - 4 \cdot 2 = 6\)</span>.</p>
+</div></div>
+<p>The row echelon form of a matrix is not unique. Two people who are both right can get different numbers, depending on the order of their operations. The RREF is not like that.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 9.1 (There is only one RREF)</div><div class="kotak-isi">
+<p>Every matrix has exactly one reduced row echelon form, whatever the order of the row operations.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, Theorem 1, p.&nbsp;38)</span>.</p>
+</div></div>
+<p>This property is useful for checking your work. If your RREF differs from your friend’s RREF, somebody has made a mistake. If only the row echelon forms differ, there may be no mistake at all.</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: clearing with a row that is not ready</div><div class="kotak-isi">
+<p>Once column 1 is finished, do not use row 1 again to clear entries in column 2. Row 1 has a 1 in the first column, so it would spoil the column you have just cleaned. To clear column 2, use the second pivot row, because its entry in column 1 is already zero.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Row Operation Animator to RREF (about 10 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Choose <strong>Three purchases</strong>. Before you press <strong>Next step</strong>, say which operation comes next.</li>
+<li>Choose <strong>Needs a swap</strong> and build the operations yourself until the tool says that the RREF is reached.</li>
+<li>Do the same problem with a different order of operations. Is the final result the same?</li>
+<li>Choose <strong>One free</strong> and <strong>Two free</strong>. Which columns never get a pivot?</li>
+</ol>
+<div class="sim" data-sim="obe" data-tuju="rref"></div>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>The Jordan in the name of this method is Wilhelm Jordan, a German expert in geodesy. He described it in the third edition of his handbook of surveying in 1888, to solve linear systems that came from measurements. In the same year a man named Clasen published a similar method, and it seems that the two did not know of each other <span class="citation" data-cites="althoen1987">(<a href="bab01.html#ref-althoen1987" role="doc-biblioref">Althoen and McLaughlin 1987</a>)</span>. We will meet the kind of measurement system that kept Jordan busy in Chapter 10.</p>
+</div></div>
+</section>
+<section id="sec-parametrik" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-parametrik"><span class="header-section-number">9.2</span> When there are infinitely many solutions</h2>
+<p>Back to Rani’s map. The rule is the same as in Example 3.21: at every intersection, as many vehicles enter as leave.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.4 (Five roads, four intersections)</div><div class="kotak-isi">
+<p>Set up the linear system for <a href="#fig-pasar" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>, then turn its augmented matrix into RREF.</p>
+<p><strong>Solution.</strong> Write one equation for every intersection, then move all the unknowns to the left side.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Intersection</th>
+<th style="text-align: center;">What enters and what leaves</th>
+<th style="text-align: center;">Tidied up</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"><span class="math inline">\(60 = x_1 + x_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_1 + x_2 = 60\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;"><span class="math inline">\(x_1 + 10 = x_3 + x_5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_1 - x_3 - x_5 = -10\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><span class="math inline">\(x_3 + x_4 = 50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_3 + x_4 = 50\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;"><span class="math inline">\(x_2 + x_5 = x_4 + 20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_2 - x_4 + x_5 = 20\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The augmented matrix has size <span class="math inline">\(4 \times 6\)</span>.</p>
+<p><span class="math display">\[\left[\begin{array}{ccccc|c} 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 60 \\ 1 &amp; 0 &amp; -1 &amp; 0 &amp; -1 &amp; -10 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 50 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \end{array}\right]\]</span></p>
+<p>Column 1 is cleared with <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span>, then <span class="math inline">\(R_2 \leftarrow -R_2\)</span> makes the pivot 1:</p>
+<p><span class="math display">\[\left[\begin{array}{ccccc|c} 1 &amp; 1 &amp; 0 &amp; 0 &amp; 0 &amp; 60 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 70 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 50 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \end{array}\right].\]</span></p>
+<p>Column 2 is cleared with <span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span> and <span class="math inline">\(R_4 \leftarrow R_4 - R_2\)</span>:</p>
+<p><span class="math display">\[\left[\begin{array}{ccccc|c} 1 &amp; 0 &amp; -1 &amp; 0 &amp; -1 &amp; -10 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 70 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 50 \\ 0 &amp; 0 &amp; -1 &amp; -1 &amp; 0 &amp; -50 \end{array}\right].\]</span></p>
+<p>Column 3 is cleared with <span class="math inline">\(R_1 \leftarrow R_1 + R_3\)</span>, <span class="math inline">\(R_2 \leftarrow R_2 - R_3\)</span>, and <span class="math inline">\(R_4 \leftarrow R_4 + R_3\)</span>:</p>
+<p><span class="math display">\[\left[\begin{array}{ccccc|c} 1 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 40 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 50 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
+<p>The RREF is reached. The equation of intersection D turns out to repeat the other three, so its row disappears.</p>
+</div></div>
+<p>The pivots are in columns 1, 2, and 3. Columns 4 and 5 have no pivot, so <span class="math inline">\(x_4\)</span> and <span class="math inline">\(x_5\)</span> are free variables. With two free variables we need two parameters, say <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.5 (The parametric solution of Rani’s map)</div><div class="kotak-isi">
+<p>Write down all possible flows on the five roads. Then find the flows if the counter on road <span class="math inline">\(x_4\)</span> shows 30 and the counter on road <span class="math inline">\(x_5\)</span> shows 15.</p>
+<p><strong>Solution.</strong> Fill the free variables with parameters, <span class="math inline">\(x_4 = s\)</span> and <span class="math inline">\(x_5 = t\)</span>. Every row of the RREF gives one leading variable.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Row</th>
+<th style="text-align: center;">Its equation</th>
+<th style="text-align: center;">Its leading variable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(x_1 + x_4 - x_5 = 40\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_1 = 40 - s + t\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(x_2 - x_4 + x_5 = 20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_2 = 20 + s - t\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\(x_3 + x_4 = 50\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x_3 = 50 - s\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The signs of <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> flip because those terms move to the right side. For <span class="math inline">\(s = 30\)</span> and <span class="math inline">\(t = 15\)</span> we get <span class="math inline">\(x_1 = 25\)</span>, <span class="math inline">\(x_2 = 35\)</span>, and <span class="math inline">\(x_3 = 20\)</span>. Check intersection D: <span class="math inline">\(35 + 15 = 50\)</span> enter, and <span class="math inline">\(30 + 20 = 50\)</span> leave.</p>
+</div></div>
+<p>Two numbers are enough to know all five flows. That is what Dimas meant. The number of counters you need equals the number of free variables.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 9.2 (The number of free variables)</div><div class="kotak-isi">
+<p>If a linear system with <span class="math inline">\(n\)</span> unknowns is consistent and its coefficient matrix has rank <span class="math inline">\(r\)</span>, its solution has <span class="math inline">\(n - r\)</span> free variables.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24, and Section 4.9, pp.&nbsp;276–290)</span>.</p>
+</div></div>
+<p>The reason is the same as for the rank–nullity theorem (Property 6.9). Every variable column either has a pivot or does not, and the number of columns with a pivot is <span class="math inline">\(r\)</span>. On Rani’s map, <span class="math inline">\(n = 5\)</span> and <span class="math inline">\(r = 3\)</span>, so there are <span class="math inline">\(5 - 3 = 2\)</span> free variables.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.6 (Where should the counters go?)</div><div class="kotak-isi">
+<p>Rani installs her two counters on roads <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_4\)</span>. Can all five flows be found?</p>
+<p><strong>Solution.</strong> No.&nbsp;Row 3 of the RREF says <span class="math inline">\(x_3 + x_4 = 50\)</span>. As soon as <span class="math inline">\(x_3\)</span> is known, <span class="math inline">\(x_4\)</span> is fixed, so the second counter gives no new information. The value of <span class="math inline">\(t\)</span> stays unknown, and so do <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, and <span class="math inline">\(x_5\)</span>.</p>
+<p>The pair <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> fails in the same way, because <span class="math inline">\(x_1 + x_2 = 60\)</span>. The other eight pairs are enough. For example, <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_1\)</span> give <span class="math inline">\(s = 50 - x_3\)</span>, and then <span class="math inline">\(t = x_1 - 40 + s\)</span>.</p>
+</div></div>
+<p>Not every value of <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> makes sense. The roads are one-way, so a flow cannot be negative. The linear system does not contain a condition like this. It comes from the story, and you are the one who has to add it.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.7 (A closed road)</div><div class="kotak-isi">
+<p>The road from B to D is closed for repairs, so <span class="math inline">\(x_5 = 0\)</span>. Which values of <span class="math inline">\(x_4\)</span> are possible, and what does this mean for the road from A to D?</p>
+<p><strong>Solution.</strong> With <span class="math inline">\(t = 0\)</span>, the solution is <span class="math inline">\(x_1 = 40 - s\)</span>, <span class="math inline">\(x_2 = 20 + s\)</span>, <span class="math inline">\(x_3 = 50 - s\)</span>, and <span class="math inline">\(x_4 = s\)</span>. No flow may be negative.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Condition</th>
+<th style="text-align: center;">What it means for <span class="math inline">\(s\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x_1 = 40 - s \geq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s \leq 40\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x_2 = 20 + s \geq 0\)</span></td>
+<td style="text-align: center;">always true if <span class="math inline">\(s \geq 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x_3 = 50 - s \geq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s \leq 50\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x_4 = s \geq 0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s \geq 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>All four conditions must hold at the same time, so <span class="math inline">\(0 \leq s \leq 40\)</span>. The strictest condition decides the upper limit. Because <span class="math inline">\(x_2 = 20 + s\)</span>, the flow from A to D is at least 20 and at most 60 vehicles per minute. During the repairs, that road is never empty.</p>
+</div></div>
+<div id="fig-daerah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plane with an s-axis from 0 to 60 and a t-axis from 0 to 80. The green region is a pentagon with corners (0, 0), (40, 0), (50, 10), (50, 70), and (0, 20). The bottom side from (0, 0) to (40, 0) is red.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-daerah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-daerah.svg" class="img-fluid figure-img" style="width:62.0%" alt="A plane with an s-axis from 0 to 60 and a t-axis from 0 to 80. The green region is a pentagon with corners (0, 0), (40, 0), (50, 10), (50, 70), and (0, 20). The bottom side from (0, 0) to (40, 0) is red.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-daerah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> that keep the five flows from being negative. Every point in the green region is one possible state of the traffic. The red line shows the states when the road from B to D is closed. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Just Two Counters (about 10 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Press a road to install a counter. Roads that can now be computed are filled in right away.</li>
+<li>Put the first counter on <span class="math inline">\(x_5\)</span>. Is any other road known already? Watch how the ranges of the values shrink.</li>
+<li>Find the two pairs of roads that make your second counter redundant.</li>
+<li>Press <strong>New day</strong> to get different flows. Do the good places for the counters change?</li>
+</ol>
+<div class="sim" data-sim="jalan"></div>
+</div></div>
+<section id="two-parameters-in-one-line" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="two-parameters-in-one-line"><span class="header-section-number">9.2.1</span> Two parameters in one line</h3>
+<p>A solution with several parameters is easier to read as a linear combination.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.8 (Reading a solution from the RREF)</div><div class="kotak-isi">
+<p>The RREF of a system with four unknowns is</p>
+<p><span class="math display">\[\left[\begin{array}{cccc|c} 1 &amp; 3 &amp; 0 &amp; -2 &amp; 5 \\ 0 &amp; 0 &amp; 1 &amp; 4 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
+<p>Write all of its solutions as a linear combination.</p>
+<p><strong>Solution.</strong> The pivots are in columns 1 and 3, so <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_4\)</span> are free. Write <span class="math inline">\(x_2 = s\)</span> and <span class="math inline">\(x_4 = t\)</span>. Row 1 gives <span class="math inline">\(x_1 = 5 - 3s + 2t\)</span>, and row 2 gives <span class="math inline">\(x_3 = 1 - 4t\)</span>. Separate the constant part, the part with <span class="math inline">\(s\)</span>, and the part with <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[\begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} = \begin{bmatrix} 5 \\ 0 \\ 1 \\ 0 \end{bmatrix} + s\begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix} + t\begin{bmatrix} 2 \\ 0 \\ -4 \\ 1 \end{bmatrix}.\]</span></p>
+<p>The first vector is one solution, the one for <span class="math inline">\(s = t = 0\)</span>. The other two vectors span the null space of the coefficient matrix. This is Property 8.1 with real numbers: one solution plus the null space.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.9 (Inside the piggy bank)</div><div class="kotak-isi">
+<p>Dimas’s piggy bank holds 12 coins of 100, 200, and 500 rupiah. Together they are worth 3,600 rupiah. How many of each coin are there?</p>
+<p><strong>Solution.</strong> Let the numbers of 100, 200, and 500 rupiah coins be <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span>. The number of coins gives <span class="math inline">\(x + y + z = 12\)</span>. Their value gives <span class="math inline">\(100x + 200y + 500z = 3600\)</span>, or <span class="math inline">\(x + 2y + 5z = 36\)</span> after dividing by 100. Elimination with <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span>, then <span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span>, gives</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 12 \\ 1 &amp; 2 &amp; 5 &amp; 36 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 12 \\ 0 &amp; 1 &amp; 4 &amp; 24 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 0 &amp; -3 &amp; -12 \\ 0 &amp; 1 &amp; 4 &amp; 24 \end{array}\right].\]</span></p>
+<p>With <span class="math inline">\(z = t\)</span>, we get <span class="math inline">\(x = -12 + 3t\)</span> and <span class="math inline">\(y = 24 - 4t\)</span>. As a linear system, this has infinitely many solutions. As the contents of a piggy bank, <span class="math inline">\(t\)</span> must be a whole number and none of the three may be negative. From <span class="math inline">\(x \geq 0\)</span> we get <span class="math inline">\(t \geq 4\)</span>, and from <span class="math inline">\(y \geq 0\)</span> we get <span class="math inline">\(t \leq 6\)</span>. So only three possibilities are left.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: center;">100 coins</th>
+<th style="text-align: center;">200 coins</th>
+<th style="text-align: center;">500 coins</th>
+<th style="text-align: center;">total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3600</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3600</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">3600</td>
+</tr>
+</tbody>
+</table>
+<p>If Dimas remembers that he has all three kinds of coins, only one answer is left: the middle row.</p>
+</div></div>
+</section>
+<section id="homogeneous-systems-and-systems-without-a-solution" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="homogeneous-systems-and-systems-without-a-solution"><span class="header-section-number">9.2.2</span> Homogeneous systems and systems without a solution</h3>
+<p>Homogeneous systems are solved in the same way. The right side is zero and stays zero under every row operation, so you may leave that column out.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.10 (A homogeneous system with four unknowns)</div><div class="kotak-isi">
+<p>Find all solutions of the system <span class="math inline">\(x_1 - 2x_2 + 3x_3 + x_4 = 0\)</span> and <span class="math inline">\(2x_1 - 4x_2 + 7x_3 + 5x_4 = 0\)</span>.</p>
+<p><strong>Solution.</strong> The operations are <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>, then <span class="math inline">\(R_1 \leftarrow R_1 - 3R_2\)</span>.</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; -2 &amp; 3 &amp; 1 \\ 2 &amp; -4 &amp; 7 &amp; 5 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; -2 &amp; 3 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 3 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; -2 &amp; 0 &amp; -8 \\ 0 &amp; 0 &amp; 1 &amp; 3 \end{bmatrix}.\]</span></p>
+<p>The pivots are in columns 1 and 3. With <span class="math inline">\(x_2 = s\)</span> and <span class="math inline">\(x_4 = t\)</span>, we get <span class="math inline">\(x_1 = 2s + 8t\)</span> and <span class="math inline">\(x_3 = -3t\)</span>. All solutions are</p>
+<p><span class="math display">\[s(2, 1, 0, 0) + t(8, 0, -3, 1).\]</span></p>
+<p>There is no constant part, because the zero vector is one of the solutions. The two vectors are a basis of the null space of the coefficient matrix (Property 6.7).</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.11 (A pivot in the right-side column)</div><div class="kotak-isi">
+<p>Solve the system <span class="math inline">\(x + y + 3z = 2\)</span>, <span class="math inline">\(2x + 3y + 7z = 5\)</span>, and <span class="math inline">\(x + 2z = 3\)</span>.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 3 &amp; 2 \\ 2 &amp; 3 &amp; 7 &amp; 5 \\ 1 &amp; 0 &amp; 2 &amp; 3 \end{array}\right]\)</span></td>
+<td style="text-align: left;">The augmented matrix.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span></td>
+<td style="text-align: left;">Clear column 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 3 &amp; 2 \\ 0 &amp; 1 &amp; 1 &amp; 1 \\ 0 &amp; -1 &amp; -1 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">The second pivot is already 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span></td>
+<td style="text-align: left;">Clear column 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 2 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Column 3 does not get a pivot.</td>
+</tr>
+</tbody>
+</table>
+<p>Row 3 means <span class="math inline">\(0 = 2\)</span>, so this system has no solution. We may stop here. If we go on to the RREF, the last row becomes <span class="math inline">\((0, 0, 0 \mid 1)\)</span>, and its pivot is in the right-side column. That is the sign: a system is inconsistent exactly when the right-side column gets a pivot.</p>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: what does the RREF say?">
+<script type="application/json">
+{"opsi": {"a": "No solution", "b": "Exactly one", "c": "One free variable", "d": "Two free variables"},
+ "soal": [
+  {"q": "Three unknowns. RREF rows: (1, 0, 0 | 4), (0, 1, 0 | −2), (0, 0, 1 | 7)", "a": "b", "why": "All three variable columns have a pivot. The solution is (4, −2, 7)."},
+  {"q": "Three unknowns. RREF rows: (1, 0, 5 | 2), (0, 1, −3 | 8), (0, 0, 0 | 0)", "a": "c", "why": "The third column has no pivot, so the third unknown is free."},
+  {"q": "Three unknowns. RREF rows: (1, 6, 0 | 0), (0, 0, 1 | 0), (0, 0, 0 | 1)", "a": "a", "why": "The last row means 0 = 1. Its pivot is in the right-side column."},
+  {"q": "Four unknowns. RREF rows: (1, 2, 0, 3 | 1), (0, 0, 1, 5 | 6)", "a": "d", "why": "The second and fourth columns have no pivot, so there are 4 − 2 = 2 free variables."},
+  {"q": "Four unknowns, three equations, consistent, the coefficient matrix has rank 3", "a": "c", "why": "The number of free variables is 4 − 3 = 1."},
+  {"q": "A homogeneous system with 5 unknowns. The RREF of its coefficient matrix has 5 pivots.", "a": "b", "why": "There is no free variable, so the only solution is the zero vector."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-pivot" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-pivot"><span class="header-section-number">9.3</span> A forgetful computer</h2>
+<p>A computer stores every number with a limited number of digits. Python stores decimal numbers with about 16 significant digits. The 17th digit and everything after it are lost.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 9.3 (Roundoff error)</div><div class="kotak-isi">
+<p><strong>Roundoff error</strong> (<em>galat pembulatan</em>) is the difference between the true value and the value that is stored after rounding.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, pp.&nbsp;37–49)</span>.</p>
+</div></div>
+<p>You hardly notice a single rounding. But elimination uses rounded results to compute the next numbers, and those results are rounded again. To see what can happen without writing 16 digits, imagine a computer that remembers only 3 significant digits.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.12 (The answer 0 to a problem whose answer is 1)</div><div class="kotak-isi">
+<p>Solve <span class="math inline">\(0.0001x + y = 1\)</span> and <span class="math inline">\(x + y = 2\)</span> on a computer that rounds every result to 3 significant digits.</p>
+<p><strong>Solution.</strong> The pivot is 0.0001, and the entry below it is 1. The multiplier is <span class="math inline">\(\frac{1}{0.0001} = 10000\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: center;">True value</th>
+<th style="text-align: center;">Stored value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y\)</span> entry in row 2: <span class="math inline">\(1 - 10000 \cdot 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-9999\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-10000\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Right side of row 2: <span class="math inline">\(2 - 10000 \cdot 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-9998\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-10000\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y\)</span> from row 2</td>
+<td style="text-align: center;"><span class="math inline">\(0.9999\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x\)</span> from row 1: <span class="math inline">\((1 - y) \div 0.0001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.0001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The value of <span class="math inline">\(y\)</span> is almost right, but the value of <span class="math inline">\(x\)</span> is completely wrong. The true solution is about <span class="math inline">\((1.0001,\ 0.9999)\)</span>, while this computer answers <span class="math inline">\((0, 1)\)</span>. Put it into the second equation: <span class="math inline">\(0 + 1\)</span> is clearly not 2.</p>
+</div></div>
+<p>What happened? The multiplier 10,000 made row 1 enormous. When it was subtracted, the numbers 1 and 2 of row 2 drowned and were lost in the rounding. The information of the second equation disappeared.</p>
+<p>The cause is the tiny pivot, and you already know the cure.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.13 (Same computer, swapped rows)</div><div class="kotak-isi">
+<p>Swap the two rows first, then repeat the work on the same 3-digit computer.</p>
+<p><strong>Solution.</strong> The pivot is now 1, and the multiplier is <span class="math inline">\(\frac{0.0001}{1} = 0.0001\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: center;">True value</th>
+<th style="text-align: center;">Stored value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y\)</span> entry in row 2: <span class="math inline">\(1 - 0.0001 \cdot 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.9999\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Right side of row 2: <span class="math inline">\(1 - 0.0001 \cdot 2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.9998\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y\)</span> from row 2</td>
+<td style="text-align: center;"><span class="math inline">\(0.9999\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x\)</span> from row 1: <span class="math inline">\(2 - y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.0001\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The answer is <span class="math inline">\((1, 1)\)</span>. With 3 significant digits, no answer can be better than that. The problem is the same and the computer is the same. Only the order of the rows is different.</p>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 9.4 (Partial pivoting)</div><div class="kotak-isi">
+<p><strong>Partial pivoting</strong> (<em>pivot parsial</em>) is a rule for choosing the pivot row: among the rows that have no pivot yet, use the row whose entry in that column has the largest absolute value.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, p.&nbsp;42)</span>.</p>
+</div></div>
+<p>With this rule, the absolute value of every multiplier below the pivot is never greater than 1. The pivot row is never blown up before it is subtracted, so the numbers in the other rows do not drown. The function <code>np.linalg.solve</code> uses this rule too <span class="citation" data-cites="lapack2023">(<a href="bab01.html#ref-lapack2023" role="doc-biblioref">LAPACK 2023</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.14 (Choosing the pivot row)</div><div class="kotak-isi">
+<p>Column 1 of the following matrix is finished. Which row becomes the pivot row of column 2 under partial pivoting, and what are the multipliers?</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 5 &amp; 1 &amp; 2 &amp; 9 \\ 0 &amp; 2 &amp; -1 &amp; 4 \\ 0 &amp; -8 &amp; 3 &amp; 1 \\ 0 &amp; 4 &amp; 6 &amp; 7 \end{array}\right]\]</span></p>
+<p><strong>Solution.</strong> Row 1 already has a pivot, so we only compare rows 2, 3, and 4. The absolute values of their entries in column 2 are 2, 8, and 4. The largest is 8, so row 3 is swapped with row 2. The minus sign in <span class="math inline">\(-8\)</span> does not matter, because we compare absolute values.</p>
+<p>After the swap, the multipliers for the rows below are <span class="math inline">\(\frac{2}{-8} = -\frac{1}{4}\)</span> and <span class="math inline">\(\frac{4}{-8} = -\frac{1}{2}\)</span>. Neither of them is greater than 1 in absolute value.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: always swapping when you work by hand</div><div class="kotak-isi">
+<p>Partial pivoting was made for computers that round. On paper you use exact fractions, so there is no roundoff error. Choose the pivot that makes the work easy, for example 1 or <span class="math inline">\(-1\)</span>. On paper there is only one rule: the pivot must not be zero.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: The Forgetful Computer (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Set the computer to remember 3 significant digits and the coefficient to 0.0001. Compare the two columns with Examples 9.12 and 9.13.</li>
+<li>Add significant digits one at a time. When does the way without a swap start to work?</li>
+<li>Make the coefficient smaller. How many significant digits do you need now? Can you see the pattern?</li>
+</ol>
+<div class="sim" data-sim="pelupa"></div>
+</div></div>
+<div class="oto oto-kaget maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kaget.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>I remember 16 significant digits, and this problem can still trap me. Just replace 0.0001 with an even smaller number. You will do that in the practice section.</p>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>Small roundings can pile up. In 1982 the stock exchange in Vancouver, Canada, launched a new index that started at 1,000. In less than two years it lost almost half of its value, although the average stock price rose by about 10%. The reason: every time the index was recomputed, the result was cut off after a few decimals instead of being rounded <span class="citation" data-cites="szpiro2006">(<a href="bab01.html#ref-szpiro2006" role="doc-biblioref">Szpiro 2006, chap. 24</a>)</span>.</p>
+</div></div>
+</section>
+<section id="sec-biaya" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sec-biaya"><span class="header-section-number">9.4</span> How much work is it?</h2>
+<p>A system with 3 unknowns takes a few minutes. What about 1,000 unknowns? To find out, count the operations: additions, subtractions, multiplications, and divisions.</p>
+<p>There are <span class="math inline">\(n\)</span> pivots to work on. For every pivot, about <span class="math inline">\(n\)</span> other rows are changed. For every row, about <span class="math inline">\(n\)</span> entries are recomputed. So the work is proportional to <span class="math inline">\(n \cdot n \cdot n = n^3\)</span>. The symbol <span class="math inline">\(n^3\)</span> is read “n cubed”. In fact the matrix gets smaller after every pivot, so a careful count gives a lower number.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 9.3 (The number of operations in elimination)</div><div class="kotak-isi">
+<p>For large <span class="math inline">\(n\)</span>, elimination on a system with <span class="math inline">\(n\)</span> equations and <span class="math inline">\(n\)</span> unknowns takes about <span class="math inline">\(\frac{2}{3}n^3\)</span> arithmetic operations. Back substitution only takes about <span class="math inline">\(n^2\)</span> operations.</p>
+<p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, p.&nbsp;45)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.3</a>, pp.&nbsp;528–531)</span>.</p>
+</div></div>
+<p>The important part is the cube. If <span class="math inline">\(n\)</span> doubles, the number of operations becomes <span class="math inline">\(2^3 = 8\)</span> times as large, not 2 times (<a href="#fig-kubus-biaya" class="quarto-xref">Figure&nbsp;<span>9.4</span></a>).</p>
+<div id="fig-kubus-biaya" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: one cube with edge n. Right: a cube with edge 2n made of eight small cubes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kubus-biaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kubus-biaya.svg" class="img-fluid figure-img" style="width:60.0%" alt="Left: one cube with edge n. Right: a cube with edge 2n made of eight small cubes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kubus-biaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: The small cube stands for the work with n unknowns. With 2n unknowns every edge is twice as long, so the large cube holds eight small cubes. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.15 (Estimating the time)</div><div class="kotak-isi">
+<p>A computer solves a system with 2,000 unknowns in 0.1 seconds. Estimate the time for 4,000 unknowns and for 20,000 unknowns.</p>
+<p><strong>Solution.</strong> For 4,000 unknowns, <span class="math inline">\(n\)</span> becomes 2 times as large, so the time becomes <span class="math inline">\(2^3 = 8\)</span> times as long, which is 0.8 seconds. For 20,000 unknowns, <span class="math inline">\(n\)</span> becomes 10 times as large, so the time becomes <span class="math inline">\(10^3 = 1000\)</span> times as long, which is 100 seconds.</p>
+<p>This is an estimate. The real time also depends on the memory and the number of processor cores.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.16 (Doing it by hand)</div><div class="kotak-isi">
+<p>Suppose that one operation on paper takes 5 seconds. How long does a system with 1,000 unknowns take if you work without a break?</p>
+<p><strong>Solution.</strong> The number of operations is about <span class="math inline">\(\frac{2}{3} \cdot 1000^3\)</span>, which is about 667 million. Times 5 seconds, that is about 3.33 billion seconds. One year has <span class="math inline">\(365 \cdot 24 \cdot 3600 = 31{,}536{,}000\)</span> seconds, so it takes about 106 years. In the practice section, your computer will finish it in less than a second.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The Gauss Race (about 15 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Everyone solves the same system on paper: <span class="math inline">\(x + y + 2z = 7\)</span>, <span class="math inline">\(x + 2y + z = 9\)</span>, and <span class="math inline">\(2x + 3y + 4z = 17\)</span>.</li>
+<li>At the same time, the lecturer runs a random system with 1,000 unknowns on the screen.</li>
+<li>Write down the time of the first person with the correct answer and the time of the computer. Compare them per operation, not per problem.</li>
+<li>Compare the operations of two people who are both right. Are their RREFs the same?</li>
+</ol>
+</div></div>
+</section>
+<section id="sec-praktik9" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-praktik9"><span class="header-section-number">9.5</span> Practice: a linear system solver</h2>
+<p>Open the skeleton <code>AL-P09-NIM.ipynb</code> shared in class, or create a new notebook with that name. The function you write here is the starting point for Misi 3.</p>
+<section id="step-1-the-race" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="step-1-the-race"><span class="header-section-number">9.5.1</span> Step 1: the race</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">9</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> rng.normal(size<span class="op">=</span>(<span class="dv">1000</span>, <span class="dv">1000</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> rng.normal(size<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>mulai <span class="op">=</span> time.perf_counter()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linalg.solve(A, b)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"time:"</span>, <span class="bu">round</span>(time.perf_counter() <span class="op">-</span> mulai, <span class="dv">3</span>), <span class="st">"seconds"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"match:"</span>, np.allclose(A <span class="op">@</span> x, b))      <span class="co"># True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The time differs from computer to computer. The last line checks whether <span class="math inline">\(A\mathbf{x}\)</span> really equals <span class="math inline">\(\mathbf{b}\)</span>, just as you do on paper.</p>
+</section>
+<section id="step-2-your-own-gaussjordan" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="step-2-your-own-gaussjordan"><span class="header-section-number">9.5.2</span> Step 2: your own Gauss–Jordan</h3>
+<p>This function follows the four steps in Section <a href="#sec-rref" class="quarto-xref"><span>9.1</span></a>, one column at a time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gauss_jordan(M):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Turns the augmented matrix M into RREF and records its pivot columns."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> np.array(M, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    m, n <span class="op">=</span> M.shape</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    baris, pivot <span class="op">=</span> <span class="dv">0</span>, []</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(n <span class="op">-</span> <span class="dv">1</span>):                          <span class="co"># skip the right-side column</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        calon <span class="op">=</span> [i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(baris, m) <span class="cf">if</span> M[i, k] <span class="op">!=</span> <span class="dv">0</span>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> calon:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>                                <span class="co"># this column has no pivot</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        M[[baris, calon[<span class="dv">0</span>]]] <span class="op">=</span> M[[calon[<span class="dv">0</span>], baris]] <span class="co"># swap rows</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        M[baris] <span class="op">=</span> M[baris] <span class="op">/</span> M[baris, k]           <span class="co"># the pivot becomes 1</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m):                          <span class="co"># clear the other entries</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> i <span class="op">!=</span> baris:</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                M[i] <span class="op">=</span> M[i] <span class="op">-</span> M[i, k] <span class="op">*</span> M[baris]</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        pivot.append(k)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        baris <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> baris <span class="op">==</span> m:</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> M, pivot</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>R, pivot <span class="op">=</span> gauss_jordan([[<span class="dv">2</span>, <span class="dv">4</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">6</span>], [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">8</span>], [<span class="dv">3</span>, <span class="dv">5</span>, <span class="op">-</span><span class="dv">4</span>, <span class="dv">6</span>]])</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(R)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot)            <span class="co"># [0, 1, 2]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compare the result with Example 9.3. Column numbers in NumPy start at 0, so <code>[0, 1, 2]</code> means columns 1, 2, and 3. If you see <code>-0.</code> later on, it means the same as 0.</p>
+</section>
+<section id="step-3-ranis-map" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="step-3-ranis-map"><span class="header-section-number">9.5.3</span> Step 3: Rani’s map</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pasar <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">1</span>,  <span class="dv">0</span>,  <span class="dv">0</span>,  <span class="dv">0</span>,  <span class="dv">60</span>],</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>         [<span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>,  <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">10</span>],</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>         [<span class="dv">0</span>, <span class="dv">0</span>,  <span class="dv">1</span>,  <span class="dv">1</span>,  <span class="dv">0</span>,  <span class="dv">50</span>],</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>         [<span class="dv">0</span>, <span class="dv">1</span>,  <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>,  <span class="dv">1</span>,  <span class="dv">20</span>]]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>R, pivot <span class="op">=</span> gauss_jordan(pasar)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(R)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pivot)            <span class="co"># [0, 1, 2], so x4 and x5 are free</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> arus(s, t):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The five flows if x4 = s and x5 = t."""</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [<span class="dv">40</span> <span class="op">-</span> s <span class="op">+</span> t, <span class="dv">20</span> <span class="op">+</span> s <span class="op">-</span> t, <span class="dv">50</span> <span class="op">-</span> s, s, t]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(arus(<span class="dv">30</span>, <span class="dv">15</span>))     <span class="co"># [25, 35, 20, 30, 15]</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>mungkin <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">101</span>) <span class="cf">if</span> <span class="bu">min</span>(arus(s, <span class="dv">0</span>)) <span class="op">&gt;=</span> <span class="dv">0</span>]</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">min</span>(mungkin), <span class="bu">max</span>(mungkin))   <span class="co"># 0 40</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The last line answers Example 9.7 by trying every whole number from 0 to 100. The function <code>arus</code> is written from the RREF. The computer does the elimination, but you are the one who reads off the free variables and adds the condition that no flow is negative.</p>
+</section>
+<section id="step-4-a-matrix-that-sets-a-trap" class="level3" data-number="9.5.4">
+<h3 data-number="9.5.4" class="anchored" data-anchor-id="step-4-a-matrix-that-sets-a-trap"><span class="header-section-number">9.5.4</span> Step 4: a matrix that sets a trap</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="fl">1e-17</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>jahat <span class="op">=</span> [[eps, <span class="dv">1</span>, <span class="dv">1</span>],</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>         [<span class="dv">1</span>,   <span class="dv">1</span>, <span class="dv">2</span>]]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gauss_jordan(jahat)[<span class="dv">0</span>][:, <span class="op">-</span><span class="dv">1</span>])            <span class="co"># [0. 1.]</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ditukar <span class="op">=</span> [jahat[<span class="dv">1</span>], jahat[<span class="dv">0</span>]]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gauss_jordan(ditukar)[<span class="dv">0</span>][:, <span class="op">-</span><span class="dv">1</span>])          <span class="co"># [1. 1.]</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.solve([[eps, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">1</span>]], [<span class="dv">1</span>, <span class="dv">2</span>]))   <span class="co"># [1. 1.]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The notation <code>1e-17</code> means <span class="math inline">\(10^{-17}\)</span>, which is read “10 to the minus 17”. Our function answers <span class="math inline">\(x = 0\)</span>, although the answer is 1. It is exactly what happened in Example 9.12, only with 16 significant digits. Our function always takes the first row with a nonzero entry. In Misi 3 part 1A, you improve it with partial pivoting and make it report the type of solution.</p>
+</section>
+<section id="step-5-is-it-really-the-cube" class="level3" data-number="9.5.5">
+<h3 data-number="9.5.5" class="anchored" data-anchor-id="step-5-is-it-really-the-cube"><span class="header-section-number">9.5.5</span> Step 5: is it really the cube?</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">4000</span>):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    A, b <span class="op">=</span> rng.normal(size<span class="op">=</span>(n, n)), rng.normal(size<span class="op">=</span>n)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    mulai <span class="op">=</span> time.perf_counter()</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    np.linalg.solve(A, b)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(n, <span class="bu">round</span>(time.perf_counter() <span class="op">-</span> mulai, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compare every time with the one before it. For large <span class="math inline">\(n\)</span>, the ratio gets close to 8. For small <span class="math inline">\(n\)</span>, the ratio is often lower, because the time to set up the calculation is measured too.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
+<ol>
+<li>A system with 6 unknowns is consistent, and its RREF has 4 pivots. How many unknowns must be measured so that all of them are known?</li>
+<li>In one sentence, explain why a computer swaps rows even when the pivot is not zero.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri9" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-mandiri9"><span class="header-section-number">9.6</span> Reading on your own</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
+</div></div>
+<section id="a-curve-through-every-point" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="a-curve-through-every-point"><span class="header-section-number">9.6.1</span> A curve through every point</h3>
+<p>You have some points and want a curve that passes through all of them. If the curve is a polynomial, its coefficients are the solution of a linear system. This is called <strong>polynomial interpolation</strong> (<em>interpolasi polinom</em>), and you will meet it again in the course Komputasi Numerik (Numerical Computation).</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 9.4 (Polynomial interpolation)</div><div class="kotak-isi">
+<p>For <span class="math inline">\(n\)</span> points with different <span class="math inline">\(x\)</span> values, there is exactly one polynomial of degree at most <span class="math inline">\(n - 1\)</span> that passes through all of them.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.10</a>, pp.&nbsp;98–109)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.17 (The path of a jump)</div><div class="kotak-isi">
+<p>The character in Dimas’s game has to jump through the points <span class="math inline">\((0, 1)\)</span>, <span class="math inline">\((1, 4)\)</span>, and <span class="math inline">\((2, 5)\)</span>. Find the polynomial of degree two that passes through all three.</p>
+<p><strong>Solution.</strong> Write <span class="math inline">\(y = a_0 + a_1x + a_2x^2\)</span>, then put in the three points. The unknowns are now <span class="math inline">\(a_0\)</span>, <span class="math inline">\(a_1\)</span>, and <span class="math inline">\(a_2\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Point</th>
+<th style="text-align: center;">Its equation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a_0 = 1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\((1, 4)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a_0 + a_1 + a_2 = 4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((2, 5)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(a_0 + 2a_1 + 4a_2 = 5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The operations <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, give</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 1 &amp; 4 \\ 1 &amp; 2 &amp; 4 &amp; 5 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 3 \\ 0 &amp; 2 &amp; 4 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 2 &amp; -2 \end{array}\right].\]</span></p>
+<p>Row 3 gives <span class="math inline">\(a_2 = -1\)</span>, and then row 2 gives <span class="math inline">\(a_1 = 4\)</span>. The path is <span class="math inline">\(y = 1 + 4x - x^2\)</span> (<a href="#fig-lintasan" class="quarto-xref">Figure&nbsp;<span>9.5</span></a>). Check the third point: <span class="math inline">\(1 + 8 - 4 = 5\)</span>.</p>
+</div></div>
+<div id="fig-lintasan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A parabola opening downward through the red points (0, 1), (1, 4), and (2, 5), with its top at (2, 5).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lintasan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-lintasan.svg" class="img-fluid figure-img" style="width:52.0%" alt="A parabola opening downward through the red points (0, 1), (1, 4), and (2, 5), with its top at (2, 5).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lintasan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.5: The path <span class="math inline">\(y = 1 + 4x - x^2\)</span> passes through all three points. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="balancing-chemical-reactions" class="level3" data-number="9.6.2">
+<h3 data-number="9.6.2" class="anchored" data-anchor-id="balancing-chemical-reactions"><span class="header-section-number">9.6.2</span> Balancing chemical reactions</h3>
+<p>In a chemical reaction, atoms neither appear nor disappear. The number of atoms of each kind must be the same before and after the reaction. Every kind of atom gives one equation, and all the right sides are zero. So the system is homogeneous.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.18 (The flame on the stove)</div><div class="kotak-isi">
+<p>The gas used in Indonesian kitchens is mostly propane and butane. When propane burns, propane (<span class="math inline">\(\text{C}_3\text{H}_8\)</span>) and oxygen (<span class="math inline">\(\text{O}_2\)</span>) turn into carbon dioxide (<span class="math inline">\(\text{CO}_2\)</span>) and water (<span class="math inline">\(\text{H}_2\text{O}\)</span>). Balance the reaction.</p>
+<p><strong>Solution.</strong> Let the numbers of molecules be <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span>, and <span class="math inline">\(x_4\)</span>, in that order. Count every kind of atom.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Atom</th>
+<th style="text-align: center;">Before and after</th>
+<th style="text-align: center;">Tidied up</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><span class="math inline">\(3x_1 = x_3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3x_1 - x_3 = 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">H</td>
+<td style="text-align: center;"><span class="math inline">\(8x_1 = 2x_4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8x_1 - 2x_4 = 0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">O</td>
+<td style="text-align: center;"><span class="math inline">\(2x_2 = 2x_3 + x_4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2x_2 - 2x_3 - x_4 = 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The RREF of the coefficient matrix is</p>
+<p><span class="math display">\[\begin{bmatrix} 3 &amp; 0 &amp; -1 &amp; 0 \\ 8 &amp; 0 &amp; 0 &amp; -2 \\ 0 &amp; 2 &amp; -2 &amp; -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; -\frac{1}{4} \\ 0 &amp; 1 &amp; 0 &amp; -\frac{5}{4} \\ 0 &amp; 0 &amp; 1 &amp; -\frac{3}{4} \end{bmatrix}.\]</span></p>
+<p>With <span class="math inline">\(x_4 = t\)</span>, we get <span class="math inline">\(x_1 = \frac{1}{4}t\)</span>, <span class="math inline">\(x_2 = \frac{5}{4}t\)</span>, and <span class="math inline">\(x_3 = \frac{3}{4}t\)</span>. The numbers of molecules must be positive whole numbers, and the smallest <span class="math inline">\(t\)</span> that works is 4. The result is <span class="math inline">\((1, 5, 3, 4)\)</span>, or</p>
+<p><span class="math display">\[\text{C}_3\text{H}_8 + 5\,\text{O}_2 \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}.\]</span></p>
+<p>Check the oxygen: 10 atoms before the reaction and <span class="math inline">\(6 + 4 = 10\)</span> atoms after it. One molecule of propane needs five molecules of oxygen. That is why a kitchen must be well ventilated.</p>
+</div></div>
+</section>
+<section id="lu-factorization-enrichment" class="level3" data-number="9.6.3">
+<h3 data-number="9.6.3" class="anchored" data-anchor-id="lu-factorization-enrichment"><span class="header-section-number">9.6.3</span> LU factorization (enrichment)</h3>
+<p>Suppose you have a hundred linear systems with the same coefficient matrix and different right sides. Repeating the elimination a hundred times is a waste, because the expensive part is always the same. The elimination can be saved.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 9.5 (LU factorization)</div><div class="kotak-isi">
+<p>An <strong>LU factorization</strong> (<em>faktorisasi LU</em>) of a square matrix <span class="math inline">\(A\)</span> writes it as <span class="math inline">\(A = LU\)</span>, where <span class="math inline">\(L\)</span> is a lower triangular matrix and <span class="math inline">\(U\)</span> is an upper triangular matrix.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.1</a>, pp.&nbsp;509–518)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.5</a>, pp.&nbsp;156–164)</span>.</p>
+</div></div>
+<p>The letter <span class="math inline">\(L\)</span> stands for <em>lower</em>, and <span class="math inline">\(U\)</span> stands for <em>upper</em>. If the elimination of <span class="math inline">\(A\)</span> finishes without swapping rows, you have already computed both matrices. <span class="math inline">\(U\)</span> is the row echelon form. <span class="math inline">\(L\)</span> holds all the multipliers, with 1s on the diagonal.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.19 (Multipliers that are saved)</div><div class="kotak-isi">
+<p>Find an LU factorization of the coefficient matrix in Example 3.9.</p>
+<p><strong>Solution.</strong> In Example 3.9, the multipliers for rows 2 and 3 in column 1 are 2 and 1. The multiplier for row 3 in column 2 is 2. Put every multiplier in the place of the entry it cleared:</p>
+<p><span class="math display">\[L = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 2 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 1 \end{bmatrix}, \qquad U = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 5 \end{bmatrix}.\]</span></p>
+<p>Check row 3 of <span class="math inline">\(LU\)</span>: <span class="math inline">\(1 \cdot (1, 1, 1) + 2 \cdot (0, 1, -1) + 1 \cdot (0, 0, 5) = (1, 3, 4)\)</span>. That is indeed row 3 of the matrix <span class="math inline">\(A\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 9.20 (New prices, old elimination)</div><div class="kotak-isi">
+<p>Next week the same three purchases cost 12, 25, and 27 thousand rupiah. Find the new prices with <span class="math inline">\(L\)</span> and <span class="math inline">\(U\)</span> from Example 9.19.</p>
+<p><strong>Solution.</strong> Because <span class="math inline">\(A = LU\)</span>, the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> becomes <span class="math inline">\(L(U\mathbf{x}) = \mathbf{b}\)</span>. Work in two stages.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 47%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: center;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L\mathbf{y} = \mathbf{b}\)</span>, from top to bottom</td>
+<td style="text-align: left;"><span class="math inline">\(y_1 = 12\)</span>, then <span class="math inline">\(y_2 = 25 - 2 \cdot 12\)</span>, then <span class="math inline">\(y_3 = 27 - 12 - 2 \cdot 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((12, 1, 13)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(U\mathbf{x} = \mathbf{y}\)</span>, from bottom to top</td>
+<td style="text-align: left;"><span class="math inline">\(z = \frac{13}{5}\)</span>, then <span class="math inline">\(y = 1 + \frac{13}{5}\)</span>, then <span class="math inline">\(x = 12 - \frac{18}{5} - \frac{13}{5}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left(\frac{29}{5}, \frac{18}{5}, \frac{13}{5}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Coffee now costs 5,800 rupiah, bread 3,600 rupiah, and milk 2,600 rupiah. Both stages are only substitutions. For <span class="math inline">\(n\)</span> unknowns, each stage takes about <span class="math inline">\(n^2\)</span> operations, much cheaper than repeating the elimination.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-rangkuman9" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="sec-rangkuman9"><span class="header-section-number">9.7</span> Summary</h2>
+<ul>
+<li>The RREF is a row echelon form in which every pivot is 1 and stands alone in its column. Every matrix has only one RREF.</li>
+<li>Gauss–Jordan elimination takes the augmented matrix to its RREF, and then you read the solution directly.</li>
+<li>Variable columns without a pivot give free variables. A consistent system with <span class="math inline">\(n\)</span> unknowns and rank <span class="math inline">\(r\)</span> has <span class="math inline">\(n - r\)</span> free variables.</li>
+<li>A system is inconsistent exactly when the right-side column gets a pivot.</li>
+<li>Limits on the parameters come from the story, such as flows that are not negative or whole numbers of coins.</li>
+<li>A tiny pivot makes roundoff errors grow. Partial pivoting chooses the entry with the largest absolute value.</li>
+<li>The number of operations in elimination is proportional to <span class="math inline">\(n^3\)</span>. If <span class="math inline">\(n\)</span> doubles, the work becomes eight times as large.</li>
+</ul>
+<p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang9" class="quarto-xref">Table&nbsp;<span>9.1</span></a>.</p>
+<div id="tbl-lambang9" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.1: How to read the symbols in Chapter 9
+</figcaption>
+<div aria-describedby="tbl-lambang9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">RREF</td>
+<td style="text-align: left;">R, R, E, F</td>
+<td style="text-align: left;">reduced row echelon form</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(s\)</span>, <span class="math inline">\(t\)</span></td>
+<td style="text-align: left;">s, t</td>
+<td style="text-align: left;">parameters for the free variables</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(0 \leq s \leq 40\)</span></td>
+<td style="text-align: left;">s is at least 0 and at most 40</td>
+<td style="text-align: left;">the range of a parameter</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\lvert a \rvert\)</span></td>
+<td style="text-align: left;">the absolute value of a</td>
+<td style="text-align: left;">the size of <span class="math inline">\(a\)</span> without its sign</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(n^3\)</span></td>
+<td style="text-align: left;">n cubed</td>
+<td style="text-align: left;"><span class="math inline">\(n \cdot n \cdot n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(10^{-17}\)</span></td>
+<td style="text-align: left;">10 to the minus 17</td>
+<td style="text-align: left;">1 divided by <span class="math inline">\(10^{17}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A = LU\)</span></td>
+<td style="text-align: left;">A equals L times U</td>
+<td style="text-align: left;">LU factorization</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: reduced row echelon form (bentuk eselon baris tereduksi), Gauss–Jordan elimination (eliminasi Gauss–Jordan), free variable (variabel bebas), leading variable (variabel utama), parameter (parameter), parametric solution (solusi parametrik), roundoff error (galat pembulatan), partial pivoting (pivot parsial), polynomial interpolation (interpolasi polinom), LU factorization (faktorisasi LU).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Complete <code>gauss_jordan</code> with partial pivoting and a report of the type of solution (Misi 3 part 1A).</label></li>
+<li><label><input type="checkbox">Draw your road network and name every road, then set up its linear system (Misi 3 part 1B).</label></li>
+<li><label><input type="checkbox">Take one <span class="math inline">\(3 \times 3\)</span> system to its RREF by hand, then photograph your paper.</label></li>
+<li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri9" class="quarto-xref"><span>9.6</span></a>.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham9" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="sec-cek-paham9"><span class="header-section-number">9.8</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>What is the difference between row echelon form and reduced row echelon form?</li>
+<li>Two students get different row echelon forms from the same system. Must one of them be wrong? What if their RREFs are different?</li>
+<li>Why does the number of counters Rani needs equal the number of free variables?</li>
+<li>A system has infinitely many solutions, but the problem it describes has only three answers. Where does the limit come from?</li>
+<li>The pivot 0.0001 is not zero. Why does a computer still dislike it?</li>
+<li>A system with 300 unknowns takes a time <span class="math inline">\(w\)</span>. About how long does it take with 900 unknowns?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>In the RREF, every pivot is 1 and the entries above it are zero as well.</li>
+<li>The row echelon forms may differ. The RREFs may not, because every matrix has only one RREF (Property 9.1).</li>
+<li>As far as the system is concerned, every free variable may have any value, so its value has to be measured. Once all of them are known, the leading variables can be computed from the RREF.</li>
+<li>From the story, for example the conditions that the numbers are whole and not negative. The system does not contain those conditions.</li>
+<li>The multiplier becomes very large, so the numbers in the other rows are lost in the rounding.</li>
+<li>About <span class="math inline">\(3^3 = 27\)</span> times <span class="math inline">\(w\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan9" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="sec-latihan9"><span class="header-section-number">9.9</span> Exercises</h2>
+<p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 9 Exercises</div><div class="kotak-isi">
+<p>RREF and Gauss–Jordan</p>
+<ol>
+<li>Which of these are already in RREF: (i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 8 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 &amp; 6 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\)</span>, (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 7 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, (iv) <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{bmatrix}\)</span>? Fix the ones that are not.</li>
+<li>Continue to the RREF: <span class="math inline">\(\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 2 \\ 0 &amp; 1 &amp; 3 &amp; 7 \\ 0 &amp; 0 &amp; 2 &amp; 4 \end{array}\right]\)</span>.</li>
+<li>Solve <span class="math inline">\(x + 2y + z = 7\)</span>, <span class="math inline">\(2x + 5y + z = 12\)</span>, and <span class="math inline">\(x + y + 4z = 15\)</span> with Gauss–Jordan elimination.</li>
+<li>Solve <span class="math inline">\(3x + 5y = 1\)</span> and <span class="math inline">\(2x + 4y = 2\)</span> with Gauss–Jordan elimination.</li>
+</ol>
+<p>Parametric solutions</p>
+<ol start="5">
+<li>The RREF of a system with four unknowns has the rows <span class="math inline">\((1, -2, 0, 3 \mid 4)\)</span> and <span class="math inline">\((0, 0, 1, -1 \mid 2)\)</span>. Write all of its solutions as a linear combination.</li>
+<li>Find all solutions of <span class="math inline">\(x - y + 2z = 3\)</span> and <span class="math inline">\(2x - 2y + 5z = 8\)</span>.</li>
+<li>For which value of <span class="math inline">\(a\)</span> is the system <span class="math inline">\(x + y + z = 2\)</span>, <span class="math inline">\(x + 2y + 3z = 5\)</span>, and <span class="math inline">\(x + 3y + 5z = a\)</span> consistent? Write its solution for that value.</li>
+<li>Find a basis of the null space of <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 2 &amp; 4 &amp; 1 &amp; 5 \end{bmatrix}\)</span> by reading its RREF.</li>
+<li>A system with 7 unknowns is consistent, and its coefficient matrix has rank 5. How many free variables are there? Can the solution be unique?</li>
+</ol>
+<p>From story to answer</p>
+<ol start="10">
+<li>Water enters point P at 80 liters per minute, then flows to point M through pipe <span class="math inline">\(x_1\)</span> and to point N through pipe <span class="math inline">\(x_2\)</span>. Pipe <span class="math inline">\(x_3\)</span> carries water from M to N. From M, water flows to point Q through pipe <span class="math inline">\(x_4\)</span>, and from N to Q through pipe <span class="math inline">\(x_5\)</span>. Out of Q flow 80 liters per minute. Draw the network, set up its linear system, then find how many pipes have to be measured.</li>
+<li>In problem 10, the meter on <span class="math inline">\(x_1\)</span> shows 50 and the meter on <span class="math inline">\(x_3\)</span> shows 15. Find the other three flows.</li>
+<li>Tickets for an exhibition cost 5 thousand rupiah for school pupils, 10 thousand for university students, and 25 thousand for the public. Ten tickets were sold for 130 thousand rupiah in total. Which groups of visitors are possible?</li>
+</ol>
+<p>Computers</p>
+<ol start="13">
+<li>Under partial pivoting, which row becomes the pivot row of column 1 in <span class="math inline">\(\begin{bmatrix} 3 &amp; 1 \\ -6 &amp; 2 \\ 5 &amp; 9 \end{bmatrix}\)</span>? What are the multipliers?</li>
+<li>Solve <span class="math inline">\(0.001x + y = 3\)</span> and <span class="math inline">\(x + y = 4\)</span> on a computer that remembers 2 significant digits, without swapping rows. Then repeat it with a swap.</li>
+<li>Your computer solves a system with 1,500 unknowns in 0.05 seconds. Estimate the time for 6,000 unknowns.</li>
+<li>A friend says, “My computer is twice as fast, so in the same time I can solve systems that are twice as large.” Do you agree?</li>
+</ol>
+<p>From the reading on your own</p>
+<ol start="17">
+<li>Find the polynomial of degree two that passes through <span class="math inline">\((0, 3)\)</span>, <span class="math inline">\((1, 2)\)</span>, and <span class="math inline">\((2, 3)\)</span>.</li>
+<li>Balance the reaction of photosynthesis: <span class="math inline">\(x_1\,\text{CO}_2 + x_2\,\text{H}_2\text{O} \longrightarrow x_3\,\text{C}_6\text{H}_{12}\text{O}_6 + x_4\,\text{O}_2\)</span>.</li>
+<li>Find an LU factorization of the matrix <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 6 &amp; 5 \end{bmatrix}\)</span>, then use it to solve <span class="math inline">\(A\mathbf{x} = (4, 16)\)</span>.</li>
+<li>Show that a consistent system with more unknowns than equations must have infinitely many solutions.</li>
+<li>Do the six Quick Quiz questions in Section <a href="#sec-parametrik" class="quarto-xref"><span>9.2</span></a> and write down the reasons.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 9 Exercises</summary><div class="kotak-isi">
+<ol>
+<li>(i) No, because the pivot of row 2 in column 3 still has the 8 above it. After <span class="math inline">\(R_1 \leftarrow R_1 - 8R_2\)</span> the matrix becomes <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. (ii) Yes. (iii) Yes. (iv) No, because the pivot of row 2 is farther to the left. Swap the two rows.</li>
+<li><span class="math inline">\(R_3 \leftarrow \frac{1}{2}R_3\)</span> gives <span class="math inline">\(z = 2\)</span>. Then <span class="math inline">\(R_2 \leftarrow R_2 - 3R_3\)</span> and <span class="math inline">\(R_1 \leftarrow R_1 + R_3\)</span> give the rows <span class="math inline">\((0, 1, 0 \mid 1)\)</span> and <span class="math inline">\((1, 2, 0 \mid 4)\)</span>. Finally <span class="math inline">\(R_1 \leftarrow R_1 - 2R_2\)</span>. The solution is <span class="math inline">\((2, 1, 2)\)</span>.</li>
+<li><span class="math inline">\((2, 1, 3)\)</span>. After column 1 is cleared, the rows are <span class="math inline">\((0, 1, -1 \mid -2)\)</span> and <span class="math inline">\((0, -1, 3 \mid 8)\)</span>.</li>
+<li><span class="math inline">\(R_1 \leftarrow \frac{1}{3}R_1\)</span> and <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> give <span class="math inline">\(\left(1, \frac{5}{3} \mid \frac{1}{3}\right)\)</span> and <span class="math inline">\(\left(0, \frac{2}{3} \mid \frac{4}{3}\right)\)</span>. So <span class="math inline">\(y = 2\)</span> and <span class="math inline">\(x = -3\)</span>. You can avoid the fractions with <span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span> as the first step, because it makes the pivot 1 right away.</li>
+<li><span class="math inline">\((4, 0, 2, 0) + s(2, 1, 0, 0) + t(-3, 0, 1, 1)\)</span>.</li>
+<li>The RREF has the rows <span class="math inline">\((1, -1, 0 \mid -1)\)</span> and <span class="math inline">\((0, 0, 1 \mid 2)\)</span>. The unknown <span class="math inline">\(y\)</span> is free, so the solutions are <span class="math inline">\((-1 + t,\ t,\ 2)\)</span>.</li>
+<li><span class="math inline">\(a = 8\)</span>. The solutions are <span class="math inline">\((-1 + t,\ 3 - 2t,\ t)\)</span>.</li>
+<li>The RREF is <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 3 \end{bmatrix}\)</span>. A basis is <span class="math inline">\((-2, 1, 0, 0)\)</span> and <span class="math inline">\((-1, 0, -3, 1)\)</span>.</li>
+<li><span class="math inline">\(7 - 5 = 2\)</span> free variables. The solution cannot be unique, because there are still free variables.</li>
+<li>P gives <span class="math inline">\(x_1 + x_2 = 80\)</span>, M gives <span class="math inline">\(x_1 - x_3 - x_4 = 0\)</span>, N gives <span class="math inline">\(x_2 + x_3 - x_5 = 0\)</span>, and Q gives <span class="math inline">\(x_4 + x_5 = 80\)</span>. The rank is 3, so <span class="math inline">\(5 - 3 = 2\)</span> pipes have to be measured.</li>
+<li><span class="math inline">\(x_2 = 80 - 50 = 30\)</span>, <span class="math inline">\(x_4 = 50 - 15 = 35\)</span>, and <span class="math inline">\(x_5 = 30 + 15 = 45\)</span>. Check at Q: <span class="math inline">\(35 + 45 = 80\)</span>.</li>
+<li>With <span class="math inline">\(z = t\)</span> tickets for the public, there are <span class="math inline">\(-6 + 3t\)</span> school pupil tickets and <span class="math inline">\(16 - 4t\)</span> university student tickets. The possible values of <span class="math inline">\(t\)</span> are 2, 3, and 4. The groups are <span class="math inline">\((0, 8, 2)\)</span>, <span class="math inline">\((3, 4, 3)\)</span>, and <span class="math inline">\((6, 0, 4)\)</span>, in the order school pupils, university students, public.</li>
+<li>Row 2, because <span class="math inline">\(\lvert -6 \rvert = 6\)</span> is the largest. The multipliers are <span class="math inline">\(\frac{3}{-6} = -\frac{1}{2}\)</span> and <span class="math inline">\(\frac{5}{-6} = -\frac{5}{6}\)</span>.</li>
+<li>Without a swap: row 2 becomes <span class="math inline">\((0, -1000 \mid -3000)\)</span> after rounding, so <span class="math inline">\(y = 3\)</span> and <span class="math inline">\(x = 0\)</span>. With a swap: row 2 becomes <span class="math inline">\((0, 1 \mid 3)\)</span>, so <span class="math inline">\(y = 3\)</span> and <span class="math inline">\(x = 1\)</span>. The true solution is about <span class="math inline">\((1.001,\ 2.999)\)</span>.</li>
+<li><span class="math inline">\(n\)</span> becomes 4 times as large, so the time is <span class="math inline">\(4^3 \cdot 0.05 = 3.2\)</span> seconds.</li>
+<li>No.&nbsp;A system that is twice as large takes 8 times the work. With twice the speed, <span class="math inline">\(n\)</span> can only grow about 1.26 times, because <span class="math inline">\(1.26^3 \approx 2\)</span>.</li>
+<li><span class="math inline">\(a_0 = 3\)</span>, <span class="math inline">\(a_1 + a_2 = -1\)</span>, and <span class="math inline">\(2a_1 + 4a_2 = 0\)</span>. So <span class="math inline">\(y = 3 - 2x + x^2\)</span>.</li>
+<li>The C atoms give <span class="math inline">\(x_1 = 6x_3\)</span>, the H atoms give <span class="math inline">\(2x_2 = 12x_3\)</span>, and the O atoms give <span class="math inline">\(2x_1 + x_2 = 6x_3 + 2x_4\)</span>. The smallest result is <span class="math inline">\((6, 6, 1, 6)\)</span>.</li>
+<li><span class="math inline">\(L = \begin{bmatrix} 1 &amp; 0 \\ 3 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(U = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 2 \end{bmatrix}\)</span>. The first stage gives <span class="math inline">\((4, 4)\)</span>, and the second stage gives <span class="math inline">\(\mathbf{x} = (1, 2)\)</span>.</li>
+<li>Every row has at most one pivot, so the rank is not greater than the number of equations. Because there are more unknowns, <span class="math inline">\(n - r\)</span> is at least 1. By Property 9.2 there is a free variable, and it may be any number.</li>
+<li>Exactly one, one free variable, no solution, two free variables, one free variable, exactly one.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-10" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-10">Next in Chapter 10</h2>
+<p>The Gauss–Jordan machine can work on more than one right side at once. In Chapter 10 the right side is the identity matrix, and what comes out is the inverse. After that we use systems without a solution to draw a trend line.</p>
+<p>Further reading: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, secs. 1.2, 1.10, 9.1</a>, and 9.3)</span>, <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, secs. 1.2, 1.5</a>, and 2.5)</span>, and <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 2.1</a> and 2.3)</span>.</p>
+</section>
+<section id="references-for-chapter-9" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-9">References for Chapter 9</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-althoen1987" class="csl-entry" role="listitem">
+Althoen, Steven C., and Renate McLaughlin. 1987. <span>“<span>Gauss–Jordan</span> Reduction: A Brief History.”</span> <em>The American Mathematical Monthly</em> 94 (2): 130–42.
+</div>
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-lapack2023" class="csl-entry" role="listitem">
+LAPACK. 2023. <em>Gesv: Factor and Solve, Version 3.12.0</em>. Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver, and NAG Ltd. <a href="https://manpages.debian.org/testing/liblapack-doc/gesv.3">https://manpages.debian.org/testing/liblapack-doc/gesv.3</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, and Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, global edition. Pearson.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+<div id="ref-szpiro2006" class="csl-entry" role="listitem">
+Szpiro, George G. 2006. <em>The Secret Life of Numbers: 50 Easy Pieces on How Mathematicians Work and Think</em>. Joseph Henry Press. <a href="https://doi.org/10.17226/11543">https://doi.org/10.17226/11543</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab08.html" class="pagination-link" aria-label="Connecting Chapters 1 to 7">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab10.html" class="pagination-link" aria-label="The Matrix Inverse: An Undo Button">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

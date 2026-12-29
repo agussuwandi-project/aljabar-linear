@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Bebas Linear, Basis, dan Rank – Aljabar Linear</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab07.html" rel="next">
+<link href="./bab05.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab06.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aljabar Linear</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Aljabar-Linear.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cek Bekal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vektor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matriks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sistem Persamaan Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Invers Matriks dan Pesan Rahasia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Panduan Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Persiapan Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Menyusun Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Latihan dengan Angka Baru</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-bebas" id="toc-sec-bebas" class="nav-link active" data-scroll-target="#sec-bebas"><span class="header-section-number">6.1</span> Bebas dan bergantung linear</a>
+  <ul class="collapse">
+  <li><a href="#siapa-yang-menumpang" id="toc-siapa-yang-menumpang" class="nav-link" data-scroll-target="#siapa-yang-menumpang"><span class="header-section-number">6.1.1</span> Siapa yang menumpang</a></li>
+  </ul></li>
+  <li><a href="#sec-basis" id="toc-sec-basis" class="nav-link" data-scroll-target="#sec-basis"><span class="header-section-number">6.2</span> Basis dan dimensi</a>
+  <ul class="collapse">
+  <li><a href="#dimensi-bilangan-yang-tidak-pernah-berubah" id="toc-dimensi-bilangan-yang-tidak-pernah-berubah" class="nav-link" data-scroll-target="#dimensi-bilangan-yang-tidak-pernah-berubah"><span class="header-section-number">6.2.1</span> Dimensi: bilangan yang tidak pernah berubah</a></li>
+  <li><a href="#koordinat-alamat-menurut-sebuah-basis" id="toc-koordinat-alamat-menurut-sebuah-basis" class="nav-link" data-scroll-target="#koordinat-alamat-menurut-sebuah-basis"><span class="header-section-number">6.2.2</span> Koordinat: alamat menurut sebuah basis</a></li>
+  </ul></li>
+  <li><a href="#sec-tiga-ruang" id="toc-sec-tiga-ruang" class="nav-link" data-scroll-target="#sec-tiga-ruang"><span class="header-section-number">6.3</span> Tiga ruang di dalam sebuah matriks</a></li>
+  <li><a href="#sec-rank" id="toc-sec-rank" class="nav-link" data-scroll-target="#sec-rank"><span class="header-section-number">6.4</span> Rank dan teorema rank–nulitas</a>
+  <ul class="collapse">
+  <li><a href="#kaitan-dengan-invers" id="toc-kaitan-dengan-invers" class="nav-link" data-scroll-target="#kaitan-dengan-invers"><span class="header-section-number">6.4.1</span> Kaitan dengan invers</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik6" id="toc-sec-praktik6" class="nav-link" data-scroll-target="#sec-praktik6"><span class="header-section-number">6.5</span> Praktik: berburu kolom mubazir</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-uji-bebas-linear" id="toc-langkah-1-uji-bebas-linear" class="nav-link" data-scroll-target="#langkah-1-uji-bebas-linear"><span class="header-section-number">6.5.1</span> Langkah 1: uji bebas linear</a></li>
+  <li><a href="#langkah-2-eliminasi-lembar-kerja" id="toc-langkah-2-eliminasi-lembar-kerja" class="nav-link" data-scroll-target="#langkah-2-eliminasi-lembar-kerja"><span class="header-section-number">6.5.2</span> Langkah 2: eliminasi lembar kerja</a></li>
+  <li><a href="#langkah-3-memilih-basis-otomatis" id="toc-langkah-3-memilih-basis-otomatis" class="nav-link" data-scroll-target="#langkah-3-memilih-basis-otomatis"><span class="header-section-number">6.5.3</span> Langkah 3: memilih basis otomatis</a></li>
+  <li><a href="#langkah-4-rumus-kolom-yang-mubazir" id="toc-langkah-4-rumus-kolom-yang-mubazir" class="nav-link" data-scroll-target="#langkah-4-rumus-kolom-yang-mubazir"><span class="header-section-number">6.5.4</span> Langkah 4: rumus kolom yang mubazir</a></li>
+  <li><a href="#langkah-5-ruang-null-sebagai-pemeriksa-data" id="toc-langkah-5-ruang-null-sebagai-pemeriksa-data" class="nav-link" data-scroll-target="#langkah-5-ruang-null-sebagai-pemeriksa-data"><span class="header-section-number">6.5.5</span> Langkah 5: ruang null sebagai pemeriksa data</a></li>
+  <li><a href="#langkah-6-data-sensor-yang-tidak-sempurna" id="toc-langkah-6-data-sensor-yang-tidak-sempurna" class="nav-link" data-scroll-target="#langkah-6-data-sensor-yang-tidak-sempurna"><span class="header-section-number">6.5.6</span> Langkah 6: data sensor yang tidak sempurna</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri6" id="toc-sec-mandiri6" class="nav-link" data-scroll-target="#sec-mandiri6"><span class="header-section-number">6.6</span> Baca mandiri</a>
+  <ul class="collapse">
+  <li><a href="#mengapa-semua-basis-sama-banyak" id="toc-mengapa-semua-basis-sama-banyak" class="nav-link" data-scroll-target="#mengapa-semua-basis-sama-banyak"><span class="header-section-number">6.6.1</span> Mengapa semua basis sama banyak</a></li>
+  <li><a href="#perubahan-basis-pengantar" id="toc-perubahan-basis-pengantar" class="nav-link" data-scroll-target="#perubahan-basis-pengantar"><span class="header-section-number">6.6.2</span> Perubahan basis (pengantar)</a></li>
+  <li><a href="#rank-pada-data-fitur-mubazir" id="toc-rank-pada-data-fitur-mubazir" class="nav-link" data-scroll-target="#rank-pada-data-fitur-mubazir"><span class="header-section-number">6.6.3</span> Rank pada data: fitur mubazir</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman6" id="toc-sec-rangkuman6" class="nav-link" data-scroll-target="#sec-rangkuman6"><span class="header-section-number">6.7</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham6" id="toc-sec-cek-paham6" class="nav-link" data-scroll-target="#sec-cek-paham6"><span class="header-section-number">6.8</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan6" id="toc-sec-latihan6" class="nav-link" data-scroll-target="#sec-latihan6"><span class="header-section-number">6.9</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-7" id="toc-selanjutnya-di-bab-7" class="nav-link" data-scroll-target="#selanjutnya-di-bab-7">Selanjutnya di Bab 7</a></li>
+  <li><a href="#daftar-pustaka-bab-6" id="toc-daftar-pustaka-bab-6" class="nav-link" data-scroll-target="#daftar-pustaka-bab-6">Daftar Pustaka Bab 6</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab6" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 6</div><div class="kotak-isi">
+<p>Tujuan: setelah mempelajari bab ini, kamu mampu menguraikan arti bebas linear, basis, dimensi, dan rank, serta menguraikan hubungan rank, ruang null, dan teorema rank–nulitas pada data (Sub-CPMK 62, tingkat C2, memahami).</p>
+<ul>
+<li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-bebas" class="quarto-xref"><span>6.1</span></a> sampai <a href="#sec-rank" class="quarto-xref"><span>6.4</span></a>.</li>
+<li>Praktik di kelas (sekitar 100 menit): Subbab <a href="#sec-praktik6" class="quarto-xref"><span>6.5</span></a>, di Google Colab.</li>
+<li>Baca mandiri (sekitar 60 menit): Subbab <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>.</li>
+<li>Hasil minggu ini: Misi 2 bagian 1C (pembersih data) dan 2A (model Kasus Pilihan) selesai. Seluruh Misi 2 dan poster Pameran Kasus 1 dikumpulkan sehari sebelum pertemuan ke-7.</li>
+</ul>
+</div></div>
+<p>Tim futsal Dimas akan ikut turnamen antarprodi, dan Dimas mengangkat dirinya sendiri menjadi analis data. Semalaman ia menyusun lembar kerja dengan lima kolom untuk setiap pemain. Paginya ia memutar laptop ke arah Rani. “Lima kolom. Lengkap.”</p>
+<div id="tbl-futsal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-futsal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.1: Lembar kerja tim futsal Dimas. Kolom Latihan berisi banyaknya latihan yang diikuti minggu ini
+</figcaption>
+<div aria-describedby="tbl-futsal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pemain</th>
+<th style="text-align: center;">Gol</th>
+<th style="text-align: center;">Assist</th>
+<th style="text-align: center;">Poin</th>
+<th style="text-align: center;">Latihan</th>
+<th style="text-align: center;">Skor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dimas</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Andi</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fajar</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bima</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Rani melihatnya sebentar. “Ini cuma tiga kolom.”</p>
+<p>“Lima. Hitung saja.”</p>
+<p>“Tiga. Yang dua lagi hanya menumpang.”</p>
+<p>Siapa yang benar? Keduanya melihat tabel yang sama, tetapi menghitung hal yang berbeda. Dimas menghitung kolom yang tampak di layar. Rani menghitung kolom yang membawa keterangan baru. Di akhir Bab 5 kita tahu bahwa vektor yang sudah ada di dalam span tidak menambah apa-apa. Bab ini memberi cara untuk menemukan vektor seperti itu, membuangnya, dan menghitung berapa yang tersisa.</p>
+<section id="sec-bebas" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-bebas"><span class="header-section-number">6.1</span> Bebas dan bergantung linear</h2>
+<p>Setiap kolom pada <a href="#tbl-futsal" class="quarto-xref">Tabel&nbsp;<span>6.1</span></a> adalah vektor di R⁴, satu komponen untuk setiap pemain. Sebut kelima kolom itu <span class="math inline">\(\mathbf{g}\)</span> (Gol), <span class="math inline">\(\mathbf{a}\)</span> (Assist), <span class="math inline">\(\mathbf{p}\)</span> (Poin), <span class="math inline">\(\mathbf{l}\)</span> (Latihan), dan <span class="math inline">\(\mathbf{s}\)</span> (Skor). Sekarang perhatikan kolom Poin. Angkanya <span class="math inline">\(3 = 1 + 2\)</span>, lalu <span class="math inline">\(7 = 2 + 5\)</span>, lalu <span class="math inline">\(1 = 0 + 1\)</span>, dan <span class="math inline">\(7 = 3 + 4\)</span>. Di semua baris, Poin adalah Gol ditambah Assist:</p>
+<p><span class="math display">\[\mathbf{p} = \mathbf{g} + \mathbf{a}, \qquad \text{atau} \qquad \mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}.\]</span></p>
+<p>Bentuk sebelah kiri menunjuk satu kolom sebagai penumpang. Bentuk sebelah kanan lebih adil: ketiga kolom itu terikat oleh satu hubungan, dan yang mana pun bisa dihitung dari dua lainnya. Bentuk yang kanan inilah yang dipakai sebagai definisi.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.1 (Bebas linear dan bergantung linear)</div><div class="kotak-isi">
+<p>Himpunan vektor <span class="math inline">\(\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\}\)</span> disebut <strong>bebas linear</strong> (<em>linearly independent</em>) jika persamaan</p>
+<p><span class="math display">\[k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r = \mathbf{0}\]</span></p>
+<p>hanya terpenuhi oleh <span class="math inline">\(k_1 = k_2 = \cdots = k_r = 0\)</span>. Kalau persamaan itu juga terpenuhi oleh koefisien yang tidak semuanya nol, himpunan itu disebut <strong>bergantung linear</strong> (<em>linearly dependent</em>).</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 5.1, hlm. 89–90)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.3, hlm. 246–254)</span>.</p>
+</div></div>
+<p>Mengisi semua koefisien dengan nol selalu menghasilkan vektor nol. Cara itu tidak memberi tahu apa-apa, dan kita sudah mengenalnya sebagai solusi trivial (Definisi 3.7). Jadi pertanyaan sebenarnya adalah: apakah ada cara lain? Kalau ada, vektor-vektornya terikat oleh sebuah hubungan. Kalau tidak ada, setiap vektor berdiri sendiri.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.1 (Dua lampu Dimas)</div><div class="kotak-isi">
+<p>Periksa apakah lampu oranye <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> dan lampu biru langit <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span> dari Bab 5 bebas linear.</p>
+<p><strong>Penyelesaian.</strong> Kombinasi linearnya <span class="math inline">\(k_1\mathbf{a} + k_2\mathbf{b} = (2k_1,\ k_1 + k_2,\ 2k_2)\)</span>. Supaya hasilnya <span class="math inline">\((0, 0, 0)\)</span>, komponen pertama meminta <span class="math inline">\(k_1 = 0\)</span> dan komponen ketiga meminta <span class="math inline">\(k_2 = 0\)</span>. Tidak ada cara lain, jadi kedua lampu bebas linear. Artinya, tidak ada lampu yang bisa digantikan oleh lampu yang satunya.</p>
+</div></div>
+<p>Untuk vektor yang lebih banyak, hubungannya jarang terlihat sekilas. Tetapi persamaan pada Definisi 6.1 adalah SPL homogen, dan eliminasi bisa menyelesaikannya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.2 (Tiga vektor yang bergantung linear)</div><div class="kotak-isi">
+<p>Periksa apakah <span class="math inline">\(\mathbf{v}_1 = (1, 2, 1)\)</span>, <span class="math inline">\(\mathbf{v}_2 = (2, 5, 3)\)</span>, dan <span class="math inline">\(\mathbf{v}_3 = (1, 1, 0)\)</span> bebas linear.</p>
+<p><strong>Penyelesaian.</strong> Vektornya menjadi kolom matriks. Ruas kanannya selalu nol, jadi tidak perlu ditulis.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 1 \\ 1 &amp; 3 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">Kolomnya <span class="math inline">\(\mathbf{v}_1\)</span>, <span class="math inline">\(\mathbf{v}_2\)</span>, dan <span class="math inline">\(\mathbf{v}_3\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; -1 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Kolom ketiga tidak punya pivot, jadi <span class="math inline">\(k_3\)</span> bebas. Isi dengan <span class="math inline">\(k_3 = 1\)</span>. Baris 2 memberi <span class="math inline">\(k_2 = 1\)</span>, dan baris 1 memberi <span class="math inline">\(k_1 = -2 - 1 = -3\)</span>. Jadi</p>
+<p><span class="math display">\[-3\mathbf{v}_1 + \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}, \qquad \text{sehingga} \qquad \mathbf{v}_3 = 3\mathbf{v}_1 - \mathbf{v}_2.\]</span></p>
+<p>Ketiganya bergantung linear. Cek: <span class="math inline">\(3(1, 2, 1) - (2, 5, 3) = (1, 1, 0)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.3 (Satu komponen diubah)</div><div class="kotak-isi">
+<p>Ganti <span class="math inline">\(\mathbf{v}_3\)</span> pada Contoh 6.2 dengan <span class="math inline">\((1, 1, 1)\)</span>. Apakah ketiganya masih bergantung linear?</p>
+<p><strong>Penyelesaian.</strong> Operasinya sama:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 1 \\ 1 &amp; 3 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Sekarang setiap kolom punya pivot. Baris 3 meminta <span class="math inline">\(k_3 = 0\)</span>, lalu baris 2 meminta <span class="math inline">\(k_2 = 0\)</span>, dan baris 1 meminta <span class="math inline">\(k_1 = 0\)</span>. Hanya solusi trivial yang ada, jadi ketiganya bebas linear. Satu angka yang berubah sudah cukup untuk memutus hubungannya.</p>
+</div></div>
+<p>Kedua contoh itu memperlihatkan ujinya. Kita tidak perlu mencari koefisiennya, cukup melihat apakah ada kolom tanpa pivot.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.1 (Uji bebas linear dengan pivot)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks yang kolom-kolomnya <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. Ketiga pernyataan berikut sama artinya.</p>
+<ol>
+<li>Vektor <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> bebas linear.</li>
+<li>SPL homogen <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> hanya punya solusi trivial.</li>
+<li>Setiap kolom <span class="math inline">\(A\)</span> punya pivot pada bentuk eselon barisnya.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.4, hlm. 115–128)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>.</p>
+</div></div>
+<p>Butir 1 dan 2 sama artinya karena <span class="math inline">\(A\mathbf{x}\)</span> adalah kombinasi linear kolom-kolom <span class="math inline">\(A\)</span> (Sifat 2.4). Butir 2 dan 3 sama artinya karena kolom tanpa pivot berarti ada variabel bebas, dan variabel bebas berarti ada solusi selain nol (Sifat 3.3).</p>
+<section id="siapa-yang-menumpang" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="siapa-yang-menumpang"><span class="header-section-number">6.1.1</span> Siapa yang menumpang</h3>
+<p>Definisi 6.1 tidak menyebut kata “menumpang” atau “mubazir”. Sifat berikut menghubungkan keduanya.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.2 (Ciri himpunan bergantung linear)</div><div class="kotak-isi">
+<p>Himpunan yang berisi dua vektor atau lebih bergantung linear jika dan hanya jika paling sedikit satu vektornya adalah kombinasi linear dari vektor lainnya.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.3, hlm. 246–254)</span>.</p>
+</div></div>
+<p>Buktinya ditulis untuk tiga vektor supaya singkat. Kedua arah harus ditunjukkan.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Misalkan <span class="math inline">\(k_1\mathbf{u} + k_2\mathbf{v} + k_3\mathbf{w} = \mathbf{0}\)</span> dengan <span class="math inline">\(k_3 \neq 0\)</span></td>
+<td style="text-align: left;">Himpunannya bergantung linear, jadi ada koefisien yang tidak nol. Kita sebut koefisien itu <span class="math inline">\(k_3\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{w} = -\frac{k_1}{k_3}\mathbf{u} - \frac{k_2}{k_3}\mathbf{v}\)</span></td>
+<td style="text-align: left;">Semua suku lain dipindahkan, lalu dibagi <span class="math inline">\(k_3\)</span>. Pembagian ini boleh karena <span class="math inline">\(k_3 \neq 0\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sebaliknya, misalkan <span class="math inline">\(\mathbf{w} = c_1\mathbf{u} + c_2\mathbf{v}\)</span></td>
+<td style="text-align: left;">Satu vektor adalah kombinasi linear dari yang lain.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_1\mathbf{u} + c_2\mathbf{v} - \mathbf{w} = \mathbf{0}\)</span></td>
+<td style="text-align: left;">Koefisien <span class="math inline">\(\mathbf{w}\)</span> adalah <span class="math inline">\(-1\)</span>, jadi tidak semua koefisiennya nol.</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-bebas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga panel. Kiri: u = (3, 1) dan v = (1, 2) menunjuk arah berbeda. Tengah: u = (2, 1) dan v = (−4, −2) terletak pada satu garis. Kanan: u, v, dan w = (4, 3); jalan u lalu v lalu mundur sepanjang w kembali ke titik asal.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bebas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-bebas.svg" class="img-fluid figure-img" alt="Tiga panel. Kiri: u = (3, 1) dan v = (1, 2) menunjuk arah berbeda. Tengah: u = (2, 1) dan v = (−4, −2) terletak pada satu garis. Kanan: u, v, dan w = (4, 3); jalan u lalu v lalu mundur sepanjang w kembali ke titik asal.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua vektor yang searah bergantung linear. Kanan: tiga vektor di R² selalu bergantung linear, dan ketiganya bisa disusun menjadi jalan yang kembali ke titik awal. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Untuk vektor yang sedikit, sering kali jawabannya bisa diketahui tanpa eliminasi.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.3 (Tiga jalan pintas)</div><div class="kotak-isi">
+<ol>
+<li>Himpunan yang memuat vektor nol pasti bergantung linear.</li>
+<li>Dua vektor bergantung linear jika dan hanya jika salah satunya kelipatan yang lain.</li>
+<li>Di Rⁿ, himpunan yang berisi lebih dari <span class="math inline">\(n\)</span> vektor pasti bergantung linear.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>.</p>
+</div></div>
+<p>Alasannya pendek. Untuk butir 1, beri koefisien 1 pada vektor nol dan 0 pada yang lain. Hasilnya vektor nol, padahal ada koefisien yang tidak nol. Butir 2 adalah Sifat 6.2 untuk dua vektor. Untuk butir 3, SPL homogennya punya lebih banyak peubah daripada persamaan, dan menurut Sifat 3.4 SPL seperti itu selalu punya solusi selain nol.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.4 (Memutuskan tanpa eliminasi)</div><div class="kotak-isi">
+<p>Tentukan apakah himpunan berikut bebas linear: (i) <span class="math inline">\(\{(3, -1), (-6, 2)\}\)</span>, (ii) <span class="math inline">\(\{(1, 4, 0), (0, 0, 0), (2, 1, 5)\}\)</span>, (iii) <span class="math inline">\(\{(1, 0), (2, 3), (5, -1)\}\)</span>, dan (iv) <span class="math inline">\(\{(1, 2, 0), (2, 1, 0)\}\)</span>.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Himpunan</th>
+<th style="text-align: left;">Jawaban</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(i)</td>
+<td style="text-align: left;">bergantung linear</td>
+<td style="text-align: left;"><span class="math inline">\((-6, 2) = -2(3, -1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(ii)</td>
+<td style="text-align: left;">bergantung linear</td>
+<td style="text-align: left;">memuat vektor nol</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(iii)</td>
+<td style="text-align: left;">bergantung linear</td>
+<td style="text-align: left;">tiga vektor di R²</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(iv)</td>
+<td style="text-align: left;">bebas linear</td>
+<td style="text-align: left;">dua vektor, dan tidak satu pun kelipatan yang lain</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: memeriksa sepasang demi sepasang</div><div class="kotak-isi">
+<p>Vektor <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, dan <span class="math inline">\((1, 1)\)</span> tidak ada yang searah. Setiap pasangnya bebas linear. Walaupun begitu, ketiganya bersama-sama bergantung linear, karena <span class="math inline">\((1, 1) = (1, 0) + (0, 1)\)</span>. Jalan pintas “salah satunya kelipatan yang lain” hanya berlaku untuk dua vektor. Untuk tiga vektor atau lebih, periksa semuanya sekaligus.</p>
+</div></div>
+<p>Uji ini juga berlaku di ruang vektor yang lain. Untuk polinom, syaratnya diperiksa pada koefisien setiap pangkat, seperti di Bab 5.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.5 (Bebas linear di ruang polinom)</div><div class="kotak-isi">
+<p>Periksa apakah <span class="math inline">\(1 + x\)</span>, <span class="math inline">\(1 - x\)</span>, dan <span class="math inline">\(1 + x^2\)</span> bebas linear di <span class="math inline">\(P_2\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Kombinasi linearnya</p>
+<p><span class="math display">\[k_1(1 + x) + k_2(1 - x) + k_3(1 + x^2) = (k_1 + k_2 + k_3) + (k_1 - k_2)x + k_3x^2.\]</span></p>
+<p>Supaya hasilnya polinom nol, ketiga koefisiennya harus nol. Koefisien <span class="math inline">\(x^2\)</span> memberi <span class="math inline">\(k_3 = 0\)</span>. Koefisien <span class="math inline">\(x\)</span> memberi <span class="math inline">\(k_1 = k_2\)</span>. Bilangan tetapnya memberi <span class="math inline">\(k_1 + k_2 = 0\)</span>, jadi <span class="math inline">\(2k_1 = 0\)</span> dan <span class="math inline">\(k_1 = k_2 = 0\)</span>. Ketiga polinom itu bebas linear.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Tim Peniru (sekitar 10 menit)</div><div class="kotak-isi">
+<p>Empat mahasiswa maju. Masing-masing memegang kartu besar bertuliskan satu vektor: <span class="math inline">\((1, 0, 3)\)</span>, <span class="math inline">\((0, 2, 1)\)</span>, <span class="math inline">\((1, 2, 4)\)</span>, dan <span class="math inline">\((2, -2, 5)\)</span>.</p>
+<ol>
+<li>Kelas mencari satu orang yang kartunya bisa ditiru dengan menggabungkan kartu yang lain. Sebutkan rumusnya, lalu orang itu boleh duduk.</li>
+<li>Ulangi sampai tidak ada lagi yang bisa ditiru. Berapa orang yang masih berdiri?</li>
+<li>Mulai lagi dari awal, tetapi orang pertama yang duduk harus berbeda. Apakah orang yang tersisa sama? Apakah banyaknya sama?</li>
+</ol>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Kuis Kilat: mubazir atau tidak?">
+<script type="application/json">
+{"opsi": {"a": "Ada yang mubazir", "b": "Tidak ada yang mubazir"},
+ "soal": [
+  {"q": "(1, 2) dan (3, 6)", "a": "a", "why": "(3, 6) adalah tiga kali (1, 2)."},
+  {"q": "(1, 2) dan (2, 1)", "a": "b", "why": "Hanya ada dua vektor, dan tidak satu pun kelipatan yang lain."},
+  {"q": "(1, 0, 0), (0, 1, 0), dan (1, 1, 1)", "a": "b", "why": "Dua vektor pertama selalu memberi komponen ketiga 0, jadi (1, 1, 1) tidak bisa ditiru."},
+  {"q": "(1, 2), (0, 5), dan (3, −4)", "a": "a", "why": "Tiga vektor di R² pasti bergantung linear."},
+  {"q": "(1, −1, 0), (0, 1, −1), dan (1, 0, −1)", "a": "a", "why": "Vektor ketiga adalah jumlah dua vektor pertama."},
+  {"q": "(4, 0, 1) dan (0, 0, 0)", "a": "a", "why": "Vektor nol adalah 0 kali (4, 0, 1), jadi ia tidak menambah apa-apa."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-basis" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-basis"><span class="header-section-number">6.2</span> Basis dan dimensi</h2>
+<p>Di akhir permainan Tim Peniru, orang yang masih berdiri punya dua keistimewaan. Tidak ada lagi yang mubazir di antara mereka. Span mereka juga masih sama dengan span keempat kartu di awal, karena yang duduk hanya orang yang bisa ditiru. Kumpulan seperti ini punya nama.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.2 (Basis)</div><div class="kotak-isi">
+<p>Himpunan vektor <span class="math inline">\(B\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <strong>basis</strong> (<em>basis</em>) untuk <span class="math inline">\(V\)</span> jika kedua syarat berikut terpenuhi.</p>
+<ol>
+<li><span class="math inline">\(B\)</span> bebas linear.</li>
+<li><span class="math inline">\(B\)</span> merentang <span class="math inline">\(V\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.5, hlm. 238–247)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 5.2, hlm. 91–94)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.3, hlm. 246–254)</span>.</p>
+</div></div>
+<p>Syarat 1 berarti tidak kelebihan, dan syarat 2 berarti tidak kekurangan. Basis adalah kumpulan yang pas.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.6 (Basis standar)</div><div class="kotak-isi">
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span>, <span class="math inline">\(\mathbf{e}_2 = (0, 1, 0)\)</span>, dan <span class="math inline">\(\mathbf{e}_3 = (0, 0, 1)\)</span> adalah basis untuk R³.</p>
+<p><strong>Penyelesaian.</strong> Kombinasi linearnya <span class="math inline">\(k_1\mathbf{e}_1 + k_2\mathbf{e}_2 + k_3\mathbf{e}_3 = (k_1, k_2, k_3)\)</span>. Hasilnya vektor nol hanya kalau ketiga koefisiennya nol, jadi ketiganya bebas linear. Setiap <span class="math inline">\((x, y, z)\)</span> juga bisa dibuat, yaitu dengan koefisien <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, dan <span class="math inline">\(z\)</span>. Kedua syarat terpenuhi.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\mathbf{e}_1\)</span> dibaca “e satu”. Vektor <span class="math inline">\(\mathbf{e}_1, \dots, \mathbf{e}_n\)</span> di Rⁿ disebut <strong>basis standar</strong> (<em>standard basis</em>). Vektor ini adalah kolom-kolom matriks identitas. Basis standar yang paling sering dipakai, tetapi bukan satu-satunya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.7 (Basis lain untuk R²)</div><div class="kotak-isi">
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> dan <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> adalah basis untuk R².</p>
+<p><strong>Penyelesaian.</strong> Menurut Contoh 5.5, kedua vektor ini merentang seluruh R². Tidak satu pun kelipatan yang lain, jadi keduanya bebas linear (Sifat 6.3 butir 2). Kedua syarat terpenuhi. Inilah dua lompatan kuda yang pilih-pilih di Bab 5.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.8 (Kurang satu dan lebih satu)</div><div class="kotak-isi">
+<p>Jelaskan mengapa (i) <span class="math inline">\(\{(1, 0, 0), (0, 1, 0)\}\)</span> bukan basis untuk R³ dan (ii) <span class="math inline">\(\{(1, 0), (0, 1), (1, 1)\}\)</span> bukan basis untuk R².</p>
+<p><strong>Penyelesaian.</strong> Himpunan (i) bebas linear, tetapi tidak merentang R³. Komponen ketiganya selalu 0, jadi <span class="math inline">\((0, 0, 1)\)</span> tidak bisa dibuat. Himpunan (ii) merentang R², tetapi bergantung linear, karena vektor ketiganya jumlah dua vektor pertama. Yang pertama kekurangan, dan yang kedua kelebihan.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.9 (Basis sebuah subruang)</div><div class="kotak-isi">
+<p>Tentukan basis untuk himpunan semua <span class="math inline">\((x, y, z)\)</span> dengan <span class="math inline">\(x + y - 2z = 0\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Pada Contoh 5.19 himpunan ini ditulis sebagai <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>, jadi syarat merentang sudah terpenuhi. Kedua vektornya bukan kelipatan satu sama lain, jadi bebas linear. Maka <span class="math inline">\(\{(-1, 1, 0), (2, 0, 1)\}\)</span> adalah basisnya.</p>
+</div></div>
+<section id="dimensi-bilangan-yang-tidak-pernah-berubah" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="dimensi-bilangan-yang-tidak-pernah-berubah"><span class="header-section-number">6.2.1</span> Dimensi: bilangan yang tidak pernah berubah</h3>
+<p>Satu ruang bisa punya banyak basis. Pada permainan Tim Peniru, orang yang tersisa bisa berbeda-beda, tergantung siapa yang duduk lebih dahulu. Tetapi banyaknya selalu dua. Ini bukan kebetulan.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.4 (Semua basis sama banyak)</div><div class="kotak-isi">
+<p>Jika ruang vektor <span class="math inline">\(V\)</span> punya basis yang terdiri dari <span class="math inline">\(n\)</span> vektor, setiap basis <span class="math inline">\(V\)</span> yang lain juga terdiri dari <span class="math inline">\(n\)</span> vektor.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<p>Buktinya ada di Subbab <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>. Karena banyaknya selalu sama, bilangan itu layak diberi nama.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.3 (Dimensi)</div><div class="kotak-isi">
+<p><strong>Dimensi</strong> (<em>dimension</em>) ruang vektor <span class="math inline">\(V\)</span> adalah banyaknya vektor dalam sebuah basis <span class="math inline">\(V\)</span>, dan ditulis <span class="math inline">\(\dim V\)</span>. Ruang yang hanya berisi vektor nol berdimensi 0.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\dim V\)</span> dibaca “dimensi V”. Buku ini hanya membahas ruang yang dimensinya berhingga. Ruang fungsi di Bab 5 tidak termasuk, karena tidak ada daftar fungsi yang berhingga yang bisa merentang seluruhnya.</p>
+<div id="tbl-dimensi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dimensi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.2: Dimensi beberapa ruang vektor
+</figcaption>
+<div aria-describedby="tbl-dimensi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ruang</th>
+<th style="text-align: left;">Contoh basis</th>
+<th style="text-align: center;">Dimensi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rⁿ</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">garis melalui titik asal</td>
+<td style="text-align: left;">satu vektor bukan nol pada garis itu</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bidang melalui titik asal</td>
+<td style="text-align: left;">dua vektor tidak searah pada bidang itu</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1, x, x^2, \dots, x^n\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n + 1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(M_{mn}\)</span></td>
+<td style="text-align: left;">matriks yang satu entrinya 1 dan lainnya 0</td>
+<td style="text-align: center;"><span class="math inline">\(mn\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Dimensi <span class="math inline">\(P_2\)</span> adalah 3, bukan 2, karena bilangan tetap ikut dihitung. Dimensi <span class="math inline">\(M_{23}\)</span> adalah 6, sebanyak entrinya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.10 (Dimensi ruang matriks simetris)</div><div class="kotak-isi">
+<p>Tentukan dimensi ruang semua matriks simetris <span class="math inline">\(2 \times 2\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Pada Contoh 5.20 ruang ini ditulis sebagai span dari tiga matriks:</p>
+<p><span class="math display">\[\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} = a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Hasilnya matriks nol hanya kalau <span class="math inline">\(a = b = c = 0\)</span>, jadi ketiga matriks itu bebas linear. Basisnya terdiri dari tiga matriks, dan dimensinya 3. Matriks <span class="math inline">\(2 \times 2\)</span> biasa punya dimensi 4. Syarat simetris mengurangi satu.</p>
+</div></div>
+<p>Kalau dimensinya sudah diketahui, memeriksa basis menjadi lebih ringan.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.5 (Cukup satu syarat)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(\dim V = n\)</span>. Himpunan yang terdiri dari tepat <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(V\)</span> bebas linear jika dan hanya jika himpunan itu merentang <span class="math inline">\(V\)</span>. Jadi untuk <span class="math inline">\(n\)</span> vektor, satu syarat saja sudah cukup untuk memastikan basis.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.11 (Memeriksa basis R³)</div><div class="kotak-isi">
+<p>Apakah <span class="math inline">\((1, 2, 1)\)</span>, <span class="math inline">\((2, 5, 3)\)</span>, dan <span class="math inline">\((1, 1, 1)\)</span> basis untuk R³?</p>
+<p><strong>Penyelesaian.</strong> Ya. Contoh 6.3 menunjukkan bahwa ketiganya bebas linear. Banyaknya tiga, sama dengan dimensi R³. Menurut Sifat 6.5 ketiganya otomatis merentang R³.</p>
+</div></div>
+</section>
+<section id="koordinat-alamat-menurut-sebuah-basis" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="koordinat-alamat-menurut-sebuah-basis"><span class="header-section-number">6.2.2</span> Koordinat: alamat menurut sebuah basis</h3>
+<p>Mengapa basis harus bebas linear? Kalau tujuannya hanya merentang, kelebihan satu vektor tampaknya tidak merugikan. Contoh 5.10 memperlihatkan kerugiannya: dengan tiga vektor di R², satu titik bisa ditulis dengan tak hingga banyaknya cara. Dengan basis, caranya hanya satu.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.6 (Penulisan yang tunggal)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \mathbf{b}_2, \dots, \mathbf{b}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span>. Setiap vektor <span class="math inline">\(\mathbf{v}\)</span> di <span class="math inline">\(V\)</span> bisa ditulis sebagai kombinasi linear <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span> dengan tepat satu cara.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.5, hlm. 238–247)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.4, hlm. 255–264)</span>.</p>
+</div></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n\)</span></td>
+<td style="text-align: left;">Paling sedikit ada satu cara, karena <span class="math inline">\(B\)</span> merentang <span class="math inline">\(V\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v} = d_1\mathbf{b}_1 + \cdots + d_n\mathbf{b}_n\)</span></td>
+<td style="text-align: left;">Andaikan ada cara kedua.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{0} = (c_1 - d_1)\mathbf{b}_1 + \cdots + (c_n - d_n)\mathbf{b}_n\)</span></td>
+<td style="text-align: left;">Persamaan pertama dikurangi persamaan kedua.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_1 = d_1, \dots, c_n = d_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(B\)</span> bebas linear, jadi semua koefisiennya harus nol. Kedua cara itu ternyata sama.</td>
+</tr>
+</tbody>
+</table>
+<p>Karena koefisiennya hanya satu susunan, koefisien itu bisa dipakai sebagai alamat.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.4 (Koordinat)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span> dengan urutan yang tetap, dan <span class="math inline">\(\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n\)</span>. Bilangan <span class="math inline">\(c_1, \dots, c_n\)</span> disebut <strong>koordinat</strong> (<em>coordinates</em>) <span class="math inline">\(\mathbf{v}\)</span> terhadap basis <span class="math inline">\(B\)</span>, dan ditulis</p>
+<p><span class="math display">\[[\mathbf{v}]_B = (c_1, c_2, \dots, c_n).\]</span></p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.5, hlm. 238–247)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.4, hlm. 255–264)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\([\mathbf{v}]_B\)</span> dibaca “koordinat v terhadap basis B”. Komponen yang kita pakai sejak Bab 1 adalah koordinat terhadap basis standar.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.12 (Satu titik, dua alamat)</div><div class="kotak-isi">
+<p>Tentukan koordinat <span class="math inline">\(\mathbf{p} = (4, 3)\)</span> terhadap basis <span class="math inline">\(B = \{(1, 2), (2, -1)\}\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Kita mencari <span class="math inline">\(c_1\)</span> dan <span class="math inline">\(c_2\)</span> dengan <span class="math inline">\(c_1(1, 2) + c_2(2, -1) = (4, 3)\)</span>. Contoh 5.5 sudah menjawabnya, yaitu <span class="math inline">\(c_1 = 2\)</span> dan <span class="math inline">\(c_2 = 1\)</span>. Jadi <span class="math inline">\([\mathbf{p}]_B = (2, 1)\)</span>. Titiknya tidak pindah. Yang berubah hanya petanya: dari titik asal, melangkahlah dua kali sepanjang <span class="math inline">\((1, 2)\)</span> dan satu kali sepanjang <span class="math inline">\((2, -1)\)</span> (<a href="#fig-koordinat" class="quarto-xref">Gambar&nbsp;<span>6.2</span></a>).</p>
+</div></div>
+<div id="fig-koordinat" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kiri: petak persegi biasa, jalan 4 langkah ke kanan dan 3 langkah ke atas menuju titik p. Kanan: petak miring yang dibentuk oleh (1, 2) dan (2, −1), jalan 2 langkah sepanjang u dan 1 langkah sepanjang v menuju titik yang sama.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-koordinat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-koordinat.svg" class="img-fluid figure-img" style="width:88.0%" alt="Kiri: petak persegi biasa, jalan 4 langkah ke kanan dan 3 langkah ke atas menuju titik p. Kanan: petak miring yang dibentuk oleh (1, 2) dan (2, −1), jalan 2 langkah sepanjang u dan 1 langkah sepanjang v menuju titik yang sama.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-koordinat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.2: Titik yang sama di dua peta. Di peta biasa alamatnya <span class="math inline">\((4, 3)\)</span>, dan di peta menurut basis <span class="math inline">\(B\)</span> alamatnya <span class="math inline">\((2, 1)\)</span>. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.13 (Koordinat sebuah polinom)</div><div class="kotak-isi">
+<p>Tentukan koordinat <span class="math inline">\(p = 4 + 3x + x^2\)</span> terhadap basis <span class="math inline">\(B = \{1,\ 1 + x,\ 1 + x + x^2\}\)</span> di <span class="math inline">\(P_2\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Tulis <span class="math inline">\(c_1 + c_2(1 + x) + c_3(1 + x + x^2) = 4 + 3x + x^2\)</span>. Hanya suku ketiga yang memuat <span class="math inline">\(x^2\)</span>, jadi <span class="math inline">\(c_3 = 1\)</span>. Koefisien <span class="math inline">\(x\)</span> memberi <span class="math inline">\(c_2 + c_3 = 3\)</span>, jadi <span class="math inline">\(c_2 = 2\)</span>. Bilangan tetapnya memberi <span class="math inline">\(c_1 + c_2 + c_3 = 4\)</span>, jadi <span class="math inline">\(c_1 = 1\)</span>. Maka <span class="math inline">\([p]_B = (1, 2, 1)\)</span>.</p>
+</div></div>
+<p>Urutan basis ikut menentukan. Kalau urutan vektornya ditukar, urutan koordinatnya ikut tertukar.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Dua Alamat (sekitar 8 menit)</div><div class="kotak-isi">
+<ol>
+<li>Seret titik P ke beberapa tempat dan bandingkan kedua alamatnya. Di mana kedua alamat itu sama?</li>
+<li>Ganti basisnya dengan menyeret u dan v. Cari basis yang membuat alamat <span class="math inline">\((4, 3)\)</span> menjadi <span class="math inline">\((1, 1)\)</span>.</li>
+<li>Buat u dan v searah. Mengapa petanya hilang?</li>
+</ol>
+<div class="sim" data-sim="alamat"></div>
+</div></div>
+<div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="assets/img/veko-kedip.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Titik yang sama, dua alamat, dan keduanya benar. Kalau besok ada yang bertanya “ini di mana?”, jawab dengan sopan, “menurut basis yang mana?”</p>
+</div></div>
+</section>
+</section>
+<section id="sec-tiga-ruang" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-tiga-ruang"><span class="header-section-number">6.3</span> Tiga ruang di dalam sebuah matriks</h2>
+<p>Sekarang kita kembali ke lembar kerja Dimas. Tuliskan sebagai matriks, dengan baris untuk pemain dan kolom untuk Gol, Assist, Poin, Latihan, dan Skor:</p>
+<p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 2 &amp; 5 &amp; 7 &amp; 2 &amp; 11 \\ 0 &amp; 1 &amp; 1 &amp; 1 &amp; 2 \\ 3 &amp; 4 &amp; 7 &amp; 2 &amp; 12 \end{bmatrix}.\]</span></p>
+<p>Di dalam satu matriks seperti ini tersembunyi tiga ruang vektor.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.5 (Ruang kolom, ruang baris, dan ruang null)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m \times n\)</span>.</p>
+<ol>
+<li><strong>Ruang kolom</strong> (<em>column space</em>) <span class="math inline">\(A\)</span> adalah span dari kolom-kolom <span class="math inline">\(A\)</span>. Ruang ini subruang Rᵐ.</li>
+<li><strong>Ruang baris</strong> (<em>row space</em>) <span class="math inline">\(A\)</span> adalah span dari baris-baris <span class="math inline">\(A\)</span>. Ruang ini subruang Rⁿ.</li>
+<li><strong>Ruang null</strong> (<em>null space</em>) <span class="math inline">\(A\)</span> adalah himpunan semua solusi SPL homogen <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. Ruang ini subruang Rⁿ.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.8, hlm. 263–275)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2, hlm. 235–245)</span>.</p>
+</div></div>
+<p>Pada lembar kerja Dimas, ketiga ruang itu punya arti yang nyata.</p>
+<div id="tbl-tiga-ruang" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tiga-ruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.3: Arti ketiga ruang pada tabel data
+</figcaption>
+<div aria-describedby="tbl-tiga-ruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 77%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ruang</th>
+<th style="text-align: left;">Arti pada tabel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ruang kolom</td>
+<td style="text-align: left;">semua kolom baru yang bisa dihitung dari kolom yang sudah ada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ruang baris</td>
+<td style="text-align: left;">semua baris baru yang bisa dihitung dari baris para pemain, misalnya jumlah seluruh tim</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ruang null</td>
+<td style="text-align: left;">semua rumus antarkolom yang hasilnya nol di setiap baris</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Ruang null adalah yang paling menarik bagi kita. Rumus <span class="math inline">\(\mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}\)</span> berarti <span class="math inline">\(A\)</span> dikali <span class="math inline">\((1, 1, -1, 0, 0)\)</span> menghasilkan vektor nol. Jadi setiap hubungan antarkolom adalah satu anggota ruang null. Mencari kolom yang menumpang sama dengan menyelesaikan <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.14 (Eliminasi lembar kerja Dimas)</div><div class="kotak-isi">
+<p>Kerjakan eliminasi pada matriks <span class="math inline">\(A\)</span> di atas, lalu tentukan kolom mana yang punya pivot.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 1 &amp; 2 \\ 0 &amp; -2 &amp; -2 &amp; -1 &amp; -3 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_4 \leftarrow R_4 - 3R_1\)</span>. Baris 3 sudah punya nol.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span> dan <span class="math inline">\(R_4 \leftarrow R_4 + 2R_2\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(R_4 \leftarrow R_4 + R_3\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Pivotnya berada di kolom 1, 2, dan 4, yaitu Gol, Assist, dan Latihan. Kolom Poin dan Skor tidak punya pivot.</p>
+</div></div>
+<p>Pivotnya ada tiga. Rani menang. Bentuk eselon baris ini ternyata memberi lebih dari sekadar jumlah, karena basis ketiga ruang bisa langsung dibaca darinya.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.7 (Membaca basis dari bentuk eselon baris)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(R\)</span> bentuk eselon baris dari matriks <span class="math inline">\(A\)</span>.</p>
+<ol>
+<li>Baris-baris <span class="math inline">\(R\)</span> yang tidak nol membentuk basis ruang baris <span class="math inline">\(A\)</span>.</li>
+<li>Kolom-kolom <span class="math inline">\(A\)</span> yang letaknya sama dengan kolom pivot <span class="math inline">\(R\)</span> membentuk basis ruang kolom <span class="math inline">\(A\)</span>.</li>
+<li>Tulis solusi <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> dalam bentuk parametrik. Vektor pengali setiap variabel bebasnya membentuk basis ruang null <span class="math inline">\(A\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.8, hlm. 263–275)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.4, hlm. 115–128)</span>.</p>
+</div></div>
+<p>Mengapa butir 1 memakai baris <span class="math inline">\(R\)</span>, sedangkan butir 2 harus kembali ke kolom <span class="math inline">\(A\)</span>? Setiap OBE mengganti baris dengan kombinasi linear baris-baris yang lama, dan setiap OBE bisa dibatalkan. Karena itu span barisnya tidak berubah. Kolomnya lain cerita. OBE mengubah isi kolom, tetapi tidak mengubah solusi <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> (Sifat 3.1). Jadi yang bertahan bukan kolomnya, melainkan hubungan antarkolomnya. Kalau di <span class="math inline">\(R\)</span> kolom kelima adalah gabungan kolom 1, 2, dan 4, di <span class="math inline">\(A\)</span> pun begitu, dengan koefisien yang sama.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.15 (Basis ketiga ruang)</div><div class="kotak-isi">
+<p>Tentukan basis ruang kolom, ruang baris, dan ruang null untuk lembar kerja Dimas.</p>
+<p><strong>Penyelesaian.</strong> Kolom pivotnya 1, 2, dan 4. Basis ruang kolom adalah kolom asal di <span class="math inline">\(A\)</span>:</p>
+<p><span class="math display">\[(1, 2, 0, 3), \quad (2, 5, 1, 4), \quad (1, 2, 1, 2).\]</span></p>
+<p>Basis ruang baris adalah tiga baris tak nol dari bentuk eselon baris: <span class="math inline">\((1, 2, 3, 1, 5)\)</span>, <span class="math inline">\((0, 1, 1, 0, 1)\)</span>, dan <span class="math inline">\((0, 0, 0, 1, 1)\)</span>.</p>
+<p>Untuk ruang null, sebut kelima peubahnya <span class="math inline">\(x_1\)</span> sampai <span class="math inline">\(x_5\)</span>. Kolom 3 dan 5 tidak punya pivot, jadi isi dengan <span class="math inline">\(x_3 = s\)</span> dan <span class="math inline">\(x_5 = t\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_4 = -t\)</span></td>
+<td style="text-align: left;">Baris 3 berarti <span class="math inline">\(x_4 + x_5 = 0\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_2 = -s - t\)</span></td>
+<td style="text-align: left;">Baris 2 berarti <span class="math inline">\(x_2 + x_3 + x_5 = 0\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_1 = -2x_2 - 3x_3 - x_4 - 5x_5\)</span></td>
+<td style="text-align: left;">Baris 1, dengan <span class="math inline">\(x_1\)</span> disendirikan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_1 = (2s + 2t) - 3s + t - 5t = -s - 2t\)</span></td>
+<td style="text-align: left;">Nilai yang sudah diketahui dimasukkan.</td>
+</tr>
+</tbody>
+</table>
+<p>Pisahkan bagian yang memuat <span class="math inline">\(s\)</span> dari bagian yang memuat <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[\mathbf{x} = s(-1, -1, 1, 0, 0) + t(-2, -1, 0, -1, 1).\]</span></p>
+<p>Kedua vektor di ruas kanan adalah basis ruang null.</p>
+</div></div>
+<p>Sekarang baca kedua vektor itu dengan nama kolomnya. Vektor pertama berkata <span class="math inline">\(-\text{Gol} - \text{Assist} + \text{Poin} = 0\)</span>, jadi Poin adalah Gol ditambah Assist. Vektor kedua berkata</p>
+<p><span class="math display">\[\text{Skor} = 2 \cdot \text{Gol} + \text{Assist} + \text{Latihan}.\]</span></p>
+<p>Ternyata itulah rumus yang dipakai Dimas semalam. Rani tidak perlu diberi tahu, karena ruang null sudah menceritakannya (<a href="#fig-lembar" class="quarto-xref">Gambar&nbsp;<span>6.3</span></a>).</p>
+<div id="fig-lembar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tabel lima kolom. Kolom Gol, Assist, dan Latihan diberi warna hijau. Kolom Poin dan Skor diberi warna kuning. Di bawah tabel, panah dari Gol dan Assist menuju Poin, serta dari Gol, Assist, dan Latihan menuju Skor.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-lembar.svg" class="img-fluid figure-img" style="width:82.0%" alt="Tabel lima kolom. Kolom Gol, Assist, dan Latihan diberi warna hijau. Kolom Poin dan Skor diberi warna kuning. Di bawah tabel, panah dari Gol dan Assist menuju Poin, serta dari Gol, Assist, dan Latihan menuju Skor.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.3: Tiga kolom membawa keterangan, dan dua kolom hanya turunannya. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: mengambil kolom dari bentuk eselon</div><div class="kotak-isi">
+<p>Basis ruang kolom diambil dari <span class="math inline">\(A\)</span>, bukan dari <span class="math inline">\(R\)</span>. Pada Contoh 6.14, kolom pivot bentuk eselonnya adalah <span class="math inline">\((1, 0, 0, 0)\)</span>, <span class="math inline">\((2, 1, 0, 0)\)</span>, dan <span class="math inline">\((1, 0, 1, 0)\)</span>. Komponen keempat ketiganya 0, jadi kombinasi linearnya selalu berakhir dengan 0. Kolom Gol yang asli berakhir dengan 3. Ketiga vektor itu jelas tidak bisa menghasilkannya. Pakai <span class="math inline">\(R\)</span> untuk mengetahui letaknya, lalu ambil kolomnya dari <span class="math inline">\(A\)</span> (<a href="#fig-pivot" class="quarto-xref">Gambar&nbsp;<span>6.4</span></a>).</p>
+</div></div>
+<div id="fig-pivot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kanan: bentuk eselon baris dengan pivot dilingkari di kolom 1, 2, dan 4. Kiri: matriks asal dengan kolom 1, 2, dan 4 diberi warna. Tiga panah menghubungkan kolom yang letaknya sama.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pivot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-pivot.svg" class="img-fluid figure-img" style="width:92.0%" alt="Kanan: bentuk eselon baris dengan pivot dilingkari di kolom 1, 2, dan 4. Kiri: matriks asal dengan kolom 1, 2, dan 4 diberi warna. Tiga panah menghubungkan kolom yang letaknya sama.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pivot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;6.4: Bentuk eselon baris menunjukkan letak pivot. Kolom untuk basisnya diambil dari matriks asal. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.16 (Latihan lengkap pada matriks kecil)</div><div class="kotak-isi">
+<p>Tentukan basis ketiga ruang untuk <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 2 &amp; 4 &amp; 1 &amp; 4 \\ 3 &amp; 6 &amp; 2 &amp; 7 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, memberi</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 2 &amp; 4 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>Pivotnya di kolom 1 dan 3.</p>
+<ul>
+<li>Basis ruang kolom: <span class="math inline">\((1, 2, 3)\)</span> dan <span class="math inline">\((0, 1, 2)\)</span>, diambil dari <span class="math inline">\(C\)</span>.</li>
+<li>Basis ruang baris: <span class="math inline">\((1, 2, 0, 1)\)</span> dan <span class="math inline">\((0, 0, 1, 2)\)</span>.</li>
+<li>Ruang null: isi <span class="math inline">\(x_2 = s\)</span> dan <span class="math inline">\(x_4 = t\)</span>. Baris 2 memberi <span class="math inline">\(x_3 = -2t\)</span>, dan baris 1 memberi <span class="math inline">\(x_1 = -2s - t\)</span>. Jadi <span class="math inline">\(\mathbf{x} = s(-2, 1, 0, 0) + t(-1, 0, -2, 1)\)</span>, dan basisnya <span class="math inline">\((-2, 1, 0, 0)\)</span> dan <span class="math inline">\((-1, 0, -2, 1)\)</span>.</li>
+</ul>
+<p>Cek dengan membaca ruang null sebagai rumus. Vektor pertama berkata kolom 2 adalah dua kali kolom 1. Vektor kedua berkata kolom 4 adalah kolom 1 ditambah dua kali kolom 3, yaitu <span class="math inline">\((1, 2, 3) + 2(0, 1, 2) = (1, 4, 7)\)</span>. Keduanya benar.</p>
+</div></div>
+</section>
+<section id="sec-rank" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-rank"><span class="header-section-number">6.4</span> Rank dan teorema rank–nulitas</h2>
+<p>Pada kedua contoh tadi, banyaknya vektor basis ruang kolom sama dengan banyaknya vektor basis ruang baris. Pada lembar kerja Dimas keduanya 3, dan pada matriks <span class="math inline">\(C\)</span> keduanya 2. Ini selalu terjadi, karena keduanya sama-sama menghitung pivot. Setiap pivot menempati satu baris dan satu kolom.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.8 (Ruang baris dan ruang kolom sama dimensinya)</div><div class="kotak-isi">
+<p>Untuk setiap matriks <span class="math inline">\(A\)</span>, dimensi ruang baris <span class="math inline">\(A\)</span> sama dengan dimensi ruang kolom <span class="math inline">\(A\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.5, hlm. 129–142)</span>.</p>
+</div></div>
+<p>Padahal kedua ruang itu tinggal di dunia yang berbeda. Kolom <span class="math inline">\(A\)</span> punya empat komponen dan barisnya punya lima. Yang sama hanya dimensinya, dan bilangan yang sama itu adalah ukuran terpenting dari sebuah matriks.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.6 (Rank dan nulitas)</div><div class="kotak-isi">
+<p><strong>Rank</strong> (<em>rank</em>) matriks <span class="math inline">\(A\)</span> adalah dimensi ruang kolomnya, yang sama dengan dimensi ruang barisnya. <strong>Nulitas</strong> (<em>nullity</em>) <span class="math inline">\(A\)</span> adalah dimensi ruang null-nya. Keduanya ditulis <span class="math inline">\(\operatorname{rank}(A)\)</span> dan <span class="math inline">\(\operatorname{nulitas}(A)\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<p>Dalam praktik, rank adalah banyaknya pivot, dan nulitas adalah banyaknya kolom tanpa pivot. Setiap kolom pasti termasuk salah satunya. Dari situ langsung diperoleh sifat yang paling terkenal di bab ini.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.9 (Teorema rank–nulitas)</div><div class="kotak-isi">
+<p>Untuk setiap matriks <span class="math inline">\(A\)</span> dengan <span class="math inline">\(n\)</span> kolom berlaku</p>
+<p><span class="math display">\[\operatorname{rank}(A) + \operatorname{nulitas}(A) = n.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.17 (Jawaban untuk Dimas dan Rani)</div><div class="kotak-isi">
+<p>Tentukan rank dan nulitas lembar kerja Dimas, lalu jelaskan artinya.</p>
+<p><strong>Penyelesaian.</strong> Pivotnya tiga, jadi rank-nya 3 dan nulitasnya <span class="math inline">\(5 - 3 = 2\)</span>. Rank menjawab pertanyaan Rani: ada tiga kolom yang membawa keterangan baru. Nulitas menjawab sisanya: ada dua rumus antarkolom, yaitu rumus Poin dan rumus Skor. Dimas juga tidak salah, karena <span class="math inline">\(3 + 2 = 5\)</span> kolom memang tampak di layarnya.</p>
+</div></div>
+<div id="tbl-arti-rank" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-arti-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
+</figcaption>
+<div aria-describedby="tbl-arti-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bilangan</th>
+<th style="text-align: left;">Arti pada tabel data</th>
+<th style="text-align: center;">Lembar kerja Dimas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">banyaknya kolom</td>
+<td style="text-align: left;">kolom yang tampak</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rank</td>
+<td style="text-align: left;">kolom yang membawa keterangan baru</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nulitas</td>
+<td style="text-align: left;">kolom yang bisa dihitung ulang, atau banyaknya rumus antarkolom</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.18 (Menjawab tanpa melihat isinya)</div><div class="kotak-isi">
+<p>Matriks berukuran <span class="math inline">\(3 \times 7\)</span> punya rank 3. Berapa nulitasnya? Lalu, berapa rank terbesar yang mungkin untuk matriks <span class="math inline">\(4 \times 6\)</span>, dan berapa nulitas terkecilnya?</p>
+<p><strong>Penyelesaian.</strong> Nulitas matriks pertama <span class="math inline">\(7 - 3 = 4\)</span>. Untuk matriks kedua, setiap pivot memerlukan satu baris dan satu kolom. Barisnya hanya 4, jadi rank terbesarnya 4 dan nulitas terkecilnya <span class="math inline">\(6 - 4 = 2\)</span>. Tabel dengan 4 baris dan 6 kolom pasti punya paling sedikit dua kolom yang mubazir, apa pun isinya.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.19 (Rank yang bergantung pada satu entri)</div><div class="kotak-isi">
+<p>Tentukan rank matriks <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 7 \\ 1 &amp; 3 &amp; k \end{bmatrix}\)</span> untuk setiap nilai <span class="math inline">\(k\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>, memberi</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; k - 3 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; k - 4 \end{bmatrix}.\]</span></p>
+<p>Kalau <span class="math inline">\(k = 4\)</span>, pivotnya dua dan rank-nya 2. Pada nilai itu kolom ketiga adalah jumlah dua kolom pertama. Untuk nilai <span class="math inline">\(k\)</span> yang lain, rank-nya 3.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.20 (Satu salah ketik)</div><div class="kotak-isi">
+<p>Dimas salah mengetik Poin milik Bima. Angka 7 menjadi 8. Apa yang terjadi pada rank lembar kerjanya?</p>
+<p><strong>Penyelesaian.</strong> Baris 4 sekarang <span class="math inline">\((3, 4, 8, 2, 12)\)</span>. Operasi yang sama seperti pada Contoh 6.14 memberi baris 4 menjadi <span class="math inline">\((0, 0, 1, -1, -1)\)</span>, sedangkan baris 3 tetap <span class="math inline">\((0, 0, 0, 1, 1)\)</span>. Tukar kedua baris itu:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Pivotnya menjadi empat. Rank naik dari 3 menjadi 4, dan nulitas turun dari 2 menjadi 1. Rumus Poin tidak lagi berlaku di semua baris, jadi rumus itu hilang dari ruang null. Rumus Skor masih bertahan.</p>
+</div></div>
+<p>Contoh terakhir ini berguna di dunia nyata. Kalau kamu tahu sebuah kolom seharusnya turunan kolom lain, tetapi rank-nya lebih besar dari perkiraan, ada angka yang salah di suatu tempat.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Detektif Kolom (sekitar 8 menit)</div><div class="kotak-isi">
+<ol>
+<li>Matikan kolom Poin dan Skor. Berapa rank-nya sekarang? Lalu coba matikan kolom Gol saja, dan jelaskan mengapa rank-nya tidak turun.</li>
+<li>Cari tiga kolom selain Gol, Assist, dan Latihan yang rank-nya tetap 3.</li>
+<li>Tekan <strong>Buat satu salah ketik</strong>. Rumus mana yang hilang?</li>
+</ol>
+<div class="sim" data-sim="kolom"></div>
+</div></div>
+<section id="kaitan-dengan-invers" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="kaitan-dengan-invers"><span class="header-section-number">6.4.1</span> Kaitan dengan invers</h3>
+<p>Untuk matriks persegi, rank memberi satu cara lagi untuk mengenali matriks yang punya invers.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.10 (Matriks persegi yang punya invers)</div><div class="kotak-isi">
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n \times n\)</span>, pernyataan berikut sama artinya.</p>
+<ol>
+<li><span class="math inline">\(A\)</span> punya invers.</li>
+<li><span class="math inline">\(\operatorname{rank}(A) = n\)</span>.</li>
+<li><span class="math inline">\(\operatorname{nulitas}(A) = 0\)</span>.</li>
+<li>Kolom-kolom <span class="math inline">\(A\)</span> bebas linear.</li>
+<li>Kolom-kolom <span class="math inline">\(A\)</span> membentuk basis untuk Rⁿ.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.21 (Matriks yang menggepengkan bidang)</div><div class="kotak-isi">
+<p>Tentukan rank, nulitas, dan basis ruang null untuk <span class="math inline">\(Q = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> dari Bab 4.</p>
+<p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> memberi <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>. Pivotnya satu, jadi rank-nya 1 dan nulitasnya 1. Dari <span class="math inline">\(x + y = 0\)</span> diperoleh <span class="math inline">\(x = -y\)</span>, jadi basis ruang null-nya <span class="math inline">\((-1, 1)\)</span>. Rank 1 menjelaskan mengapa seluruh bidang ditekan menjadi satu garis. Ruang null menjelaskan arah yang hilang: dua titik yang selisihnya kelipatan <span class="math inline">\((-1, 1)\)</span>, seperti <span class="math inline">\((2, 0)\)</span> dan <span class="math inline">\((1, 1)\)</span>, dikirim ke tempat yang sama.</p>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<p>Kata <em>rank</em> berasal dari kata Jerman <em>Rang</em>, yang diperkenalkan oleh matematikawan Georg Frobenius dalam tulisannya tahun 1879 tentang persamaan diferensial. Dalam buku berbahasa Inggris, istilah itu baru dipakai pada awal abad ke-20 <span class="citation" data-cites="miller-rank">(<a href="bab01.html#ref-miller-rank" role="doc-biblioref">Miller, t.t.</a>)</span>.</p>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Aku memeriksa memoriku sendiri. Ada kolom “sudah makan”, “belum makan”, dan “perlu makan”. Rank-nya satu, dan sebagai robot aku tidak memerlukan satu pun.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik6" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-praktik6"><span class="header-section-number">6.5</span> Praktik: berburu kolom mubazir</h2>
+<p>Buka kerangka <code>AL-P06-NIM.ipynb</code> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Fungsi <code>kurangi</code> dan <code>koefisien_span</code> dipakai lagi.</p>
+<section id="langkah-1-uji-bebas-linear" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="langkah-1-uji-bebas-linear"><span class="header-section-number">6.5.1</span> Langkah 1: uji bebas linear</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bebas_linear(vektor):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""True kalau semua vektor di dalam daftar bebas linear."""</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.column_stack(vektor)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">bool</span>(np.linalg.matrix_rank(A) <span class="op">==</span> A.shape[<span class="dv">1</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bebas_linear([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]]))    <span class="co"># False, Contoh 6.2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bebas_linear([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>], [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>]]))    <span class="co"># True, Contoh 6.3</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bebas_linear([[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">5</span>, <span class="op">-</span><span class="dv">1</span>]]))            <span class="co"># False, Contoh 6.4</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fungsi <code>np.linalg.matrix_rank</code> menghitung rank. Fungsi ini membandingkannya dengan banyaknya kolom, sesuai Sifat 6.1.</p>
+</section>
+<section id="langkah-2-eliminasi-lembar-kerja" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="langkah-2-eliminasi-lembar-kerja"><span class="header-section-number">6.5.2</span> Langkah 2: eliminasi lembar kerja</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kurangi(M, i, m, j):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Baris i dikurangi m kali baris j."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    M[i] <span class="op">=</span> M[i] <span class="op">-</span> m <span class="op">*</span> M[j]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>nama <span class="op">=</span> [<span class="st">"Gol"</span>, <span class="st">"Assist"</span>, <span class="st">"Poin"</span>, <span class="st">"Latihan"</span>, <span class="st">"Skor"</span>]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">5</span>],</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">11</span>],</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>              [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">12</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> T.copy()</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">3</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>kurangi(E, <span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(E)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linalg.matrix_rank(T)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, r, <span class="st">"| nulitas:"</span>, T.shape[<span class="dv">1</span>] <span class="op">-</span> r)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cocokkan hasilnya dengan Contoh 6.14. Perintah <code>T.copy()</code> membuat salinan, sehingga tabel asalnya tidak ikut berubah. Kita masih memerlukannya untuk mengambil kolom basis.</p>
+</section>
+<section id="langkah-3-memilih-basis-otomatis" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="langkah-3-memilih-basis-otomatis"><span class="header-section-number">6.5.3</span> Langkah 3: memilih basis otomatis</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pilih_basis(T, nama):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Nama kolom yang menaikkan rank, diperiksa dari kiri ke kanan."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    dipilih <span class="op">=</span> []</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(T.shape[<span class="dv">1</span>]):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        calon <span class="op">=</span> dipilih <span class="op">+</span> [j]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> np.linalg.matrix_rank(T[:, calon]) <span class="op">==</span> <span class="bu">len</span>(calon):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            dipilih <span class="op">=</span> calon</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [nama[j] <span class="cf">for</span> j <span class="kw">in</span> dipilih]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pilih_basis(T, nama))                  <span class="co"># ['Gol', 'Assist', 'Latihan']</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pilih_basis(T[:, ::<span class="op">-</span><span class="dv">1</span>], nama[::<span class="op">-</span><span class="dv">1</span>]))   <span class="co"># ['Skor', 'Latihan', 'Poin']</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fungsi ini memainkan Tim Peniru. Setiap kolom baru hanya diterima kalau ia menaikkan rank. Baris terakhir memeriksa kolom dari kanan ke kiri, dan basisnya berubah. Banyaknya tetap tiga, sesuai Sifat 6.4.</p>
+</section>
+<section id="langkah-4-rumus-kolom-yang-mubazir" class="level3" data-number="6.5.4">
+<h3 data-number="6.5.4" class="anchored" data-anchor-id="langkah-4-rumus-kolom-yang-mubazir"><span class="header-section-number">6.5.4</span> Langkah 4: rumus kolom yang mubazir</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> koefisien_span(vektor, target):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Koefisien yang menghasilkan target, atau None kalau target di luar span."""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.column_stack(vektor).astype(<span class="bu">float</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> np.linalg.lstsq(A, target, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> c <span class="cf">if</span> np.allclose(A <span class="op">@</span> c, target) <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>basis <span class="op">=</span> pilih_basis(T, nama)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>kolom_basis <span class="op">=</span> [T[:, nama.index(n)] <span class="cf">for</span> n <span class="kw">in</span> basis]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> nama:</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="kw">not</span> <span class="kw">in</span> basis:</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> koefisien_span(kolom_basis, T[:, nama.index(n)])</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(n, <span class="st">"="</span>, <span class="bu">dict</span>(<span class="bu">zip</span>(basis, np.<span class="bu">round</span>(c, <span class="dv">2</span>).tolist())))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Hasilnya <code>Poin = {'Gol': 1.0, 'Assist': 1.0, 'Latihan': 0.0}</code> dan <code>Skor = {'Gol': 2.0, 'Assist': 1.0, 'Latihan': 1.0}</code>. Mungkin ada yang tampil sebagai <code>-0.0</code>, dan itu tetap nol.</p>
+</section>
+<section id="langkah-5-ruang-null-sebagai-pemeriksa-data" class="level3" data-number="6.5.5">
+<h3 data-number="6.5.5" class="anchored" data-anchor-id="langkah-5-ruang-null-sebagai-pemeriksa-data"><span class="header-section-number">6.5.5</span> Langkah 5: ruang null sebagai pemeriksa data</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> np.array([[<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>              [<span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]]).T</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(T <span class="op">@</span> N)                 <span class="co"># semuanya nol</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>salah <span class="op">=</span> T.copy()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>salah[<span class="dv">3</span>, <span class="dv">2</span>] <span class="op">=</span> <span class="dv">8</span>              <span class="co"># salah ketik pada Contoh 6.20</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(salah <span class="op">@</span> N)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, np.linalg.matrix_rank(salah))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Setiap kolom <code>N</code> adalah satu rumus. Hasil <code>salah @ N</code> punya satu angka yang tidak nol, yaitu di baris 4 kolom 1. Barisnya menunjuk Bima, dan kolomnya menunjuk rumus Poin. Ruang null berubah menjadi alat pemeriksa.</p>
+</section>
+<section id="langkah-6-data-sensor-yang-tidak-sempurna" class="level3" data-number="6.5.6">
+<h3 data-number="6.5.6" class="anchored" data-anchor-id="langkah-6-data-sensor-yang-tidak-sempurna"><span class="header-section-number">6.5.6</span> Langkah 6: data sensor yang tidak sempurna</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>acak <span class="op">=</span> np.random.default_rng(<span class="dv">6</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>depan <span class="op">=</span> np.<span class="bu">round</span>(acak.uniform(<span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">8</span>), <span class="dv">1</span>)       <span class="co"># suhu di depan kelas</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>belakang <span class="op">=</span> np.<span class="bu">round</span>(acak.uniform(<span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">8</span>), <span class="dv">1</span>)    <span class="co"># suhu di belakang kelas</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>rata <span class="op">=</span> np.<span class="bu">round</span>((depan <span class="op">+</span> belakang) <span class="op">/</span> <span class="dv">2</span>, <span class="dv">1</span>)         <span class="co"># rata-rata, dibulatkan</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.column_stack([depan, belakang, rata])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S))                    <span class="co"># 3</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S, tol<span class="op">=</span><span class="fl">0.5</span>))           <span class="co"># 2</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kolom <code>rata</code> jelas turunan dua kolom lainnya, tetapi rank-nya terbaca 3. Penyebabnya pembulatan: selisih 0,05 sudah cukup untuk memutus hubungan yang tepat. Argumen <code>tol</code> memberi batas toleransi, yaitu seberapa kecil sebuah arah boleh dianggap nol. Pada data hasil pengukuran, rank selalu memerlukan pertimbangan seperti ini.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
+<ol>
+<li>Sebuah tabel punya 6 kolom dan rank-nya 4. Berapa nulitasnya, dan apa artinya pada tabel itu?</li>
+<li>Dalam satu kalimat, jelaskan mengapa basis ruang kolom diambil dari matriks asal, bukan dari bentuk eselonnya.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri6" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-mandiri6"><span class="header-section-number">6.6</span> Baca mandiri</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
+</div></div>
+<section id="mengapa-semua-basis-sama-banyak" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="mengapa-semua-basis-sama-banyak"><span class="header-section-number">6.6.1</span> Mengapa semua basis sama banyak</h3>
+<p>Sifat 6.4 dipakai di mana-mana, jadi ada baiknya kita melihat dari mana datangnya. Kuncinya adalah sifat berikut.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.11 (Lebih banyak dari basis berarti bergantung linear)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(V\)</span> punya basis yang terdiri dari <span class="math inline">\(n\)</span> vektor, setiap himpunan di <span class="math inline">\(V\)</span> yang berisi lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
+</div></div>
+<p>Buktinya ditulis untuk basis <span class="math inline">\(\{\mathbf{b}_1, \mathbf{b}_2\}\)</span> dan tiga vektor <span class="math inline">\(\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{w}_1 = p_1\mathbf{b}_1 + q_1\mathbf{b}_2\)</span>, dan begitu juga <span class="math inline">\(\mathbf{w}_2\)</span> serta <span class="math inline">\(\mathbf{w}_3\)</span></td>
+<td style="text-align: left;">Basis merentang <span class="math inline">\(V\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k_1\mathbf{w}_1 + k_2\mathbf{w}_2 + k_3\mathbf{w}_3 = (p_1k_1 + p_2k_2 + p_3k_3)\mathbf{b}_1 + (q_1k_1 + q_2k_2 + q_3k_3)\mathbf{b}_2\)</span></td>
+<td style="text-align: left;">Suku dengan vektor basis yang sama digabungkan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_1k_1 + p_2k_2 + p_3k_3 = 0\)</span> dan <span class="math inline">\(q_1k_1 + q_2k_2 + q_3k_3 = 0\)</span></td>
+<td style="text-align: left;">Kalau kedua persamaan ini terpenuhi, hasilnya vektor nol.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ada <span class="math inline">\(k_1, k_2, k_3\)</span> yang tidak semuanya nol</td>
+<td style="text-align: left;">SPL homogen dengan dua persamaan dan tiga peubah selalu punya solusi selain nol (Sifat 3.4).</td>
+</tr>
+</tbody>
+</table>
+<p>Sekarang Sifat 6.4 tinggal selangkah. Misalkan <span class="math inline">\(V\)</span> punya basis <span class="math inline">\(B\)</span> dengan <span class="math inline">\(n\)</span> vektor dan basis <span class="math inline">\(D\)</span> dengan <span class="math inline">\(m\)</span> vektor. Karena <span class="math inline">\(D\)</span> bebas linear, isinya tidak boleh lebih dari <span class="math inline">\(n\)</span> vektor, jadi <span class="math inline">\(m \leq n\)</span>. Karena <span class="math inline">\(B\)</span> juga bebas linear, alasan yang sama memberi <span class="math inline">\(n \leq m\)</span>. Keduanya hanya mungkin kalau <span class="math inline">\(m = n\)</span>.</p>
+</section>
+<section id="perubahan-basis-pengantar" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="perubahan-basis-pengantar"><span class="header-section-number">6.6.2</span> Perubahan basis (pengantar)</h3>
+<p>Pada Contoh 6.12 kita mencari alamat baru dengan menyelesaikan SPL. Kalau titiknya banyak, SPL yang sama akan diselesaikan berulang-ulang. Matriks bisa merangkum pekerjaan itu.</p>
+<p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> basis untuk Rⁿ, dan <span class="math inline">\(P\)</span> matriks yang kolom-kolomnya <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span>. Menurut Sifat 2.4,</p>
+<p><span class="math display">\[\mathbf{v} = P[\mathbf{v}]_B, \qquad \text{sehingga} \qquad [\mathbf{v}]_B = P^{-1}\mathbf{v}.\]</span></p>
+<p>Matriks <span class="math inline">\(P\)</span> mengubah alamat menurut <span class="math inline">\(B\)</span> menjadi alamat biasa, dan <span class="math inline">\(P^{-1}\)</span> mengerjakan sebaliknya. Inversnya pasti ada, karena kolom-kolom <span class="math inline">\(P\)</span> adalah basis (Sifat 6.10). Proses ini disebut <strong>perubahan basis</strong> (<em>change of basis</em>) <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 4.7, hlm. 256–262)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.22 (Alamat baru lewat invers)</div><div class="kotak-isi">
+<p>Hitung ulang <span class="math inline">\([\mathbf{p}]_B\)</span> pada Contoh 6.12 dengan matriks <span class="math inline">\(P\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Kolom <span class="math inline">\(P\)</span> adalah vektor basisnya, dan <span class="math inline">\(\det P = 1 \cdot (-1) - 2 \cdot 2 = -5\)</span>. Rumus invers di Bab 4 memberi</p>
+<p><span class="math display">\[P = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; -1 \end{bmatrix}, \qquad P^{-1} = \frac{1}{-5}\begin{bmatrix} -1 &amp; -2 \\ -2 &amp; 1 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; -1 \end{bmatrix}.\]</span></p>
+<p>Jadi <span class="math inline">\([\mathbf{p}]_B = \frac{1}{5}(1 \cdot 4 + 2 \cdot 3,\ 2 \cdot 4 - 1 \cdot 3) = \frac{1}{5}(10, 5) = (2, 1)\)</span>, sama seperti sebelumnya.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.23 (Dari alamat baru ke alamat biasa)</div><div class="kotak-isi">
+<p>Titik <span class="math inline">\(\mathbf{q}\)</span> punya koordinat <span class="math inline">\([\mathbf{q}]_B = (3, -1)\)</span> terhadap basis yang sama. Di mana letaknya?</p>
+<p><strong>Penyelesaian.</strong> <span class="math inline">\(\mathbf{q} = P[\mathbf{q}]_B = 3(1, 2) - (2, -1) = (1, 7)\)</span>. Arah ini tidak memerlukan invers.</p>
+</div></div>
+</section>
+<section id="rank-pada-data-fitur-mubazir" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="rank-pada-data-fitur-mubazir"><span class="header-section-number">6.6.3</span> Rank pada data: fitur mubazir</h3>
+<p>Dalam pembelajaran mesin, kolom tabel disebut <strong>fitur</strong> (<em>feature</em>). Fitur yang bisa dihitung dari fitur lain tidak menambah keterangan. Pada beberapa model, fitur seperti itu bahkan menimbulkan masalah. Koefisien modelnya tidak tunggal, dengan alasan yang sama seperti pada Contoh 5.10. Karena itu, memeriksa rank tabel sering menjadi langkah awal sebelum membuat model.</p>
+<p>Ada satu jebakan yang sering terlewat.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.24 (Celsius dan Fahrenheit)</div><div class="kotak-isi">
+<p>Sebuah tabel mencatat suhu dalam Celsius, <span class="math inline">\(\mathbf{c} = (20, 25, 30)\)</span>, dan suhu yang sama dalam Fahrenheit, <span class="math inline">\(\mathbf{f} = (68, 77, 86)\)</span>. Kita tahu bahwa Fahrenheit dihitung dari Celsius. Apakah kedua kolom itu bergantung linear?</p>
+<p><strong>Penyelesaian.</strong> Tidak. Kelipatannya tidak sama: <span class="math inline">\(68 = 3{,}4 \cdot 20\)</span>, tetapi <span class="math inline">\(77 = 3{,}08 \cdot 25\)</span>. Jadi rank kedua kolom itu 2. Rumusnya adalah <span class="math inline">\(F = 1{,}8\,C + 32\)</span>, dan angka 32 itulah penyebabnya. Penjumlahan dengan bilangan tetap bukan kombinasi linear dari <span class="math inline">\(\mathbf{c}\)</span> saja. Sekarang tambahkan satu kolom yang semua isinya 1, yaitu <span class="math inline">\(\mathbf{j} = (1, 1, 1)\)</span>. Maka <span class="math inline">\(\mathbf{f} = 32\mathbf{j} + 1{,}8\mathbf{c}\)</span>. Tabel dengan tiga kolom itu tetap punya rank 2, jadi satu kolomnya mubazir.</p>
+</div></div>
+<p>Banyak model memang selalu menyertakan kolom yang isinya 1 semua. Jadi kolom Celsius dan Fahrenheit tidak boleh dipakai bersamaan, walaupun rank keduanya saja tampak aman. Kita akan bertemu lagi dengan kolom ini saat mencocokkan garis pada data.</p>
+</section>
+</section>
+<section id="sec-rangkuman6" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-rangkuman6"><span class="header-section-number">6.7</span> Rangkuman</h2>
+<ul>
+<li>Vektor-vektor bebas linear kalau satu-satunya cara menghasilkan vektor nol adalah dengan semua koefisien nol. Kalau ada cara lain, vektor-vektor itu bergantung linear, dan paling sedikit satu di antaranya bisa dihitung dari yang lain.</li>
+<li>Uji bebas linear: susun vektornya sebagai kolom, kerjakan eliminasi, lalu periksa apakah setiap kolom punya pivot.</li>
+<li>Basis adalah himpunan yang bebas linear dan merentang ruangnya. Semua basis sebuah ruang sama banyak isinya, dan bilangan itu disebut dimensi.</li>
+<li>Setiap vektor punya tepat satu susunan koordinat terhadap sebuah basis.</li>
+<li>Sebuah matriks punya ruang kolom, ruang baris, dan ruang null. Ruang null berisi semua rumus antarkolom.</li>
+<li>Basis ruang kolom diambil dari kolom matriks asal. Bentuk eselon baris hanya menunjukkan letaknya.</li>
+<li>Rank adalah banyaknya pivot. Rank ditambah nulitas sama dengan banyaknya kolom.</li>
+</ul>
+<p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang6" class="quarto-xref">Tabel&nbsp;<span>6.5</span></a>.</p>
+<div id="tbl-lambang6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;6.5: Cara membaca lambang di Bab 6
+</figcaption>
+<div aria-describedby="tbl-lambang6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{e}_1, \mathbf{e}_2\)</span></td>
+<td style="text-align: left;">e satu, e dua</td>
+<td style="text-align: left;">vektor basis standar</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">basis B</td>
+<td style="text-align: left;">himpunan vektor yang menjadi basis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\dim V\)</span></td>
+<td style="text-align: left;">dimensi V</td>
+<td style="text-align: left;">banyaknya vektor dalam basis <span class="math inline">\(V\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\([\mathbf{v}]_B\)</span></td>
+<td style="text-align: left;">koordinat v terhadap basis B</td>
+<td style="text-align: left;">koefisien <span class="math inline">\(\mathbf{v}\)</span> sebagai kombinasi linear vektor basis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{rank}(A)\)</span></td>
+<td style="text-align: left;">rank A</td>
+<td style="text-align: left;">banyaknya pivot, atau dimensi ruang kolom</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{nulitas}(A)\)</span></td>
+<td style="text-align: left;">nulitas A</td>
+<td style="text-align: left;">dimensi ruang null</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">P</td>
+<td style="text-align: left;">matriks yang kolomnya vektor basis</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: bebas linear, bergantung linear, basis, basis standar, dimensi, koordinat, ruang kolom, ruang baris, ruang null, rank, nulitas, teorema rank–nulitas, perubahan basis, fitur.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>.</label></li>
+<li><label><input type="checkbox">Kerjakan Misi 2 bagian 1C. Tabelnya dibuat dari NIM-mu.</label></li>
+<li><label><input type="checkbox">Lengkapi Misi 2 bagian 2A, termasuk rank model Kasus Pilihanmu.</label></li>
+<li><label><input type="checkbox">Siapkan poster dan penjelasan satu menit untuk Pameran Kasus 1. Contohnya ada di Lampiran <a href="panduan-pameran.html" class="quarto-xref"><span>B</span></a>.</label></li>
+<li><label><input type="checkbox">Unggah Misi 2 dan poster Pameran Kasus 1 paling lambat sehari sebelum pertemuan ke-7.</label></li>
+<li><label><input type="checkbox">Buka Bab 7 lebih awal kalau Kasus Pilihanmu memerlukan rotasi atau proyeksi.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham6" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-cek-paham6"><span class="header-section-number">6.8</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa himpunan yang memuat vektor nol tidak pernah bebas linear?</li>
+<li>Dua himpunan sama-sama merentang R², yang satu berisi dua vektor dan yang lain tiga vektor. Mana yang basis?</li>
+<li>Sebuah ruang vektor punya basis dengan empat vektor. Bisakah ruang itu punya basis lain dengan lima vektor?</li>
+<li>Apa arti sebuah vektor di ruang null bagi sebuah tabel data?</li>
+<li>Matriks <span class="math inline">\(5 \times 3\)</span> punya rank 3. Berapa nulitasnya, dan apa artinya bagi kolom-kolomnya?</li>
+<li>Mengapa rank sebuah matriks tidak pernah melebihi banyaknya baris?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<ol>
+<li>Vektor nol boleh diberi koefisien 1 dan vektor lainnya koefisien 0. Hasilnya vektor nol, padahal tidak semua koefisiennya nol.</li>
+<li>Yang berisi dua vektor. Dimensi R² adalah 2, jadi tiga vektor pasti bergantung linear (Sifat 6.3 butir 3), sedangkan dua vektor yang merentang R² otomatis bebas linear (Sifat 6.5).</li>
+<li>Tidak bisa. Semua basis sebuah ruang sama banyak isinya (Sifat 6.4).</li>
+<li>Satu rumus antarkolom yang hasilnya nol di setiap baris.</li>
+<li>Nulitasnya <span class="math inline">\(3 - 3 = 0\)</span>. Kolom-kolomnya bebas linear, jadi tidak ada yang mubazir.</li>
+<li>Rank adalah banyaknya pivot, dan setiap baris paling banyak punya satu pivot.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan6" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-latihan6"><span class="header-section-number">6.9</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 6</div><div class="kotak-isi">
+<p>Bebas linear</p>
+<ol>
+<li>Periksa dengan eliminasi apakah himpunan berikut bebas linear: (i) <span class="math inline">\((1, 1, 2)\)</span>, <span class="math inline">\((2, 3, 1)\)</span>, <span class="math inline">\((1, 2, -1)\)</span> dan (ii) <span class="math inline">\((1, 2, 0)\)</span>, <span class="math inline">\((0, 1, 3)\)</span>, <span class="math inline">\((1, 0, 1)\)</span>.</li>
+<li>Tentukan tanpa eliminasi: (i) <span class="math inline">\((2, -4)\)</span> dan <span class="math inline">\((-3, 6)\)</span>, (ii) <span class="math inline">\((5, 1)\)</span> dan <span class="math inline">\((1, 5)\)</span>, (iii) <span class="math inline">\((1, 2, 3)\)</span> dan <span class="math inline">\((0, 0, 0)\)</span>, (iv) empat vektor di R³.</li>
+<li>Untuk himpunan pada nomor 1 (i), tulis satu vektornya sebagai kombinasi linear dari dua vektor lainnya.</li>
+<li>Tentukan <span class="math inline">\(k\)</span> supaya <span class="math inline">\((1, 3)\)</span> dan <span class="math inline">\((2, k)\)</span> bergantung linear.</li>
+<li>Periksa apakah himpunan berikut bebas linear di <span class="math inline">\(P_2\)</span>: (i) <span class="math inline">\(1 + x^2\)</span>, <span class="math inline">\(1 - x^2\)</span>, <span class="math inline">\(x\)</span> dan (ii) <span class="math inline">\(1 + x\)</span>, <span class="math inline">\(x + x^2\)</span>, <span class="math inline">\(1 - x^2\)</span>.</li>
+</ol>
+<p>Basis, dimensi, dan koordinat</p>
+<ol start="6">
+<li>Manakah yang basis untuk R²: (i) <span class="math inline">\(\{(2, 1)\}\)</span>, (ii) <span class="math inline">\(\{(2, 1), (4, 2)\}\)</span>, (iii) <span class="math inline">\(\{(2, 1), (1, 3)\}\)</span>, (iv) <span class="math inline">\(\{(1, 0), (1, 1), (0, 2)\}\)</span>? Beri alasannya.</li>
+<li>Tentukan basis dan dimensi himpunan semua <span class="math inline">\((x, y, z)\)</span> dengan <span class="math inline">\(x = 2y - z\)</span>.</li>
+<li>Tentukan dimensi (i) ruang matriks diagonal <span class="math inline">\(2 \times 2\)</span>, (ii) <span class="math inline">\(M_{23}\)</span>, (iii) <span class="math inline">\(P_3\)</span>, dan (iv) garis <span class="math inline">\(y = 5x\)</span>.</li>
+<li>Tentukan koordinat <span class="math inline">\((9, -1)\)</span> terhadap basis <span class="math inline">\(\{(3, 1), (1, -1)\}\)</span>.</li>
+<li>Tentukan koordinat <span class="math inline">\(p = 2 + 5x + 3x^2\)</span> terhadap basis <span class="math inline">\(\{1,\ 1 + x,\ 1 + x + x^2\}\)</span>.</li>
+</ol>
+<p>Ruang kolom, ruang baris, ruang null, dan rank</p>
+<ol start="11">
+<li>Tentukan basis ketiga ruang serta rank dan nulitas matriks <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 &amp; 1 \\ 2 &amp; 6 &amp; 3 \\ 1 &amp; 3 &amp; 2 \end{bmatrix}\)</span>.</li>
+<li>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(5 \times 8\)</span> dan rank-nya 5. Berapa nulitasnya? Jelaskan mengapa SPL <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> selalu punya solusi, apa pun <span class="math inline">\(\mathbf{b}\)</span>-nya.</li>
+<li>SPL homogen dengan 4 peubah punya matriks koefisien dengan rank 4. Ada berapa solusinya?</li>
+<li>Tentukan <span class="math inline">\(k\)</span> supaya rank <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 4 &amp; k \end{bmatrix}\)</span> sama dengan 1.</li>
+<li>Tempat parkir mencatat motor masuk, motor keluar, dan selisihnya selama tiga hari: <span class="math inline">\((12, 8, 4)\)</span>, <span class="math inline">\((15, 10, 5)\)</span>, dan <span class="math inline">\((9, 9, 0)\)</span>. Tentukan rank tabelnya dan satu vektor di ruang null-nya, lalu jelaskan artinya.</li>
+<li>Dimas menambahkan kolom Selisih, yaitu Gol dikurangi Assist, ke <a href="#tbl-futsal" class="quarto-xref">Tabel&nbsp;<span>6.1</span></a>. Tentukan rank dan nulitas tabel yang baru tanpa mengerjakan eliminasi.</li>
+</ol>
+<p>Bacaan mandiri dan penalaran</p>
+<ol start="17">
+<li>Misalkan <span class="math inline">\(B = \{(2, 1), (1, 1)\}\)</span>. Tentukan <span class="math inline">\(P\)</span> dan <span class="math inline">\(P^{-1}\)</span>, lalu hitung koordinat <span class="math inline">\((5, 3)\)</span> terhadap <span class="math inline">\(B\)</span>.</li>
+<li>Misalkan <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> bebas linear. Tunjukkan dengan langkah dan alasan bahwa <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> dan <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> juga bebas linear.</li>
+<li>Suhu dalam Kelvin adalah suhu dalam Celsius ditambah 273. Tentukan rank tabel yang kolomnya (i) Celsius dan Kelvin, serta (ii) Celsius, Kelvin, dan kolom yang isinya 1 semua. Pakai suhu 20, 25, dan 30 derajat Celsius.</li>
+<li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-bebas" class="quarto-xref"><span>6.1</span></a> dan tulis alasannya.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 6</summary><div class="kotak-isi">
+<ol>
+<li>(i) Bergantung linear. Setelah eliminasi, baris ketiganya nol dan kolom ketiga tidak punya pivot. (ii) Bebas linear. Baris terakhirnya <span class="math inline">\((0, 0, 7)\)</span>, jadi ketiga kolom punya pivot.</li>
+<li>(i) Bergantung linear, karena <span class="math inline">\((-3, 6) = -\frac{3}{2}(2, -4)\)</span>. (ii) Bebas linear. (iii) Bergantung linear, karena memuat vektor nol. (iv) Bergantung linear.</li>
+<li><span class="math inline">\((1, 2, -1) = (2, 3, 1) - (1, 1, 2)\)</span>.</li>
+<li><span class="math inline">\(k = 6\)</span>, karena <span class="math inline">\((2, 6) = 2(1, 3)\)</span>.</li>
+<li>(i) Bebas linear. (ii) Bergantung linear, karena <span class="math inline">\((1 + x) - (x + x^2) = 1 - x^2\)</span>.</li>
+<li>Hanya (iii). Himpunan (i) kekurangan satu vektor, (ii) bergantung linear, dan (iv) kelebihan satu vektor.</li>
+<li><span class="math inline">\((x, y, z) = y(2, 1, 0) + z(-1, 0, 1)\)</span>. Basisnya <span class="math inline">\(\{(2, 1, 0), (-1, 0, 1)\}\)</span> dan dimensinya 2.</li>
+<li>Dimensinya berturut-turut 2, 6, 4, dan 1.</li>
+<li><span class="math inline">\((2, 3)\)</span>, karena <span class="math inline">\(2(3, 1) + 3(1, -1) = (9, -1)\)</span>.</li>
+<li><span class="math inline">\((-3, 2, 3)\)</span>, dari <span class="math inline">\(c_3 = 3\)</span>, lalu <span class="math inline">\(c_2 = 5 - 3 = 2\)</span>, lalu <span class="math inline">\(c_1 = 2 - 2 - 3 = -3\)</span>.</li>
+<li>Bentuk eselonnya punya baris <span class="math inline">\((1, 3, 1)\)</span>, <span class="math inline">\((0, 0, 1)\)</span>, dan <span class="math inline">\((0, 0, 0)\)</span>, dengan pivot di kolom 1 dan 3. Basis ruang kolom: <span class="math inline">\((1, 2, 1)\)</span> dan <span class="math inline">\((1, 3, 2)\)</span>. Basis ruang baris: <span class="math inline">\((1, 3, 1)\)</span> dan <span class="math inline">\((0, 0, 1)\)</span>. Basis ruang null: <span class="math inline">\((-3, 1, 0)\)</span>. Rank-nya 2 dan nulitasnya 1.</li>
+<li>Nulitasnya <span class="math inline">\(8 - 5 = 3\)</span>. Ruang kolomnya berdimensi 5 di dalam R⁵, jadi ruang kolomnya adalah seluruh R⁵. Karena itu setiap <span class="math inline">\(\mathbf{b}\)</span> berada di span kolom-kolom <span class="math inline">\(A\)</span> (Sifat 5.1).</li>
+<li>Satu, yaitu solusi trivial, karena nulitasnya <span class="math inline">\(4 - 4 = 0\)</span>.</li>
+<li><span class="math inline">\(k = 2\)</span>. Pada nilai itu baris kedua tepat dua kali baris pertama.</li>
+<li>Rank-nya 2. Vektor <span class="math inline">\((1, -1, -1)\)</span> berada di ruang null, dan artinya masuk dikurangi keluar dikurangi selisih selalu nol. Jadi kolom Selisih bisa dihitung ulang.</li>
+<li>Kolom baru itu kombinasi linear dari Gol dan Assist, jadi rank-nya tetap 3. Kolomnya menjadi 6, jadi nulitasnya 3.</li>
+<li><span class="math inline">\(P = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> dan <span class="math inline">\(P^{-1} = \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}\)</span>. Koordinatnya <span class="math inline">\((5 - 3,\ -5 + 6) = (2, 1)\)</span>.</li>
+<li>Misalkan <span class="math inline">\(k_1(\mathbf{u} + \mathbf{v}) + k_2(\mathbf{u} - \mathbf{v}) = \mathbf{0}\)</span>. Kumpulkan sukunya menjadi <span class="math inline">\((k_1 + k_2)\mathbf{u} + (k_1 - k_2)\mathbf{v} = \mathbf{0}\)</span>. Karena <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> bebas linear, <span class="math inline">\(k_1 + k_2 = 0\)</span> dan <span class="math inline">\(k_1 - k_2 = 0\)</span>. Jumlahkan keduanya, diperoleh <span class="math inline">\(2k_1 = 0\)</span>, jadi <span class="math inline">\(k_1 = 0\)</span> dan <span class="math inline">\(k_2 = 0\)</span>.</li>
+<li>(i) Rank-nya 2, karena <span class="math inline">\((293, 298, 303)\)</span> bukan kelipatan <span class="math inline">\((20, 25, 30)\)</span>. (ii) Rank-nya tetap 2, karena Kelvin sama dengan Celsius ditambah 273 kali kolom yang isinya 1.</li>
+<li>Ada, tidak ada, tidak ada, ada, ada, ada.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-7" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-7">Selanjutnya di Bab 7</h2>
+<p>Di bab ini matriks kita perlakukan sebagai tabel. Di Bab 7 matriks kembali menjadi mesin yang memindahkan titik, kali ini untuk memutar, mencerminkan, dan memiringkan gambar. Ruang null dan ruang kolom akan muncul lagi dengan peran baru.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4 sampai 4.9)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.4 dan 3.5)</span>, <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2 sampai 4.5)</span>, <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, bb. 5</a>)</span>, serta video tentang basis dan rank di <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="daftar-pustaka-bab-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-6">Daftar Pustaka Bab 6</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, dan Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12 ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, dan Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, dan Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, edisi global. Pearson.
+</div>
+<div id="ref-miller-rank" class="csl-entry" role="listitem">
+Miller, Jeff. t.t. <em>Earliest Known Uses of Some of the Words of Mathematics: <span>R</span></em>. MacTutor History of Mathematics, University of St Andrews. Diakses 29 Desember 2026. <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/r/">https://mathshistory.st-andrews.ac.uk/Miller/mathword/r/</a>.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Seri video]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6 ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/bidang2d.js" defer=""></script>
+<script src="assets/js/warna.js" defer=""></script>
+<script src="assets/js/jodoh.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/foto.js" defer=""></script>
+<script src="assets/js/kali.js" defer=""></script>
+<script src="assets/js/pengubah.js" defer=""></script>
+<script src="assets/js/pecahan.js" defer=""></script>
+<script src="assets/js/obe.js" defer=""></script>
+<script src="assets/js/duagaris.js" defer=""></script>
+<script src="assets/js/bidang3d.js" defer=""></script>
+<script src="assets/js/batal.js" defer=""></script>
+<script src="assets/js/sandi.js" defer=""></script>
+<script src="assets/js/span2d.js" defer=""></script>
+<script src="assets/js/kuda.js" defer=""></script>
+<script src="assets/js/kubus.js" defer=""></script>
+<script src="assets/js/alamat.js" defer=""></script>
+<script src="assets/js/kolom.js" defer=""></script>
+<script src="assets/js/duatitik.js" defer=""></script>
+<script src="assets/js/kamera.js" defer=""></script>
+<script src="assets/js/tujuhkunci.js" defer=""></script>
+<script src="assets/js/jalan.js" defer=""></script>
+<script src="assets/js/pelupa.js" defer=""></script>
+<script src="assets/js/mesininvers.js" defer=""></script>
+<script src="assets/js/undo.js" defer=""></script>
+<script src="assets/js/garisterbaik.js" defer=""></script>
+<script src="assets/js/penggaris.js" defer=""></script>
+<script src="assets/js/kofaktor.js" defer=""></script>
+<script src="assets/js/sutradara.js" defer=""></script>
+<script src="assets/js/mejafoto.js" defer=""></script>
+<script src="assets/js/pemburu.js" defer=""></script>
+<script src="assets/js/ramalan.js" defer=""></script>
+<script src="assets/js/sebaran.js" defer=""></script>
+<script src="assets/js/penggeserpca.js" defer=""></script>
+<script src="assets/js/kartumatriks.js" defer=""></script>
+<script src="assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab05.html" class="pagination-link" aria-label="Ruang Vektor dan Span">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab07.html" class="pagination-link" aria-label="Transformasi Linear">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Aljabar Linear · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

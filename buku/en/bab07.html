@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Linear Transformations – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab08.html" rel="next">
+<link href="./bab06.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab07.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-syarat" id="toc-sec-syarat" class="nav-link active" data-scroll-target="#sec-syarat"><span class="header-section-number">7.1</span> The conditions for a linear transformation</a>
+  <ul class="collapse">
+  <li><a href="#a-shift-is-not-a-linear-transformation" id="toc-a-shift-is-not-a-linear-transformation" class="nav-link" data-scroll-target="#a-shift-is-not-a-linear-transformation"><span class="header-section-number">7.1.1</span> A shift is not a linear transformation</a></li>
+  </ul></li>
+  <li><a href="#sec-matriks-standar" id="toc-sec-matriks-standar" class="nav-link" data-scroll-target="#sec-matriks-standar"><span class="header-section-number">7.2</span> The standard matrix</a></li>
+  <li><a href="#sec-ragam" id="toc-sec-ragam" class="nav-link" data-scroll-target="#sec-ragam"><span class="header-section-number">7.3</span> A collection of transformations of the plane</a>
+  <ul class="collapse">
+  <li><a href="#rotations" id="toc-rotations" class="nav-link" data-scroll-target="#rotations"><span class="header-section-number">7.3.1</span> Rotations</a></li>
+  <li><a href="#reading-and-making-matrices" id="toc-reading-and-making-matrices" class="nav-link" data-scroll-target="#reading-and-making-matrices"><span class="header-section-number">7.3.2</span> Reading and making matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-komposisi" id="toc-sec-komposisi" class="nav-link" data-scroll-target="#sec-komposisi"><span class="header-section-number">7.4</span> Composition</a></li>
+  <li><a href="#sec-kernel" id="toc-sec-kernel" class="nav-link" data-scroll-target="#sec-kernel"><span class="header-section-number">7.5</span> Kernel and range</a>
+  <ul class="collapse">
+  <li><a href="#points-with-the-same-image" id="toc-points-with-the-same-image" class="nav-link" data-scroll-target="#points-with-the-same-image"><span class="header-section-number">7.5.1</span> Points with the same image</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik7" id="toc-sec-praktik7" class="nav-link" data-scroll-target="#sec-praktik7"><span class="header-section-number">7.6</span> Practice: a fish and matrices</a>
+  <ul class="collapse">
+  <li><a href="#step-1-the-fish-as-a-matrix" id="toc-step-1-the-fish-as-a-matrix" class="nav-link" data-scroll-target="#step-1-the-fish-as-a-matrix"><span class="header-section-number">7.6.1</span> Step 1: the fish as a matrix</a></li>
+  <li><a href="#step-2-the-standard-matrix-from-a-function" id="toc-step-2-the-standard-matrix-from-a-function" class="nav-link" data-scroll-target="#step-2-the-standard-matrix-from-a-function"><span class="header-section-number">7.6.2</span> Step 2: the standard matrix from a function</a></li>
+  <li><a href="#step-3-dimass-way-and-a-rotation" id="toc-step-3-dimass-way-and-a-rotation" class="nav-link" data-scroll-target="#step-3-dimass-way-and-a-rotation"><span class="header-section-number">7.6.3</span> Step 3: Dimas’s way and a rotation</a></li>
+  <li><a href="#step-4-testing-both-conditions-with-random-numbers" id="toc-step-4-testing-both-conditions-with-random-numbers" class="nav-link" data-scroll-target="#step-4-testing-both-conditions-with-random-numbers"><span class="header-section-number">7.6.4</span> Step 4: testing both conditions with random numbers</a></li>
+  <li><a href="#step-5-the-order-of-a-composition" id="toc-step-5-the-order-of-a-composition" class="nav-link" data-scroll-target="#step-5-the-order-of-a-composition"><span class="header-section-number">7.6.5</span> Step 5: the order of a composition</a></li>
+  <li><a href="#step-6-the-kernel-of-the-camera" id="toc-step-6-the-kernel-of-the-camera" class="nav-link" data-scroll-target="#step-6-the-kernel-of-the-camera"><span class="header-section-number">7.6.6</span> Step 6: the kernel of the camera</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri7" id="toc-sec-mandiri7" class="nav-link" data-scroll-target="#sec-mandiri7"><span class="header-section-number">7.7</span> Reading on your own</a>
+  <ul class="collapse">
+  <li><a href="#kernel-and-range-inside-the-matrix" id="toc-kernel-and-range-inside-the-matrix" class="nav-link" data-scroll-target="#kernel-and-range-inside-the-matrix"><span class="header-section-number">7.7.1</span> Kernel and range inside the matrix</a></li>
+  <li><a href="#one-to-one-and-onto" id="toc-one-to-one-and-onto" class="nav-link" data-scroll-target="#one-to-one-and-onto"><span class="header-section-number">7.7.2</span> One-to-one and onto</a></li>
+  <li><a href="#homogeneous-coordinates-and-affine-transformations" id="toc-homogeneous-coordinates-and-affine-transformations" class="nav-link" data-scroll-target="#homogeneous-coordinates-and-affine-transformations"><span class="header-section-number">7.7.3</span> Homogeneous coordinates and affine transformations</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman7" id="toc-sec-rangkuman7" class="nav-link" data-scroll-target="#sec-rangkuman7"><span class="header-section-number">7.8</span> Summary</a></li>
+  <li><a href="#sec-cek-paham7" id="toc-sec-cek-paham7" class="nav-link" data-scroll-target="#sec-cek-paham7"><span class="header-section-number">7.9</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan7" id="toc-sec-latihan7" class="nav-link" data-scroll-target="#sec-latihan7"><span class="header-section-number">7.10</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-8" id="toc-next-in-chapter-8" class="nav-link" data-scroll-target="#next-in-chapter-8">Next in Chapter 8</a></li>
+  <li><a href="#references-for-chapter-7" id="toc-references-for-chapter-7" class="nav-link" data-scroll-target="#references-for-chapter-7">References for Chapter 7</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab7" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 7 Map</div><div class="kotak-isi">
+<p>Goal: after this chapter, you can explain the conditions for a linear transformation, its standard matrix, and its kernel and range (Sub-CPMK 62, level C2, understanding).</p>
+<ul>
+<li>Theory in class (about 100 minutes): Sections <a href="#sec-syarat" class="quarto-xref"><span>7.1</span></a> to <a href="#sec-kernel" class="quarto-xref"><span>7.5</span></a>.</li>
+<li>Pameran Kasus 1 in class (about 100 minutes): every student presents a poster.</li>
+<li>Practice on your own (not graded): Section <a href="#sec-praktik7" class="quarto-xref"><span>7.6</span></a>, in Google Colab.</li>
+<li>Reading on your own (about 60 minutes): Section <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a>.</li>
+<li>Result of this week: Pameran Kasus 1 is finished, and you are ready for the midterm exam (UTS) in week 8.</li>
+</ul>
+</div></div>
+<p>Dimas is making a game. Its hero is a fish, and the drawing of the fish has 40 points. He wants the fish to dive by 30 degrees, so he lowers every point by half of its horizontal distance. The fish does dive. Its body also slants like a parallelogram (<a href="#fig-dimas" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>).</p>
+<p>“That is not how it works,” says Rani. “Just give me two points.”</p>
+<p>“The fish has forty points.”</p>
+<p>“Two. The other thirty-eight follow by themselves.”</p>
+<div id="fig-dimas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels with a green fish at the origin. In the middle panel the body of the fish is stretched and slanted. In the right panel the shape of the fish is intact and only its direction has changed.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dimas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-dimas.svg" class="img-fluid figure-img" alt="Three panels with a green fish at the origin. In the middle panel the body of the fish is stretched and slanted. In the right panel the shape of the fish is intact and only its direction has changed.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dimas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowered by half of its horizontal distance. Right: the fish truly rotated by 30 degrees clockwise. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>It sounds like magic. In Chapter 6 we saw that two basis vectors are enough to write every vector in the plane. This chapter shows that two basis vectors are also enough to know an entire movement, as long as the movement meets two conditions.</p>
+<section id="sec-syarat" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-syarat"><span class="header-section-number">7.1</span> The conditions for a linear transformation</h2>
+<p>In Chapter 2, a matrix was a machine that takes in a vector and gives out a new vector. Now we start with the machine itself, without mentioning matrices. A <strong>transformation</strong> <span class="math inline">\(T\)</span> from Rⁿ to Rᵐ is a rule that sends every vector in Rⁿ to exactly one vector in Rᵐ. The symbol <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is read “T from R n to R m”. The result, <span class="math inline">\(T(\mathbf{v})\)</span>, is read “T of v” and is called the image of <span class="math inline">\(\mathbf{v}\)</span>, as in Definition 2.6.</p>
+<p>Such a rule can be anything. The special ones are the rules that get along with the two basic operations on vectors, addition and scalar multiplication.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.1 (Linear transformation)</div><div class="kotak-isi">
+<p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called a <strong>linear transformation</strong> if the following two conditions hold for all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ and all scalars <span class="math inline">\(c\)</span>.</p>
+<ol>
+<li><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
+<li><span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.1</a>, pp.&nbsp;309–317)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.8</a>, pp.&nbsp;91–98)</span>.</p>
+</div></div>
+<p>Condition 1 says that the order does not matter: adding first and then sending gives the same result as sending first and then adding. Condition 2 says the same thing for scalar multiplication. For a fish, this means that straight lines never become curved, a neat grid stays a neat grid, and the origin stays where it is.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.1 (Checking both conditions)</div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(T(x, y) = (x + 2y,\ 3x)\)</span> is a linear transformation.</p>
+<p><strong>Solution.</strong> Both conditions must hold for all vectors, so we use letters instead of numbers. Let <span class="math inline">\(\mathbf{u} = (x_1, y_1)\)</span> and <span class="math inline">\(\mathbf{v} = (x_2, y_2)\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 54%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(x_1 + x_2,\ y_1 + y_2)\)</span></td>
+<td style="text-align: left;">The addition is done first.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(= (x_1 + x_2 + 2y_1 + 2y_2,\ 3x_1 + 3x_2)\)</span></td>
+<td style="text-align: left;">The rule <span class="math inline">\(T\)</span> is applied.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(= (x_1 + 2y_1,\ 3x_1) + (x_2 + 2y_2,\ 3x_2)\)</span></td>
+<td style="text-align: left;">The terms of <span class="math inline">\(\mathbf{u}\)</span> and the terms of <span class="math inline">\(\mathbf{v}\)</span> are separated. The result is <span class="math inline">\(T(\mathbf{u}) + T(\mathbf{v})\)</span>, so condition 1 holds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(c\mathbf{u}) = (cx_1 + 2cy_1,\ 3cx_1)\)</span></td>
+<td style="text-align: left;">The rule <span class="math inline">\(T\)</span> is applied to <span class="math inline">\((cx_1, cy_1)\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(= c(x_1 + 2y_1,\ 3x_1)\)</span></td>
+<td style="text-align: left;">The scalar <span class="math inline">\(c\)</span> is taken out. The result is <span class="math inline">\(cT(\mathbf{u})\)</span>, so condition 2 holds.</td>
+</tr>
+</tbody>
+</table>
+<p>Both conditions hold, so <span class="math inline">\(T\)</span> is linear.</p>
+</div></div>
+<p>Disproving a rule takes less work. A single example that fails is enough.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.2 (One example that fails)</div><div class="kotak-isi">
+<p>Is <span class="math inline">\(S(x, y) = (xy,\ x)\)</span> linear?</p>
+<p><strong>Solution.</strong> Try condition 2 with <span class="math inline">\(\mathbf{u} = (1, 1)\)</span> and <span class="math inline">\(c = 2\)</span>. If we multiply first, <span class="math inline">\(S(2, 2) = (4, 2)\)</span>. If we send first, <span class="math inline">\(2S(1, 1) = 2(1, 1) = (2, 2)\)</span>. The results differ, so <span class="math inline">\(S\)</span> is not linear. The cause is <span class="math inline">\(xy\)</span>: when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are both doubled, their product becomes four times as large.</p>
+</div></div>
+<p>Two consequences of Definition 7.1 will be used throughout this chapter.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.1 (Two consequences of linearity)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(T\)</span> is a linear transformation, then</p>
+<ol>
+<li><span class="math inline">\(T(\mathbf{0}) = \mathbf{0}\)</span>;</li>
+<li><span class="math inline">\(T(c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_r\mathbf{v}_r) = c_1T(\mathbf{v}_1) + c_2T(\mathbf{v}_2) + \cdots + c_rT(\mathbf{v}_r)\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.8</a>, pp.&nbsp;91–98)</span>.</p>
+</div></div>
+<p>Item 1 follows from condition 2 with <span class="math inline">\(c = 0\)</span>, because <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Item 2 follows by using condition 1 and condition 2 repeatedly.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.3 (Computing without knowing the rule)</div><div class="kotak-isi">
+<p>The transformation <span class="math inline">\(T\)</span> is linear, with <span class="math inline">\(T(\mathbf{u}) = (2, 1)\)</span> and <span class="math inline">\(T(\mathbf{v}) = (0, 3)\)</span>. Find <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v})\)</span>.</p>
+<p><strong>Solution.</strong> By Property 7.1 item 2, <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v}) = 3T(\mathbf{u}) - 2T(\mathbf{v}) = 3(2, 1) - 2(0, 3) = (6, -3)\)</span>. We do not even need to know which vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are.</p>
+</div></div>
+<section id="a-shift-is-not-a-linear-transformation" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="a-shift-is-not-a-linear-transformation"><span class="header-section-number">7.1.1</span> A shift is not a linear transformation</h3>
+<p>In a game, a fish does more than turn. It also swims, which means that all its points are shifted by the same distance. A shift like this is called a <strong>translation</strong>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.4 (Translation)</div><div class="kotak-isi">
+<p>The rule <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> shifts the fish two units to the left and one unit up. Is <span class="math inline">\(G\)</span> linear?</p>
+<p><strong>Solution.</strong> Send the origin: <span class="math inline">\(G(0, 0) = (-2, 1)\)</span>. By Property 7.1 item 1, a linear transformation must send <span class="math inline">\(\mathbf{0}\)</span> to <span class="math inline">\(\mathbf{0}\)</span>. So <span class="math inline">\(G\)</span> is not linear. Condition 1 fails as well. In <span class="math inline">\(G(\mathbf{u} + \mathbf{v})\)</span> the shift is counted once, while in <span class="math inline">\(G(\mathbf{u}) + G(\mathbf{v})\)</span> the shift is counted twice.</p>
+</div></div>
+<p>So swimming is harder than turning, at least for a matrix. Section <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a> shows the way out.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.5 (A straight line that is not linear)</div><div class="kotak-isi">
+<p>At school, <span class="math inline">\(f(x) = 2x + 1\)</span> is called a linear function because its graph is a straight line. Is <span class="math inline">\(f\)</span> a linear transformation from R to R?</p>
+<p><strong>Solution.</strong> No, because <span class="math inline">\(f(0) = 1\)</span>, not 0. The word “linear” has a stricter meaning here. The only linear transformations from R to R are those of the form <span class="math inline">\(f(x) = mx\)</span>, the straight lines through the origin.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: thinking that T(0) = 0 is enough</div><div class="kotak-isi">
+<p>If <span class="math inline">\(T(\mathbf{0}) \neq \mathbf{0}\)</span>, the transformation is certainly not linear. The converse does not hold. The rule <span class="math inline">\(T(x, y) = (x^2,\ y)\)</span> sends <span class="math inline">\((0, 0)\)</span> to <span class="math inline">\((0, 0)\)</span>, but <span class="math inline">\(T(2, 0) = (4, 0)\)</span>, while <span class="math inline">\(2T(1, 0) = (2, 0)\)</span>. Checking the origin can only disprove, never prove.</p>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: linear or not?">
+<script type="application/json">
+{"opsi": {"a": "Linear", "b": "Not linear"},
+ "soal": [
+  {"q": "T(x, y) = (5x, y)", "a": "a", "why": "Addition and scalar multiplication may be done before or after it, and the result is the same."},
+  {"q": "T(x, y) = (x + 1, y + 1)", "a": "b", "why": "The point (0, 0) is sent to (1, 1). This is a translation."},
+  {"q": "T(x, y) = (y, x)", "a": "a", "why": "Swapping the two components meets both conditions. This is a reflection across the line y = x."},
+  {"q": "T(x, y) = (|x|, y)", "a": "b", "why": "T(−1, 0) = (1, 0), while −T(1, 0) = (−1, 0)."},
+  {"q": "T(x, y) = (0, 0)", "a": "a", "why": "Both sides of each condition are always (0, 0), so both conditions hold."},
+  {"q": "T(x, y) = (2x + y, 3)", "a": "b", "why": "The point (0, 0) is sent to (0, 3), not to (0, 0)."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-matriks-standar" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-matriks-standar"><span class="header-section-number">7.2</span> The standard matrix</h2>
+<p>Now for Rani’s secret. The nose of the fish is at the point <span class="math inline">\((3, 1)\)</span>. That point can be written with the standard basis, namely <span class="math inline">\((3, 1) = 3\mathbf{e}_1 + 1\mathbf{e}_2\)</span>. If the movement is linear, Property 7.1 item 2 gives</p>
+<p><span class="math display">\[T(3, 1) = 3T(\mathbf{e}_1) + 1T(\mathbf{e}_2).\]</span></p>
+<p>The right side uses only two images, <span class="math inline">\(T(\mathbf{e}_1)\)</span> and <span class="math inline">\(T(\mathbf{e}_2)\)</span>. The same is true for every other point of the fish, with different coefficients. Those are the two points Rani asked for (<a href="#fig-dua-titik" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>).</p>
+<div id="fig-dua-titik" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. Left: a fish on a square grid, with a walk of three steps to the right and one step up to its nose. Right: the fish on a slanted grid, with the same three steps and one step on the new grid.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dua-titik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-dua-titik.svg" class="img-fluid figure-img" alt="Two panels. Left: a fish on a square grid, with a walk of three steps to the right and one step up to its nose. Right: the fish on a slanted grid, with the same three steps and one step on the new grid.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dua-titik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Left: the nose of the fish is 3 times e₁ plus 1 time e₂. Right: after the transformation, the nose is 3 times the image of e₁ plus 1 time the image of e₂. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>A linear combination of two vectors is a matrix times a vector (Property 2.4). So all we have to do is make the two images the columns of a matrix.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.2 (Every linear transformation has a matrix)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is linear, then there is exactly one matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(m \times n\)</span> such that <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> for every <span class="math inline">\(\mathbf{x}\)</span> in Rⁿ, namely</p>
+<p><span class="math display">\[A = \begin{bmatrix} T(\mathbf{e}_1) &amp; T(\mathbf{e}_2) &amp; \cdots &amp; T(\mathbf{e}_n) \end{bmatrix}.\]</span></p>
+<p>Conversely, every matrix transformation <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> is a linear transformation.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.2</a>, pp.&nbsp;318–326)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
+</div></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 49%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{x} = x_1\mathbf{e}_1 + \cdots + x_n\mathbf{e}_n\)</span></td>
+<td style="text-align: left;">Every vector is a linear combination of the standard basis.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{x}) = x_1T(\mathbf{e}_1) + \cdots + x_nT(\mathbf{e}_n)\)</span></td>
+<td style="text-align: left;">Property 7.1 item 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span></td>
+<td style="text-align: left;">A linear combination of the columns of <span class="math inline">\(A\)</span> equals <span class="math inline">\(A\mathbf{x}\)</span> (Property 2.4).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A(\mathbf{u} + \mathbf{v}) = A\mathbf{u} + A\mathbf{v}\)</span> and <span class="math inline">\(A(c\mathbf{u}) = c(A\mathbf{u})\)</span></td>
+<td style="text-align: left;">For the converse, both conditions hold because of the properties of matrix multiplication (Property 2.2).</td>
+</tr>
+</tbody>
+</table>
+<p>There is only one such matrix, because column <span class="math inline">\(j\)</span> must equal <span class="math inline">\(A\mathbf{e}_j\)</span>, and that value is already fixed by <span class="math inline">\(T(\mathbf{e}_j)\)</span>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.2 (Standard matrix)</div><div class="kotak-isi">
+<p>The matrix <span class="math inline">\(A\)</span> in Property 7.2 is called the <strong>standard matrix</strong> of <span class="math inline">\(T\)</span>. Column <span class="math inline">\(j\)</span> of the standard matrix is the image of the standard basis vector <span class="math inline">\(\mathbf{e}_j\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.6 (From the images of the basis vectors)</div><div class="kotak-isi">
+<p>A linear transformation <span class="math inline">\(T\)</span> sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\((2, 1)\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> to <span class="math inline">\((-1, 3)\)</span>. Find its standard matrix and the image of the point <span class="math inline">\((4, 2)\)</span>.</p>
+<p><strong>Solution.</strong> The image of <span class="math inline">\(\mathbf{e}_1\)</span> becomes the first column and the image of <span class="math inline">\(\mathbf{e}_2\)</span> becomes the second column:</p>
+<p><span class="math display">\[A = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 3 \end{bmatrix}.\]</span></p>
+<p>The image of the point <span class="math inline">\((4, 2)\)</span> is</p>
+<p><span class="math display">\[T(4, 2) = 4\begin{bmatrix} 2 \\ 1 \end{bmatrix} + 2\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 6 \\ 10 \end{bmatrix}.\]</span></p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: writing the images as rows</div><div class="kotak-isi">
+<p>In Example 7.6, students often write <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ -1 &amp; 3 \end{bmatrix}\)</span>. That matrix sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\((2, -1)\)</span>, although it should go to <span class="math inline">\((2, 1)\)</span>. There is a quick check: multiply your matrix by <span class="math inline">\(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)</span>, then see whether the result is <span class="math inline">\(T(\mathbf{e}_1)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.7 (From a formula)</div><div class="kotak-isi">
+<p>Find the standard matrix of <span class="math inline">\(T(x, y, z) = (x - 2z,\ 3y + z)\)</span>.</p>
+<p><strong>Solution.</strong> Put in the three basis vectors one by one. The results are <span class="math inline">\(T(1, 0, 0) = (1, 0)\)</span>, then <span class="math inline">\(T(0, 1, 0) = (0, 3)\)</span>, and <span class="math inline">\(T(0, 0, 1) = (-2, 1)\)</span>. So</p>
+<p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 0 &amp; -2 \\ 0 &amp; 3 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Its size is <span class="math inline">\(2 \times 3\)</span>, because the input has three components and the output has two. The rows can also be read directly from the formula: the first row holds the coefficients of <span class="math inline">\(x - 2z\)</span>, and the second row holds the coefficients of <span class="math inline">\(3y + z\)</span>.</p>
+</div></div>
+<p>The basis vectors do not have to be the standard ones. The images of any two linearly independent vectors are enough too, with one extra step.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.8 (From the images of two other vectors)</div><div class="kotak-isi">
+<p>A linear transformation <span class="math inline">\(T\)</span> satisfies <span class="math inline">\(T(1, 1) = (3, 1)\)</span> and <span class="math inline">\(T(1, -1) = (1, 5)\)</span>. Find its standard matrix.</p>
+<p><strong>Solution.</strong> First we write the standard basis vectors as linear combinations of <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 56%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1 = \frac{1}{2}(1, 1) + \frac{1}{2}(1, -1)\)</span></td>
+<td style="text-align: left;">The second components cancel.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{e}_1) = \frac{1}{2}(3, 1) + \frac{1}{2}(1, 5) = (2, 3)\)</span></td>
+<td style="text-align: left;">Property 7.1 item 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_2 = \frac{1}{2}(1, 1) - \frac{1}{2}(1, -1)\)</span></td>
+<td style="text-align: left;">The first components cancel.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{e}_2) = \frac{1}{2}(3, 1) - \frac{1}{2}(1, 5) = (1, -2)\)</span></td>
+<td style="text-align: left;">Property 7.1 item 2.</td>
+</tr>
+</tbody>
+</table>
+<p>So <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 3 &amp; -2 \end{bmatrix}\)</span>. Check: <span class="math inline">\(A\)</span> times <span class="math inline">\((1, 1)\)</span> gives <span class="math inline">\((3, 1)\)</span>, and <span class="math inline">\(A\)</span> times <span class="math inline">\((1, -1)\)</span> gives <span class="math inline">\((1, 5)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Just Two Points (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Drag the tips of the two arrows. Notice that the whole fish changes, although you only move two points.</li>
+<li>Press <strong>Challenge</strong>, then drag the two arrows until the green fish covers the dashed fish. Write down the matrix.</li>
+<li>Make the two arrows point along one line. What happens to the fish? Keep your answer for Section <a href="#sec-kernel" class="quarto-xref"><span>7.5</span></a>.</li>
+</ol>
+<div class="sim" data-sim="duatitik"></div>
+</div></div>
+</section>
+<section id="sec-ragam" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-ragam"><span class="header-section-number">7.3</span> A collection of transformations of the plane</h2>
+<p>With Property 7.2, making the matrix of a movement takes only one question: where do <span class="math inline">\(\mathbf{e}_1\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> go? <a href="#tbl-ragam" class="quarto-xref">Table&nbsp;<span>7.1</span></a> collects the answers for the movements that are used most often, and <a href="#fig-ragam" class="quarto-xref">Figure&nbsp;<span>7.3</span></a> shows what they do to the fish.</p>
+<div id="fig-ragam" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six panels: the fish widened, the fish reflected across the y-axis, the fish rotated by 30 degrees, the fish sheared, the fish reflected across the line y = x, and the fish projected onto a line segment on the line y = x.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ragam.svg" class="img-fluid figure-img" alt="Six panels: the fish widened, the fish reflected across the y-axis, the fish rotated by 30 degrees, the fish sheared, the fish reflected across the line y = x, and the fish projected onto a line segment on the line y = x.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: The same fish after six linear transformations. The dashed line is its original shape. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-ragam" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Standard matrices of some transformations of the plane <span class="citation" data-cites="anton2019 lay2021">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 1.8</a>, pp.&nbsp;76–89; <a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay et al. 2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>
+</figcaption>
+<div aria-describedby="tbl-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformation</th>
+<th style="text-align: center;">Image of <span class="math inline">\(\mathbf{e}_1\)</span></th>
+<th style="text-align: center;">Image of <span class="math inline">\(\mathbf{e}_2\)</span></th>
+<th style="text-align: center;">Standard matrix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">scaling with factors <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((a, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, b)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} a &amp; 0 \\ 0 &amp; b \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">reflection across the <span class="math inline">\(x\)</span>-axis</td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, -1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">reflection across the <span class="math inline">\(y\)</span>-axis</td>
+<td style="text-align: center;"><span class="math inline">\((-1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">reflection across the line <span class="math inline">\(y = x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">horizontal shear</td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((k, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; k \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">vertical shear</td>
+<td style="text-align: center;"><span class="math inline">\((1, k)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ k &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">projection onto the <span class="math inline">\(x\)</span>-axis</td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">projection onto the <span class="math inline">\(y\)</span>-axis</td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A <strong>shear</strong> is different from a translation. In a translation all points move by the same distance. In a horizontal shear, higher points move farther, while the points on the <span class="math inline">\(x\)</span>-axis stay still.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.9 (What Dimas did)</div><div class="kotak-isi">
+<p>Dimas lowered every point by half of its horizontal distance. Write down the matrix and name its type.</p>
+<p><strong>Solution.</strong> The rule is <span class="math inline">\(M(x, y) = (x,\ y - \frac{1}{2}x)\)</span>. The image of <span class="math inline">\(\mathbf{e}_1\)</span> is <span class="math inline">\((1, -\frac{1}{2})\)</span>, and <span class="math inline">\(\mathbf{e}_2\)</span> stays at <span class="math inline">\((0, 1)\)</span>. The matrix is</p>
+<p><span class="math display">\[M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix},\]</span></p>
+<p>a vertical shear with <span class="math inline">\(k = -\frac{1}{2}\)</span>. Dimas did not rotate his fish. He slanted it.</p>
+</div></div>
+<section id="rotations" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="rotations"><span class="header-section-number">7.3.1</span> Rotations</h3>
+<p>Turning the plane about the origin is called a <strong>rotation</strong>. A positive angle means counterclockwise. Where do the two basis vectors go when the plane is turned by <span class="math inline">\(\theta\)</span>?</p>
+<div id="fig-rotasi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A circle of radius 1. The vector e one turns to the point (cos θ, sin θ). The vector e two turns to the point (−sin θ, cos θ).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rotasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rotasi.svg" class="img-fluid figure-img" style="width:52.0%" alt="A circle of radius 1. The vector e one turns to the point (cos θ, sin θ). The vector e two turns to the point (−sin θ, cos θ).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rotasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: A rotation by <span class="math inline">\(\theta\)</span>. Both basis vectors keep length 1 and stay perpendicular to each other. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>The vector <span class="math inline">\(\mathbf{e}_1\)</span> has length 1, and after the turn it makes an angle <span class="math inline">\(\theta\)</span> with the <span class="math inline">\(x\)</span>-axis. By the meaning of sine and cosine, its tip is at <span class="math inline">\((\cos\theta, \sin\theta)\)</span>. The vector <span class="math inline">\(\mathbf{e}_2\)</span> is always 90° ahead of <span class="math inline">\(\mathbf{e}_1\)</span>, so its tip is that same point turned by another 90°. In Chapter 2 we saw that a rotation by 90° changes <span class="math inline">\((x, y)\)</span> into <span class="math inline">\((-y, x)\)</span>. The result is <span class="math inline">\((-\sin\theta, \cos\theta)\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.3 (Rotation matrix)</div><div class="kotak-isi">
+<p>The rotation by <span class="math inline">\(\theta\)</span> counterclockwise about the origin has the standard matrix</p>
+<p><span class="math display">\[R_\theta = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}.\]</span></p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 7.1</a>, pp.&nbsp;129–131)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(R_\theta\)</span> is read “R theta”.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.10 (A fish that truly dives)</div><div class="kotak-isi">
+<p>Rotate the nose of the fish <span class="math inline">\((3, 1)\)</span> by 30° clockwise. Check that its distance from the origin does not change.</p>
+<p><strong>Solution.</strong> Clockwise means <span class="math inline">\(\theta = -30°\)</span>. The cosine is <span class="math inline">\(\cos(-30°) = \frac{\sqrt{3}}{2} \approx 0.87\)</span>, and the sine is <span class="math inline">\(\sin(-30°) = -\frac{1}{2}\)</span>. So</p>
+<p><span class="math display">\[R_{-30°}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \\ -\frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{3\sqrt{3} + 1}{2} \\ \frac{\sqrt{3} - 3}{2} \end{bmatrix} \approx \begin{bmatrix} 3.10 \\ -0.63 \end{bmatrix}.\]</span></p>
+<p>The square of the original distance is <span class="math inline">\(3^2 + 1^2 = 10\)</span>. The square of the new distance is <span class="math inline">\(\frac{(3\sqrt{3} + 1)^2 + (\sqrt{3} - 3)^2}{4} = \frac{(28 + 6\sqrt{3}) + (12 - 6\sqrt{3})}{4} = 10\)</span>. The distance stays the same. With Dimas’s way, the nose moves to <span class="math inline">\((3, -\frac{1}{2})\)</span>, and the square of the distance becomes <span class="math inline">\(9.25\)</span>. That is why the shape of his fish is ruined.</p>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-senang.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>This morning I turned my head by 360 degrees. The matrix turned out to be the identity matrix. I still call it exercise.</p>
+</div></div>
+</section>
+<section id="reading-and-making-matrices" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="reading-and-making-matrices"><span class="header-section-number">7.3.2</span> Reading and making matrices</h3>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.11 (Reading a matrix)</div><div class="kotak-isi">
+<p>What does each of the following matrices do to the plane: (i) <span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span>, and (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}\)</span>?</p>
+<p><strong>Solution.</strong> Look at the columns.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 36%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Matrix</th>
+<th style="text-align: left;"><span class="math inline">\(\mathbf{e}_1\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> go to</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(i)</td>
+<td style="text-align: left;"><span class="math inline">\((-1, 0)\)</span> and <span class="math inline">\((0, -1)\)</span></td>
+<td style="text-align: left;">Both turn around. This is a rotation by 180°.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(ii)</td>
+<td style="text-align: left;"><span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 3)\)</span></td>
+<td style="text-align: left;">The picture becomes three times as tall.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(iii)</td>
+<td style="text-align: left;"><span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((2, 1)\)</span></td>
+<td style="text-align: left;">A horizontal shear with <span class="math inline">\(k = 2\)</span>.</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.12 (Projection onto the line y = x)</div><div class="kotak-isi">
+<p>Find the standard matrix of the orthogonal projection onto the line <span class="math inline">\(y = x\)</span>, then find the image of the fish’s nose <span class="math inline">\((3, 1)\)</span>.</p>
+<p><strong>Solution.</strong> The line points along <span class="math inline">\(\mathbf{d} = (1, 1)\)</span>. We apply the projection formula in Definition 1.11 to <span class="math inline">\(\mathbf{e}_1\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span>:</p>
+<p><span class="math display">\[\frac{\mathbf{e}_1 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1),\]</span></p>
+<p><span class="math display">\[\frac{\mathbf{e}_2 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1).\]</span></p>
+<p>Both columns are the same, so <span class="math inline">\(P = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>. The image of the nose is <span class="math inline">\(P(3, 1) = \frac{1}{2}(4, 4) = (2, 2)\)</span>. The point <span class="math inline">\((2, 2)\)</span> does lie on the line <span class="math inline">\(y = x\)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The Letter L on the Floor (about 15 minutes)</div><div class="kotak-isi">
+<p>Six students stand on a floor marked with coordinate axes, at the points <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((2, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, <span class="math inline">\((0, 2)\)</span>, and <span class="math inline">\((0, 3)\)</span>. Together they form the letter L.</p>
+<ol>
+<li>The lecturer names a matrix. Only two people may calculate, the ones standing at <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span>. Both move to their new places.</li>
+<li>The other four find their places from those two people, without doing any matrix multiplication.</li>
+<li>The class guesses the name of the transformation. Repeat with another matrix.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-komposisi" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-komposisi"><span class="header-section-number">7.4</span> Composition</h2>
+<p>A fish in a game often goes through several movements at once. It is widened so that it looks well fed, then rotated so that it faces up. Two movements carried out one after the other are one new movement.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.3 (Composition)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^k\)</span> and <span class="math inline">\(S: \mathbb{R}^k \to \mathbb{R}^m\)</span> be linear transformations. The <strong>composition</strong> <span class="math inline">\(S \circ T\)</span> is the transformation that does <span class="math inline">\(T\)</span> first and then <span class="math inline">\(S\)</span>:</p>
+<p><span class="math display">\[(S \circ T)(\mathbf{x}) = S(T(\mathbf{x})).\]</span></p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.9</a>, pp.&nbsp;90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.2</a>, pp.&nbsp;183–185)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(S \circ T\)</span> is read “S composed with T”. The one written on the right works first, because it is the one closest to <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.4 (The matrix of a composition)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(A\)</span> is the standard matrix of <span class="math inline">\(T\)</span> and <span class="math inline">\(B\)</span> is the standard matrix of <span class="math inline">\(S\)</span>, then <span class="math inline">\(S \circ T\)</span> is linear as well, and its standard matrix is <span class="math inline">\(BA\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.9</a>, pp.&nbsp;90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.2</a>, pp.&nbsp;183–185)</span>.</p>
+</div></div>
+<p>The reason takes one line: <span class="math inline">\(S(T(\mathbf{x})) = B(A\mathbf{x}) = (BA)\mathbf{x}\)</span>. This answers a question you may have kept since Chapter 2: why is matrix multiplication defined in such a complicated way? The rule is designed so that the product of two matrices is exactly the same as two movements carried out one after the other.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.13 (Widen then rotate, or rotate then widen)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> make a picture twice as wide, and let <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> rotate it by 90° counterclockwise. Compare the two orders.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 28%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Order</th>
+<th style="text-align: left;">Combined matrix</th>
+<th style="text-align: left;">What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">widen first, then rotate</td>
+<td style="text-align: left;"><span class="math inline">\(RD = \begin{bmatrix} 0 &amp; -1 \\ 2 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1\)</span> goes to <span class="math inline">\((0, 2)\)</span>. A long fish standing up.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rotate first, then widen</td>
+<td style="text-align: left;"><span class="math inline">\(DR = \begin{bmatrix} 0 &amp; -2 \\ 1 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_2\)</span> goes to <span class="math inline">\((-2, 0)\)</span>. A fat fish standing up.</td>
+</tr>
+</tbody>
+</table>
+<p>The widening always acts in the horizontal direction. In the first order, the horizontal direction is the length of the fish. In the second order, the fish is already standing, so the horizontal direction is the height of its body (<a href="#fig-komposisi" class="quarto-xref">Figure&nbsp;<span>7.5</span></a>).</p>
+</div></div>
+<div id="fig-komposisi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two rows with three pictures of a fish each. The top row ends with a long, slender fish. The bottom row ends with a short, fat fish.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-komposisi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-komposisi.svg" class="img-fluid figure-img" alt="Two rows with three pictures of a fish each. The top row ends with a long, slender fish. The bottom row ends with a short, fat fish.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-komposisi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Top row: the fish is widened first, then rotated. Bottom row: the fish is rotated first, then widened. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.14 (Two rotations)</div><div class="kotak-isi">
+<p>Compute <span class="math inline">\(R_{30°}R_{30°}\)</span> and explain the result.</p>
+<p><strong>Solution.</strong> With <span class="math inline">\(\cos 30° = \frac{\sqrt{3}}{2}\)</span> and <span class="math inline">\(\sin 30° = \frac{1}{2}\)</span>,</p>
+<p><span class="math display">\[\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \frac{3}{4} - \frac{1}{4} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{3}{4} - \frac{1}{4} \end{bmatrix} = \begin{bmatrix} \frac{1}{2} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
+<p>The result is <span class="math inline">\(R_{60°}\)</span>. Turning by 30° twice is indeed the same as turning by 60° once. In general, <span class="math inline">\(R_\alpha R_\beta = R_{\alpha + \beta}\)</span>. If this product is worked out with letters, the entry in row 1, column 1 gives <span class="math inline">\(\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta\)</span>. A formula you once had to memorize turns out to be nothing more than the product of two matrices.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.15 (Undoing a movement)</div><div class="kotak-isi">
+<p>Dimas wants to undo his shear, <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Which matrix should he use?</p>
+<p><strong>Solution.</strong> We are looking for a transformation whose composition with <span class="math inline">\(M\)</span> changes nothing, and that is <span class="math inline">\(M^{-1}\)</span> from Chapter 4. The determinant is 1, so</p>
+<p><span class="math display">\[M^{-1} = \begin{bmatrix} 1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}.\]</span></p>
+<p>The meaning is easy to guess: every point that was lowered by half of its horizontal distance is now raised by the same amount. For the same reason, a rotation by <span class="math inline">\(\theta\)</span> is undone by a rotation by <span class="math inline">\(-\theta\)</span>.</p>
+</div></div>
+</section>
+<section id="sec-kernel" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-kernel"><span class="header-section-number">7.5</span> Kernel and range</h2>
+<p>Dimas wants his aquarium to be three-dimensional. His screen is still two-dimensional, so every point <span class="math inline">\((x, y, z)\)</span> must be sent to a point on the screen. He uses a method you have known since school, the way we draw a cube on squared paper: points that are farther back are drawn a little to the upper right. If <span class="math inline">\(z\)</span> is the distance to the back, the rule is</p>
+<p><span class="math display">\[T(x, y, z) = \left(x + \tfrac{1}{2}z,\ y + \tfrac{1}{2}z\right).\]</span></p>
+<p>Its standard matrix is</p>
+<p><span class="math display">\[K = \begin{bmatrix} 1 &amp; 0 &amp; \frac{1}{2} \\ 0 &amp; 1 &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
+<p>Now something odd happens. The fish at <span class="math inline">\((2, 2, 0)\)</span> is drawn at the point <span class="math inline">\((2, 2)\)</span>. Another fish at <span class="math inline">\((1, 1, 2)\)</span> is drawn at <span class="math inline">\((1 + 1, 1 + 1)\)</span>, which is the point <span class="math inline">\((2, 2)\)</span> again. Two fish that are far apart share the same point on the screen (<a href="#fig-kamera" class="quarto-xref">Figure&nbsp;<span>7.6</span></a>). To explain this we need two sets.</p>
+<div id="fig-kamera" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: three-dimensional space with the points (2, 2, 0) and (1, 1, 2) joined by a red line. Right: a two-dimensional screen with a single point at (2, 2).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kamera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kamera.svg" class="img-fluid figure-img" style="width:88.0%" alt="Left: three-dimensional space with the points (2, 2, 0) and (1, 1, 2) joined by a red line. Right: a two-dimensional screen with a single point at (2, 2).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kamera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: Two fish in different places with the same image on the screen. Every point on the red line is drawn at the same point of the screen. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.4 (Kernel and range)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> be a linear transformation.</p>
+<ol>
+<li>The <strong>kernel</strong> of <span class="math inline">\(T\)</span> is the set of all vectors in Rⁿ that are sent to the zero vector, written <span class="math inline">\(\ker(T)\)</span>.</li>
+<li>The <strong>range</strong> of <span class="math inline">\(T\)</span> is the set of all images in Rᵐ, written <span class="math inline">\(\operatorname{ran}(T)\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.1</a>, pp.&nbsp;446–458)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.1</a>, pp.&nbsp;309–317)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(\ker(T)\)</span> is read “the kernel of T”, and <span class="math inline">\(\operatorname{ran}(T)\)</span> is read “the range of T”. The kernel lives on the input side, while the range lives on the output side. The kernel shows what is lost, and the range shows what can be produced.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.16 (Kernel and range of Dimas’s camera)</div><div class="kotak-isi">
+<p>Find the kernel and the range of <span class="math inline">\(T(x, y, z) = \left(x + \frac{1}{2}z,\ y + \frac{1}{2}z\right)\)</span>.</p>
+<p><strong>Solution.</strong> The kernel is the set of solutions of <span class="math inline">\(T(x, y, z) = (0, 0)\)</span>, that is, <span class="math inline">\(x + \frac{1}{2}z = 0\)</span> and <span class="math inline">\(y + \frac{1}{2}z = 0\)</span>. Set <span class="math inline">\(z = 2t\)</span>, then <span class="math inline">\(x = -t\)</span> and <span class="math inline">\(y = -t\)</span>. So</p>
+<p><span class="math display">\[\ker(T) = \{t(-1, -1, 2)\},\]</span></p>
+<p>a line through the origin. The range is all of R², because every point <span class="math inline">\((a, b)\)</span> on the screen is the image of <span class="math inline">\((a, b, 0)\)</span>.</p>
+</div></div>
+<p>That line is the viewing direction of the camera. Moving along it changes nothing on the screen.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.17 (Kernel and range of a projection)</div><div class="kotak-isi">
+<p>Find the kernel and the range of the projection onto the line <span class="math inline">\(y = x\)</span> in Example 7.12.</p>
+<p><strong>Solution.</strong> The formula is <span class="math inline">\(P(x, y) = \left(\frac{x + y}{2},\ \frac{x + y}{2}\right)\)</span>. The result is <span class="math inline">\((0, 0)\)</span> only if <span class="math inline">\(x + y = 0\)</span>. So the kernel is the line <span class="math inline">\(y = -x\)</span>, all multiples of <span class="math inline">\((1, -1)\)</span>. The two components of an image are always equal, and any number can appear. So the range is the line <span class="math inline">\(y = x\)</span>, all multiples of <span class="math inline">\((1, 1)\)</span>.</p>
+</div></div>
+<div id="fig-kernel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plane with the line y = x in green as the range and the line y = −x in red as the kernel. Dashed lines parallel to the kernel each cross the green line at one point.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kernel.svg" class="img-fluid figure-img" style="width:56.0%" alt="A plane with the line y = x in green as the range and the line y = −x in red as the kernel. Dashed lines parallel to the kernel each cross the green line at one point.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</span>. All points on one dashed line are sent to the same point. The red line through the origin is the kernel. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.18 (Kernel and range of a rotation)</div><div class="kotak-isi">
+<p>Find the kernel and the range of <span class="math inline">\(R_\theta\)</span>.</p>
+<p><strong>Solution.</strong> A rotation does not change lengths. An image of length 0 can only come from a vector of length 0, so <span class="math inline">\(\ker(R_\theta) = \{\mathbf{0}\}\)</span>. Every point <span class="math inline">\(\mathbf{b}\)</span> in the plane can also be reached, from the point <span class="math inline">\(R_{-\theta}\mathbf{b}\)</span>. So <span class="math inline">\(\operatorname{ran}(R_\theta)\)</span> is all of R².</p>
+</div></div>
+<section id="points-with-the-same-image" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="points-with-the-same-image"><span class="header-section-number">7.5.1</span> Points with the same image</h3>
+<p>The two fish differ by <span class="math inline">\((1, 1, 2) - (2, 2, 0) = (-1, -1, 2)\)</span>, and that difference is in the kernel. This is no coincidence.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.5 (When two images are the same)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(T\)</span> be linear. Then <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> if and only if <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> is in <span class="math inline">\(\ker(T)\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.2</a>, pp.&nbsp;459–470)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
+</div></div>
+<p>The reason is that <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> means the same as <span class="math inline">\(T(\mathbf{u}) - T(\mathbf{v}) = \mathbf{0}\)</span>. By Property 7.1 item 2, the left side is <span class="math inline">\(T(\mathbf{u} - \mathbf{v})\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.19 (Where is the fish?)</div><div class="kotak-isi">
+<p>On Dimas’s screen a fish appears at the point <span class="math inline">\((3, 1)\)</span>. Where could the fish be?</p>
+<p><strong>Solution.</strong> One possible place is <span class="math inline">\((3, 1, 0)\)</span>. By Property 7.5, the other places differ from it by a multiple of <span class="math inline">\((-1, -1, 2)\)</span>, so they all have the form <span class="math inline">\((3, 1, 0) + t(-1, -1, 2)\)</span>. For <span class="math inline">\(t = 1\)</span> we get <span class="math inline">\((2, 0, 2)\)</span>. Check: <span class="math inline">\(T(2, 0, 2) = (2 + 1,\ 0 + 1) = (3, 1)\)</span>. From the screen alone, the real place of the fish cannot be determined.</p>
+</div></div>
+<p>A transformation whose kernel contains a vector other than zero cannot be undone. A square matrix of this kind is a singular matrix (Chapter 4), and a matrix that is not square, such as <span class="math inline">\(K\)</span>, has no inverse in the first place.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Aquarium Camera (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Set the position of the red fish with the three sliders, then look at its place on the screen. Find two different positions that give the screen point <span class="math inline">\((2, 2)\)</span>.</li>
+<li>Use the slider <strong>along the kernel</strong>. What changes in the aquarium, and what changes on the screen?</li>
+<li>Choose the camera <strong>From the front</strong>. In which direction does the kernel point now?</li>
+</ol>
+<div class="sim" data-sim="kamera"></div>
+</div></div>
+<div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kedip.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>If something goes missing, check the kernel first. Everything that goes in there comes out as zero.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik7" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-praktik7"><span class="header-section-number">7.6</span> Practice: a fish and matrices</h2>
+<p>You do this notebook on your own, and it is not graded. Open the skeleton <code>AL-P07-NIM.ipynb</code> shared in class, or create a new notebook with that name.</p>
+<section id="step-1-the-fish-as-a-matrix" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="step-1-the-fish-as-a-matrix"><span class="header-section-number">7.6.1</span> Step 1: the fish as a matrix</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ikan <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="fl">1.8</span>, <span class="dv">3</span>, <span class="fl">2.2</span>, <span class="fl">1.7</span>, <span class="fl">1.4</span>, <span class="fl">0.8</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 [<span class="dv">0</span>, <span class="fl">0.7</span>, <span class="fl">0.2</span>, <span class="dv">1</span>, <span class="fl">1.6</span>, <span class="fl">2.2</span>, <span class="fl">1.6</span>, <span class="fl">1.3</span>, <span class="dv">2</span>, <span class="dv">0</span>]])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gambar(<span class="op">*</span>bentuk):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Draw several shapes in one plane."""</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> B <span class="kw">in</span> bentuk:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        plt.plot(B[<span class="dv">0</span>], B[<span class="dv">1</span>])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    plt.axis(<span class="st">"equal"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>gambar(ikan)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every column of <code>ikan</code> (the fish) is one point. The product <code>A @ ikan</code> sends all the points at once, because every column of the result is <span class="math inline">\(A\)</span> times one column.</p>
+</section>
+<section id="step-2-the-standard-matrix-from-a-function" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="step-2-the-standard-matrix-from-a-function"><span class="header-section-number">7.6.2</span> Step 2: the standard matrix from a function</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> matriks_standar(T, n):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Matrix whose columns are the images of e1 to en."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.column_stack([T(e) <span class="cf">for</span> e <span class="kw">in</span> np.eye(n)])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kamera(p):</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([p[<span class="dv">0</span>] <span class="op">+</span> p[<span class="dv">2</span>] <span class="op">/</span> <span class="dv">2</span>, p[<span class="dv">1</span>] <span class="op">+</span> p[<span class="dv">2</span>] <span class="op">/</span> <span class="dv">2</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> matriks_standar(kamera, <span class="dv">3</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(K)                      <span class="co"># [[1.  0.  0.5]</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                              <span class="co">#  [0.  1.  0.5]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This function is Property 7.2 written in a single line.</p>
+</section>
+<section id="step-3-dimass-way-and-a-rotation" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="step-3-dimass-way-and-a-rotation"><span class="header-section-number">7.6.3</span> Step 3: Dimas’s way and a rotation</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> putar(derajat):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Rotation matrix, positive means counterclockwise."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.radians(derajat)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[np.cos(t), <span class="op">-</span>np.sin(t)],</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                     [np.sin(t),  np.cos(t)]])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="op">-</span><span class="fl">0.5</span>, <span class="dv">1</span>]])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>gambar(ikan, M <span class="op">@</span> ikan, putar(<span class="op">-</span><span class="dv">30</span>) <span class="op">@</span> ikan)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(putar(<span class="op">-</span><span class="dv">30</span>) <span class="op">@</span> [<span class="dv">3</span>, <span class="dv">1</span>], <span class="dv">2</span>))      <span class="co"># [ 3.1  -0.63]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compare your picture with <a href="#fig-dimas" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> and the numbers with Example 7.10. The function <code>np.cos</code> needs the angle in radians, so the degrees are converted first with <code>np.radians</code>.</p>
+</section>
+<section id="step-4-testing-both-conditions-with-random-numbers" class="level3" data-number="7.6.4">
+<h3 data-number="7.6.4" class="anchored" data-anchor-id="step-4-testing-both-conditions-with-random-numbers"><span class="header-section-number">7.6.4</span> Step 4: testing both conditions with random numbers</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tampak_linear(T, n, kali<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""False if some random pair breaks the conditions of linearity."""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    acak <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(kali):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        u, v, c <span class="op">=</span> acak.normal(size<span class="op">=</span>n), acak.normal(size<span class="op">=</span>n), acak.normal()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> np.allclose(T(c <span class="op">*</span> u <span class="op">+</span> v), c <span class="op">*</span> T(u) <span class="op">+</span> T(v)):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tampak_linear(kamera, <span class="dv">3</span>))                         <span class="co"># True</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tampak_linear(<span class="kw">lambda</span> p: p <span class="op">+</span> np.array([<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>]), <span class="dv">2</span>))   <span class="co"># False, translation</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tampak_linear(<span class="kw">lambda</span> p: np.array([p[<span class="dv">0</span>] <span class="op">*</span> p[<span class="dv">1</span>], p[<span class="dv">0</span>]]), <span class="dv">2</span>))   <span class="co"># False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The result <code>False</code> is a valid disproof, because one failing example is enough. The result <code>True</code> proves nothing yet. It only means that one hundred trials found no violation.</p>
+</section>
+<section id="step-5-the-order-of-a-composition" class="level3" data-number="7.6.5">
+<h3 data-number="7.6.5" class="anchored" data-anchor-id="step-5-the-order-of-a-composition"><span class="header-section-number">7.6.5</span> Step 5: the order of a composition</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>]])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>gambar(putar(<span class="dv">90</span>) <span class="op">@</span> D <span class="op">@</span> ikan, D <span class="op">@</span> putar(<span class="dv">90</span>) <span class="op">@</span> ikan)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(putar(<span class="dv">30</span>) <span class="op">@</span> putar(<span class="dv">30</span>), putar(<span class="dv">60</span>)))    <span class="co"># True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-6-the-kernel-of-the-camera" class="level3" data-number="7.6.6">
+<h3 data-number="7.6.6" class="anchored" data-anchor-id="step-6-the-kernel-of-the-camera"><span class="header-section-number">7.6.6</span> Step 6: the kernel of the camera</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>arah <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(K <span class="op">@</span> arah)                                 <span class="co"># [0. 0.]</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(K <span class="op">@</span> (np.array([<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>]) <span class="op">+</span> t <span class="op">*</span> arah))   <span class="co"># always [3. 1.]</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linalg.matrix_rank(K)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, r, <span class="st">"| nulitas:"</span>, K.shape[<span class="dv">1</span>] <span class="op">-</span> r)    <span class="co"># rank: 2 | nulitas: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Four different places give the same point on the screen, as in Example 7.19.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Closing questions</div><div class="kotak-isi">
+<p>Answer in a text cell of the notebook:</p>
+<ol>
+<li>Write down the matrix that reflects the fish across the <span class="math inline">\(x\)</span>-axis, then check it with <code>gambar</code>.</li>
+<li>In one sentence, explain why two points are enough to know the movement of the whole fish.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri7" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-mandiri7"><span class="header-section-number">7.7</span> Reading on your own</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
+</div></div>
+<section id="kernel-and-range-inside-the-matrix" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="kernel-and-range-inside-the-matrix"><span class="header-section-number">7.7.1</span> Kernel and range inside the matrix</h3>
+<p>The kernel and the range are really two old friends from Chapter 6.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.6 (Reading the kernel and the range from the standard matrix)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(A\)</span> be the standard matrix of <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
+<ol>
+<li><span class="math inline">\(\ker(T)\)</span> is the null space of <span class="math inline">\(A\)</span>, and <span class="math inline">\(\operatorname{ran}(T)\)</span> is the column space of <span class="math inline">\(A\)</span>. Both are subspaces.</li>
+<li><span class="math inline">\(\dim \ker(T) + \dim \operatorname{ran}(T) = n\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.1</a>, pp.&nbsp;446–458)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
+</div></div>
+<p>For item 1, <span class="math inline">\(T(\mathbf{x}) = \mathbf{0}\)</span> means the same as <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>, and an image <span class="math inline">\(A\mathbf{x}\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span>. Item 2 is the rank–nullity theorem (Property 6.9) under a new name. For Dimas’s camera, the 3 dimensions of the input split into 2 dimensions that show on the screen and 1 dimension that is lost.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.20 (Kernel and range by elimination)</div><div class="kotak-isi">
+<p>Find a basis for the kernel and a basis for the range of <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> with <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 2 &amp; 1 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; -1 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong> The operations <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span>, give</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>The pivots are in columns 1 and 2, so a basis for the range is made of columns 1 and 2 of <span class="math inline">\(A\)</span>, namely <span class="math inline">\((1, 2, 1)\)</span> and <span class="math inline">\((1, 1, 2)\)</span>. For the kernel, set <span class="math inline">\(x_3 = s\)</span> and <span class="math inline">\(x_4 = t\)</span>. Row 2 gives <span class="math inline">\(x_2 = -s + t\)</span>, and row 1 gives <span class="math inline">\(x_1 = -x_2 - 2s = -s - t\)</span>. So <span class="math inline">\(\mathbf{x} = s(-1, -1, 1, 0) + t(-1, 1, 0, 1)\)</span>, and a basis for the kernel is <span class="math inline">\((-1, -1, 1, 0)\)</span> and <span class="math inline">\((-1, 1, 0, 1)\)</span>. The dimensions agree: <span class="math inline">\(2 + 2 = 4\)</span>.</p>
+</div></div>
+</section>
+<section id="one-to-one-and-onto" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="one-to-one-and-onto"><span class="header-section-number">7.7.2</span> One-to-one and onto</h3>
+<p>Two questions can be asked about every transformation. Are there two inputs with the same image? Can every output be reached?</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.5 (One-to-one and onto)</div><div class="kotak-isi">
+<p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called <strong>one-to-one</strong> if different vectors always have different images. It is called <strong>onto</strong> if every vector in Rᵐ is the image of at least one vector.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.2</a>, pp.&nbsp;459–470)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.7 (Testing one-to-one and onto)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(A\)</span> be the standard matrix of <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
+<ol>
+<li><span class="math inline">\(T\)</span> is one-to-one if and only if <span class="math inline">\(\ker(T) = \{\mathbf{0}\}\)</span>, that is, if the rank of <span class="math inline">\(A\)</span> equals <span class="math inline">\(n\)</span>.</li>
+<li><span class="math inline">\(T\)</span> is onto if and only if the rank of <span class="math inline">\(A\)</span> equals <span class="math inline">\(m\)</span>.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.2</a>, pp.&nbsp;459–470)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
+</div></div>
+<p>Item 1 comes from Property 7.5: two different inputs have the same image exactly when the kernel contains a vector other than zero. Item 2 says that the range must fill all of Rᵐ, and the dimension of the range is the rank.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.21 (Four possibilities)</div><div class="kotak-isi">
+<p>Decide whether each of the following transformations is one-to-one and whether it is onto: the rotation <span class="math inline">\(R_\theta\)</span>, Dimas’s camera, <span class="math inline">\(T(x, y) = (x, y, x + y)\)</span>, and the projection onto the line <span class="math inline">\(y = x\)</span>.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 6%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformation</th>
+<th style="text-align: center;">Rank</th>
+<th style="text-align: center;">One-to-one</th>
+<th style="text-align: center;">Onto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">rotation, R² to R²</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dimas’s camera, R³ to R²</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">no, because <span class="math inline">\(n = 3\)</span></td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((x, y, x + y)\)</span>, R² to R³</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no, because <span class="math inline">\(m = 3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">projection, R² to R²</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+</tbody>
+</table>
+<p>A transformation from R³ to R² is never one-to-one, because its rank is at most 2. That is why a single photo is not enough to know how far an object is from the camera.</p>
+</div></div>
+</section>
+<section id="homogeneous-coordinates-and-affine-transformations" class="level3" data-number="7.7.3">
+<h3 data-number="7.7.3" class="anchored" data-anchor-id="homogeneous-coordinates-and-affine-transformations"><span class="header-section-number">7.7.3</span> Homogeneous coordinates and affine transformations</h3>
+<p>A translation is not linear, so no <span class="math inline">\(2 \times 2\)</span> matrix can carry it out. Yet a game needs turns and shifts together. The way out is to add one component.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.6 (Affine transformation and homogeneous coordinates)</div><div class="kotak-isi">
+<p>A transformation of the form <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> is called an <strong>affine transformation</strong>. The <strong>homogeneous coordinates</strong> of the point <span class="math inline">\((x, y)\)</span> are <span class="math inline">\((x, y, 1)\)</span>.</p>
+<p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 8.1</a>, pp.&nbsp;147–149)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.7</a>, pp.&nbsp;171–178)</span>.</p>
+</div></div>
+<p>An affine transformation is a linear transformation followed by a translation. In homogeneous coordinates, an affine transformation becomes a single matrix multiplication:</p>
+<p><span class="math display">\[\begin{bmatrix} a_{11} &amp; a_{12} &amp; b_1 \\ a_{21} &amp; a_{22} &amp; b_2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} a_{11}x + a_{12}y + b_1 \\ a_{21}x + a_{22}y + b_2 \\ 1 \end{bmatrix}.\]</span></p>
+<p>The job of the number 1 in the third component is to bring in <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.22 (A translation as a 3 × 3 matrix)</div><div class="kotak-isi">
+<p>Write <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> as a <span class="math inline">\(3 \times 3\)</span> matrix, then shift the fish’s nose <span class="math inline">\((3, 1)\)</span>.</p>
+<p><strong>Solution.</strong> The linear part is the identity matrix, and the shift <span class="math inline">\((-2, 1)\)</span> goes into the third column:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; -2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} 3 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}.\]</span></p>
+<p>The first two components give the point <span class="math inline">\((1, 2)\)</span>, the same as <span class="math inline">\((3 - 2,\ 1 + 1)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.23 (Turning about its nose)</div><div class="kotak-isi">
+<p>The fish has to rotate by 90° counterclockwise about its nose, <span class="math inline">\((3, 1)\)</span>, instead of the origin. Find the <span class="math inline">\(3 \times 3\)</span> matrix.</p>
+<p><strong>Solution.</strong> We only have matrices for rotations about the origin. So first move the nose to the origin, then rotate, then move it back.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">shift the nose to the origin</td>
+<td style="text-align: left;"><span class="math inline">\((x, y)\)</span> becomes <span class="math inline">\((x - 3,\ y - 1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rotate by 90°</td>
+<td style="text-align: left;"><span class="math inline">\((p, q)\)</span> becomes <span class="math inline">\((-q,\ p)\)</span>, so the result is <span class="math inline">\((-y + 1,\ x - 3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">move back</td>
+<td style="text-align: left;">add <span class="math inline">\((3, 1)\)</span>, so the result is <span class="math inline">\((-y + 4,\ x - 2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The matrix is <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Check: the nose <span class="math inline">\((3, 1)\)</span> is sent to <span class="math inline">\((-1 + 4,\ 3 - 2) = (3, 1)\)</span>, so the nose does stay still. The same matrix is obtained by multiplying the three <span class="math inline">\(3 \times 3\)</span> matrices from right to left.</p>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>Homogeneous coordinates were introduced long before there were computers. Four people discovered them independently, Bobillier, Plücker, Feuerbach, and Möbius, and Möbius’s work on them appeared in 1827 <span class="citation" data-cites="ghali2008">(<a href="bab01.html#ref-ghali2008" role="doc-biblioref">Ghali 2008, chap. 12</a> and 13)</span>. Today these coordinates are widely used in computer graphics programs.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-rangkuman7" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-rangkuman7"><span class="header-section-number">7.8</span> Summary</h2>
+<ul>
+<li>A linear transformation meets two conditions: <span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span> and <span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span>.</li>
+<li>A linear transformation always sends the zero vector to the zero vector. That is why a translation is not a linear transformation.</li>
+<li>Every linear transformation is multiplication by its standard matrix. The columns of the standard matrix are the images of the standard basis vectors.</li>
+<li>The composition of two linear transformations is the product of their matrices. The one that works first is written on the right.</li>
+<li>The kernel contains all inputs that are sent to zero, and the range contains all outputs that can be reached.</li>
+<li>Two inputs have the same image exactly when their difference is in the kernel.</li>
+</ul>
+<p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang7" class="quarto-xref">Table&nbsp;<span>7.2</span></a>.</p>
+<div id="tbl-lambang7" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: How to read the symbols in Chapter 7
+</figcaption>
+<div aria-describedby="tbl-lambang7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span></td>
+<td style="text-align: left;">T from R n to R m</td>
+<td style="text-align: left;">a transformation with inputs in Rⁿ and outputs in Rᵐ</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(T(\mathbf{v})\)</span></td>
+<td style="text-align: left;">T of v</td>
+<td style="text-align: left;">the image of <span class="math inline">\(\mathbf{v}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(R_\theta\)</span></td>
+<td style="text-align: left;">R theta</td>
+<td style="text-align: left;">the matrix of the rotation by <span class="math inline">\(\theta\)</span> counterclockwise</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(S \circ T\)</span></td>
+<td style="text-align: left;">S composed with T</td>
+<td style="text-align: left;">first <span class="math inline">\(T\)</span>, then <span class="math inline">\(S\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\ker(T)\)</span></td>
+<td style="text-align: left;">the kernel of T</td>
+<td style="text-align: left;">all inputs whose image is <span class="math inline">\(\mathbf{0}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{ran}(T)\)</span></td>
+<td style="text-align: left;">the range of T</td>
+<td style="text-align: left;">all images</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((x, y, 1)\)</span></td>
+<td style="text-align: left;">x, y, one</td>
+<td style="text-align: left;">the homogeneous coordinates of the point <span class="math inline">\((x, y)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linear transformation (transformasi linear), standard matrix (matriks standar), scaling (skala), reflection (cermin), rotation (rotasi), shear (geser miring), projection (proyeksi), translation (translasi), composition (komposisi), kernel (kernel), range (jangkauan), one-to-one (satu-satu), onto (pada), affine transformation (transformasi afin), homogeneous coordinates (koordinat homogen).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Write down the visitors’ questions that you could not answer at Pameran Kasus 1, then find the answers.</label></li>
+<li><label><input type="checkbox">Check whether the model of your Kasus Pilihan contains a linear transformation, and write down its matrix.</label></li>
+<li><label><input type="checkbox">Work on the practice notebook in Section <a href="#sec-praktik7" class="quarto-xref"><span>7.6</span></a>.</label></li>
+<li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a>.</label></li>
+<li><label><input type="checkbox">Reread the summaries of Chapters 1 to 7 to prepare for the midterm exam (UTS).</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham7" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-cek-paham7"><span class="header-section-number">7.9</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>Why is a translation not a linear transformation?</li>
+<li>How many images do you need to know to determine a linear transformation from R² to R²? Why is that enough?</li>
+<li>What does the second column of the standard matrix contain?</li>
+<li>A picture is reflected with <span class="math inline">\(C\)</span> first, then rotated with <span class="math inline">\(R\)</span>. Write down the single matrix.</li>
+<li>The kernel of a transformation contains only the zero vector. What does this mean for two different points?</li>
+<li>The standard matrix of <span class="math inline">\(T\)</span> has size <span class="math inline">\(2 \times 3\)</span>. Why does its kernel have to contain a vector other than zero?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>A translation sends the origin to another place, while a linear transformation must send <span class="math inline">\(\mathbf{0}\)</span> to <span class="math inline">\(\mathbf{0}\)</span> (Property 7.1).</li>
+<li>Two, as long as the two vectors are linearly independent. They form a basis for R², so every other vector is a linear combination of them, and its image is determined too.</li>
+<li>The image of <span class="math inline">\(\mathbf{e}_2\)</span>.</li>
+<li><span class="math inline">\(RC\)</span>. The one that works first is written on the right.</li>
+<li>Two different points always have different images (Property 7.5).</li>
+<li>The rank is at most 2, so the dimension of the kernel is at least <span class="math inline">\(3 - 2 = 1\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan7" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-latihan7"><span class="header-section-number">7.10</span> Exercises</h2>
+<p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 7 Exercises</div><div class="kotak-isi">
+<p>Conditions for linearity</p>
+<ol>
+<li>Check whether each of the following transformations is linear: (i) <span class="math inline">\(T(x, y) = (2x - y,\ x)\)</span>, (ii) <span class="math inline">\(T(x, y) = (x,\ y^2)\)</span>, (iii) <span class="math inline">\(T(x, y) = (x + y,\ x - 5)\)</span>.</li>
+<li>The transformation <span class="math inline">\(T\)</span> is linear, with <span class="math inline">\(T(\mathbf{u}) = (1, 4)\)</span> and <span class="math inline">\(T(\mathbf{v}) = (2, -1)\)</span>. Find <span class="math inline">\(T(2\mathbf{u} + 3\mathbf{v})\)</span>.</li>
+<li>We know that <span class="math inline">\(T(1, 0) = (1, 2)\)</span>, <span class="math inline">\(T(0, 1) = (3, 0)\)</span>, and <span class="math inline">\(T(1, 1) = (4, 3)\)</span>. Can <span class="math inline">\(T\)</span> be linear?</li>
+<li>Use Definition 7.1 to show that <span class="math inline">\(T(\mathbf{x}) = 5\mathbf{x}\)</span> is linear.</li>
+</ol>
+<p>Standard matrix</p>
+<ol start="5">
+<li>Find the standard matrix of <span class="math inline">\(T(x, y) = (3x + y,\ -x,\ 2y)\)</span>.</li>
+<li>A linear transformation <span class="math inline">\(T\)</span> sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\((0, 2)\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> to <span class="math inline">\((-1, 1)\)</span>. Find its standard matrix and <span class="math inline">\(T(3, -2)\)</span>.</li>
+<li>A linear transformation <span class="math inline">\(T\)</span> satisfies <span class="math inline">\(T(2, 1) = (5, 0)\)</span> and <span class="math inline">\(T(1, 1) = (3, 1)\)</span>. Find its standard matrix.</li>
+<li>What is the size of the standard matrix of a linear transformation from R⁵ to R²?</li>
+</ol>
+<p>Transformations of the plane and composition</p>
+<ol start="9">
+<li>Write down the standard matrix of (i) an enlargement by a factor of three in every direction, (ii) a horizontal shear with <span class="math inline">\(k = -1\)</span>, and (iii) a rotation by 60° counterclockwise.</li>
+<li>What do the matrices (i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span> and (ii) <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{bmatrix}\)</span> do to the plane?</li>
+<li>Rotate the points <span class="math inline">\((2, 0)\)</span> and <span class="math inline">\((1, 1)\)</span> by 45° counterclockwise.</li>
+<li>A picture is reflected across the <span class="math inline">\(y\)</span>-axis, then sheared horizontally with <span class="math inline">\(k = 1\)</span>. Find the combined matrix. Is the result the same if the order is swapped?</li>
+<li>A picture is reflected across the <span class="math inline">\(x\)</span>-axis, then across the line <span class="math inline">\(y = x\)</span>. Which single transformation has the same effect?</li>
+<li>Find the standard matrix of the orthogonal projection onto the line <span class="math inline">\(y = 2x\)</span>.</li>
+</ol>
+<p>Kernel and range</p>
+<ol start="15">
+<li>Find the kernel and the range of <span class="math inline">\(T(x, y) = (x - y,\ 2x - 2y)\)</span>.</li>
+<li>A camera uses the rule <span class="math inline">\(T(x, y, z) = (x - z,\ y)\)</span>. Find its kernel, then name two other points with the same image as <span class="math inline">\((1, 1, 1)\)</span>.</li>
+<li>The standard matrix of <span class="math inline">\(T: \mathbb{R}^4 \to \mathbb{R}^2\)</span> has rank 2. Find the dimension of the kernel and the dimension of the range.</li>
+</ol>
+<p>Independent reading</p>
+<ol start="18">
+<li>Decide whether each of the following transformations is one-to-one and whether it is onto: (i) <span class="math inline">\(T(x, y) = (x,\ x + y,\ y)\)</span> and (ii) <span class="math inline">\(T(x, y, z) = (x + y,\ y + z)\)</span>.</li>
+<li>Find the <span class="math inline">\(3 \times 3\)</span> matrix of a rotation by 90° counterclockwise followed by a shift of <span class="math inline">\((2, 0)\)</span>. Also find the matrix if the order is swapped, then compare the images of the point <span class="math inline">\((1, 1)\)</span>.</li>
+<li>Do the six Quick Quiz questions in Section <a href="#sec-syarat" class="quarto-xref"><span>7.1</span></a> and write down the reasons.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 7 Exercises</summary><div class="kotak-isi">
+<ol>
+<li>(i) Linear, with the standard matrix <span class="math inline">\(\begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>. (ii) No, because <span class="math inline">\(T(0, 2) = (0, 4)\)</span>, while <span class="math inline">\(2T(0, 1) = (0, 2)\)</span>. (iii) No, because <span class="math inline">\(T(0, 0) = (0, -5)\)</span>.</li>
+<li><span class="math inline">\(2(1, 4) + 3(2, -1) = (8, 5)\)</span>.</li>
+<li>No.&nbsp;If <span class="math inline">\(T\)</span> were linear, <span class="math inline">\(T(1, 1)\)</span> would have to equal <span class="math inline">\((1, 2) + (3, 0) = (4, 2)\)</span>.</li>
+<li><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = 5(\mathbf{u} + \mathbf{v}) = 5\mathbf{u} + 5\mathbf{v} = T(\mathbf{u}) + T(\mathbf{v})\)</span>, and <span class="math inline">\(T(c\mathbf{u}) = 5(c\mathbf{u}) = c(5\mathbf{u}) = cT(\mathbf{u})\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 3 &amp; 1 \\ -1 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 2 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\(T(3, -2) = 3(0, 2) - 2(-1, 1) = (2, 4)\)</span>.</li>
+<li>Because <span class="math inline">\(\mathbf{e}_1 = (2, 1) - (1, 1)\)</span>, we have <span class="math inline">\(T(\mathbf{e}_1) = (2, -1)\)</span>. Because <span class="math inline">\(\mathbf{e}_2 = 2(1, 1) - (2, 1)\)</span>, we have <span class="math inline">\(T(\mathbf{e}_2) = (1, 2)\)</span>. The matrix is <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ -1 &amp; 2 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(2 \times 5\)</span>.</li>
+<li>(i) <span class="math inline">\(\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span>. (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{bmatrix}\)</span>. (iii) <span class="math inline">\(\frac{1}{2}\begin{bmatrix} 1 &amp; -\sqrt{3} \\ \sqrt{3} &amp; 1 \end{bmatrix}\)</span>.</li>
+<li>(i) The picture becomes half as tall. (ii) The picture is reflected across the line <span class="math inline">\(y = -x\)</span>, because <span class="math inline">\((1, 0)\)</span> goes to <span class="math inline">\((0, -1)\)</span> and <span class="math inline">\((0, 1)\)</span> goes to <span class="math inline">\((-1, 0)\)</span>.</li>
+<li><span class="math inline">\((\sqrt{2}, \sqrt{2})\)</span> and <span class="math inline">\((0, \sqrt{2})\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} -1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span>. If the order is swapped, the result is <span class="math inline">\(\begin{bmatrix} -1 &amp; -1 \\ 0 &amp; 1 \end{bmatrix}\)</span>, so they are not the same.</li>
+<li><span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, a rotation by 90° counterclockwise. Two reflections make one rotation.</li>
+<li><span class="math inline">\(\frac{1}{5}\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}\)</span>, from projecting <span class="math inline">\(\mathbf{e}_1\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> onto <span class="math inline">\((1, 2)\)</span>.</li>
+<li>The kernel is the line <span class="math inline">\(y = x\)</span>, all multiples of <span class="math inline">\((1, 1)\)</span>. The range is the line <span class="math inline">\(y = 2x\)</span>, all multiples of <span class="math inline">\((1, 2)\)</span>.</li>
+<li><span class="math inline">\(\ker(T) = \{t(1, 0, 1)\}\)</span>. Examples of other points: <span class="math inline">\((0, 1, 0)\)</span> and <span class="math inline">\((2, 1, 2)\)</span>. All three are drawn at <span class="math inline">\((0, 1)\)</span>.</li>
+<li>The dimension of the range is 2, and the dimension of the kernel is <span class="math inline">\(4 - 2 = 2\)</span>.</li>
+<li>(i) One-to-one but not onto, because the rank is 2 and the outputs are in R³. (ii) Onto but not one-to-one, because the rank is 2 and the inputs are in R³.</li>
+<li>Rotate then shift: <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\((1, 1)\)</span> is sent to <span class="math inline">\((1, 1)\)</span>. Shift then rotate: <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\((1, 1)\)</span> is sent to <span class="math inline">\((-1, 3)\)</span>.</li>
+<li>Linear, not linear, linear, not linear, linear, not linear.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-8" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-8">Next in Chapter 8</h2>
+<p>Chapter 8 brings no new material. It trains you to choose a tool from the first seven chapters, and you read it on your own before the midterm exam (UTS). After the UTS we return to linear systems with much bigger problems, and the computer does the elimination. Dimas’s fish will swim again in week 12, when matrices are used to process photos and animations.</p>
+<p>Further reading: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, secs. 1.8, 1.9, 8.1</a>, and 8.2)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.1</a> and 8.2)</span>, <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, secs. 1.8, 1.9</a>, and 2.7)</span>, <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 7.1</a> and 8.1)</span>, and the videos on linear transformations in <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="references-for-chapter-7" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-7">References for Chapter 7</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-ghali2008" class="csl-entry" role="listitem">
+Ghali, Sherif. 2008. <em>Introduction to Geometric Computing</em>. Springer. <a href="https://doi.org/10.1007/978-1-84800-115-2">https://doi.org/10.1007/978-1-84800-115-2</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, and Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, global edition. Pearson.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Video Series]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab06.html" class="pagination-link" aria-label="Linear Independence, Basis, and Rank">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab08.html" class="pagination-link" aria-label="Connecting Chapters 1 to 7">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

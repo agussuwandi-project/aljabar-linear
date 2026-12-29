@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Matrices – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab03.html" rel="next">
+<link href="./bab01.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab02.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-notasi-matriks" id="toc-sec-notasi-matriks" class="nav-link active" data-scroll-target="#sec-notasi-matriks"><span class="header-section-number">2.1</span> Matrices and their notation</a>
+  <ul class="collapse">
+  <li><a href="#vectors-are-matrices-too" id="toc-vectors-are-matrices-too" class="nav-link" data-scroll-target="#vectors-are-matrices-too"><span class="header-section-number">2.1.1</span> Vectors are matrices too</a></li>
+  <li><a href="#data-as-matrices" id="toc-data-as-matrices" class="nav-link" data-scroll-target="#data-as-matrices"><span class="header-section-number">2.1.2</span> Data as matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-jenis" id="toc-sec-jenis" class="nav-link" data-scroll-target="#sec-jenis"><span class="header-section-number">2.2</span> Types of matrices and the transpose</a>
+  <ul class="collapse">
+  <li><a href="#the-transpose" id="toc-the-transpose" class="nav-link" data-scroll-target="#the-transpose"><span class="header-section-number">2.2.1</span> The transpose</a></li>
+  </ul></li>
+  <li><a href="#sec-jumlah-matriks" id="toc-sec-jumlah-matriks" class="nav-link" data-scroll-target="#sec-jumlah-matriks"><span class="header-section-number">2.3</span> Addition and scalar multiplication</a>
+  <ul class="collapse">
+  <li><a href="#application-the-brightness-contrast-and-negative-buttons" id="toc-application-the-brightness-contrast-and-negative-buttons" class="nav-link" data-scroll-target="#application-the-brightness-contrast-and-negative-buttons"><span class="header-section-number">2.3.1</span> Application: the brightness, contrast, and negative buttons</a></li>
+  </ul></li>
+  <li><a href="#sec-kali" id="toc-sec-kali" class="nav-link" data-scroll-target="#sec-kali"><span class="header-section-number">2.4</span> Matrix multiplication</a>
+  <ul class="collapse">
+  <li><a href="#from-shopping-to-matrix-multiplication" id="toc-from-shopping-to-matrix-multiplication" class="nav-link" data-scroll-target="#from-shopping-to-matrix-multiplication"><span class="header-section-number">2.4.1</span> From shopping to matrix multiplication</a></li>
+  <li><a href="#the-order-of-multiplication-must-not-be-swapped" id="toc-the-order-of-multiplication-must-not-be-swapped" class="nav-link" data-scroll-target="#the-order-of-multiplication-must-not-be-swapped"><span class="header-section-number">2.4.2</span> The order of multiplication must not be swapped</a></li>
+  <li><a href="#mirroring-a-photo-with-matrix-multiplication" id="toc-mirroring-a-photo-with-matrix-multiplication" class="nav-link" data-scroll-target="#mirroring-a-photo-with-matrix-multiplication"><span class="header-section-number">2.4.3</span> Mirroring a photo with matrix multiplication</a></li>
+  </ul></li>
+  <li><a href="#sec-pengubah" id="toc-sec-pengubah" class="nav-link" data-scroll-target="#sec-pengubah"><span class="header-section-number">2.5</span> Matrices as vector transformers</a>
+  <ul class="collapse">
+  <li><a href="#running-two-machines-in-a-row" id="toc-running-two-machines-in-a-row" class="nav-link" data-scroll-target="#running-two-machines-in-a-row"><span class="header-section-number">2.5.1</span> Running two machines in a row</a></li>
+  <li><a href="#one-layer-of-a-neural-network" id="toc-one-layer-of-a-neural-network" class="nav-link" data-scroll-target="#one-layer-of-a-neural-network"><span class="header-section-number">2.5.2</span> One layer of a neural network</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik2" id="toc-sec-praktik2" class="nav-link" data-scroll-target="#sec-praktik2"><span class="header-section-number">2.6</span> Practice: a photo as a matrix</a>
+  <ul class="collapse">
+  <li><a href="#step-1-matrices-in-numpy" id="toc-step-1-matrices-in-numpy" class="nav-link" data-scroll-target="#step-1-matrices-in-numpy"><span class="header-section-number">2.6.1</span> Step 1: matrices in NumPy</a></li>
+  <li><a href="#step-2-loading-a-photo" id="toc-step-2-loading-a-photo" class="nav-link" data-scroll-target="#step-2-loading-a-photo"><span class="header-section-number">2.6.2</span> Step 2: loading a photo</a></li>
+  <li><a href="#step-3-brightness-contrast-and-negative" id="toc-step-3-brightness-contrast-and-negative" class="nav-link" data-scroll-target="#step-3-brightness-contrast-and-negative"><span class="header-section-number">2.6.3</span> Step 3: brightness, contrast, and negative</a></li>
+  <li><a href="#step-4-mirroring-in-two-ways" id="toc-step-4-mirroring-in-two-ways" class="nav-link" data-scroll-target="#step-4-mirroring-in-two-ways"><span class="header-section-number">2.6.4</span> Step 4: mirroring in two ways</a></li>
+  <li><a href="#step-5-checking-hand-computations-with-the-computer" id="toc-step-5-checking-hand-computations-with-the-computer" class="nav-link" data-scroll-target="#step-5-checking-hand-computations-with-the-computer"><span class="header-section-number">2.6.5</span> Step 5: checking hand computations with the computer</a></li>
+  <li><a href="#step-6-one-layer-of-a-neural-network" id="toc-step-6-one-layer-of-a-neural-network" class="nav-link" data-scroll-target="#step-6-one-layer-of-a-neural-network"><span class="header-section-number">2.6.6</span> Step 6: one layer of a neural network</a></li>
+  <li><a href="#case-market-about-20-minutes" id="toc-case-market-about-20-minutes" class="nav-link" data-scroll-target="#case-market-about-20-minutes"><span class="header-section-number">2.6.7</span> Case Market (about 20 minutes)</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri2" id="toc-sec-mandiri2" class="nav-link" data-scroll-target="#sec-mandiri2"><span class="header-section-number">2.7</span> Reading on your own</a>
+  <ul class="collapse">
+  <li><a href="#properties-of-matrix-operations" id="toc-properties-of-matrix-operations" class="nav-link" data-scroll-target="#properties-of-matrix-operations"><span class="header-section-number">2.7.1</span> Properties of matrix operations</a></li>
+  <li><a href="#the-product-ax-as-a-linear-combination-of-columns" id="toc-the-product-ax-as-a-linear-combination-of-columns" class="nav-link" data-scroll-target="#the-product-ax-as-a-linear-combination-of-columns"><span class="header-section-number">2.7.2</span> The product Ax as a linear combination of columns</a></li>
+  <li><a href="#powers-of-a-matrix" id="toc-powers-of-a-matrix" class="nav-link" data-scroll-target="#powers-of-a-matrix"><span class="header-section-number">2.7.3</span> Powers of a matrix</a></li>
+  <li><a href="#a-color-photo-as-three-matrices" id="toc-a-color-photo-as-three-matrices" class="nav-link" data-scroll-target="#a-color-photo-as-three-matrices"><span class="header-section-number">2.7.4</span> A color photo as three matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman2" id="toc-sec-rangkuman2" class="nav-link" data-scroll-target="#sec-rangkuman2"><span class="header-section-number">2.8</span> Summary</a></li>
+  <li><a href="#sec-cek-paham2" id="toc-sec-cek-paham2" class="nav-link" data-scroll-target="#sec-cek-paham2"><span class="header-section-number">2.9</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan2" id="toc-sec-latihan2" class="nav-link" data-scroll-target="#sec-latihan2"><span class="header-section-number">2.10</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-3" id="toc-next-in-chapter-3" class="nav-link" data-scroll-target="#next-in-chapter-3">Next in Chapter 3</a></li>
+  <li><a href="#references-for-chapter-2" id="toc-references-for-chapter-2" class="nav-link" data-scroll-target="#references-for-chapter-2">References for Chapter 2</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab2" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 2 Map</div><div class="kotak-isi">
+<p>Goal: after this chapter, you can explain what a matrix is, its types and operations, the condition for multiplying matrices and why the order must not be swapped, and the roles of matrices as vector transformers and as photos (Sub-CPMK 61, level C2, understanding).</p>
+<ul>
+<li>Theory in class (about 100 minutes): Sections <a href="#sec-notasi-matriks" class="quarto-xref"><span>2.1</span></a> to <a href="#sec-pengubah" class="quarto-xref"><span>2.5</span></a>.</li>
+<li>Practice in class (about 100 minutes): Section <a href="#sec-praktik2" class="quarto-xref"><span>2.6</span></a>, in Google Colab, ending with the Case Market (<em>Pasar Kasus</em>).</li>
+<li>Reading on your own (about 60 minutes): Section <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>.</li>
+<li>This week’s outcome: you start Misi 1C (a photo as a matrix), and your Chosen Case (<em>Kasus Pilihan</em>) topic is decided. The whole of Misi 1 is due at the end of week 4.</li>
+</ul>
+</div></div>
+<p>Open a photo on your phone and zoom in until you cannot zoom any further. What remains are little squares, each with a single color. These squares are called pixels. Your phone does not store “a face” or “the sky”. All it stores is a number for every pixel, neatly arranged in rows and columns (<a href="#fig-foto-matriks" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>).</p>
+<div id="fig-foto-matriks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. Left: gray squares forming the letter F. Right: a table with five rows and four columns of numbers; row 1, for example, contains 30, 50, 70, 200.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-foto-matriks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-foto-matriks.svg" class="img-fluid figure-img" style="width:72.0%" alt="Two panels. Left: gray squares forming the letter F. Right: a table with five rows and four columns of numbers; row 1, for example, contains 30, 50, 70, 200.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-foto-matriks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: A black-and-white photo with 5 rows and 4 columns. Left: the photo of the letter F as you see it on the screen. Right: the stored brightness values, from 0 (black) to 255 (white). Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>An arrangement of numbers like this is called a matrix. Once a photo is seen as a matrix, every button in a photo-editing app becomes a computation. Brightening a photo is addition, raising the contrast is multiplication, and flipping a photo is multiplication by another matrix.</p>
+<p>There is one question we will answer in the middle of this chapter. Putting on socks and then shoes is clearly different from putting on shoes and then socks. Putting on a hat and then a watch, however, is the same as doing it the other way round. Do you think multiplying two matrices is more like socks and shoes, or more like a hat and a watch? Write down your guess first. The answer is in Section <a href="#sec-kali" class="quarto-xref"><span>2.4</span></a>.</p>
+<section id="sec-notasi-matriks" class="level2 page-columns page-full" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-notasi-matriks"><span class="header-section-number">2.1</span> Matrices and their notation</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.1 (Matrix)</div><div class="kotak-isi">
+<p>A <strong>matrix</strong> is a rectangular arrangement of numbers in rows and columns, written</p>
+<p><span class="math display">\[A = \begin{bmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{bmatrix}.\]</span></p>
+<p>Each number in it is called an <strong>entry</strong>. The entry <span class="math inline">\(a_{ij}\)</span> is in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>. A matrix with <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns has size <span class="math inline">\(m \times n\)</span>. Two matrices are equal if and only if they have the same size and all entries in the same position are equal.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.1</a>, pp.&nbsp;107–112)</span>.</p>
+</div></div>
+
+<div class="no-row-height column-margin column-container"><div class="samping">
+<p>The size <span class="math inline">\(m \times n\)</span> is read “m by n”. Rows always come first, so a <span class="math inline">\(5 \times 4\)</span> matrix has 5 rows and 4 columns.</p>
+<p>The entry <span class="math inline">\(a_{ij}\)</span> is read “a i j”. The first number points to the row, and the second number points to the column. So <span class="math inline">\(a_{12}\)</span> is read “a one two”, not “a twelve”.</p>
+<p>The dots <span class="math inline">\(\cdots\)</span> and <span class="math inline">\(\vdots\)</span> are read “and so on”, to the right or downward.</p>
+</div></div><p>Rows run horizontally, and columns run vertically. A matrix is named with a capital letter, for example <span class="math inline">\(A\)</span>, and its entries use the same letter in lower case, for example <span class="math inline">\(a_{12}\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.1 (Size and entries)</div><div class="kotak-isi">
+<p>The photo of the letter F in <a href="#fig-foto-matriks" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> is stored as the matrix</p>
+<p><span class="math display">\[F = \begin{bmatrix} 30 &amp; 50 &amp; 70 &amp; 200 \\ 40 &amp; 190 &amp; 195 &amp; 205 \\ 50 &amp; 60 &amp; 200 &amp; 210 \\ 60 &amp; 195 &amp; 205 &amp; 215 \\ 70 &amp; 200 &amp; 210 &amp; 220 \end{bmatrix}.\]</span></p>
+<p>Find the size of <span class="math inline">\(F\)</span>, then find <span class="math inline">\(f_{14}\)</span> and <span class="math inline">\(f_{41}\)</span>.</p>
+<p><strong>Solution.</strong> The matrix <span class="math inline">\(F\)</span> has 5 rows and 4 columns, so its size is <span class="math inline">\(5 \times 4\)</span> and it has <span class="math inline">\(5 \cdot 4 = 20\)</span> entries. The entry <span class="math inline">\(f_{14}\)</span> is in row 1, column 4, so it is 200. The entry <span class="math inline">\(f_{41}\)</span> is in row 4, column 1, so it is 60. The two entries differ because the order of the indices decides the position: row first, then column.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.2 (Equality of two matrices)</div><div class="kotak-isi">
+<p>Find <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> so that</p>
+<p><span class="math display">\[\begin{bmatrix} x + 1 &amp; 3 \\ 4 &amp; 2y \end{bmatrix} = \begin{bmatrix} 5 &amp; 3 \\ 4 &amp; 10 \end{bmatrix}.\]</span></p>
+<p><strong>Solution.</strong> By Definition 2.1, entries in the same position must be equal. The entry in row 1, column 1 gives <span class="math inline">\(x + 1 = 5\)</span>, so <span class="math inline">\(x = 4\)</span>. The entry in row 2, column 2 gives <span class="math inline">\(2y = 10\)</span>, so <span class="math inline">\(y = 5\)</span>. The other two entries, 3 and 4, are already equal on both sides.</p>
+</div></div>
+<section id="vectors-are-matrices-too" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="vectors-are-matrices-too"><span class="header-section-number">2.1.1</span> Vectors are matrices too</h3>
+<p>The vector <span class="math inline">\((3, 1)\)</span> from Chapter 1 can be written vertically as a <span class="math inline">\(2 \times 1\)</span> matrix. A matrix with only one column is called a <strong>column vector</strong>, and a matrix with only one row is called a <strong>row vector</strong>:</p>
+<p><span class="math display">\[\begin{bmatrix} 3 \\ 1 \end{bmatrix} \text{ has size } 2 \times 1, \qquad \begin{bmatrix} 3 &amp; 1 \end{bmatrix} \text{ has size } 1 \times 2.\]</span></p>
+<p>From this chapter on, a vector that is multiplied by a matrix is always written as a column vector. In the other direction, a matrix can be seen as a collection of vectors: every row is a vector, and every column is a vector too. We will use this point of view until the end of the semester.</p>
+</section>
+<section id="data-as-matrices" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="data-as-matrices"><span class="header-section-number">2.1.2</span> Data as matrices</h3>
+<p>Data that has two directions, such as people and items, or rows and columns of pixels, is most naturally stored as a matrix.</p>
+<ul>
+<li>The table of music ratings in Chapter 1 has four people and five genres, so the table is a <span class="math inline">\(4 \times 5\)</span> matrix. Each row is one person’s taste vector.</li>
+<li>The quiz scores of 32 students on 4 quizzes form a <span class="math inline">\(32 \times 4\)</span> matrix.</li>
+<li>A black-and-white photo of 400 × 300 pixels is a matrix with 120,000 entries. The entries are called brightness values, from 0 (black) to 255 (white).</li>
+</ul>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<p>The word <em>matrix</em> was first used in mathematics by James Joseph Sylvester in 1850. Before that, it had long meant the place from which something else originates. For Sylvester, what was “born” from a matrix was a determinant, which we study in Chapter 11. Not everyone liked the name. Lewis Carroll, the author of <em>Alice in Wonderland</em> and also a mathematician, preferred to call it a <em>block</em> <span class="citation" data-cites="miller-matrix">(<a href="bab01.html#ref-miller-matrix" role="doc-biblioref">Miller, n.d.</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Human Photo (about 15 minutes)</div><div class="kotak-isi">
+<p>Twelve students stand in 3 rows and 4 columns. Each person holds one sheet of paper, dark or light, so that a picture appears when seen from the front.</p>
+<ol>
+<li>The lecturer names a position, for example “row 2, column 3”. The person standing there raises the paper.</li>
+<li>The lecturer calls “reverse the order of the columns”. Every row swaps places from left to right. The seated students note what happens to the picture.</li>
+<li>Go back to the starting positions. The lecturer calls “rows become columns”. The people in row 1 move to become column 1, those in row 2 become column 2, and so on. What is the size of the new arrangement?</li>
+</ol>
+<p>The third move has a name, and you will learn it in the next section.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-jenis" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-jenis"><span class="header-section-number">2.2</span> Types of matrices and the transpose</h2>
+<p>Some kinds of matrices appear so often that they have names. The entries <span class="math inline">\(a_{11}, a_{22}, a_{33}\)</span>, and so on, whose row number equals their column number, form the <strong>main diagonal</strong>. It runs from the top left to the bottom right.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.2 (Types of matrices)</div><div class="kotak-isi">
+<ol>
+<li>A <strong>zero matrix</strong> is a matrix whose entries are all 0, written <span class="math inline">\(0\)</span> or <span class="math inline">\(0_{m \times n}\)</span>.</li>
+<li>A <strong>square matrix</strong> is a matrix with as many rows as columns.</li>
+<li>A <strong>diagonal matrix</strong> is a square matrix whose entries outside the main diagonal are all 0.</li>
+<li>An <strong>identity matrix</strong> is a diagonal matrix whose main diagonal entries are all 1, written <span class="math inline">\(I\)</span> or <span class="math inline">\(I_n\)</span>.</li>
+<li>An <strong>upper triangular matrix</strong> is a square matrix whose entries below the main diagonal are all 0. A <strong>lower triangular matrix</strong> is a square matrix whose entries above the main diagonal are all 0.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39, Section 1.4, pp.&nbsp;40–52, and Section 1.7, pp.&nbsp;69–75)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.2</a>, pp.&nbsp;113–114)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(I_n\)</span> is read “the n by n identity matrix”, or simply “I n”. Examples of each type for size <span class="math inline">\(2 \times 2\)</span> are shown in <a href="#tbl-jenis" class="quarto-xref">Table&nbsp;<span>2.1</span></a>.</p>
+<div id="tbl-jenis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-jenis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Examples of matrix types of size 2 × 2
+</figcaption>
+<div aria-describedby="tbl-jenis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Zero</th>
+<th style="text-align: center;">Diagonal</th>
+<th style="text-align: center;">Identity</th>
+<th style="text-align: center;">Upper triangular</th>
+<th style="text-align: center;">Lower triangular</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 0 &amp; 2 \end{bmatrix}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 6 &amp; 0 \\ 7 &amp; 2 \end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>These names are more than something to memorize. The identity matrix plays the role of the number 1 in multiplication (Section <a href="#sec-pengubah" class="quarto-xref"><span>2.5</span></a>), and an upper triangular matrix is the form we aim for when solving systems of linear equations in Chapter 3.</p>
+<section id="the-transpose" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="the-transpose"><span class="header-section-number">2.2.1</span> The transpose</h3>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.3 (Transpose and symmetric matrix)</div><div class="kotak-isi">
+<p>The <strong>transpose</strong> of a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(m \times n\)</span> is the matrix <span class="math inline">\(A^T\)</span> of size <span class="math inline">\(n \times m\)</span> obtained by turning every row of <span class="math inline">\(A\)</span> into a column:</p>
+<p><span class="math display">\[(A^T)_{ij} = a_{ji}.\]</span></p>
+<p>A square matrix that satisfies <span class="math inline">\(A^T = A\)</span> is called a <strong>symmetric matrix</strong>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39, and Section 1.7, pp.&nbsp;69–75)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.3</a>, pp.&nbsp;115–117)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(A^T\)</span> is read “A transpose”. The letter <span class="math inline">\(T\)</span> here is not an exponent. The symbol <span class="math inline">\((A^T)_{ij}\)</span> is read “the entry in row i, column j of A transpose”. The formula says that this entry is taken from row <span class="math inline">\(j\)</span>, column <span class="math inline">\(i\)</span> of the matrix <span class="math inline">\(A\)</span>, so the row number and the column number trade places.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.3 (Finding a transpose)</div><div class="kotak-isi">
+<p>Find the transpose of <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong> Row 1, which is 1, 2, 3, becomes column 1. Row 2, which is 4, 5, 6, becomes column 2:</p>
+<p><span class="math display">\[A^T = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}.\]</span></p>
+<p>The size changes from <span class="math inline">\(2 \times 3\)</span> to <span class="math inline">\(3 \times 2\)</span>. Check one entry with Definition 2.3: <span class="math inline">\((A^T)_{31} = a_{13} = 3\)</span>, and the entry in row 3, column 1 of <span class="math inline">\(A^T\)</span> is indeed 3.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.4 (Recognizing matrix types)</div><div class="kotak-isi">
+<p>Name the type of each matrix below.</p>
+<p><span class="math display">\[P = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}, \quad Q = \begin{bmatrix} 1 &amp; 4 \\ 0 &amp; 2 \end{bmatrix}, \quad R = \begin{bmatrix} 2 &amp; 7 \\ 7 &amp; 1 \end{bmatrix}, \quad S = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 3 &amp; 1 &amp; 0 \end{bmatrix}.\]</span></p>
+<p><strong>Solution.</strong></p>
+<ul>
+<li><span class="math inline">\(P\)</span> is a diagonal matrix. Because the entries below and above its main diagonal are zero, <span class="math inline">\(P\)</span> is also upper triangular, lower triangular, and symmetric. One matrix may have more than one name.</li>
+<li><span class="math inline">\(Q\)</span> is an upper triangular matrix, because the entry below the main diagonal is zero.</li>
+<li><span class="math inline">\(R\)</span> is a symmetric matrix, because <span class="math inline">\(r_{12} = r_{21} = 7\)</span>.</li>
+<li><span class="math inline">\(S\)</span> is not a square matrix, because it has 2 rows and 3 columns. So <span class="math inline">\(S\)</span> is not diagonal, triangular, or symmetric.</li>
+</ul>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.5 (Finding entries that make a matrix symmetric)</div><div class="kotak-isi">
+<p>Find <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> so that <span class="math inline">\(\begin{bmatrix} 1 &amp; a + 2 &amp; 5 \\ 4 &amp; 0 &amp; b \\ c &amp; -1 &amp; 3 \end{bmatrix}\)</span> is symmetric.</p>
+<p><strong>Solution.</strong> A symmetric matrix satisfies <span class="math inline">\(a_{ij} = a_{ji}\)</span>, so entries that mirror each other across the main diagonal must be equal. The pair in row 1, column 2 and row 2, column 1 gives <span class="math inline">\(a + 2 = 4\)</span>, so <span class="math inline">\(a = 2\)</span>. The pair in row 1, column 3 and row 3, column 1 gives <span class="math inline">\(c = 5\)</span>. The pair in row 2, column 3 and row 3, column 2 gives <span class="math inline">\(b = -1\)</span>.</p>
+</div></div>
+<p>On a photo, the transpose mirrors the picture across its main diagonal, so the long side becomes the short side (<a href="#fig-cermin" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>, far right). Reversing the order of the columns mirrors the photo left to right, while reversing the order of the rows mirrors it top to bottom.</p>
+<div id="fig-cermin" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four numbered photo panels: the original 5 by 4; columns reversed so that the letter F faces left; rows reversed so that the letter F is upside down; and the transpose of size 4 by 5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cermin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-cermin.svg" class="img-fluid figure-img" alt="Four numbered photo panels: the original 5 by 4; columns reversed so that the letter F faces left; rows reversed so that the letter F is upside down; and the transpose of size 4 by 5.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cermin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: The photo of the letter F and three ways to rearrange its entries. None of the numbers change, only their positions. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-jumlah-matriks" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-jumlah-matriks"><span class="header-section-number">2.3</span> Addition and scalar multiplication</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.4 (Matrix addition and scalar multiplication)</div><div class="kotak-isi">
+<p>For matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> of the same size and a scalar <span class="math inline">\(k\)</span>,</p>
+<p><span class="math display">\[(A + B)_{ij} = a_{ij} + b_{ij}, \qquad (kA)_{ij} = k\,a_{ij}.\]</span></p>
+<p>The difference is defined as <span class="math inline">\(A - B = A + (-1)B\)</span>. Matrices of different sizes cannot be added.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.3</a>, pp.&nbsp;115–117)</span>.</p>
+</div></div>
+<p>The rule is exactly the same as for vectors in Definition 1.2. The only difference is that the numbers are now arranged in rows and columns.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.6 (Computing matrix operations)</div><div class="kotak-isi">
+<p>For <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 4 &amp; -1 \\ 2 &amp; 5 \end{bmatrix}\)</span>, compute <span class="math inline">\(A + B\)</span> and <span class="math inline">\(2A - 3B\)</span>.</p>
+<p><strong>Solution.</strong> Addition is computed entry by entry:</p>
+<p><span class="math display">\[A + B = \begin{bmatrix} 1 + 4 &amp; 2 + (-1) \\ 3 + 2 &amp; 0 + 5 \end{bmatrix} = \begin{bmatrix} 5 &amp; 1 \\ 5 &amp; 5 \end{bmatrix}.\]</span></p>
+<p>For <span class="math inline">\(2A - 3B\)</span>, multiply each matrix by its scalar first, then subtract the results:</p>
+<p><span class="math display">\[2A - 3B = \begin{bmatrix} 2 &amp; 4 \\ 6 &amp; 0 \end{bmatrix} - \begin{bmatrix} 12 &amp; -3 \\ 6 &amp; 15 \end{bmatrix} = \begin{bmatrix} -10 &amp; 7 \\ 0 &amp; -15 \end{bmatrix}.\]</span></p>
+<p>Look at the entry in row 1, column 2: <span class="math inline">\(4 - (-3) = 4 + 3 = 7\)</span>. A double minus sign like this is where most mistakes happen.</p>
+</div></div>
+<section id="application-the-brightness-contrast-and-negative-buttons" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="application-the-brightness-contrast-and-negative-buttons"><span class="header-section-number">2.3.1</span> Application: the brightness, contrast, and negative buttons</h3>
+<p>Three buttons found in almost every photo-editing app use nothing but Definition 2.4. To add the same number to every pixel, we need a matrix whose entries are all 1. We call this matrix <span class="math inline">\(J\)</span>.</p>
+<ul>
+<li>Brightness: the same number <span class="math inline">\(t\)</span> is added to every entry, which gives <span class="math inline">\(F + tJ\)</span>.</li>
+<li>Contrast: every entry is multiplied by the same number <span class="math inline">\(k\)</span>, which gives <span class="math inline">\(kF\)</span>.</li>
+<li>Negative: every entry is subtracted from 255, which gives <span class="math inline">\(255J - F\)</span>. Dark becomes light, and light becomes dark.</li>
+</ul>
+<div id="fig-edit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four numbered photo panels: the original, 40 added to every entry, every entry multiplied by 1.2, and the negative. The entries 260, 258, and 264 have red frames.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-edit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-edit.svg" class="img-fluid figure-img" alt="Four numbered photo panels: the original, 40 added to every entry, every entry multiplied by 1.2, and the negative. The entries 260, 258, and 264 have red frames.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-edit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: Three edits of the photo of the letter F. Red frames mark entries above 255, which the screen cuts off to 255. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.7 (Editing a 2 × 2 photo)</div><div class="kotak-isi">
+<p>A small photo is stored as <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span>. Compute the photo with 50 added to its brightness, the photo with 1.5 times the contrast, and the negative.</p>
+<p><strong>Solution.</strong></p>
+<p><span class="math display">\[G + 50J = \begin{bmatrix} 150 &amp; 250 \\ 110 &amp; 230 \end{bmatrix}, \quad 1.5\,G = \begin{bmatrix} 150 &amp; 300 \\ 90 &amp; 270 \end{bmatrix}, \quad 255J - G = \begin{bmatrix} 155 &amp; 55 \\ 195 &amp; 75 \end{bmatrix}.\]</span></p>
+<p>In the second photo, the entries 300 and 270 exceed 255. The screen cuts both of them off to 255, so two pixels that used to be different (200 and 180) now look equally white. This is why a photo with too much contrast loses detail in its bright areas.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Mini Photo Editor (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Raise the brightness until the first entry exceeds 255. What is the value of <span class="math inline">\(t\)</span> then, and which entry is cut off first?</li>
+<li>Set <span class="math inline">\(t\)</span> back to 0, then find the largest value of <span class="math inline">\(k\)</span> that does not cut off a single entry.</li>
+<li>Turn on the negative, and guess the number in the top left corner before you look at it.</li>
+</ol>
+<div class="sim" data-sim="foto"></div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: adding matrices of different sizes</div><div class="kotak-isi">
+<p>A <span class="math inline">\(2 \times 3\)</span> matrix and a <span class="math inline">\(3 \times 2\)</span> matrix both have six entries, but they cannot be added. The entry in row 1, column 3 of the first matrix has no partner in the second matrix. What must be equal is the number of rows and the number of columns, not the number of entries.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-kali" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-kali"><span class="header-section-number">2.4</span> Matrix multiplication</h2>
+<p>Matrix multiplication looks strange the first time you meet it. Two matrices are not multiplied entry by entry the way they are added. The rule makes sense once we see the job it does.</p>
+<section id="from-shopping-to-matrix-multiplication" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="from-shopping-to-matrix-multiplication"><span class="header-section-number">2.4.1</span> From shopping to matrix multiplication</h3>
+<p>Andi and Dewi want to buy coffee, bread, and milk. There are two shops with different prices. Who should shop where?</p>
+<div id="tbl-belanja" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-belanja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: Number of items bought. Source: made-up data for illustration.
+</figcaption>
+<div aria-describedby="tbl-belanja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Shopping list</th>
+<th style="text-align: center;">Coffee</th>
+<th style="text-align: center;">Bread</th>
+<th style="text-align: center;">Milk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Andi</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dewi</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tbl-harga" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-harga-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.3: Price of one item in two shops. Source: made-up data for illustration.
+</figcaption>
+<div aria-describedby="tbl-harga-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Price (thousand rupiah)</th>
+<th style="text-align: center;">Shop P</th>
+<th style="text-align: center;">Shop Q</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Coffee</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bread</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Milk</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>To find what Andi pays in Shop Q, we multiply each number of items by its price and add everything up: <span class="math inline">\(2 \cdot 4 + 1 \cdot 4 + 0 \cdot 3 = 12\)</span>. We already know this computation. It is the dot product of Andi’s row <span class="math inline">\((2, 1, 0)\)</span> and the Shop Q column <span class="math inline">\((4, 4, 3)\)</span>, as in Definition 1.7.</p>
+<p>If we do the same for every person and every shop, we get four numbers. Arrange them with people as rows and shops as columns. That arrangement is the result of matrix multiplication (<a href="#fig-baris-kolom" class="quarto-xref">Figure&nbsp;<span>2.4</span></a>).</p>
+<div id="fig-baris-kolom" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A 2 by 3 matrix A with row 1 highlighted, a 3 by 2 matrix B with column 2 highlighted, and the resulting 2 by 2 matrix with the entry 12 framed.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-baris-kolom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-baris-kolom.svg" class="img-fluid figure-img" style="width:88.0%" alt="A 2 by 3 matrix A with row 1 highlighted, a 3 by 2 matrix B with column 2 highlighted, and the resulting 2 by 2 matrix with the entry 12 framed.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-baris-kolom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: The entry in row 1, column 2 of <span class="math inline">\(AB\)</span> is the dot product of row 1 of <span class="math inline">\(A\)</span> and column 2 of <span class="math inline">\(B\)</span>. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.5 (Matrix multiplication)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(A\)</span> has size <span class="math inline">\(m \times r\)</span> and <span class="math inline">\(B\)</span> has size <span class="math inline">\(r \times n\)</span>, then the <strong>matrix product</strong> <span class="math inline">\(AB\)</span> is the matrix of size <span class="math inline">\(m \times n\)</span> with entries</p>
+<p><span class="math display">\[(AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ir}b_{rj},\]</span></p>
+<p>that is, the dot product of row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span> and column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>. If the number of columns of <span class="math inline">\(A\)</span> differs from the number of rows of <span class="math inline">\(B\)</span>, then <span class="math inline">\(AB\)</span> is undefined.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.1</a>, pp.&nbsp;177–182)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.4</a>, pp.&nbsp;27–38)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(AB\)</span> is read “A times B” or “A B”, and <span class="math inline">\((AB)_{ij}\)</span> is read “the entry in row i, column j of A B”. The size condition is easy to remember if you write the two sizes side by side (<a href="#fig-ukuran-kali" class="quarto-xref">Figure&nbsp;<span>2.5</span></a>). The two inner numbers must be equal, and the two outer numbers become the size of the result.</p>
+<div id="fig-ukuran-kali" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The size of A, m by r, is written next to the size of B, r by n. The two letters r in the middle are joined by a line labeled must be equal. The result has size m by n.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ukuran-kali-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ukuran-kali.svg" class="img-fluid figure-img" style="width:62.0%" alt="The size of A, m by r, is written next to the size of B, r by n. The two letters r in the middle are joined by a line labeled must be equal. The result has size m by n.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ukuran-kali-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>Why must the inner numbers be equal? Every entry of <span class="math inline">\(AB\)</span> is the dot product of one row of <span class="math inline">\(A\)</span> and one column of <span class="math inline">\(B\)</span>. A dot product needs two vectors with the same number of components. The length of a row of <span class="math inline">\(A\)</span> is the number of columns of <span class="math inline">\(A\)</span>, and the length of a column of <span class="math inline">\(B\)</span> is the number of rows of <span class="math inline">\(B\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.8 (Shopping in two shops)</div><div class="kotak-isi">
+<p>Write <a href="#tbl-belanja" class="quarto-xref">Table&nbsp;<span>2.2</span></a> as a matrix <span class="math inline">\(A\)</span> and <a href="#tbl-harga" class="quarto-xref">Table&nbsp;<span>2.3</span></a> as a matrix <span class="math inline">\(B\)</span>, then compute <span class="math inline">\(AB\)</span>. Who should shop in which shop?</p>
+<p><strong>Solution.</strong> The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 3\)</span>, and <span class="math inline">\(B\)</span> has size <span class="math inline">\(3 \times 2\)</span>. The inner numbers are both 3, so <span class="math inline">\(AB\)</span> is defined and has size <span class="math inline">\(2 \times 2\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Row 1, column 1: <span class="math inline">\(2 \cdot 5 + 1 \cdot 3 + 0 \cdot 2 = 13\)</span></td>
+<td style="text-align: left;">The dot product of Andi’s row and the Shop P column.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Row 1, column 2: <span class="math inline">\(2 \cdot 4 + 1 \cdot 4 + 0 \cdot 3 = 12\)</span></td>
+<td style="text-align: left;">The dot product of Andi’s row and the Shop Q column.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Row 2, column 1: <span class="math inline">\(1 \cdot 5 + 2 \cdot 3 + 3 \cdot 2 = 17\)</span></td>
+<td style="text-align: left;">The dot product of Dewi’s row and the Shop P column.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Row 2, column 2: <span class="math inline">\(1 \cdot 4 + 2 \cdot 4 + 3 \cdot 3 = 21\)</span></td>
+<td style="text-align: left;">The dot product of Dewi’s row and the Shop Q column.</td>
+</tr>
+</tbody>
+</table>
+<p>So</p>
+<p><span class="math display">\[AB = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 3 \end{bmatrix} \begin{bmatrix} 5 &amp; 4 \\ 3 &amp; 4 \\ 2 &amp; 3 \end{bmatrix} = \begin{bmatrix} 13 &amp; 12 \\ 17 &amp; 21 \end{bmatrix}.\]</span></p>
+<p>The rows of the result still stand for people, and the columns still stand for shops. Andi pays less in Shop Q (12 thousand rupiah), while Dewi pays less in Shop P (17 thousand rupiah).</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.9 (Multiplying two 2 × 2 matrices)</div><div class="kotak-isi">
+<p>Compute <span class="math inline">\(AB\)</span> for <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong> Put your left finger on a row of <span class="math inline">\(A\)</span> and your right finger on a column of <span class="math inline">\(B\)</span>. The left finger moves to the right, and the right finger moves down. Multiply each pair you point at, then add:</p>
+<p><span class="math display">\[AB = \begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 &amp; 1 \cdot 6 + 2 \cdot 8 \\ 3 \cdot 5 + 4 \cdot 7 &amp; 3 \cdot 6 + 4 \cdot 8 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 6 + 16 \\ 15 + 28 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}.\]</span></p>
+<p>The rows of <span class="math inline">\(A\)</span> decide the rows of the result, and the columns of <span class="math inline">\(B\)</span> decide the columns of the result. That is why row 1 of <span class="math inline">\(A\)</span> is used twice to fill the whole of row 1 of <span class="math inline">\(AB\)</span>.</p>
+</div></div>
+<div class="oto oto-mikir maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-mikir.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Not sure where to start? Ask first: which row and which column is this entry in? The row number tells you which row of the left matrix to use, and the column number tells you which column of the right matrix to use.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: multiplying entries in the same position</div><div class="kotak-isi">
+<p>Matrix multiplication is not entry-by-entry multiplication. For the matrices in Example 2.9, multiplying the entries in the same position gives <span class="math inline">\(\begin{bmatrix} 5 &amp; 12 \\ 21 &amp; 32 \end{bmatrix}\)</span>, but the correct result is <span class="math inline">\(\begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. If every entry of your result comes from a single multiplication with no addition, redo the computation.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.10 (Checking the size condition)</div><div class="kotak-isi">
+<p>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(B\)</span> has size <span class="math inline">\(3 \times 4\)</span>, and <span class="math inline">\(C\)</span> has size <span class="math inline">\(2 \times 2\)</span>. Which of <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span>, <span class="math inline">\(CA\)</span>, and <span class="math inline">\(AC\)</span> are defined? What are their sizes?</p>
+<p><strong>Solution.</strong> Write the sizes side by side, then compare the two inner numbers.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Product</th>
+<th style="text-align: left;">Sizes side by side</th>
+<th style="text-align: left;">Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(AB\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2 \times 3\)</span> and <span class="math inline">\(3 \times 4\)</span></td>
+<td style="text-align: left;">Defined, with size <span class="math inline">\(2 \times 4\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(BA\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3 \times 4\)</span> and <span class="math inline">\(2 \times 3\)</span></td>
+<td style="text-align: left;">Undefined, because 4 is not equal to 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(CA\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2 \times 2\)</span> and <span class="math inline">\(2 \times 3\)</span></td>
+<td style="text-align: left;">Defined, with size <span class="math inline">\(2 \times 3\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(AC\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2 \times 3\)</span> and <span class="math inline">\(2 \times 2\)</span></td>
+<td style="text-align: left;">Undefined, because 3 is not equal to 2.</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: can they be multiplied?">
+<script type="application/json">
+{"opsi": {"a": "Defined", "b": "Undefined"},
+ "soal": [
+  {"q": "A 2 × 3 matrix times a 3 × 4 matrix", "a": "a", "why": "The inner numbers are both 3. The result has size 2 × 4."},
+  {"q": "A 3 × 4 matrix times a 2 × 3 matrix", "a": "b", "why": "The inner numbers are 4 and 2, which are not equal."},
+  {"q": "A 2 × 2 matrix times a 2 × 1 column vector", "a": "a", "why": "The inner numbers are both 2. The result is a 2 × 1 column vector."},
+  {"q": "A 1 × 3 row vector times a 3 × 1 column vector", "a": "a", "why": "The result has size 1 × 1, a single number. This is the dot product from Chapter 1."},
+  {"q": "A 3 × 1 column vector times a 1 × 3 row vector", "a": "a", "why": "The inner numbers are both 1. The result is surprisingly large: 3 × 3."},
+  {"q": "The transpose of A times A, where A has size 5 × 2", "a": "a", "why": "The transpose of A has size 2 × 5, so the inner numbers are both 5. The result has size 2 × 2."}
+ ]}
+</script>
+</div>
+</section>
+<section id="the-order-of-multiplication-must-not-be-swapped" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="the-order-of-multiplication-must-not-be-swapped"><span class="header-section-number">2.4.2</span> The order of multiplication must not be swapped</h3>
+<p>Now we answer the question from the start of the chapter. For ordinary numbers, <span class="math inline">\(3 \cdot 5\)</span> equals <span class="math inline">\(5 \cdot 3\)</span>. Is it the same for matrices?</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.11 (Swapping the order)</div><div class="kotak-isi">
+<p>For <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> in Example 2.9, compute <span class="math inline">\(BA\)</span> and compare it with <span class="math inline">\(AB\)</span>.</p>
+<p><strong>Solution.</strong> Now the rows come from <span class="math inline">\(B\)</span> and the columns come from <span class="math inline">\(A\)</span>:</p>
+<p><span class="math display">\[BA = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 18 &amp; 10 + 24 \\ 7 + 24 &amp; 14 + 32 \end{bmatrix} = \begin{bmatrix} 23 &amp; 34 \\ 31 &amp; 46 \end{bmatrix}.\]</span></p>
+<p>In Example 2.9 we found <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. Not a single entry is the same, even though we multiplied the same two matrices.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.1 (Matrix multiplication is not commutative)</div><div class="kotak-isi">
+<p>In general <span class="math inline">\(AB \neq BA\)</span>. There are three possible reasons:</p>
+<ol>
+<li>one of <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> is undefined;</li>
+<li>both are defined, but their sizes differ;</li>
+<li>both are defined and have the same size, but their entries differ.</li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.1</a>, pp.&nbsp;177–182)</span>.</p>
+</div></div>
+<p>Commutative means “the order can be swapped without changing the result”. Example 2.10 shows the first possibility: <span class="math inline">\(AB\)</span> is defined, while <span class="math inline">\(BA\)</span> is not. Example 2.8 shows the second: <span class="math inline">\(AB\)</span> has size <span class="math inline">\(2 \times 2\)</span>, while <span class="math inline">\(BA\)</span> has size <span class="math inline">\(3 \times 3\)</span>. Example 2.11 shows the third.</p>
+<p>So matrix multiplication is like socks and shoes. Some pairs do behave like a hat and a watch, but they are exceptions. Two diagonal matrices are an example:</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.12 (A pair that can be swapped)</div><div class="kotak-isi">
+<p>For <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span> and <span class="math inline">\(E = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}\)</span>, compare <span class="math inline">\(DE\)</span> and <span class="math inline">\(ED\)</span>.</p>
+<p><strong>Solution.</strong> <span class="math display">\[DE = \begin{bmatrix} 2 \cdot 4 &amp; 0 \\ 0 &amp; 3 \cdot 5 \end{bmatrix} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 15 \end{bmatrix}, \qquad ED = \begin{bmatrix} 4 \cdot 2 &amp; 0 \\ 0 &amp; 5 \cdot 3 \end{bmatrix} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 15 \end{bmatrix}.\]</span></p>
+<p>They are equal. In diagonal matrices, each diagonal entry only meets its own partner, so the computation goes back to ordinary multiplication of numbers. One matching example does not make a general rule: we still must not swap the order without checking.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.13 (Finding an unknown entry)</div><div class="kotak-isi">
+<p>Find <span class="math inline">\(x\)</span> so that <span class="math inline">\(\begin{bmatrix} 1 &amp; x \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 7 \\ 0 &amp; 1 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong> The value of <span class="math inline">\(x\)</span> only affects the entry in row 1, column 2. That entry is the dot product of the row <span class="math inline">\((1, x)\)</span> and the column <span class="math inline">\((3, 1)\)</span>, which is <span class="math inline">\(1 \cdot 3 + x \cdot 1 = 3 + x\)</span>. To make it equal to 7, <span class="math inline">\(x\)</span> must be 4. The other three entries already match: <span class="math inline">\(1 \cdot 1 + x \cdot 0 = 1\)</span>, <span class="math inline">\(0 \cdot 1 + 1 \cdot 0 = 0\)</span>, and <span class="math inline">\(0 \cdot 3 + 1 \cdot 1 = 1\)</span>.</p>
+</div></div>
+</section>
+<section id="mirroring-a-photo-with-matrix-multiplication" class="level3" data-number="2.4.3">
+<h3 data-number="2.4.3" class="anchored" data-anchor-id="mirroring-a-photo-with-matrix-multiplication"><span class="header-section-number">2.4.3</span> Mirroring a photo with matrix multiplication</h3>
+<p>The matrix <span class="math inline">\(C = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> has a special job: swapping. What gets swapped depends on the side from which <span class="math inline">\(C\)</span> is multiplied.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.14 (Mirroring a 2 × 2 photo)</div><div class="kotak-isi">
+<p>For the photo <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span> from Example 2.7, compute <span class="math inline">\(GC\)</span> and <span class="math inline">\(CG\)</span>, then explain the effect.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(GC = \begin{bmatrix} 100 \cdot 0 + 200 \cdot 1 &amp; 100 \cdot 1 + 200 \cdot 0 \\ 60 \cdot 0 + 180 \cdot 1 &amp; 60 \cdot 1 + 180 \cdot 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The dot products of the rows of <span class="math inline">\(G\)</span> and the columns of <span class="math inline">\(C\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(GC = \begin{bmatrix} 200 &amp; 100 \\ 180 &amp; 60 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The two columns of <span class="math inline">\(G\)</span> are swapped. The photo is mirrored left to right.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(CG = \begin{bmatrix} 0 \cdot 100 + 1 \cdot 60 &amp; 0 \cdot 200 + 1 \cdot 180 \\ 1 \cdot 100 + 0 \cdot 60 &amp; 1 \cdot 200 + 0 \cdot 180 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The dot products of the rows of <span class="math inline">\(C\)</span> and the columns of <span class="math inline">\(G\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(CG = \begin{bmatrix} 60 &amp; 180 \\ 100 &amp; 200 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The two rows of <span class="math inline">\(G\)</span> are swapped. The photo is mirrored top to bottom.</td>
+</tr>
+</tbody>
+</table>
+<p>The same matrix produces two different effects. Multiplied from the right, <span class="math inline">\(C\)</span> changes the columns. Multiplied from the left, <span class="math inline">\(C\)</span> changes the rows. This is a real example of Property 2.1: <span class="math inline">\(GC \neq CG\)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Matrix Multiplication Step by Step (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Click the four entries of the result one by one. Before reading the computation, say which row and which column will light up.</li>
+<li>Press <strong>Swap order</strong>. How many entries change?</li>
+<li>Change <span class="math inline">\(B\)</span> into the identity matrix. What happens to <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span>?</li>
+</ol>
+<div class="sim" data-sim="kali" data-a="1,2;3,4" data-b="5,6;7,8"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-pengubah" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-pengubah"><span class="header-section-number">2.5</span> Matrices as vector transformers</h2>
+<p>So far we have seen a matrix as a table. The second point of view is far more important: a matrix is a machine that takes in a vector and puts out a new vector.</p>
+<p>If <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 2\)</span> and <span class="math inline">\(\mathbf{x}\)</span> is a <span class="math inline">\(2 \times 1\)</span> column vector, then <span class="math inline">\(A\mathbf{x}\)</span> has size <span class="math inline">\(2 \times 1\)</span>, so the result is a vector again:</p>
+<p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{bmatrix}.\]</span></p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.6 (Matrix transformation)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(A\)</span> is a matrix of size <span class="math inline">\(m \times n\)</span>, then the rule that maps every vector <span class="math inline">\(\mathbf{x}\)</span> in Rⁿ to the vector <span class="math inline">\(A\mathbf{x}\)</span> in Rᵐ is called a <strong>matrix transformation</strong>. The vector <span class="math inline">\(A\mathbf{x}\)</span> is called the <strong>image</strong> of <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.4</a>, pp.&nbsp;118–121)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(A\mathbf{x}\)</span> is read “A times vector x” or “A x”. To map means to send every input to exactly one output.</p>
+<div id="fig-pengubah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four panels. The identity matrix does not change the letter F. The second matrix makes it twice as wide. The third matrix mirrors it to the left. The fourth matrix rotates it 90 degrees counterclockwise.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pengubah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-pengubah.svg" class="img-fluid figure-img" alt="Four panels. The identity matrix does not change the letter F. The second matrix makes it twice as wide. The third matrix mirrors it to the left. The fourth matrix rotates it 90 degrees counterclockwise.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pengubah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.6: The letter F transformed by four matrices. The dotted line is the original shape, and the matrix is written below each panel. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.15 (Three matrices, one vector)</div><div class="kotak-isi">
+<p>Find the image of <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}\)</span> under three matrices from <a href="#fig-pengubah" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>, namely <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math inline">\(B = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong></p>
+<p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} 2 \cdot 2 + 0 \cdot 3 \\ 0 \cdot 2 + 1 \cdot 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}, \quad B\mathbf{x} = \begin{bmatrix} -2 \\ 3 \end{bmatrix}, \quad R\mathbf{x} = \begin{bmatrix} 0 \cdot 2 + (-1) \cdot 3 \\ 1 \cdot 2 + 0 \cdot 3 \end{bmatrix} = \begin{bmatrix} -3 \\ 2 \end{bmatrix}.\]</span></p>
+<p>The matrix <span class="math inline">\(A\)</span> doubles the horizontal component and leaves the vertical component alone, so shapes become wider. The matrix <span class="math inline">\(B\)</span> only flips the sign of the horizontal component, so shapes are mirrored across the <span class="math inline">\(y\)</span>-axis. The matrix <span class="math inline">\(R\)</span> rotates vectors 90° counterclockwise. We can check the rotation with the dot product from Chapter 1: <span class="math inline">\((2, 3) \cdot (-3, 2) = -6 + 6 = 0\)</span>, so the old vector and the new vector are indeed perpendicular. The norm also stays the same, namely <span class="math inline">\(\sqrt{13}\)</span>.</p>
+</div></div>
+<p>The identity matrix is a machine that does nothing. For every <span class="math inline">\(\mathbf{x}\)</span> in R²,</p>
+<p><span class="math display">\[I\mathbf{x} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 1 \cdot x_1 + 0 \cdot x_2 \\ 0 \cdot x_1 + 1 \cdot x_2 \end{bmatrix} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \mathbf{x}.\]</span></p>
+<p>For the same reason, <span class="math inline">\(AI = A\)</span> and <span class="math inline">\(IA = A\)</span> for every matrix <span class="math inline">\(A\)</span> of a suitable size. This is the same role that the number 1 plays in ordinary multiplication. The zero matrix, on the other hand, sends every vector to <span class="math inline">\(\mathbf{0}\)</span>, so the original shape is lost completely.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Shape Transformer (about 8 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Press <strong>Shear</strong> and look at the point (2, 3). Where does it move? Check by hand.</li>
+<li>Start from <strong>Identity</strong> and slide the entry in row 1, column 1 from 1 to −1. What happens when it is exactly 0?</li>
+<li>Find a matrix that turns the letter F upside down without changing its size.</li>
+</ol>
+<div class="sim" data-sim="pengubah"></div>
+</div></div>
+<section id="running-two-machines-in-a-row" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="running-two-machines-in-a-row"><span class="header-section-number">2.5.1</span> Running two machines in a row</h3>
+<p>Suppose a vector is processed by the matrix <span class="math inline">\(R\)</span> first, and the result is then processed by the matrix <span class="math inline">\(C\)</span>. The final result is <span class="math inline">\(C(R\mathbf{x})\)</span>. Matrix multiplication has the property <span class="math inline">\(C(R\mathbf{x}) = (CR)\mathbf{x}\)</span> (Property 2.2 item 3 in Section <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>). This means that two machines can be combined into one machine, namely <span class="math inline">\(CR\)</span>.</p>
+<p>Pay attention to the order. The matrix that works first, <span class="math inline">\(R\)</span>, is written on the right, because <span class="math inline">\(R\)</span> has to be right next to <span class="math inline">\(\mathbf{x}\)</span>. We read a product of matrices from right to left.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.16 (Rotate then mirror, or the other way round)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> rotate by 90° counterclockwise and let <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span> mirror across the <span class="math inline">\(x\)</span>-axis. Compare the two orders for <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R\mathbf{x} = (-1, 2)\)</span>, then <span class="math inline">\(C(R\mathbf{x}) = (-1, -2)\)</span></td>
+<td style="text-align: left;">Rotate first, then mirror. The matrix <span class="math inline">\(C\)</span> flips the sign of the vertical component.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(C\mathbf{x} = (2, -1)\)</span>, then <span class="math inline">\(R(C\mathbf{x}) = (1, 2)\)</span></td>
+<td style="text-align: left;">Mirror first, then rotate.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(CR = \begin{bmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(RC = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The combined machines are computed with Definition 2.5.</td>
+</tr>
+</tbody>
+</table>
+<p>The two orders take <span class="math inline">\(\mathbf{x}\)</span> to different places (<a href="#fig-urutan" class="quarto-xref">Figure&nbsp;<span>2.7</span></a>), and the combined matrices are different too. Check the first order: <span class="math inline">\((CR)\mathbf{x} = (0 \cdot 2 - 1 \cdot 1,\ -1 \cdot 2 + 0 \cdot 1) = (-1, -2)\)</span>, the same as the result in the first step.</p>
+</div></div>
+<div id="fig-urutan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two coordinate planes. Left: x is rotated to (−1, 2), then mirrored to (−1, −2). Right: x is mirrored to (2, −1), then rotated to (1, 2).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-urutan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-urutan.svg" class="img-fluid figure-img" style="width:82.0%" alt="Two coordinate planes. Left: x is rotated to (−1, 2), then mirrored to (−1, −2). Right: x is mirrored to (2, −1), then rotated to (1, 2).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-urutan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</span> rotated and mirrored in two different orders. The red arrow is the final result. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<div class="oto oto-kaget maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kaget.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>So “rotate, then mirror” and “mirror, then rotate” end up in opposite places! Think of socks and shoes every time you want to swap two matrices.</p>
+</div></div>
+<p>This example uses only one vector. What happens when a whole photo is rotated in two different orders? You investigate that yourself in Misi 1C, with your own photo.</p>
+</section>
+<section id="one-layer-of-a-neural-network" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="one-layer-of-a-neural-network"><span class="header-section-number">2.5.2</span> One layer of a neural network</h3>
+<p>A matrix as a vector transformer is also at work inside programs that recognize photos. Such a program is built with <strong>machine learning</strong>, a way of making programs that find their own rules from example data. One of its models, the <strong>neural network</strong>, is made of several layers. Each layer receives a vector, multiplies it by a matrix, and then adds another vector.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.7 (One layer of a neural network)</div><div class="kotak-isi">
+<p>One <strong>layer</strong> of a neural network with input <span class="math inline">\(\mathbf{x}\)</span> in Rⁿ computes the output <span class="math inline">\(\mathbf{y}\)</span> in Rᵐ with the formula</p>
+<p><span class="math display">\[\mathbf{y} = W\mathbf{x} + \mathbf{b}.\]</span></p>
+<p>The matrix <span class="math inline">\(W\)</span> of size <span class="math inline">\(m \times n\)</span> is called the <strong>weights</strong>, and the vector <span class="math inline">\(\mathbf{b}\)</span> in Rᵐ is called the <strong>bias</strong>.</p>
+<p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 8.1</a>, pp.&nbsp;147–149)</span> for rules of the form matrix times vector plus vector; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 10.1</a>, pp.&nbsp;372–380)</span> for their use in neural networks.</p>
+</div></div>
+<p>The formula is read “y equals W times vector x plus vector b”. Each row of <span class="math inline">\(W\)</span> produces one output number, the dot product of that row with <span class="math inline">\(\mathbf{x}\)</span>. The bias raises or lowers that number.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.17 (Beach or night?)</div><div class="kotak-isi">
+<p>Sinta’s photo app guesses the type of a photo from two numbers, the brightness level and the blue level, each from 0 to 10. Its layer uses <span class="math inline">\(W = \begin{bmatrix} 1 &amp; 2 \\ -2 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{b} = \begin{bmatrix} -10 \\ 8 \end{bmatrix}\)</span>. The first output number is the score for “beach”, and the second is the score for “night”. The app picks the type with the larger score. What is its guess for a photo with <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 8 \\ 6 \end{bmatrix}\)</span>?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(W\)</span> has size <span class="math inline">\(2 \times 2\)</span> and <span class="math inline">\(\mathbf{x}\)</span> has size <span class="math inline">\(2 \times 1\)</span></td>
+<td style="text-align: left;">The product is defined and has size <span class="math inline">\(2 \times 1\)</span>, the same as <span class="math inline">\(\mathbf{b}\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(W\mathbf{x} = \begin{bmatrix} 1 \cdot 8 + 2 \cdot 6 \\ -2 \cdot 8 + 1 \cdot 6 \end{bmatrix} = \begin{bmatrix} 20 \\ -10 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">Each entry is the dot product of one row of <span class="math inline">\(W\)</span> with <span class="math inline">\(\mathbf{x}\)</span> (Definition 2.5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{y} = \begin{bmatrix} 20 \\ -10 \end{bmatrix} + \begin{bmatrix} -10 \\ 8 \end{bmatrix} = \begin{bmatrix} 10 \\ -2 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">The bias is added entry by entry (Definition 2.4).</td>
+</tr>
+</tbody>
+</table>
+<p>The score for “beach” is 10 and the score for “night” is <span class="math inline">\(-2\)</span>, so the app guesses beach. For a dark photo with <span class="math inline">\(\mathbf{x} = (1, 3)\)</span>, the output is <span class="math inline">\((1 + 6 - 10,\ -2 + 3 + 8) = (-3, 9)\)</span>, so the guess is night.</p>
+</div></div>
+<p>Where do the numbers in <span class="math inline">\(W\)</span> and <span class="math inline">\(\mathbf{b}\)</span> come from? In this example they were kept simple so that they can be computed by hand. In a real program, the computer finds them from thousands of photos whose types are already known. In Chapter 10 we will do the simplest version of that search ourselves: the regression line.</p>
+<p>Real neural networks have many layers. Between two layers there is usually one extra rule that is not linear, for example replacing every negative value with 0. That rule is not covered in this book, but most of the computation is still the matrix multiplication you have just done.</p>
+</section>
+</section>
+<section id="sec-praktik2" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-praktik2"><span class="header-section-number">2.6</span> Practice: a photo as a matrix</h2>
+<p>Open the skeleton <code>AL-P02-NIM.ipynb</code> shared in class, or create a new notebook with that name, with NIM replaced by your student number. Have ready the photo of your own that we asked for last week: a landscape, an object, or an animal, not someone else’s face.</p>
+<section id="step-1-matrices-in-numpy" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="step-1-matrices-in-numpy"><span class="header-section-number">2.6.1</span> Step 1: matrices in NumPy</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">3</span>, <span class="dv">4</span>]])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.array([[<span class="dv">5</span>, <span class="dv">6</span>], [<span class="dv">7</span>, <span class="dv">8</span>]])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.shape)    <span class="co"># (2, 2), the number of rows and columns</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A[<span class="dv">0</span>, <span class="dv">1</span>])    <span class="co"># 2, the entry in row 1, column 2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.T)        <span class="co"># the transpose</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">+</span> B)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)      <span class="co"># [[19 22] [43 50]]</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">@</span> A)      <span class="co"># [[23 34] [31 46]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>NumPy indices start at 0, so the entry <span class="math inline">\(a_{12}\)</span> is written <code>A[0, 1]</code>. Compare <code>A @ B</code> with Example 2.9 and <code>B @ A</code> with Example 2.11.</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: treating A * B as matrix multiplication</div><div class="kotak-isi">
+<p>Just as with vectors, the sign <code>*</code> multiplies entries in the same position. Matrix multiplication uses the sign <code>@</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">*</span> B)    <span class="co"># [[ 5 12] [21 32]], not matrix multiplication</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)    <span class="co"># [[19 22] [43 50]], matrix multiplication</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+</section>
+<section id="step-2-loading-a-photo" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="step-2-loading-a-photo"><span class="header-section-number">2.6.2</span> Step 2: loading a photo</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.colab <span class="im">import</span> files</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image, ImageOps</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>unggahan <span class="op">=</span> files.upload()          <span class="co"># choose one photo from your computer</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>nama <span class="op">=</span> <span class="bu">next</span>(<span class="bu">iter</span>(unggahan))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>asli <span class="op">=</span> ImageOps.exif_transpose(Image.<span class="bu">open</span>(nama))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>asli.thumbnail((<span class="dv">400</span>, <span class="dv">400</span>))         <span class="co"># longest side 400 pixels</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> np.array(asli.convert(<span class="st">"L"</span>))    <span class="co"># convert to black and white</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(F.shape, F.dtype, F.<span class="bu">min</span>(), F.<span class="bu">max</span>())</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(F[:<span class="dv">5</span>, :<span class="dv">5</span>])                   <span class="co"># the first 5 rows and 5 columns</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The command <code>exif_transpose</code> straightens phone photos that were stored sideways. The last line shows the top left corner of your photo as numbers. That is the matrix you have been calling a photo all along. To display it, write one small function that we will use again and again. The variable and function names stay in Indonesian, as in the class notebooks: <code>unggahan</code> means upload, <code>nama</code> means name, <code>asli</code> means original, and <code>tampil</code> means show.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tampil(<span class="op">*</span>foto, judul<span class="op">=</span>()):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="bu">len</span>(foto), figsize<span class="op">=</span>(<span class="dv">4</span> <span class="op">*</span> <span class="bu">len</span>(foto), <span class="dv">4</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, (ax, M) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(np.atleast_1d(axs), foto)):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        ax.imshow(np.clip(M, <span class="dv">0</span>, <span class="dv">255</span>), cmap<span class="op">=</span><span class="st">"gray"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">255</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">&lt;</span> <span class="bu">len</span>(judul):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            ax.set_title(judul[i])</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>tampil(F, judul<span class="op">=</span>[<span class="st">"original"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="step-3-brightness-contrast-and-negative" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="step-3-brightness-contrast-and-negative"><span class="header-section-number">2.6.3</span> Step 3: brightness, contrast, and negative</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> F.astype(<span class="bu">float</span>)     <span class="co"># the reason is in the box below</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>terang <span class="op">=</span> F <span class="op">+</span> <span class="dv">60</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>kontras <span class="op">=</span> <span class="fl">1.5</span> <span class="op">*</span> F</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>negatif <span class="op">=</span> <span class="dv">255</span> <span class="op">-</span> F</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>tampil(F, terang, kontras, negatif,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>       judul<span class="op">=</span>[<span class="st">"original"</span>, <span class="st">"brightness + 60"</span>, <span class="st">"contrast 1.5 times"</span>, <span class="st">"negative"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In NumPy, <code>F + 60</code> already means that 60 is added to every entry, so there is no need to create the matrix <span class="math inline">\(J\)</span>. Also count how many pixels are cut off in the photo <code>kontras</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((kontras <span class="op">&gt;</span> <span class="dv">255</span>).<span class="bu">sum</span>(), <span class="st">"pixels out of"</span>, kontras.size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: a brightened photo shows dark patches</div><div class="kotak-isi">
+<p>The photo is loaded with the type <code>uint8</code>, whole numbers that can only store 0 to 255. When a result exceeds 255, the count wraps around and starts again from 0.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>contoh <span class="op">=</span> np.array([<span class="dv">200</span>, <span class="dv">100</span>], dtype<span class="op">=</span>np.uint8)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contoh <span class="op">+</span> <span class="dv">100</span>)                  <span class="co"># [ 44 200]</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contoh.astype(<span class="bu">float</span>) <span class="op">+</span> <span class="dv">100</span>)    <span class="co"># [300. 200.]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The value 300 becomes 44, because 300 minus 256 is 44. Bright pixels suddenly turn dark. Prevent this by changing the data type to <code>float</code> before computing.</p>
+</div></div>
+</section>
+<section id="step-4-mirroring-in-two-ways" class="level3" data-number="2.6.4">
+<h3 data-number="2.6.4" class="anchored" data-anchor-id="step-4-mirroring-in-two-ways"><span class="header-section-number">2.6.4</span> Step 4: mirroring in two ways</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>m, n <span class="op">=</span> F.shape</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>kiri_kanan <span class="op">=</span> F[:, ::<span class="op">-</span><span class="dv">1</span>]      <span class="co"># columns reversed (left and right)</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>atas_bawah <span class="op">=</span> F[::<span class="op">-</span><span class="dv">1</span>, :]      <span class="co"># rows reversed (top and bottom)</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> np.fliplr(np.eye(n))     <span class="co"># identity with its columns reversed</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(F <span class="op">@</span> K, kiri_kanan))    <span class="co"># True</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>tampil(F, kiri_kanan, atas_bawah,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>       judul<span class="op">=</span>[<span class="st">"original"</span>, <span class="st">"left and right"</span>, <span class="st">"top and bottom"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The matrix <code>K</code> is a big version of the matrix <span class="math inline">\(C\)</span> in Example 2.14. Multiplying by it from the right reverses the order of the columns. Try to build your own version that is multiplied from the left to reverse the order of the rows. Hint: that matrix must have size <code>m</code> by <code>m</code>.</p>
+</section>
+<section id="step-5-checking-hand-computations-with-the-computer" class="level3" data-number="2.6.5">
+<h3 data-number="2.6.5" class="anchored" data-anchor-id="step-5-checking-hand-computations-with-the-computer"><span class="header-section-number">2.6.5</span> Step 5: checking hand computations with the computer</h3>
+<p>Choose two <span class="math inline">\(2 \times 2\)</span> matrices with whole-number entries of your own. Compute <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> on paper with complete steps, take a photo of the paper, then check with <code>A @ B</code> and <code>B @ A</code>. You will use this photo again in Misi 1C, so keep it safe.</p>
+</section>
+<section id="step-6-one-layer-of-a-neural-network" class="level3" data-number="2.6.6">
+<h3 data-number="2.6.6" class="anchored" data-anchor-id="step-6-one-layer-of-a-neural-network"><span class="header-section-number">2.6.6</span> Step 6: one layer of a neural network</h3>
+<p>Compute Example 2.17 again with NumPy, then try three photos at once.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>W <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">2</span>], [<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>]])</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">10</span>, <span class="dv">8</span>])</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>jenis <span class="op">=</span> [<span class="st">"beach"</span>, <span class="st">"night"</span>]       <span class="co"># type names in the order of the outputs</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> ([<span class="dv">8</span>, <span class="dv">6</span>], [<span class="dv">1</span>, <span class="dv">3</span>], [<span class="dv">5</span>, <span class="dv">4</span>]):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> W <span class="op">@</span> np.array(x) <span class="op">+</span> b</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x, y, jenis[np.argmax(y)])     <span class="co"># argmax gives the position of the largest value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The guesses for the three photos are beach, night, and beach. Change one number in <code>b</code>, then run the cell again. The “night” bias must be greater than what number for the third photo to be guessed as night too? The answer is 9, because <span class="math inline">\(-6\)</span> plus that bias must exceed 3.</p>
+</section>
+<section id="case-market-about-20-minutes" class="level3" data-number="2.6.7">
+<h3 data-number="2.6.7" class="anchored" data-anchor-id="case-market-about-20-minutes"><span class="header-section-number">2.6.7</span> Case Market (about 20 minutes)</h3>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Case Market (Pasar Kasus)</div><div class="kotak-isi">
+<p>Today you choose the Chosen Case (<em>Kasus Pilihan</em>) topic you will work on until the end of the semester.</p>
+<ol>
+<li>Read the list of topics in the Student Assignment Plan (<em>Rencana Tugas Mahasiswa</em>). Pick the two topics that interest you most.</li>
+<li>Walk around. Tell two friends about both of your choices in one minute, then listen to theirs.</li>
+<li>Settle on one topic and write your name on the class list. One topic may be chosen by at most two students. Both of them work on their own with different data.</li>
+<li>Write one sentence: which part of your topic can be written as a matrix, and what do its rows and columns mean?</li>
+</ol>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<p>Answer on a small piece of paper or in a text cell of your notebook, then hand it in:</p>
+<ol>
+<li>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(3 \times 2\)</span>, and <span class="math inline">\(B\)</span> has size <span class="math inline">\(2 \times 4\)</span>. What is the size of <span class="math inline">\(AB\)</span>? Is <span class="math inline">\(BA\)</span> defined?</li>
+<li>In one sentence, explain why <span class="math inline">\(GC\)</span> and <span class="math inline">\(CG\)</span> in Example 2.14 give different photos.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri2" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-mandiri2"><span class="header-section-number">2.7</span> Reading on your own</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<p>This section is not discussed at length in class, but its content may still appear in quizzes and Misi. Read slowly and work through every example.</p>
+</div></div>
+<section id="properties-of-matrix-operations" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="properties-of-matrix-operations"><span class="header-section-number">2.7.1</span> Properties of matrix operations</h3>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.2 (Algebraic properties of matrices)</div><div class="kotak-isi">
+<p>For matrices <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> of suitable sizes and a scalar <span class="math inline">\(k\)</span>:</p>
+<ol>
+<li><span class="math inline">\(A + B = B + A\)</span></li>
+<li><span class="math inline">\((A + B) + C = A + (B + C)\)</span></li>
+<li><span class="math inline">\((AB)C = A(BC)\)</span></li>
+<li><span class="math inline">\(A(B + C) = AB + AC\)</span></li>
+<li><span class="math inline">\((A + B)C = AC + BC\)</span></li>
+<li><span class="math inline">\(k(AB) = (kA)B = A(kB)\)</span></li>
+<li><span class="math inline">\(AI = A\)</span> and <span class="math inline">\(IA = A\)</span></li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.1</a>, pp.&nbsp;177–182)</span>.</p>
+</div></div>
+<p>This list resembles the properties of ordinary numbers. What is missing on purpose is <span class="math inline">\(AB = BA\)</span>, because it does not hold (Property 2.1). That is why items 4 and 5 are written separately: multiplying from the left is not the same as multiplying from the right.</p>
+<p>Item 4 can be checked with the properties of the dot product from Chapter 1. It is enough to look at one entry, the one in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The entry of <span class="math inline">\(A(B + C)\)</span> is (row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span>) <span class="math inline">\(\cdot\)</span> (column <span class="math inline">\(j\)</span> of <span class="math inline">\(B + C\)</span>)</td>
+<td style="text-align: left;">Definition 2.5.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Column <span class="math inline">\(j\)</span> of <span class="math inline">\(B + C\)</span> is (column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>) plus (column <span class="math inline">\(j\)</span> of <span class="math inline">\(C\)</span>)</td>
+<td style="text-align: left;">Definition 2.4. Matrix addition is computed entry by entry.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The dot product splits into two: one with the column of <span class="math inline">\(B\)</span>, one with the column of <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">Property 1.3 item 2, which says <span class="math inline">\(\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The sum of the two is the entry in the same position of <span class="math inline">\(AB + AC\)</span></td>
+<td style="text-align: left;">Definition 2.5 and Definition 2.4 read from right to left.</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.3 (Properties of the transpose)</div><div class="kotak-isi">
+<p>For matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> of suitable sizes:</p>
+<ol>
+<li><span class="math inline">\((A^T)^T = A\)</span></li>
+<li><span class="math inline">\((A + B)^T = A^T + B^T\)</span></li>
+<li><span class="math inline">\((AB)^T = B^T A^T\)</span></li>
+</ol>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>.</p>
+</div></div>
+<p>Item 3 reverses the order. The sizes show why. If <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 3\)</span> and <span class="math inline">\(B\)</span> has size <span class="math inline">\(3 \times 4\)</span>, then <span class="math inline">\((AB)^T\)</span> has size <span class="math inline">\(4 \times 2\)</span>. The product <span class="math inline">\(B^T A^T\)</span> also has size <span class="math inline">\(4 \times 2\)</span>, while <span class="math inline">\(A^T B^T\)</span> is not even defined, because <span class="math inline">\(A^T\)</span> has size <span class="math inline">\(3 \times 2\)</span> and <span class="math inline">\(B^T\)</span> has size <span class="math inline">\(4 \times 3\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.18 (The transpose of a product)</div><div class="kotak-isi">
+<p>Check Property 2.3 item 3 for <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
+<p><strong>Solution.</strong> From Example 2.9, <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>, so <span class="math inline">\((AB)^T = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}\)</span>. The right side is</p>
+<p><span class="math display">\[B^T A^T = \begin{bmatrix} 5 &amp; 7 \\ 6 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 15 + 28 \\ 6 + 16 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}.\]</span></p>
+<p>Both sides are equal.</p>
+</div></div>
+</section>
+<section id="the-product-ax-as-a-linear-combination-of-columns" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="the-product-ax-as-a-linear-combination-of-columns"><span class="header-section-number">2.7.2</span> The product Ax as a linear combination of columns</h3>
+<p>There is a second way to read <span class="math inline">\(A\mathbf{x}\)</span>. It will be the key to Chapters 5 and 6.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.4 (Ax is a linear combination of the columns of A)</div><div class="kotak-isi">
+<p>If <span class="math inline">\(\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n\)</span> are the columns of the matrix <span class="math inline">\(A\)</span>, then</p>
+<p><span class="math display">\[A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n.\]</span></p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.3</a>, pp.&nbsp;18–26)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.4</a>, pp.&nbsp;118–121)</span>.</p>
+</div></div>
+<p>The bold symbol <span class="math inline">\(\mathbf{a}_1\)</span> is read “vector a one” and is the first column of <span class="math inline">\(A\)</span>. For a <span class="math inline">\(2 \times 2\)</span> matrix, the derivation takes only three steps.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A\mathbf{x} = \begin{bmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">Definition 2.5.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(= \begin{bmatrix} a_{11}x_1 \\ a_{21}x_1 \end{bmatrix} + \begin{bmatrix} a_{12}x_2 \\ a_{22}x_2 \end{bmatrix}\)</span></td>
+<td style="text-align: left;">Separate the terms containing <span class="math inline">\(x_1\)</span> from the terms containing <span class="math inline">\(x_2\)</span> (Definition 2.4).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(= x_1 \begin{bmatrix} a_{11} \\ a_{21} \end{bmatrix} + x_2 \begin{bmatrix} a_{12} \\ a_{22} \end{bmatrix}\)</span></td>
+<td style="text-align: left;">Take the scalars out of each vector. What remains are the columns of <span class="math inline">\(A\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.19 (Two ways to compute Ax)</div><div class="kotak-isi">
+<p>Compute <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} 2 \\ 1 \end{bmatrix}\)</span> in two ways.</p>
+<p><strong>Solution.</strong> The row-times-column way gives <span class="math inline">\((1 \cdot 2 + 3 \cdot 1,\ 2 \cdot 2 + 1 \cdot 1) = (5, 5)\)</span>. The linear combination of columns gives</p>
+<p><span class="math display">\[2 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + 1 \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 + 3 \\ 4 + 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 5 \end{bmatrix}.\]</span></p>
+<p>We have actually met this problem before. In Example 1.3 we looked for <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> such that <span class="math inline">\(a(1, 2) + b(3, 1) = (5, 5)\)</span>, and the answers were 2 and 1. So finding the coefficients of a linear combination is the same as finding the <span class="math inline">\(\mathbf{x}\)</span> that satisfies <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>. That is the topic of Chapter 3.</p>
+</div></div>
+</section>
+<section id="powers-of-a-matrix" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="powers-of-a-matrix"><span class="header-section-number">2.7.3</span> Powers of a matrix</h3>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.8 (Power of a matrix)</div><div class="kotak-isi">
+<p>For a square matrix <span class="math inline">\(A\)</span> and a positive integer <span class="math inline">\(n\)</span>, the <strong>matrix power</strong> <span class="math inline">\(A^n\)</span> is the product of <span class="math inline">\(A\)</span> with itself, with <span class="math inline">\(n\)</span> factors:</p>
+<p><span class="math display">\[A^n = \underbrace{A\,A \cdots A}_{n \text{ factors}}, \qquad A^0 = I.\]</span></p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.3</a>, pp.&nbsp;186–188)</span>.</p>
+</div></div>
+<p>The symbol <span class="math inline">\(A^2\)</span> is read “A squared”, and <span class="math inline">\(A^n\)</span> is read “A to the power n”. The matrix must be square so that the sizes fit when it is multiplied by itself. Seen as a machine, <span class="math inline">\(A^3\mathbf{x}\)</span> means that <span class="math inline">\(\mathbf{x}\)</span> goes through the same machine three times.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.20 (A pattern in matrix powers)</div><div class="kotak-isi">
+<p>For <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span>, compute <span class="math inline">\(M^2\)</span> and <span class="math inline">\(M^3\)</span>, then guess <span class="math inline">\(M^{10}\)</span>.</p>
+<p><strong>Solution.</strong></p>
+<p><span class="math display">\[M^2 = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}, \qquad M^3 = M^2 M = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Each time we multiply by <span class="math inline">\(M\)</span>, only the top right entry grows by 1. So <span class="math inline">\(M^{10} = \begin{bmatrix} 1 &amp; 10 \\ 0 &amp; 1 \end{bmatrix}\)</span>. Check with NumPy: <code>np.linalg.matrix_power(M, 10)</code>. Note that <span class="math inline">\(M^{10}\)</span> is not the matrix whose entries are each raised to the power 10.</p>
+</div></div>
+</section>
+<section id="a-color-photo-as-three-matrices" class="level3" data-number="2.7.4">
+<h3 data-number="2.7.4" class="anchored" data-anchor-id="a-color-photo-as-three-matrices"><span class="header-section-number">2.7.4</span> A color photo as three matrices</h3>
+<p>A color photo stores three numbers for every pixel: red, green, and blue. So one color photo is three matrices of the same size: <span class="math inline">\(R\)</span>, <span class="math inline">\(G\)</span>, and <span class="math inline">\(B\)</span>. In NumPy, the three are stacked, so <code>np.array(asli).shape</code> gives three numbers, for example <code>(300, 400, 3)</code>.</p>
+<p>A color photo is turned into black and white by combining the three matrices:</p>
+<p><span class="math display">\[Y = 0.299\,R + 0.587\,G + 0.114\,B.\]</span></p>
+<p>This formula uses only Definition 2.4, scalar multiplication and addition. It looks like a linear combination from Chapter 1, except that we combine matrices. The weights come from a digital television standard <span class="citation" data-cites="itu601">(<a href="bab01.html#ref-itu601" role="doc-biblioref">International Telecommunication Union 2011</a>)</span> and are also used by the command <code>convert("L")</code> in Step 2. Green has the largest weight because the human eye is most sensitive to green light. The three weights add up to 1, so white <span class="math inline">\((255, 255, 255)\)</span> stays 255.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.21 (From color to black and white)</div><div class="kotak-isi">
+<p>Compute the brightness values of orange <span class="math inline">\((255, 140, 0)\)</span> and blue <span class="math inline">\((40, 90, 220)\)</span> from Example 1.4.</p>
+<p><strong>Solution.</strong> For orange, <span class="math inline">\(Y = 0.299 \cdot 255 + 0.587 \cdot 140 + 0.114 \cdot 0 = 76.245 + 82.18 + 0 = 158.425\)</span>, which rounds to 158. For blue, <span class="math inline">\(Y = 0.299 \cdot 40 + 0.587 \cdot 90 + 0.114 \cdot 220 = 11.96 + 52.83 + 25.08 = 89.87\)</span>, which rounds to 90. Orange looks brighter than blue in a black-and-white photo, which agrees with how the two colors feel when we look at them.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-rangkuman2" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-rangkuman2"><span class="header-section-number">2.8</span> Summary</h2>
+<ul>
+<li>A matrix is an arrangement of numbers in rows and columns. Its size is written <span class="math inline">\(m \times n\)</span>, rows first. A black-and-white photo is a matrix with entries from 0 to 255.</li>
+<li>The transpose turns rows into columns. A symmetric matrix is not changed by the transpose. The identity matrix plays the role of the number 1.</li>
+<li>Addition and scalar multiplication are computed entry by entry. Brightness, contrast, and negative are examples.</li>
+<li>The entry in row <span class="math inline">\(i\)</span>, column <span class="math inline">\(j\)</span> of <span class="math inline">\(AB\)</span> is the dot product of row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span> and column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>. The product <span class="math inline">\(AB\)</span> is defined if the number of columns of <span class="math inline">\(A\)</span> equals the number of rows of <span class="math inline">\(B\)</span>.</li>
+<li>In general <span class="math inline">\(AB \neq BA\)</span>. In <span class="math inline">\(AB\mathbf{x}\)</span>, the matrix that works first is <span class="math inline">\(B\)</span>, the one closest to <span class="math inline">\(\mathbf{x}\)</span>.</li>
+<li>A matrix transforms vectors. The image <span class="math inline">\(A\mathbf{x}\)</span> is also a linear combination of the columns of <span class="math inline">\(A\)</span>.</li>
+<li>One layer of a neural network computes <span class="math inline">\(\mathbf{y} = W\mathbf{x} + \mathbf{b}\)</span>, a matrix-vector product followed by a vector addition.</li>
+</ul>
+<p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang2" class="quarto-xref">Table&nbsp;<span>2.4</span></a>.</p>
+<div id="tbl-lambang2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.4: How to read the symbols in Chapter 2
+</figcaption>
+<div aria-describedby="tbl-lambang2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">matrix A</td>
+<td style="text-align: left;">a matrix named A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m \times n\)</span></td>
+<td style="text-align: left;">m by n</td>
+<td style="text-align: left;">the size of a matrix with <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a_{ij}\)</span></td>
+<td style="text-align: left;">a i j</td>
+<td style="text-align: left;">the entry in row <span class="math inline">\(i\)</span>, column <span class="math inline">\(j\)</span> of <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0\)</span> or <span class="math inline">\(0_{m \times n}\)</span></td>
+<td style="text-align: left;">zero matrix</td>
+<td style="text-align: left;">the matrix whose entries are all zero</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(I\)</span> or <span class="math inline">\(I_n\)</span></td>
+<td style="text-align: left;">identity matrix, I n</td>
+<td style="text-align: left;">the diagonal matrix whose main diagonal is 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(J\)</span></td>
+<td style="text-align: left;">matrix J</td>
+<td style="text-align: left;">the matrix whose entries are all 1 (the name used in this chapter)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A^T\)</span></td>
+<td style="text-align: left;">A transpose</td>
+<td style="text-align: left;">the matrix whose rows are the columns of <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((A^T)_{ij}\)</span></td>
+<td style="text-align: left;">entry in row i, column j of A transpose</td>
+<td style="text-align: left;">the same as <span class="math inline">\(a_{ji}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(AB\)</span></td>
+<td style="text-align: left;">A times B</td>
+<td style="text-align: left;">the matrix product, not entry-by-entry multiplication</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A\mathbf{x}\)</span></td>
+<td style="text-align: left;">A times vector x</td>
+<td style="text-align: left;">the image of <span class="math inline">\(\mathbf{x}\)</span> under the matrix <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{a}_1\)</span></td>
+<td style="text-align: left;">vector a one</td>
+<td style="text-align: left;">the first column of <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(W\mathbf{x} + \mathbf{b}\)</span></td>
+<td style="text-align: left;">W times vector x plus vector b</td>
+<td style="text-align: left;">output of one neural network layer with weights <span class="math inline">\(W\)</span> and bias <span class="math inline">\(\mathbf{b}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A^n\)</span></td>
+<td style="text-align: left;">A to the power n</td>
+<td style="text-align: left;"><span class="math inline">\(A\)</span> multiplied by itself, with <span class="math inline">\(n\)</span> factors</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\neq\)</span></td>
+<td style="text-align: left;">is not equal to</td>
+<td style="text-align: left;">the two sides are different</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms, with the Indonesian words used in class, quizzes, and exams: matrix (<em>matriks</em>), entry (<em>entri</em>), size (<em>ukuran</em>), row (<em>baris</em>), column (<em>kolom</em>), column vector (<em>vektor kolom</em>), row vector (<em>vektor baris</em>), main diagonal (<em>diagonal utama</em>), zero matrix (<em>matriks nol</em>), square matrix (<em>matriks persegi</em>), diagonal matrix (<em>matriks diagonal</em>), identity matrix (<em>matriks identitas</em>), upper and lower triangular matrix (<em>matriks segitiga atas</em> and <em>segitiga bawah</em>), transpose (<em>transpose</em>), symmetric matrix (<em>matriks simetris</em>), matrix product (<em>hasil kali matriks</em>), commutative (<em>komutatif</em>), matrix transformation (<em>transformasi matriks</em>), image (<em>bayangan</em>), machine learning (<em>pembelajaran mesin</em>), neural network (<em>jaringan saraf</em>), layer (<em>lapisan</em>), weights (<em>bobot</em>), bias (<em>bias</em>), matrix power (<em>pangkat matriks</em>).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>This week’s to-do list</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>.</label></li>
+<li><label><input type="checkbox">Start Misi 1C, the first version of your photo editor. The full instructions are in the Student Assignment Plan (<em>Rencana Tugas Mahasiswa</em>) for Misi 1 on Edlink. The whole of Misi 1 is due at the end of week 4.</label></li>
+<li><label><input type="checkbox">Save the notebook of this meeting. The function <code>tampil</code> and the photo you loaded are used again in Misi 1C.</label></li>
+<li><label><input type="checkbox">Make sure your Chosen Case topic is recorded on the class list.</label></li>
+<li><label><input type="checkbox">Keep one shopping receipt with at least two different kinds of items. We use it in meeting 3.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham2" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-cek-paham2"><span class="header-section-number">2.9</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the answer key.</p>
+<ol>
+<li>A <span class="math inline">\(3 \times 2\)</span> matrix and a <span class="math inline">\(2 \times 3\)</span> matrix both have six entries. Can they be added? Can they be multiplied?</li>
+<li>Your friend multiplies two <span class="math inline">\(2 \times 2\)</span> matrices by multiplying the entries in the same position. What is wrong, and what is the correct way?</li>
+<li>Why must the number of columns of <span class="math inline">\(A\)</span> equal the number of rows of <span class="math inline">\(B\)</span> for <span class="math inline">\(AB\)</span> to be defined?</li>
+<li>Name one everyday activity whose order can be swapped and one whose order cannot. Which one is matrix multiplication like?</li>
+<li>In <span class="math inline">\(CR\mathbf{x}\)</span>, which matrix works first? How do you know?</li>
+<li>Why is the identity matrix called a machine that does nothing?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers: Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>They cannot be added, because their sizes differ (Definition 2.4). They can be multiplied: <span class="math inline">\(3 \times 2\)</span> times <span class="math inline">\(2 \times 3\)</span> gives a <span class="math inline">\(3 \times 3\)</span> matrix, and the opposite order gives a <span class="math inline">\(2 \times 2\)</span> matrix.</li>
+<li>Every entry of the product is the dot product of one row and one column, so there must be an addition (Definition 2.5).</li>
+<li>Every entry of <span class="math inline">\(AB\)</span> is the dot product of a row of <span class="math inline">\(A\)</span> and a column of <span class="math inline">\(B\)</span>. A dot product is only defined for two vectors with the same number of components.</li>
+<li>For example, putting on a hat and a watch can be swapped, but putting on socks and shoes cannot. Matrix multiplication is like the second one, because in general <span class="math inline">\(AB \neq BA\)</span> (Property 2.1).</li>
+<li>The matrix <span class="math inline">\(R\)</span>, because it is the closest to <span class="math inline">\(\mathbf{x}\)</span>. Only then is the result <span class="math inline">\(R\mathbf{x}\)</span> multiplied by <span class="math inline">\(C\)</span>.</li>
+<li>Because <span class="math inline">\(I\mathbf{x} = \mathbf{x}\)</span> for every vector <span class="math inline">\(\mathbf{x}\)</span>. The vector that comes out is the same as the vector that goes in.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan2" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="sec-latihan2"><span class="header-section-number">2.10</span> Exercises</h2>
+<p>These exercises are not graded. Work them out by hand, write the steps and reasons as in the examples, then check your answers with NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exercises for Chapter 2</div><div class="kotak-isi">
+<p>Matrices, types, and the transpose</p>
+<ol>
+<li>Given <span class="math inline">\(K = \begin{bmatrix} 4 &amp; -1 &amp; 0 \\ 2 &amp; 7 &amp; 5 \end{bmatrix}\)</span>, find its size, <span class="math inline">\(k_{12}\)</span>, <span class="math inline">\(k_{21}\)</span>, and <span class="math inline">\(K^T\)</span>.</li>
+<li>Find <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> so that <span class="math inline">\(\begin{bmatrix} p &amp; 2 \\ 3 &amp; p + q \end{bmatrix} = \begin{bmatrix} 6 &amp; 2 \\ 3 &amp; 10 \end{bmatrix}\)</span>.</li>
+<li>Name the type of each matrix: (i) <span class="math inline">\(\begin{bmatrix} 2 &amp; 0 \\ 5 &amp; 1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 3 &amp; 1 \end{bmatrix}\)</span>, (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>.</li>
+</ol>
+<p>Addition and scalar multiplication</p>
+<ol start="4">
+<li>For <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; -3 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 1 &amp; 4 \\ -2 &amp; 5 \end{bmatrix}\)</span>, compute <span class="math inline">\(A + B\)</span> and <span class="math inline">\(2A - B\)</span>.</li>
+<li>The small photo <span class="math inline">\(\begin{bmatrix} 90 &amp; 150 \\ 210 &amp; 30 \end{bmatrix}\)</span> is brightened by 60. Which entry is cut off? Also compute the negative. What happens if you take the negative of the negative?</li>
+</ol>
+<p>Matrix multiplication</p>
+<ol start="6">
+<li>For <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> from exercise 4, compute <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span>.</li>
+<li>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(3 \times 2\)</span>, <span class="math inline">\(B\)</span> has size <span class="math inline">\(2 \times 5\)</span>, and <span class="math inline">\(C\)</span> has size <span class="math inline">\(5 \times 3\)</span>. Find the sizes of <span class="math inline">\(AB\)</span>, <span class="math inline">\(BC\)</span>, <span class="math inline">\(CA\)</span>, and <span class="math inline">\(ABC\)</span>. Is <span class="math inline">\(BA\)</span> defined?</li>
+<li>Compute <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \end{bmatrix} \begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 &amp; 3 \end{bmatrix}\)</span>.</li>
+<li>Budi buys 3 plates of rice and 2 glasses of iced tea. Sari buys 1 plate of rice and 4 glasses of iced tea. In Canteen P, rice costs 10 and iced tea costs 5 (thousand rupiah). In Canteen Q, they cost 12 and 3. Set up two matrices, multiply them, then decide which canteen is cheaper for each person.</li>
+<li>Find <span class="math inline">\(k\)</span> so that <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} k \\ 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 13 \end{bmatrix}\)</span>.</li>
+</ol>
+<p>Matrices as vector transformers</p>
+<ol start="11">
+<li>Find the images of <span class="math inline">\((3, 1)\)</span>, <span class="math inline">\((0, 2)\)</span>, and <span class="math inline">\((2, 2)\)</span> under <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span>. What does this matrix do?</li>
+<li>Let <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span> and <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>. For <span class="math inline">\(\mathbf{x} = (3, 0)\)</span>, compute <span class="math inline">\(R(C\mathbf{x})\)</span> and <span class="math inline">\(C(R\mathbf{x})\)</span>. Are the results the same?</li>
+</ol>
+<p>Reading on your own and reasoning</p>
+<ol start="13">
+<li>Compute <span class="math inline">\(A^2\)</span> for <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span>, then show that the result is not <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 9 &amp; 16 \end{bmatrix}\)</span>.</li>
+<li>Check <span class="math inline">\((AB)^T = B^T A^T\)</span> for <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> from exercise 4.</li>
+<li>Compute the brightness values of pure green <span class="math inline">\((0, 255, 0)\)</span> and pure blue <span class="math inline">\((0, 0, 255)\)</span> in a black-and-white photo. Which one looks brighter?</li>
+<li>For numbers, <span class="math inline">\((a + b)^2 = a^2 + 2ab + b^2\)</span>. Show with steps and reasons that for square matrices the correct form is <span class="math inline">\((A + B)^2 = A^2 + AB + BA + B^2\)</span>, then explain why <span class="math inline">\(AB + BA\)</span> must not be replaced by <span class="math inline">\(2AB\)</span>.</li>
+<li>Solve the six Quick Quiz questions in Section <a href="#sec-kali" class="quarto-xref"><span>2.4</span></a> by hand.</li>
+<li>One layer of a neural network uses <span class="math inline">\(W = \begin{bmatrix} 2 &amp; -1 \\ 0 &amp; 3 \\ 1 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{b} = \begin{bmatrix} 1 \\ -4 \\ 0 \end{bmatrix}\)</span>. How many numbers are in its input and in its output? Compute the output for <span class="math inline">\(\mathbf{x} = (3, 2)\)</span>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to the Exercises for Chapter 2</summary><div class="kotak-isi">
+<ol>
+<li>The size is <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(k_{12} = -1\)</span>, <span class="math inline">\(k_{21} = 2\)</span>, and <span class="math inline">\(K^T = \begin{bmatrix} 4 &amp; 2 \\ -1 &amp; 7 \\ 0 &amp; 5 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(p = 6\)</span>, then <span class="math inline">\(6 + q = 10\)</span> gives <span class="math inline">\(q = 4\)</span>.</li>
+<li>(i) lower triangular; (ii) symmetric; (iii) identity, which is also diagonal, upper triangular, lower triangular, and symmetric.</li>
+<li><span class="math inline">\(A + B = \begin{bmatrix} 3 &amp; 5 \\ -2 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(2A - B = \begin{bmatrix} 3 &amp; -2 \\ 2 &amp; -11 \end{bmatrix}\)</span>.</li>
+<li>The result is <span class="math inline">\(\begin{bmatrix} 150 &amp; 210 \\ 270 &amp; 90 \end{bmatrix}\)</span>, so the entry 270 is cut off to 255. The negative is <span class="math inline">\(\begin{bmatrix} 165 &amp; 105 \\ 45 &amp; 225 \end{bmatrix}\)</span>. If you take the negative again, the photo returns to the original, because <span class="math inline">\(255 - (255 - x) = x\)</span>.</li>
+<li><span class="math inline">\(AB = \begin{bmatrix} 0 &amp; 13 \\ 6 &amp; -15 \end{bmatrix}\)</span> and <span class="math inline">\(BA = \begin{bmatrix} 2 &amp; -11 \\ -4 &amp; -17 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(AB\)</span> has size <span class="math inline">\(3 \times 5\)</span>, <span class="math inline">\(BC\)</span> has size <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(CA\)</span> has size <span class="math inline">\(5 \times 2\)</span>, and <span class="math inline">\(ABC\)</span> has size <span class="math inline">\(3 \times 3\)</span>. The product <span class="math inline">\(BA\)</span> is undefined, because 5 is not equal to 3.</li>
+<li>The first result is <span class="math inline">\(4 + 10 + 18 = 32\)</span>, a <span class="math inline">\(1 \times 1\)</span> matrix. The second result is <span class="math inline">\(\begin{bmatrix} 4 &amp; 8 &amp; 12 \\ 5 &amp; 10 &amp; 15 \\ 6 &amp; 12 &amp; 18 \end{bmatrix}\)</span>, a <span class="math inline">\(3 \times 3\)</span> matrix.</li>
+<li><span class="math inline">\(\begin{bmatrix} 3 &amp; 2 \\ 1 &amp; 4 \end{bmatrix} \begin{bmatrix} 10 &amp; 12 \\ 5 &amp; 3 \end{bmatrix} = \begin{bmatrix} 40 &amp; 42 \\ 30 &amp; 24 \end{bmatrix}\)</span>. Budi pays less in Canteen P (40 thousand rupiah), while Sari pays less in Canteen Q (24 thousand rupiah).</li>
+<li>The first row gives <span class="math inline">\(k + 2 = 5\)</span>, so <span class="math inline">\(k = 3\)</span>. Check the second row: <span class="math inline">\(3 \cdot 3 + 4 = 13\)</span>.</li>
+<li><span class="math inline">\((1, 3)\)</span>, <span class="math inline">\((2, 0)\)</span>, and <span class="math inline">\((2, 2)\)</span>. This matrix swaps the two components, which mirrors a vector across the line <span class="math inline">\(y = x\)</span>. The vector <span class="math inline">\((2, 2)\)</span> does not change because it lies on that line.</li>
+<li><span class="math inline">\(C\mathbf{x} = (3, 0)\)</span>, so <span class="math inline">\(R(C\mathbf{x}) = (0, 3)\)</span>. <span class="math inline">\(R\mathbf{x} = (0, 3)\)</span>, so <span class="math inline">\(C(R\mathbf{x}) = (0, -3)\)</span>. The results are not the same.</li>
+<li><span class="math inline">\(A^2 = \begin{bmatrix} 1 + 6 &amp; 2 + 8 \\ 3 + 12 &amp; 6 + 16 \end{bmatrix} = \begin{bmatrix} 7 &amp; 10 \\ 15 &amp; 22 \end{bmatrix}\)</span>. The matrix <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 9 &amp; 16 \end{bmatrix}\)</span> is what you get by squaring every entry, and that is not matrix multiplication.</li>
+<li><span class="math inline">\((AB)^T = \begin{bmatrix} 0 &amp; 6 \\ 13 &amp; -15 \end{bmatrix}\)</span> and <span class="math inline">\(B^T A^T = \begin{bmatrix} 1 &amp; -2 \\ 4 &amp; 5 \end{bmatrix} \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; -3 \end{bmatrix} = \begin{bmatrix} 0 &amp; 6 \\ 13 &amp; -15 \end{bmatrix}\)</span>. They are equal.</li>
+<li>Green: <span class="math inline">\(0.587 \cdot 255 = 149.685\)</span>, which rounds to 150. Blue: <span class="math inline">\(0.114 \cdot 255 = 29.07\)</span>, which rounds to 29. Green looks much brighter.</li>
+<li><span class="math inline">\((A + B)^2 = (A + B)(A + B) = A(A + B) + B(A + B)\)</span> by Property 2.2 item 5, which becomes <span class="math inline">\(A^2 + AB + BA + B^2\)</span> by item 4. Because in general <span class="math inline">\(AB \neq BA\)</span> (Property 2.1), the sum <span class="math inline">\(AB + BA\)</span> is not always equal to <span class="math inline">\(2AB\)</span>.</li>
+<li>Defined (<span class="math inline">\(2 \times 4\)</span>), undefined, defined (<span class="math inline">\(2 \times 1\)</span>), defined (<span class="math inline">\(1 \times 1\)</span>), defined (<span class="math inline">\(3 \times 3\)</span>), defined (<span class="math inline">\(2 \times 2\)</span>).</li>
+<li>The weights <span class="math inline">\(W\)</span> have size <span class="math inline">\(3 \times 2\)</span>, so the input has two numbers and the output has three. <span class="math inline">\(W\mathbf{x} = (6 - 2,\ 0 + 6,\ 3 + 2) = (4, 6, 5)\)</span>, and adding the bias gives <span class="math inline">\(\mathbf{y} = (5, 2, 5)\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-3">Next in Chapter 3</h2>
+<p>Next week we turn the question around. In this chapter, the prices were known and we computed the totals. In Chapter 3, only the totals on the receipts are known, and we look for the price of each item. The question has the form <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> and is called a system of linear equations. We will solve it with Gaussian elimination, then see why some receipts have no answer at all.</p>
+<p>Further reading: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a> and 1.4, pp.&nbsp;25–52)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.3</a> and 1.4, pp.&nbsp;18–38)</span>, <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, chap. 6</a>, pp.&nbsp;107–121, and Sections 10.1 to 10.3, pp.&nbsp;177–188)</span>, and the chapter 3 and chapter 4 videos of the series by <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="references-for-chapter-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-2">References for Chapter 2</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-itu601" class="csl-entry" role="listitem">
+International Telecommunication Union. 2011. <em>Recommendation <span>ITU-R BT.601-7</span>: Studio Encoding Parameters of Digital Television for Standard 4:3 and Wide Screen 16:9 Aspect Ratios</em>. ITU. <a href="https://www.itu.int/rec/R-REC-BT.601/">https://www.itu.int/rec/R-REC-BT.601/</a>.
+</div>
+<div id="ref-miller-matrix" class="csl-entry" role="listitem">
+Miller, Jeff. n.d. <em>Earliest Known Uses of Some of the Words of Mathematics: <span>M</span></em>. MacTutor History of Mathematics, University of St Andrews. Accessed December 28, 2026. <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/m/">https://mathshistory.st-andrews.ac.uk/Miller/mathword/m/</a>.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Video Series]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab01.html" class="pagination-link" aria-label="Vectors">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab03.html" class="pagination-link" aria-label="Systems of Linear Equations">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

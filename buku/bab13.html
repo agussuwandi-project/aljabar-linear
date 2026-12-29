@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Nilai dan Vektor Eigen: Arah yang Keras Kepala – Aljabar Linear</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab14.html" rel="next">
+<link href="./bab12.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab13.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aljabar Linear</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Aljabar-Linear.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cek Bekal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vektor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matriks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sistem Persamaan Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Invers Matriks dan Pesan Rahasia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Panduan Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Persiapan Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Menyusun Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Latihan dengan Angka Baru</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-eigen" id="toc-sec-eigen" class="nav-link active" data-scroll-target="#sec-eigen"><span class="header-section-number">13.1</span> Vektor yang tidak berbelok</a>
+  <ul class="collapse">
+  <li><a href="#membaca-nilai-eigen" id="toc-membaca-nilai-eigen" class="nav-link" data-scroll-target="#membaca-nilai-eigen"><span class="header-section-number">13.1.1</span> Membaca nilai eigen</a></li>
+  </ul></li>
+  <li><a href="#sec-karakteristik" id="toc-sec-karakteristik" class="nav-link" data-scroll-target="#sec-karakteristik"><span class="header-section-number">13.2</span> Persamaan karakteristik</a></li>
+  <li><a href="#sec-markov" id="toc-sec-markov" class="nav-link" data-scroll-target="#sec-markov"><span class="header-section-number">13.3</span> Hujan dalam jangka panjang</a>
+  <ul class="collapse">
+  <li><a href="#seberapa-cepat-cuaca-hari-ini-dilupakan" id="toc-seberapa-cepat-cuaca-hari-ini-dilupakan" class="nav-link" data-scroll-target="#seberapa-cepat-cuaca-hari-ini-dilupakan"><span class="header-section-number">13.3.1</span> Seberapa cepat cuaca hari ini dilupakan</a></li>
+  </ul></li>
+  <li><a href="#sec-pangkat" id="toc-sec-pangkat" class="nav-link" data-scroll-target="#sec-pangkat"><span class="header-section-number">13.4</span> Mencari vektor eigen dengan mengalikan terus</a></li>
+  <li><a href="#sec-praktik13" id="toc-sec-praktik13" class="nav-link" data-scroll-target="#sec-praktik13"><span class="header-section-number">13.5</span> Praktik: elips, cuaca, dan peringkat</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-eigen-di-numpy" id="toc-langkah-1-eigen-di-numpy" class="nav-link" data-scroll-target="#langkah-1-eigen-di-numpy"><span class="header-section-number">13.5.1</span> Langkah 1: eigen di NumPy</a></li>
+  <li><a href="#langkah-2-lingkaran-menjadi-elips" id="toc-langkah-2-lingkaran-menjadi-elips" class="nav-link" data-scroll-target="#langkah-2-lingkaran-menjadi-elips"><span class="header-section-number">13.5.2</span> Langkah 2: lingkaran menjadi elips</a></li>
+  <li><a href="#langkah-3-iterasi-pangkat" id="toc-langkah-3-iterasi-pangkat" class="nav-link" data-scroll-target="#langkah-3-iterasi-pangkat"><span class="header-section-number">13.5.3</span> Langkah 3: iterasi pangkat</a></li>
+  <li><a href="#langkah-4-cuaca-tiga-puluh-hari" id="toc-langkah-4-cuaca-tiga-puluh-hari" class="nav-link" data-scroll-target="#langkah-4-cuaca-tiga-puluh-hari"><span class="header-section-number">13.5.4</span> Langkah 4: cuaca tiga puluh hari</a></li>
+  <li><a href="#langkah-5-pagerank-mini" id="toc-langkah-5-pagerank-mini" class="nav-link" data-scroll-target="#langkah-5-pagerank-mini"><span class="header-section-number">13.5.5</span> Langkah 5: PageRank mini</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri13" id="toc-sec-mandiri13" class="nav-link" data-scroll-target="#sec-mandiri13"><span class="header-section-number">13.6</span> Baca mandiri</a>
+  <ul class="collapse">
+  <li><a href="#diagonalisasi" id="toc-diagonalisasi" class="nav-link" data-scroll-target="#diagonalisasi"><span class="header-section-number">13.6.1</span> Diagonalisasi</a></li>
+  <li><a href="#pagerank" id="toc-pagerank" class="nav-link" data-scroll-target="#pagerank"><span class="header-section-number">13.6.2</span> PageRank</a></li>
+  <li><a href="#matriks-simetris" id="toc-matriks-simetris" class="nav-link" data-scroll-target="#matriks-simetris"><span class="header-section-number">13.6.3</span> Matriks simetris</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman13" id="toc-sec-rangkuman13" class="nav-link" data-scroll-target="#sec-rangkuman13"><span class="header-section-number">13.7</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham13" id="toc-sec-cek-paham13" class="nav-link" data-scroll-target="#sec-cek-paham13"><span class="header-section-number">13.8</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan13" id="toc-sec-latihan13" class="nav-link" data-scroll-target="#sec-latihan13"><span class="header-section-number">13.9</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-14" id="toc-selanjutnya-di-bab-14" class="nav-link" data-scroll-target="#selanjutnya-di-bab-14">Selanjutnya di Bab 14</a></li>
+  <li><a href="#daftar-pustaka-bab-13" id="toc-daftar-pustaka-bab-13" class="nav-link" data-scroll-target="#daftar-pustaka-bab-13">Daftar Pustaka Bab 13</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab13" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 13</div><div class="kotak-isi">
+<p>Tujuan: setelah mempelajari bab ini, kamu mampu menentukan nilai dan vektor eigen matriks <span class="math inline">\(2 \times 2\)</span>, lalu menerapkannya untuk menentukan keadaan tunak rantai Markov dan peringkat halaman (Sub-CPMK 64, tingkat C3, menerapkan).</p>
+<ul>
+<li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-eigen" class="quarto-xref"><span>13.1</span></a> sampai <a href="#sec-pangkat" class="quarto-xref"><span>13.4</span></a>.</li>
+<li>Praktik di kelas (sekitar 100 menit): Subbab <a href="#sec-praktik13" class="quarto-xref"><span>13.5</span></a>, di Google Colab.</li>
+<li>Baca mandiri (sekitar 60 menit): Subbab <a href="#sec-mandiri13" class="quarto-xref"><span>13.6</span></a>.</li>
+<li>Hasil minggu ini: kode rantai Markov atau PageRank untuk Misi 4 bagian 2A.</li>
+</ul>
+</div></div>
+<p>Sinta menggambar delapan panah di kaus lamanya, semuanya dari satu titik ke segala arah. Andi memegang ujung kanan atas, Dewi memegang ujung kiri bawah, dan keduanya menarik (<a href="#fig-kaus" class="quarto-xref">Gambar&nbsp;<span>13.1</span></a>).</p>
+<p>“Panahnya berantakan,” kata Dewi. “Yang tadinya mendatar sekarang serong.”</p>
+<p>“Tidak semuanya,” kata Sinta. “Yang mengarah ke Andi masih mengarah ke Andi. Yang tegak lurus dengannya malah tidak berubah sama sekali.”</p>
+<div id="fig-kaus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua panel dengan delapan panah dari satu titik. Di panel kanan, dua panah merah pada garis serong menjadi dua kali lebih panjang, dua panah merah yang tegak lurus tidak berubah, dan empat panah abu-abu berbelok mendekati garis serong.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kaus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kaus.svg" class="img-fluid figure-img" style="width:88.0%" alt="Dua panel dengan delapan panah dari satu titik. Di panel kanan, dua panah merah pada garis serong menjadi dua kali lebih panjang, dua panah merah yang tegak lurus tidak berubah, dan empat panah abu-abu berbelok mendekati garis serong.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kaus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah merah tetap pada arahnya, sedangkan panah abu-abu berbelok. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Hampir setiap matriks punya beberapa arah yang keras kepala seperti itu. Kalau arah itu diketahui, tingkah laku matriksnya jauh lebih mudah dibaca, juga kalau matriksnya dipakai berulang-ulang. Di bab ini kita memakainya untuk dua pertanyaan: seberapa sering hujan turun dalam jangka panjang, dan halaman web mana yang paling penting.</p>
+<section id="sec-eigen" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-eigen"><span class="header-section-number">13.1</span> Vektor yang tidak berbelok</h2>
+<p>Tarikan pada kaus Sinta adalah transformasi linear dengan matriks</p>
+<p><span class="math display">\[A = \begin{bmatrix} \frac{3}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{3}{2} \end{bmatrix}.\]</span></p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 13.1 (Nilai eigen dan vektor eigen)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n \times n\)</span>. Vektor <span class="math inline">\(\mathbf{v}\)</span> yang <strong>bukan nol</strong> disebut <strong>vektor eigen</strong> (<em>eigenvector</em>) dari <span class="math inline">\(A\)</span> jika</p>
+<p><span class="math display">\[A\mathbf{v} = \lambda\mathbf{v}\]</span></p>
+<p>untuk suatu bilangan <span class="math inline">\(\lambda\)</span>. Bilangan itu disebut <strong>nilai eigen</strong> (<em>eigenvalue</em>) dari <span class="math inline">\(A\)</span>, dan <span class="math inline">\(\mathbf{v}\)</span> disebut vektor eigen untuk <span class="math inline">\(\lambda\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, hlm. 291–300)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.1, hlm. 298–305)</span>.</p>
+</div></div>
+<p>Huruf <span class="math inline">\(\lambda\)</span> dibaca “lambda”. Persamaan <span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span> dibaca “A v sama dengan lambda v”. Artinya, untuk vektor yang satu ini, perkalian dengan seluruh matriks sama saja dengan perkalian dengan satu bilangan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.1 (Menguji tiga panah)</div><div class="kotak-isi">
+<p>Mana dari <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((1, -1)\)</span>, dan <span class="math inline">\((1, 0)\)</span> yang merupakan vektor eigen matriks kaus Sinta?</p>
+<p><strong>Penyelesaian.</strong> Kalikan masing-masing, lalu lihat apakah hasilnya kelipatan vektor semula.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 26%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Vektor</th>
+<th style="text-align: center;">Hasil kali dengan <span class="math inline">\(A\)</span></th>
+<th style="text-align: left;">Kesimpulan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((1, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((2, 2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2\)</span> kali <span class="math inline">\((1, 1)\)</span>. Vektor eigen untuk <span class="math inline">\(\lambda = 2\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\((1, -1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, -1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span> kali <span class="math inline">\((1, -1)\)</span>. Vektor eigen untuk <span class="math inline">\(\lambda = 1\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left(\frac{3}{2}, \frac{1}{2}\right)\)</span></td>
+<td style="text-align: left;">Bukan kelipatan <span class="math inline">\((1, 0)\)</span>. Bukan vektor eigen.</td>
+</tr>
+</tbody>
+</table>
+<p>Itulah yang dilihat Sinta. Panah serong menjadi dua kali lebih panjang, dan panah yang tegak lurus dengannya tidak berubah.</p>
+</div></div>
+<p>Panah serong yang panjangnya lima satuan juga tidak berbelok. Yang istimewa adalah arahnya, bukan panjangnya.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.1 (Kelipatan vektor eigen)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(\mathbf{v}\)</span> vektor eigen <span class="math inline">\(A\)</span> untuk <span class="math inline">\(\lambda\)</span> dan <span class="math inline">\(c \neq 0\)</span>, maka <span class="math inline">\(c\mathbf{v}\)</span> juga vektor eigen untuk <span class="math inline">\(\lambda\)</span>. Semua vektor eigen untuk <span class="math inline">\(\lambda\)</span> bersama vektor nol membentuk subruang, yaitu ruang null dari <span class="math inline">\(A - \lambda I\)</span>. Subruang ini disebut <strong>ruang eigen</strong> (<em>eigenspace</em>).</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, hlm. 291–300)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.1, hlm. 298–305)</span>.</p>
+</div></div>
+<p>Alasannya, <span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span> bisa ditulis <span class="math inline">\(A\mathbf{v} - \lambda\mathbf{v} = \mathbf{0}\)</span>, yaitu <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span>. Jadi mencari vektor eigen sama dengan mencari ruang null, dan itu sudah kamu kuasai sejak Bab 6.</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: vektor nol sebagai jawaban</div><div class="kotak-isi">
+<p>Vektor nol selalu memenuhi <span class="math inline">\(A\mathbf{0} = \lambda\mathbf{0}\)</span> untuk <span class="math inline">\(\lambda\)</span> berapa pun, jadi tidak memberi keterangan apa-apa. Karena itu vektor nol tidak dihitung sebagai vektor eigen. Nilai eigennya sendiri boleh nol. Kalau <span class="math inline">\(\lambda = 0\)</span>, vektor eigennya dikirim ke titik asal, dan matriksnya tidak punya invers.</p>
+</div></div>
+<section id="membaca-nilai-eigen" class="level3" data-number="13.1.1">
+<h3 data-number="13.1.1" class="anchored" data-anchor-id="membaca-nilai-eigen"><span class="header-section-number">13.1.1</span> Membaca nilai eigen</h3>
+<p>Nilai eigen bercerita tentang apa yang terjadi di sepanjang arah itu. Kalau <span class="math inline">\(\lvert\lambda\rvert &gt; 1\)</span>, vektornya memanjang. Kalau <span class="math inline">\(\lvert\lambda\rvert &lt; 1\)</span>, vektornya memendek. Kalau <span class="math inline">\(\lambda\)</span> negatif, vektornya berbalik, tetapi tetap berada pada garis yang sama.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.2 (Eigen dari gerakan yang sudah dikenal)</div><div class="kotak-isi">
+<p>Tentukan vektor eigen dari empat transformasi di Bab 7 tanpa menghitung, hanya dengan membayangkan gerakannya.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 41%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformasi</th>
+<th style="text-align: left;">Arah yang tidak berbelok</th>
+<th style="text-align: center;">Nilai eigen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">cermin terhadap garis <span class="math inline">\(y = x\)</span></td>
+<td style="text-align: left;">garis cerminnya</td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">garis yang tegak lurus dengannya</td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">proyeksi ke sumbu <span class="math inline">\(x\)</span></td>
+<td style="text-align: left;">sumbu <span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">sumbu <span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">geser miring mendatar</td>
+<td style="text-align: left;">sumbu <span class="math inline">\(x\)</span> saja</td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">putaran 90°</td>
+<td style="text-align: left;">tidak ada</td>
+<td style="text-align: center;">tidak ada</td>
+</tr>
+</tbody>
+</table>
+<p>Pada putaran 90°, setiap vektor berbelok 90°, jadi tidak ada yang tetap pada garisnya.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Pemburu Arah (sekitar 10 menit)</div><div class="kotak-isi">
+<ol>
+<li>Putar panah biru satu lingkaran penuh. Panah kuning adalah hasil kalinya dengan <span class="math inline">\(A\)</span>. Kapan keduanya segaris?</li>
+<li>Coba semua matriks. Mana yang punya dua arah, satu arah, dan tidak punya sama sekali?</li>
+<li>Pada matriks cermin, perhatikan arah yang nilai eigennya negatif. Apa yang terjadi pada panah kuning?</li>
+</ol>
+<div class="sim" data-sim="pemburu"></div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Kain bergambar panah (sekitar 15 menit)</div><div class="kotak-isi">
+<ol>
+<li>Setiap meja mendapat sepotong kain yang elastis. Gambar delapan panah dari satu titik.</li>
+<li>Dua orang menarik kain pada dua sudut yang berhadapan. Orang ketiga memotret sebelum dan sesudahnya.</li>
+<li>Tandai panah yang tidak berbelok. Ukur panjangnya sebelum dan sesudah, lalu perkirakan nilai eigennya.</li>
+</ol>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Kuis Kilat: apa yang terjadi pada vektor ini?">
+<script type="application/json">
+{"opsi": {"a": "Arahnya tetap", "b": "Berbalik arah", "c": "Menjadi nol", "d": "Berbelok, bukan vektor eigen"},
+ "soal": [
+  {"q": "Cermin terhadap sumbu x, vektor (0, 1)", "a": "b", "why": "Hasilnya (0, −1), jadi nilai eigennya −1."},
+  {"q": "Perbesaran 4 kali ke semua arah, vektor (2, −7)", "a": "a", "why": "Matriksnya 4I, jadi setiap vektor yang bukan nol adalah vektor eigen untuk 4."},
+  {"q": "Putaran 90°, vektor (1, 0)", "a": "d", "why": "Hasilnya (0, 1), yang tegak lurus dengan vektor semula."},
+  {"q": "Proyeksi ke sumbu x, vektor (0, 3)", "a": "c", "why": "Nilai eigennya 0. Vektor ini berada di ruang null."},
+  {"q": "Geser miring mendatar dengan k = 1, vektor (5, 0)", "a": "a", "why": "Titik pada sumbu x diam, jadi nilai eigennya 1."},
+  {"q": "Geser miring mendatar dengan k = 1, vektor (0, 1)", "a": "d", "why": "Hasilnya (1, 1), jadi arahnya berubah."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-karakteristik" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-karakteristik"><span class="header-section-number">13.2</span> Persamaan karakteristik</h2>
+<p>Menebak vektor lalu mengujinya tidak bisa diandalkan. Kita memerlukan cara yang pasti.</p>
+<p>Vektor eigen adalah solusi bukan nol dari <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span>. Solusi seperti itu ada hanya kalau matriks <span class="math inline">\(A - \lambda I\)</span> tidak punya invers, dan menurut Sifat 11.5 itu berarti determinannya nol. Vektornya belum diketahui, tetapi sekarang ada persamaan yang hanya memuat <span class="math inline">\(\lambda\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.2 (Persamaan karakteristik)</div><div class="kotak-isi">
+<p>Bilangan <span class="math inline">\(\lambda\)</span> adalah nilai eigen <span class="math inline">\(A\)</span> jika dan hanya jika</p>
+<p><span class="math display">\[\det(A - \lambda I) = 0.\]</span></p>
+<p>Persamaan ini disebut <strong>persamaan karakteristik</strong> (<em>characteristic equation</em>).</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, hlm. 291–300)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.2, hlm. 306–313)</span>.</p>
+</div></div>
+<p>Untuk matriks <span class="math inline">\(2 \times 2\)</span>, hasilnya persamaan kuadrat. Langkah kerjanya selalu sama: tentukan <span class="math inline">\(\lambda\)</span> dahulu, baru vektornya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.3 (Nilai dahulu, baru vektor)</div><div class="kotak-isi">
+<p>Tentukan semua nilai eigen dan vektor eigen dari <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\det\begin{bmatrix} 2 - \lambda &amp; 3 \\ 1 &amp; 4 - \lambda \end{bmatrix} = 0\)</span></td>
+<td style="text-align: left;">Persamaan karakteristik.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((2 - \lambda)(4 - \lambda) - 3 = \lambda^2 - 6\lambda + 5 = 0\)</span></td>
+<td style="text-align: left;">Determinannya dijabarkan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((\lambda - 5)(\lambda - 1) = 0\)</span></td>
+<td style="text-align: left;">Nilai eigennya 5 dan 1.</td>
+</tr>
+</tbody>
+</table>
+<p>Untuk <span class="math inline">\(\lambda = 5\)</span>, matriksnya <span class="math inline">\(A - 5I = \begin{bmatrix} -3 &amp; 3 \\ 1 &amp; -1 \end{bmatrix}\)</span>. Kedua barisnya berkata <span class="math inline">\(v_1 = v_2\)</span>, jadi vektor eigennya <span class="math inline">\((1, 1)\)</span> dan semua kelipatannya.</p>
+<p>Untuk <span class="math inline">\(\lambda = 1\)</span>, matriksnya <span class="math inline">\(A - I = \begin{bmatrix} 1 &amp; 3 \\ 1 &amp; 3 \end{bmatrix}\)</span>. Barisnya berkata <span class="math inline">\(v_1 = -3v_2\)</span>, jadi vektor eigennya <span class="math inline">\((3, -1)\)</span> dan semua kelipatannya.</p>
+<p>Cek: <span class="math inline">\(A(1, 1) = (5, 5)\)</span> dan <span class="math inline">\(A(3, -1) = (6 - 3,\ 3 - 4) = (3, -1)\)</span>.</p>
+</div></div>
+<p>Kedua baris <span class="math inline">\(A - \lambda I\)</span> selalu saling kelipatan. Itu memang tujuannya, karena determinannya sudah dibuat nol. Kalau kedua barismu tidak saling kelipatan, <span class="math inline">\(\lambda\)</span> yang kamu pakai keliru.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.3 (Dua pemeriksaan cepat)</div><div class="kotak-isi">
+<p>Persamaan karakteristik matriks <span class="math inline">\(\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\)</span> adalah</p>
+<p><span class="math display">\[\lambda^2 - (a + d)\lambda + (ad - bc) = 0.\]</span></p>
+<p>Karena itu jumlah kedua nilai eigennya <span class="math inline">\(a + d\)</span>, dan hasil kalinya <span class="math inline">\(\det A\)</span>.</p>
+<p>Sumber: diturunkan dari Sifat 13.2.</p>
+</div></div>
+<p>Bilangan <span class="math inline">\(a + d\)</span>, yaitu jumlah entri diagonal, disebut <strong>trace</strong> dan ditulis <span class="math inline">\(\operatorname{tr} A\)</span>. Pada Contoh 13.3, jumlahnya <span class="math inline">\(5 + 1 = 6 = 2 + 4\)</span> dan hasil kalinya <span class="math inline">\(5 \cdot 1 = 5 = \det A\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.4 (Nilai eigen negatif)</div><div class="kotak-isi">
+<p>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 1 &amp; 1 \end{bmatrix}\)</span>, lalu jelaskan arti nilai yang negatif.</p>
+<p><strong>Penyelesaian.</strong> Trace-nya 2 dan determinannya <span class="math inline">\(-3\)</span>, jadi <span class="math inline">\(\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0\)</span>. Nilai eigennya 3 dan <span class="math inline">\(-1\)</span>.</p>
+<p>Untuk <span class="math inline">\(\lambda = 3\)</span>, baris pertama <span class="math inline">\(A - 3I\)</span> adalah <span class="math inline">\((-2, 4)\)</span>, jadi <span class="math inline">\(v_1 = 2v_2\)</span> dan vektor eigennya <span class="math inline">\((2, 1)\)</span>. Untuk <span class="math inline">\(\lambda = -1\)</span>, baris pertama <span class="math inline">\(A + I\)</span> adalah <span class="math inline">\((2, 4)\)</span>, jadi <span class="math inline">\(v_1 = -2v_2\)</span> dan vektor eigennya <span class="math inline">\((2, -1)\)</span>.</p>
+<p>Nilai <span class="math inline">\(-1\)</span> berarti <span class="math inline">\((2, -1)\)</span> dikirim ke <span class="math inline">\((-2, 1)\)</span>. Panjangnya tetap dan arahnya berbalik.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.5 (Putaran tidak punya arah tetap)</div><div class="kotak-isi">
+<p>Buktikan dengan persamaan karakteristik bahwa putaran 90° tidak punya nilai eigen real.</p>
+<p><strong>Penyelesaian.</strong> Matriksnya <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, dengan trace 0 dan determinan 1. Persamaannya <span class="math inline">\(\lambda^2 + 1 = 0\)</span>. Kuadrat bilangan real tidak pernah <span class="math inline">\(-1\)</span>, jadi tidak ada <span class="math inline">\(\lambda\)</span> real yang memenuhi. Ini cocok dengan Contoh 13.2.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.6 (Hanya satu arah)</div><div class="kotak-isi">
+<p>Tentukan nilai dan vektor eigen dari geser miring <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Persamaannya <span class="math inline">\((1 - \lambda)^2 = 0\)</span>, jadi satu-satunya nilai eigen adalah 1. Matriks <span class="math inline">\(A - I = \begin{bmatrix} 0 &amp; 3 \\ 0 &amp; 0 \end{bmatrix}\)</span> berkata <span class="math inline">\(v_2 = 0\)</span>, jadi vektor eigennya hanya kelipatan <span class="math inline">\((1, 0)\)</span>. Matriks <span class="math inline">\(2 \times 2\)</span> tidak selalu punya dua arah.</p>
+</div></div>
+<p>Untuk matriks yang lebih besar, persamaannya berderajat lebih tinggi dan biasanya dikerjakan komputer. Satu jenis matriks tetap mudah.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.4 (Nilai eigen matriks segitiga)</div><div class="kotak-isi">
+<p>Nilai eigen matriks segitiga adalah entri-entri diagonal utamanya.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, hlm. 291–300)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.1, Teorema 1, hlm. 298–305)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.7 (Tiga nilai eigen tanpa menghitung)</div><div class="kotak-isi">
+<p>Tentukan nilai eigen dari <span class="math inline">\(\begin{bmatrix} 2 &amp; 7 &amp; 1 \\ 0 &amp; -1 &amp; 4 \\ 0 &amp; 0 &amp; 5 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Matriks <span class="math inline">\(A - \lambda I\)</span> juga segitiga, jadi determinannya <span class="math inline">\((2 - \lambda)(-1 - \lambda)(5 - \lambda)\)</span> menurut Sifat 11.3. Hasil kali itu nol kalau <span class="math inline">\(\lambda\)</span> sama dengan 2, <span class="math inline">\(-1\)</span>, atau 5.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: mereduksi baris sebelum mencari nilai eigen</div><div class="kotak-isi">
+<p>OBE menjaga solusi SPL, tetapi mengubah nilai eigen. Bentuk eselon <span class="math inline">\(\begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> punya diagonal 2 dan <span class="math inline">\(\frac{5}{2}\)</span>, padahal nilai eigen matriksnya 5 dan 1. Pakai OBE hanya setelah <span class="math inline">\(\lambda\)</span> diketahui, yaitu untuk mencari vektornya.</p>
+</div></div>
+</section>
+<section id="sec-markov" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-markov"><span class="header-section-number">13.3</span> Hujan dalam jangka panjang</h2>
+<p>Rani mencatat cuaca di depan kosnya di Batam selama beberapa bulan. Ia menemukan pola sederhana. Kalau hari ini kering, peluang besok kering 0,7. Kalau hari ini hujan, peluang besok hujan 0,5. Angka-angka ini rekaan, tetapi caranya sama untuk data sungguhan.</p>
+<p><span class="math display">\[P = \begin{bmatrix} 0{,}7 &amp; 0{,}5 \\ 0{,}3 &amp; 0{,}5 \end{bmatrix}\]</span></p>
+<p>Kolom pertama menjawab “kalau hari ini kering”, dan kolom kedua “kalau hari ini hujan”. Baris pertama peluang besok kering, dan baris kedua peluang besok hujan. Setiap kolom berjumlah 1, karena besok pasti salah satu dari keduanya.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 13.2 (Rantai Markov)</div><div class="kotak-isi">
+<p><strong>Vektor peluang</strong> (<em>probability vector</em>) adalah vektor dengan komponen yang tidak negatif dan berjumlah 1. <strong>Matriks transisi</strong> (<em>transition matrix</em>) adalah matriks persegi yang setiap kolomnya vektor peluang. <strong>Rantai Markov</strong> (<em>Markov chain</em>) adalah barisan vektor peluang dengan</p>
+<p><span class="math display">\[\mathbf{x}_{k+1} = P\mathbf{x}_k.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.5, hlm. 329–340)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.9, hlm. 359–372)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\mathbf{x}_k\)</span> dibaca “x k”, yaitu keadaan setelah <span class="math inline">\(k\)</span> langkah. Cirinya, keadaan besok hanya bergantung pada keadaan hari ini, tidak pada hari-hari sebelumnya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.8 (Besok, lusa, dan seterusnya)</div><div class="kotak-isi">
+<p>Hari ini hujan. Berapa peluang hujan besok, lusa, dan hari-hari berikutnya?</p>
+<p><strong>Penyelesaian.</strong> Hari ini pasti hujan, jadi <span class="math inline">\(\mathbf{x}_0 = (0, 1)\)</span>. Kalikan dengan <span class="math inline">\(P\)</span> berulang-ulang. Untuk lusa, peluang hujannya <span class="math inline">\(0{,}3 \cdot 0{,}5 + 0{,}5 \cdot 0{,}5 = 0{,}4\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hari ke-</th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">peluang kering</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0,5</td>
+<td style="text-align: center;">0,6</td>
+<td style="text-align: center;">0,62</td>
+<td style="text-align: center;">0,624</td>
+<td style="text-align: center;">0,6248</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">peluang hujan</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0,5</td>
+<td style="text-align: center;">0,4</td>
+<td style="text-align: center;">0,38</td>
+<td style="text-align: center;">0,376</td>
+<td style="text-align: center;">0,3752</td>
+</tr>
+</tbody>
+</table>
+<p>Angkanya makin tenang. Kalau hari ini kering, peluang hujannya 0, lalu 0,3, 0,36, 0,372, dan seterusnya. Kedua permulaan itu menuju angka yang sama (<a href="#fig-tunak" class="quarto-xref">Gambar&nbsp;<span>13.2</span></a>).</p>
+</div></div>
+<div id="fig-tunak" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Grafik peluang hujan terhadap hari. Garis biru mulai dari 1 dan turun, garis kuning mulai dari 0 dan naik. Keduanya mendekati garis putus-putus pada 0,375 setelah empat hari.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tunak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tunak.svg" class="img-fluid figure-img" style="width:72.0%" alt="Grafik peluang hujan terhadap hari. Garis biru mulai dari 1 dan turun, garis kuning mulai dari 0 dan naik. Keduanya mendekati garis putus-putus pada 0,375 setelah empat hari.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tunak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.2: Peluang hujan dari hari ke hari untuk dua permulaan yang berbeda. Keduanya mendekati 0,375. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 13.3 (Keadaan tunak)</div><div class="kotak-isi">
+<p><strong>Keadaan tunak</strong> (<em>steady state</em>) sebuah matriks transisi <span class="math inline">\(P\)</span> adalah vektor peluang <span class="math inline">\(\mathbf{q}\)</span> yang memenuhi <span class="math inline">\(P\mathbf{q} = \mathbf{q}\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.5, hlm. 329–340)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.9, hlm. 359–372)</span>.</p>
+</div></div>
+<p>Lihat persamaannya sekali lagi. <span class="math inline">\(P\mathbf{q} = 1\mathbf{q}\)</span> berarti keadaan tunak adalah vektor eigen untuk <span class="math inline">\(\lambda = 1\)</span>, yang diskalakan supaya jumlahnya 1.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.5 (Menuju keadaan tunak)</div><div class="kotak-isi">
+<p>Setiap matriks transisi punya nilai eigen 1. Jika semua entri <span class="math inline">\(P\)</span> positif, keadaan tunaknya hanya satu, dan <span class="math inline">\(P^k\mathbf{x}_0\)</span> mendekatinya dari vektor peluang <span class="math inline">\(\mathbf{x}_0\)</span> mana pun.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.5, hlm. 329–340)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.9, hlm. 359–372)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.9 (Berapa persen hari hujan?)</div><div class="kotak-isi">
+<p>Tentukan keadaan tunak cuaca di depan kos Rani.</p>
+<p><strong>Penyelesaian.</strong> Selesaikan <span class="math inline">\((P - I)\mathbf{q} = \mathbf{0}\)</span> dengan <span class="math inline">\(P - I = \begin{bmatrix} -0{,}3 &amp; 0{,}5 \\ 0{,}3 &amp; -0{,}5 \end{bmatrix}\)</span>. Barisnya berkata <span class="math inline">\(0{,}3q_1 = 0{,}5q_2\)</span>, jadi <span class="math inline">\(q_1 : q_2\)</span> sama dengan <span class="math inline">\(5 : 3\)</span>. Supaya jumlahnya 1, keduanya dibagi 8:</p>
+<p><span class="math display">\[\mathbf{q} = \left(\frac{5}{8}, \frac{3}{8}\right) = (0{,}625;\ 0{,}375).\]</span></p>
+<p>Dalam jangka panjang, 37,5 persen harinya hujan, atau sekitar 137 hari dalam setahun. Cuaca hari ini tidak memengaruhi angka itu.</p>
+</div></div>
+<section id="seberapa-cepat-cuaca-hari-ini-dilupakan" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="seberapa-cepat-cuaca-hari-ini-dilupakan"><span class="header-section-number">13.3.1</span> Seberapa cepat cuaca hari ini dilupakan</h3>
+<p>Matriks <span class="math inline">\(P\)</span> punya nilai eigen kedua. Trace-nya <span class="math inline">\(1{,}2\)</span>, dan salah satu nilai eigennya 1, jadi yang satunya <span class="math inline">\(0{,}2\)</span>. Vektor eigennya <span class="math inline">\((1, -1)\)</span>. Angka kedua ini ternyata mengatur kecepatannya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.10 (Memecah hari ini menjadi dua arah)</div><div class="kotak-isi">
+<p>Tulis <span class="math inline">\(\mathbf{x}_0 = (0, 1)\)</span> sebagai kombinasi kedua vektor eigen, lalu tentukan peluang hujan pada hari ke-<span class="math inline">\(k\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Kombinasinya <span class="math inline">\((0, 1) = \left(\frac{5}{8}, \frac{3}{8}\right) - \frac{5}{8}(1, -1)\)</span>. Setiap perkalian dengan <span class="math inline">\(P\)</span> mengalikan bagian pertama dengan 1 dan bagian kedua dengan <span class="math inline">\(0{,}2\)</span>. Setelah <span class="math inline">\(k\)</span> hari,</p>
+<p><span class="math display">\[\mathbf{x}_k = \left(\frac{5}{8}, \frac{3}{8}\right) - \frac{5}{8}(0{,}2)^k(1, -1).\]</span></p>
+<p>Jadi peluang hujannya <span class="math inline">\(\frac{3}{8} + \frac{5}{8}(0{,}2)^k\)</span>. Untuk <span class="math inline">\(k = 2\)</span> hasilnya <span class="math inline">\(0{,}375 + 0{,}025 = 0{,}4\)</span>, sama dengan Contoh 13.8. Pengaruh cuaca hari ini tinggal seperlima setiap hari, sehingga setelah empat hari hampir tidak terasa.</p>
+</div></div>
+<p>Cara ini berlaku umum. Pecah vektor awalnya menurut vektor eigen, lalu kalikan setiap bagian dengan pangkat nilai eigennya. Perkalian matriks yang diulang-ulang berubah menjadi perpangkatan bilangan biasa.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Ramalan Rani (sekitar 10 menit)</div><div class="kotak-isi">
+<ol>
+<li>Ubah cuaca hari ini dari hujan menjadi kering. Bagian mana dari grafik yang berubah, dan bagian mana yang tetap?</li>
+<li>Cari pengaturan yang membuat nilai eigen keduanya negatif. Seperti apa grafiknya?</li>
+<li>Buat cuaca yang sangat malas berubah, misalnya kedua peluangnya 0,95. Berapa hari sampai cuaca hari ini terlupakan?</li>
+</ol>
+<div class="sim" data-sim="ramalan"></div>
+</div></div>
+<div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="assets/img/veko-kedip.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Jangan tanya apakah besok hujan. Tanya aku berapa hari hujan dalam sepuluh tahun. Yang itu aku lebih yakin.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-pangkat" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-pangkat"><span class="header-section-number">13.4</span> Mencari vektor eigen dengan mengalikan terus</h2>
+<p>Pada rantai Markov, perkalian berulang membawa vektor apa pun ke vektor eigen untuk nilai eigen terbesar. Hal yang sama terjadi pada matriks lain, asalkan panjangnya dijaga.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.6 (Iterasi pangkat)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> punya <span class="math inline">\(n\)</span> vektor eigen yang bebas linear, dan satu nilai eigennya, <span class="math inline">\(\lambda_1\)</span>, punya nilai mutlak yang paling besar. Untuk hampir semua vektor awal, barisan <span class="math inline">\(A\mathbf{x}_0, A^2\mathbf{x}_0, A^3\mathbf{x}_0, \dots\)</span> makin searah dengan vektor eigen untuk <span class="math inline">\(\lambda_1\)</span>. Cara ini disebut <strong>iterasi pangkat</strong> (<em>power method</em>).</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.2, hlm. 519–527)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.8, hlm. 353–358)</span>.</p>
+</div></div>
+<p>Alasannya sama dengan Contoh 13.10. Setelah banyak perkalian, bagian dengan nilai eigen terbesar mengalahkan yang lain. Kecepatannya ditentukan oleh perbandingan nilai eigen kedua dengan yang terbesar.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.11 (Empat langkah menuju arahnya)</div><div class="kotak-isi">
+<p>Kerjakan iterasi pangkat pada <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> dari <span class="math inline">\((1, 0)\)</span>. Setelah setiap langkah, bagi hasilnya dengan komponen terbesarnya.</p>
+<p><strong>Penyelesaian.</strong> Hasil setiap langkah menjadi <span class="math inline">\(\mathbf{x}\)</span> pada langkah berikutnya.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Langkah</th>
+<th style="text-align: center;"><span class="math inline">\(A\mathbf{x}\)</span></th>
+<th style="text-align: center;">Pembagi</th>
+<th style="text-align: center;">Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\((2;\ 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1;\ 0{,}5)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\((3{,}5;\ 3)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3{,}5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1;\ 0{,}857)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">\((4{,}571;\ 4{,}429)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4{,}571\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1;\ 0{,}969)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\((4{,}906;\ 4{,}875)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4{,}906\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1;\ 0{,}994)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Vektornya mendekati <span class="math inline">\((1, 1)\)</span>, dan pembaginya mendekati 5. Itu tepat pasangan eigen terbesar dari Contoh 13.3 (<a href="#fig-pangkat" class="quarto-xref">Gambar&nbsp;<span>13.3</span></a>). Selisihnya mengecil sekitar seperlima setiap langkah, karena nilai eigen satunya adalah 1.</p>
+</div></div>
+<div id="fig-pangkat" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lima panah dari titik asal. Panah pertama mendatar, dan panah berikutnya makin mendekati garis serong putus-putus yang melalui titik (1, 1).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pangkat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-pangkat.svg" class="img-fluid figure-img" style="width:58.0%" alt="Lima panah dari titik asal. Panah pertama mendatar, dan panah berikutnya makin mendekati garis serong putus-putus yang melalui titik (1, 1).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pangkat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.3: Vektor awal (1, 0) dan hasil empat langkah pertama. Setiap langkah membawanya lebih dekat ke garis vektor eigen. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Iterasi pangkat hanya memerlukan perkalian matriks dengan vektor. Karena itu cara ini masih bisa dipakai untuk matriks dengan jutaan baris, asalkan sebagian besar entrinya nol. Persamaan karakteristik tidak bisa dipakai sebesar itu.</p>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<p>Kata <em>eigen</em> berasal dari bahasa Jerman dan artinya “milik sendiri”. David Hilbert memakai istilah <em>Eigenwert</em> pada tahun 1904. Dalam bahasa Inggris, namanya sempat bermacam-macam, antara lain <em>characteristic value</em>, <em>latent root</em>, dan <em>proper value</em> <span class="citation" data-cites="miller-eigen">(<a href="bab01.html#ref-miller-eigen" role="doc-biblioref">Miller, t.t.</a>)</span>. Yang bertahan justru istilah yang separuhnya tidak diterjemahkan.</p>
+</div></div>
+</section>
+<section id="sec-praktik13" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-praktik13"><span class="header-section-number">13.5</span> Praktik: elips, cuaca, dan peringkat</h2>
+<p>Buka kerangka <code>AL-P13-NIM.ipynb</code> yang dibagikan di kelas, atau buat notebook baru dengan nama itu.</p>
+<section id="langkah-1-eigen-di-numpy" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="langkah-1-eigen-di-numpy"><span class="header-section-number">13.5.1</span> Langkah 1: eigen di NumPy</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">4</span>]], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nilai, vektor <span class="op">=</span> np.linalg.eig(A)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>nilai, vektor <span class="op">=</span> nilai.real, vektor.real     <span class="co"># semuanya real di sini</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nilai)                                <span class="co"># [1. 5.]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lam, v <span class="kw">in</span> <span class="bu">zip</span>(nilai, vektor.T):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(lam, v <span class="op">/</span> <span class="bu">abs</span>(v).<span class="bu">max</span>(), np.allclose(A <span class="op">@</span> v, lam <span class="op">*</span> v))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Vektor eigennya berada di <strong>kolom</strong> <code>vektor</code>, jadi matriks itu ditranspose sebelum diulang. NumPy memberi vektor yang panjangnya 1, dan tandanya bisa berbeda dari jawabanmu. Itu bukan kesalahan, karena kelipatannya juga vektor eigen.</p>
+<p>Sebagian versi NumPy selalu memberi bilangan kompleks, misalnya <code>5.+0.j</code>, karena matriks seperti putaran memang tidak punya nilai eigen real. Bagian <code>.real</code> mengambil bagian realnya. Pakai hanya kalau kamu yakin bagian imajinernya nol.</p>
+</section>
+<section id="langkah-2-lingkaran-menjadi-elips" class="level3" data-number="13.5.2">
+<h3 data-number="13.5.2" class="anchored" data-anchor-id="langkah-2-lingkaran-menjadi-elips"><span class="header-section-number">13.5.2</span> Langkah 2: lingkaran menjadi elips</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>lingkaran <span class="op">=</span> np.array([np.cos(t), np.sin(t)])</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> np.array([[<span class="fl">1.5</span>, <span class="fl">0.5</span>], [<span class="fl">0.5</span>, <span class="fl">1.5</span>]])          <span class="co"># kaus Sinta</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>elips <span class="op">=</span> K <span class="op">@</span> lingkaran</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="op">*</span>lingkaran, <span class="st">"--"</span>)<span class="op">;</span> plt.plot(<span class="op">*</span>elips)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>nilai, vektor <span class="op">=</span> np.linalg.eig(K)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lam, v <span class="kw">in</span> <span class="bu">zip</span>(nilai.real, vektor.real.T):</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    plt.plot([<span class="dv">0</span>, lam <span class="op">*</span> v[<span class="dv">0</span>]], [<span class="dv">0</span>, lam <span class="op">*</span> v[<span class="dv">1</span>]], lw<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="bu">round</span>(lam, <span class="dv">2</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">"equal"</span>)<span class="op">;</span> plt.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Untuk matriks simetris seperti ini, vektor eigennya tepat menunjuk ke sumbu-sumbu elips. Di Bab 14 sumbu itulah yang kita cari pada data.</p>
+</section>
+<section id="langkah-3-iterasi-pangkat" class="level3" data-number="13.5.3">
+<h3 data-number="13.5.3" class="anchored" data-anchor-id="langkah-3-iterasi-pangkat"><span class="header-section-number">13.5.3</span> Langkah 3: iterasi pangkat</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> iterasi_pangkat(A, langkah<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Pasangan eigen dengan nilai mutlak terbesar."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.ones(<span class="bu">len</span>(A))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    x[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">2</span>                        <span class="co"># supaya bukan kebetulan vektor eigen</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(langkah):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> A <span class="op">@</span> x</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        pembagi <span class="op">=</span> y[<span class="bu">abs</span>(y).argmax()]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> y <span class="op">/</span> pembagi</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pembagi, x</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(iterasi_pangkat(A))           <span class="co"># sekitar 5 dan [1. 1.]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="langkah-4-cuaca-tiga-puluh-hari" class="level3" data-number="13.5.4">
+<h3 data-number="13.5.4" class="anchored" data-anchor-id="langkah-4-cuaca-tiga-puluh-hari"><span class="header-section-number">13.5.4</span> Langkah 4: cuaca tiga puluh hari</h3>
+<p>Ini catatan rekaan selama tiga puluh hari: C untuk cerah, B untuk berawan, dan H untuk hujan.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>catatan <span class="op">=</span> <span class="st">"CCBHHBCCCBBHCCBHHHBCBBCCCHHBCC"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>jenis <span class="op">=</span> <span class="st">"CBH"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>hitung <span class="op">=</span> np.zeros((<span class="dv">3</span>, <span class="dv">3</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> hari_ini, besok <span class="kw">in</span> <span class="bu">zip</span>(catatan, catatan[<span class="dv">1</span>:]):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    hitung[jenis.index(besok), jenis.index(hari_ini)] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> hitung <span class="op">/</span> hitung.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)                 <span class="co"># setiap kolom berjumlah 1</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(P.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>nilai, vektor <span class="op">=</span> np.linalg.eig(P)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> vektor[:, <span class="bu">abs</span>(nilai <span class="op">-</span> <span class="dv">1</span>).argmin()].real</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> q <span class="op">/</span> q.<span class="bu">sum</span>()</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"keadaan tunak  :"</span>, q.<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>jauh <span class="op">=</span> np.linalg.matrix_power(P, <span class="dv">50</span>) <span class="op">@</span> [<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"setelah 50 hari:"</span>, jauh.<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pasangan harinya ada 29, bukan 30, karena hari terakhir belum punya besok. Bagi <code>q</code> dengan jumlahnya, bukan dengan panjangnya, karena yang dicari vektor peluang. Pembagian itu sekaligus membereskan tanda minus yang kadang muncul.</p>
+</section>
+<section id="langkah-5-pagerank-mini" class="level3" data-number="13.5.5">
+<h3 data-number="13.5.5" class="anchored" data-anchor-id="langkah-5-pagerank-mini"><span class="header-section-number">13.5.5</span> Langkah 5: PageRank mini</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tautan <span class="op">=</span> {<span class="st">"beranda"</span>: [<span class="st">"berita"</span>, <span class="st">"kontak"</span>, <span class="st">"galeri"</span>],</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">"berita"</span>: [<span class="st">"beranda"</span>, <span class="st">"galeri"</span>],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>          <span class="st">"galeri"</span>: [<span class="st">"beranda"</span>],</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"kontak"</span>: [<span class="st">"beranda"</span>, <span class="st">"berita"</span>],</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">"arsip"</span>: [<span class="st">"berita"</span>]}</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>nama <span class="op">=</span> <span class="bu">list</span>(tautan)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(nama)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> np.zeros((n, n))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> asal, tujuan <span class="kw">in</span> tautan.items():</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> tujuan:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        L[nama.index(t), nama.index(asal)] <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> <span class="bu">len</span>(tujuan)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="fl">0.85</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> d <span class="op">*</span> L <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> d) <span class="op">/</span> n</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>lam, x <span class="op">=</span> iterasi_pangkat(G)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>peringkat <span class="op">=</span> x <span class="op">/</span> x.<span class="bu">sum</span>()</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> skor, halaman <span class="kw">in</span> <span class="bu">sorted</span>(<span class="bu">zip</span>(peringkat, nama), reverse<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">round</span>(skor, <span class="dv">3</span>), halaman)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Penjelasan matriks <span class="math inline">\(G\)</span> ada di bagian baca mandiri. Tambahkan satu tautan dari <code>galeri</code> ke <code>arsip</code>, lalu jalankan lagi. Halaman mana yang naik, dan mengapa?</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
+<ol>
+<li>Tentukan nilai eigen <span class="math inline">\(\begin{bmatrix} 0 &amp; 2 \\ 2 &amp; 0 \end{bmatrix}\)</span> beserta satu vektor eigen untuk masing-masing.</li>
+<li>Mengapa keadaan tunak rantai Markov disebut vektor eigen?</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri13" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-mandiri13"><span class="header-section-number">13.6</span> Baca mandiri</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
+</div></div>
+<section id="diagonalisasi" class="level3" data-number="13.6.1">
+<h3 data-number="13.6.1" class="anchored" data-anchor-id="diagonalisasi"><span class="header-section-number">13.6.1</span> Diagonalisasi</h3>
+<p>Kalau matriks <span class="math inline">\(2 \times 2\)</span> punya dua arah eigen, kedua arah itu bisa dijadikan basis. Dalam basis itu, matriksnya hanya memanjangkan dan memendekkan.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.7 (Diagonalisasi)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n \times n\)</span> dengan <span class="math inline">\(n\)</span> vektor eigen yang bebas linear. Jika <span class="math inline">\(Q\)</span> matriks yang kolomnya vektor-vektor eigen itu dan <span class="math inline">\(D\)</span> matriks diagonal yang berisi nilai eigennya dengan urutan yang sama, maka</p>
+<p><span class="math display">\[A = QDQ^{-1} \qquad \text{dan} \qquad A^k = QD^kQ^{-1}.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.2, hlm. 301–310)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.3, hlm. 314–320)</span>.</p>
+</div></div>
+<p>Untuk pangkatnya, <span class="math inline">\(A^2 = QDQ^{-1}QDQ^{-1} = QD^2Q^{-1}\)</span>, karena <span class="math inline">\(Q^{-1}Q = I\)</span>. Memangkatkan matriks diagonal mudah, cukup pangkatkan setiap entri diagonalnya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.12 (Pangkat berapa pun)</div><div class="kotak-isi">
+<p>Tentukan rumus <span class="math inline">\(A^k\)</span> untuk <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span>, lalu hitung <span class="math inline">\(A^3\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Dari Contoh 13.3, <span class="math inline">\(Q = \begin{bmatrix} 1 &amp; 3 \\ 1 &amp; -1 \end{bmatrix}\)</span> dan <span class="math inline">\(D = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>. Inversnya <span class="math inline">\(Q^{-1} = \frac{1}{4}\begin{bmatrix} 1 &amp; 3 \\ 1 &amp; -1 \end{bmatrix}\)</span>. Setelah dikalikan,</p>
+<p><span class="math display">\[A^k = \frac{1}{4}\begin{bmatrix} 5^k + 3 &amp; 3 \cdot 5^k - 3 \\ 5^k - 1 &amp; 3 \cdot 5^k + 1 \end{bmatrix}.\]</span></p>
+<p>Untuk <span class="math inline">\(k = 3\)</span>, dengan <span class="math inline">\(5^3 = 125\)</span>, hasilnya <span class="math inline">\(\begin{bmatrix} 32 &amp; 93 \\ 31 &amp; 94 \end{bmatrix}\)</span>. Cek dengan <span class="math inline">\(k = 1\)</span>: rumusnya memberi <span class="math inline">\(\begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span>.</p>
+</div></div>
+<p>Geser miring pada Contoh 13.6 hanya punya satu arah eigen, jadi tidak bisa didiagonalkan.</p>
+</section>
+<section id="pagerank" class="level3" data-number="13.6.2">
+<h3 data-number="13.6.2" class="anchored" data-anchor-id="pagerank"><span class="header-section-number">13.6.2</span> PageRank</h3>
+<p>Mesin pencari harus memutuskan halaman mana yang ditampilkan lebih dahulu. Gagasan PageRank: sebuah halaman penting kalau halaman yang penting menautkan kepadanya. Kedengarannya berputar-putar, tetapi itulah bentuk persamaan eigen.</p>
+<p>Bayangkan seorang pengunjung yang terus menekan tautan secara acak. Kalau sebuah halaman punya 3 tautan, masing-masing dipilih dengan peluang <span class="math inline">\(\frac{1}{3}\)</span>. Perpindahannya rantai Markov, dan skor setiap halaman adalah keadaan tunaknya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.13 (Tiga halaman)</div><div class="kotak-isi">
+<p>Halaman Andi menautkan ke halaman Dewi dan halaman Sinta. Halaman Dewi menautkan ke halaman Sinta. Halaman Sinta menautkan ke halaman Andi (<a href="#fig-web" class="quarto-xref">Gambar&nbsp;<span>13.4</span></a>). Halaman mana yang paling penting?</p>
+<p><strong>Penyelesaian.</strong> Dengan urutan Andi, Dewi, Sinta, matriks tautannya</p>
+<p><span class="math display">\[L = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ \frac{1}{2} &amp; 0 &amp; 0 \\ \frac{1}{2} &amp; 1 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>Persamaan <span class="math inline">\(L\mathbf{x} = \mathbf{x}\)</span> berkata <span class="math inline">\(x_1 = x_3\)</span> dan <span class="math inline">\(x_2 = \frac{1}{2}x_1\)</span>. Baris ketiga cocok dengan keduanya. Supaya jumlahnya 1, <span class="math inline">\(\mathbf{x} = \left(\frac{2}{5}, \frac{1}{5}, \frac{2}{5}\right)\)</span>. Andi dan Sinta sama penting. Andi hanya ditautkan satu halaman, tetapi halaman itu milik Sinta yang penting dan tidak membagi suaranya.</p>
+</div></div>
+<div id="fig-web" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga lingkaran bernama Andi, Dewi, dan Sinta. Panah dari Andi ke Dewi dan ke Sinta berlabel setengah, panah dari Dewi ke Sinta berlabel 1, dan panah dari Sinta ke Andi berlabel 1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-web.svg" class="img-fluid figure-img" style="width:56.0%" alt="Tiga lingkaran bernama Andi, Dewi, dan Sinta. Panah dari Andi ke Dewi dan ke Sinta berlabel setengah, panah dari Dewi ke Sinta berlabel 1, dan panah dari Sinta ke Andi berlabel 1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.4: Tautan di antara tiga halaman. Angka pada panah adalah peluang tautan itu dipilih. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Jaringan yang sebenarnya punya halaman buntu dan kelompok halaman yang terpisah, sehingga keadaan tunaknya bisa lebih dari satu. Jalan keluarnya, dengan peluang <span class="math inline">\(d = 0{,}85\)</span> pengunjung menekan tautan, dan dengan peluang <span class="math inline">\(0{,}15\)</span> ia melompat ke halaman acak:</p>
+<p><span class="math display">\[G = dL + \frac{1 - d}{n}J,\]</span></p>
+<p>dengan <span class="math inline">\(J\)</span> matriks <span class="math inline">\(n \times n\)</span> yang semua entrinya 1. Bilangan <span class="math inline">\(d\)</span> disebut <strong>faktor redaman</strong> (<em>damping factor</em>). Semua entri <span class="math inline">\(G\)</span> positif, jadi Sifat 13.5 menjamin satu keadaan tunak <span class="citation" data-cites="bryan2006">(<a href="bab01.html#ref-bryan2006" role="doc-biblioref">Bryan dan Leise 2006</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.14 (Dengan faktor redaman)</div><div class="kotak-isi">
+<p>Hitung skor ketiga halaman pada Contoh 13.13 dengan <span class="math inline">\(d = 0{,}85\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Karena <span class="math inline">\(x_1 + x_2 + x_3 = 1\)</span>, suku kedua menambahkan <span class="math inline">\(\frac{0{,}15}{3} = 0{,}05\)</span> ke setiap halaman:</p>
+<p><span class="math display">\[\begin{aligned} x_1 &amp;= 0{,}05 + 0{,}85x_3 \\ x_2 &amp;= 0{,}05 + 0{,}425x_1 \\ x_3 &amp;= 0{,}05 + 0{,}425x_1 + 0{,}85x_2. \end{aligned}\]</span></p>
+<p>Solusinya sekitar <span class="math inline">\((0{,}388;\ 0{,}215;\ 0{,}397)\)</span>. Sekarang Sinta sedikit di atas Andi, karena ia ditautkan dari dua halaman.</p>
+</div></div>
+<p>Judul artikel rujukannya menyebut vektor eigen seharga 25 miliar dolar. Itu perkiraan nilai Google ketika mulai dijual di bursa pada tahun 2004 <span class="citation" data-cites="bryan2006">(<a href="bab01.html#ref-bryan2006" role="doc-biblioref">Bryan dan Leise 2006</a>)</span>.</p>
+</section>
+<section id="matriks-simetris" class="level3" data-number="13.6.3">
+<h3 data-number="13.6.3" class="anchored" data-anchor-id="matriks-simetris"><span class="header-section-number">13.6.3</span> Matriks simetris</h3>
+<p>Kaus Sinta punya dua arah eigen yang saling tegak lurus. Itu terjadi karena matriksnya simetris.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 13.8 (Eigen matriks simetris)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(A^T = A\)</span>, semua nilai eigen <span class="math inline">\(A\)</span> real, vektor eigen untuk nilai eigen yang berbeda saling tegak lurus, dan <span class="math inline">\(A\)</span> selalu bisa didiagonalkan.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 7.2, hlm. 408–415)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.1, hlm. 443–448)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.15 (Dua arah yang tegak lurus)</div><div class="kotak-isi">
+<p>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 7 &amp; 3 \\ 3 &amp; -1 \end{bmatrix}\)</span>, lalu periksa bahwa kedua arahnya tegak lurus.</p>
+<p><strong>Penyelesaian.</strong> Trace-nya 6 dan determinannya <span class="math inline">\(-16\)</span>, jadi <span class="math inline">\(\lambda^2 - 6\lambda - 16 = (\lambda - 8)(\lambda + 2) = 0\)</span>. Untuk <span class="math inline">\(\lambda = 8\)</span>, baris pertamanya <span class="math inline">\((-1, 3)\)</span> memberi <span class="math inline">\((3, 1)\)</span>. Untuk <span class="math inline">\(\lambda = -2\)</span>, baris pertamanya <span class="math inline">\((9, 3)\)</span> memberi <span class="math inline">\((1, -3)\)</span>. Hasil kali titiknya <span class="math inline">\(3 - 3 = 0\)</span>, jadi keduanya tegak lurus.</p>
+</div></div>
+<p>Sifat ini menjadi dasar Bab 14. Matriks yang dipakai di sana selalu simetris, sehingga arah-arahnya selalu tegak lurus.</p>
+</section>
+</section>
+<section id="sec-rangkuman13" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-rangkuman13"><span class="header-section-number">13.7</span> Rangkuman</h2>
+<ul>
+<li>Vektor eigen adalah vektor bukan nol yang tidak berbelok saat dikalikan <span class="math inline">\(A\)</span>. Nilai eigen mengatakan berapa kali panjangnya berubah, dan tanda negatif berarti arahnya berbalik.</li>
+<li>Nilai eigen dicari dari <span class="math inline">\(\det(A - \lambda I) = 0\)</span>. Vektor eigennya mengisi ruang null <span class="math inline">\(A - \lambda I\)</span>.</li>
+<li>Untuk matriks <span class="math inline">\(2 \times 2\)</span>, jumlah nilai eigennya sama dengan trace, dan hasil kalinya sama dengan determinan.</li>
+<li>Keadaan tunak rantai Markov adalah vektor eigen untuk <span class="math inline">\(\lambda = 1\)</span> yang jumlah komponennya 1. Nilai eigen kedua menentukan seberapa cepat keadaan awal dilupakan.</li>
+<li>Iterasi pangkat menemukan vektor eigen terbesar hanya dengan perkalian berulang.</li>
+<li>Matriks simetris punya vektor-vektor eigen yang saling tegak lurus.</li>
+</ul>
+<p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang13" class="quarto-xref">Tabel&nbsp;<span>13.1</span></a>.</p>
+<div id="tbl-lambang13" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;13.1: Cara membaca lambang di Bab 13
+</figcaption>
+<div aria-describedby="tbl-lambang13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;">lambda</td>
+<td style="text-align: left;">nilai eigen</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span></td>
+<td style="text-align: left;">A v sama dengan lambda v</td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{v}\)</span> hanya berubah panjang</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{tr} A\)</span></td>
+<td style="text-align: left;">trace A</td>
+<td style="text-align: left;">jumlah entri diagonal utama</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">P</td>
+<td style="text-align: left;">matriks transisi rantai Markov</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{x}_k\)</span></td>
+<td style="text-align: left;">x k</td>
+<td style="text-align: left;">keadaan setelah <span class="math inline">\(k\)</span> langkah</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{q}\)</span></td>
+<td style="text-align: left;">q</td>
+<td style="text-align: left;">keadaan tunak</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A^k\)</span></td>
+<td style="text-align: left;">A pangkat k</td>
+<td style="text-align: left;"><span class="math inline">\(A\)</span> dikalikan dengan dirinya <span class="math inline">\(k\)</span> kali</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">matriks diagonal berisi nilai eigen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: nilai eigen, vektor eigen, ruang eigen, persamaan karakteristik, trace, vektor peluang, matriks transisi, rantai Markov, keadaan tunak, iterasi pangkat, diagonalisasi, PageRank, faktor redaman.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Pilih satu: cuaca Markov atau PageRank mini (Misi 4 bagian 2A).</label></li>
+<li><label><input type="checkbox">Kumpulkan data cuaca paling sedikit 30 hari beserta sumbernya, atau rancang jaringan 6 sampai 8 halaman di kertas.</label></li>
+<li><label><input type="checkbox">Hitung vektor eigennya dengan <code>np.linalg.eig</code> dan dengan iterasi pangkat, lalu bandingkan.</label></li>
+<li><label><input type="checkbox">Mulai sisi eigen dari Kasus Pilihanmu (Misi 4 bagian 2C).</label></li>
+<li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri13" class="quarto-xref"><span>13.6</span></a> sebelum mengerjakan Kuis 4.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham13" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="sec-cek-paham13"><span class="header-section-number">13.8</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Sebuah vektor eigen punya nilai eigen <span class="math inline">\(0{,}9\)</span>. Apa yang terjadi pada vektor itu kalau matriksnya dikalikan 100 kali?</li>
+<li>Mengapa persamaan <span class="math inline">\(\det(A - \lambda I) = 0\)</span> memakai determinan? Apa hubungannya dengan vektor yang bukan nol?</li>
+<li>Matriks <span class="math inline">\(2 \times 2\)</span> punya trace 10 dan salah satu nilai eigennya 4. Berapa determinannya?</li>
+<li>Kamu memperoleh vektor eigen <span class="math inline">\((-2, 4)\)</span>, dan NumPy memberi sekitar <span class="math inline">\((0{,}447;\ -0{,}894)\)</span>. Siapa yang benar?</li>
+<li>Keadaan tunak sebuah rantai Markov <span class="math inline">\(\left(\frac{1}{4}, \frac{3}{4}\right)\)</span>. Apakah itu berarti keadaannya berhenti berpindah?</li>
+<li>Pada iterasi pangkat, apa akibatnya kalau dua nilai eigen terbesar hampir sama besar?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<ol>
+<li>Panjangnya dikalikan <span class="math inline">\(0{,}9^{100}\)</span>, yaitu sekitar <span class="math inline">\(0{,}00003\)</span>. Arahnya tetap, tetapi vektornya hampir habis.</li>
+<li>Vektor eigen harus bukan nol, jadi SPL <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span> harus punya solusi selain nol. Itu hanya terjadi kalau determinannya nol.</li>
+<li>Nilai eigen satunya <span class="math inline">\(10 - 4 = 6\)</span>, jadi determinannya <span class="math inline">\(4 \cdot 6 = 24\)</span>.</li>
+<li>Keduanya benar. Vektor NumPy adalah vektormu dibagi <span class="math inline">\(-\sqrt{20}\)</span>.</li>
+<li>Tidak. Setiap hari keadaannya masih berpindah. Yang tetap adalah peluangnya.</li>
+<li>Barisannya lambat sekali menuju arah yang benar, karena bagian kedua hampir tidak mengecil dibandingkan bagian pertama.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan13" class="level2" data-number="13.9">
+<h2 data-number="13.9" class="anchored" data-anchor-id="sec-latihan13"><span class="header-section-number">13.9</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 13</div><div class="kotak-isi">
+<p>Definisi</p>
+<ol>
+<li>Mana dari <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((3, -2)\)</span>, dan <span class="math inline">\((1, 2)\)</span> yang merupakan vektor eigen <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 2 \end{bmatrix}\)</span>? Tuliskan nilai eigennya.</li>
+<li>Diketahui <span class="math inline">\(A\mathbf{v} = 3\mathbf{v}\)</span>. Tentukan nilai eigen untuk <span class="math inline">\(\mathbf{v}\)</span> pada matriks <span class="math inline">\(A^2\)</span>, <span class="math inline">\(2A\)</span>, <span class="math inline">\(A + I\)</span>, dan <span class="math inline">\(A^{-1}\)</span>.</li>
+<li>Tanpa menghitung, tentukan arah eigen dan nilai eigen dari: (i) cermin terhadap sumbu <span class="math inline">\(x\)</span>, (ii) proyeksi ke garis <span class="math inline">\(y = x\)</span>, (iii) putaran 180°.</li>
+<li>Benar atau salah? Beri alasan. (i) Jumlah dua vektor eigen selalu vektor eigen. (ii) Matriks yang punya nilai eigen 0 tidak punya invers. (iii) <span class="math inline">\(A\)</span> dan <span class="math inline">\(A^T\)</span> punya nilai eigen yang sama.</li>
+</ol>
+<p>Persamaan karakteristik</p>
+<ol start="5">
+<li>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 6 &amp; -2 \\ 1 &amp; 3 \end{bmatrix}\)</span>.</li>
+<li>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 4 &amp; 3 \end{bmatrix}\)</span>.</li>
+<li>Apakah <span class="math inline">\(\begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 2 \end{bmatrix}\)</span> punya nilai eigen real?</li>
+<li>Tentukan nilai eigen dan determinan dari <span class="math inline">\(\begin{bmatrix} 4 &amp; 0 &amp; 0 \\ 1 &amp; -2 &amp; 0 \\ 3 &amp; 5 &amp; 7 \end{bmatrix}\)</span>.</li>
+<li>Matriks <span class="math inline">\(2 \times 2\)</span> punya trace 7 dan determinan 12. Tentukan nilai eigennya.</li>
+<li>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(\begin{bmatrix} k &amp; 2 \\ 1 &amp; 4 \end{bmatrix}\)</span> punya nilai eigen 3?</li>
+</ol>
+<p>Rantai Markov</p>
+<ol start="11">
+<li>Setiap bulan, 90 persen pelanggan kopi tetap berlangganan, dan 40 persen yang bukan pelanggan mulai berlangganan. Tuliskan matriks transisinya dengan urutan (pelanggan, bukan), lalu hitung keadaan setelah dua bulan kalau mula-mula tidak ada pelanggan.</li>
+<li>Tentukan keadaan tunak dan nilai eigen kedua pada soal nomor 11. Tinggal berapa bagian selisihnya dari keadaan tunak setelah setiap bulan?</li>
+<li>Periksa bahwa <span class="math inline">\((0{,}5;\ 0{,}3;\ 0{,}2)\)</span> adalah keadaan tunak dari <span class="math inline">\(\begin{bmatrix} 0{,}6 &amp; 0{,}4 &amp; 0{,}4 \\ 0{,}3 &amp; 0{,}3 &amp; 0{,}3 \\ 0{,}1 &amp; 0{,}3 &amp; 0{,}3 \end{bmatrix}\)</span>.</li>
+<li>Setiap kolom <span class="math inline">\(P\)</span> berjumlah 1. Tunjukkan bahwa <span class="math inline">\(P^T\)</span> punya vektor eigen <span class="math inline">\((1, 1, \dots, 1)\)</span>, lalu simpulkan bahwa <span class="math inline">\(P\)</span> punya nilai eigen 1.</li>
+</ol>
+<p>Iterasi pangkat</p>
+<ol start="15">
+<li>Kerjakan tiga langkah iterasi pangkat pada <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 4 &amp; 3 \end{bmatrix}\)</span> dari <span class="math inline">\((1, 0)\)</span>, dengan membagi hasilnya dengan komponen terbesar. Bandingkan dengan soal nomor 6.</li>
+<li>Matriks <span class="math inline">\(A\)</span> punya nilai eigen 5 dan 1, sedangkan <span class="math inline">\(B\)</span> punya 5 dan 4. Pada matriks mana iterasi pangkat lebih cepat?</li>
+</ol>
+<p>Dari bacaan mandiri</p>
+<ol start="17">
+<li>Diagonalkan <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 4 &amp; 3 \end{bmatrix}\)</span>, lalu hitung pangkat tiganya.</li>
+<li>Halaman 1 menautkan ke halaman 2 dan 3. Halaman 2 menautkan ke 3. Halaman 3 menautkan ke 1. Halaman 4 menautkan ke 3. Tentukan skornya tanpa faktor redaman. Mengapa skor halaman 4 nol, dan apa yang berubah kalau <span class="math inline">\(d = 0{,}85\)</span>?</li>
+<li>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 4 &amp; -5 \end{bmatrix}\)</span>, lalu periksa bahwa keduanya tegak lurus.</li>
+<li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-eigen" class="quarto-xref"><span>13.1</span></a> dan tulis alasannya.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 13</summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\((1, 1)\)</span> dikirim ke <span class="math inline">\((4, 4)\)</span>, jadi vektor eigen untuk 4. <span class="math inline">\((3, -2)\)</span> dikirim ke <span class="math inline">\((-3, 2)\)</span>, jadi vektor eigen untuk <span class="math inline">\(-1\)</span>. <span class="math inline">\((1, 2)\)</span> dikirim ke <span class="math inline">\((7, 6)\)</span>, jadi bukan vektor eigen.</li>
+<li><span class="math inline">\(A^2\mathbf{v} = 9\mathbf{v}\)</span>, <span class="math inline">\(2A\mathbf{v} = 6\mathbf{v}\)</span>, <span class="math inline">\((A + I)\mathbf{v} = 4\mathbf{v}\)</span>, dan <span class="math inline">\(A^{-1}\mathbf{v} = \frac{1}{3}\mathbf{v}\)</span>. Nilai eigennya 9, 6, 4, dan <span class="math inline">\(\frac{1}{3}\)</span>.</li>
+<li>(i) Sumbu <span class="math inline">\(x\)</span> dengan nilai eigen 1 dan sumbu <span class="math inline">\(y\)</span> dengan <span class="math inline">\(-1\)</span>. (ii) Garis <span class="math inline">\(y = x\)</span> dengan 1 dan garis <span class="math inline">\(y = -x\)</span> dengan 0. (iii) Semua arah dengan <span class="math inline">\(-1\)</span>, karena matriksnya <span class="math inline">\(-I\)</span>.</li>
+<li>(i) Salah. Pada Contoh 13.3, <span class="math inline">\((1, 1) + (3, -1) = (4, 0)\)</span> bukan vektor eigen. (ii) Benar. Hasil kali nilai eigennya sama dengan determinan, yaitu 0. (iii) Benar. <span class="math inline">\(\det(A^T - \lambda I) = \det\left((A - \lambda I)^T\right) = \det(A - \lambda I)\)</span>.</li>
+<li><span class="math inline">\(\lambda^2 - 9\lambda + 20 = (\lambda - 5)(\lambda - 4)\)</span>. Untuk 5, vektor eigennya <span class="math inline">\((2, 1)\)</span>. Untuk 4, vektor eigennya <span class="math inline">\((1, 1)\)</span>.</li>
+<li><span class="math inline">\(\lambda^2 - 4\lambda - 5 = (\lambda - 5)(\lambda + 1)\)</span>. Untuk 5, vektor eigennya <span class="math inline">\((1, 2)\)</span>. Untuk <span class="math inline">\(-1\)</span>, vektor eigennya <span class="math inline">\((1, -1)\)</span>.</li>
+<li>Tidak. Persamaannya <span class="math inline">\((2 - \lambda)^2 + 1 = 0\)</span>, dan ruas kirinya paling kecil 1.</li>
+<li>Nilai eigennya 4, <span class="math inline">\(-2\)</span>, dan 7. Determinannya hasil kali ketiganya, yaitu <span class="math inline">\(-56\)</span>.</li>
+<li><span class="math inline">\(\lambda^2 - 7\lambda + 12 = (\lambda - 3)(\lambda - 4)\)</span>, jadi nilai eigennya 3 dan 4.</li>
+<li><span class="math inline">\(\det\begin{bmatrix} k - 3 &amp; 2 \\ 1 &amp; 1 \end{bmatrix} = k - 3 - 2 = 0\)</span>, jadi <span class="math inline">\(k = 5\)</span>.</li>
+<li><span class="math inline">\(P = \begin{bmatrix} 0{,}9 &amp; 0{,}4 \\ 0{,}1 &amp; 0{,}6 \end{bmatrix}\)</span>. Dari <span class="math inline">\((0, 1)\)</span>, setelah satu bulan <span class="math inline">\((0{,}4;\ 0{,}6)\)</span>, dan setelah dua bulan <span class="math inline">\((0{,}6;\ 0{,}4)\)</span>.</li>
+<li><span class="math inline">\(0{,}1q_1 = 0{,}4q_2\)</span>, jadi <span class="math inline">\(\mathbf{q} = \left(\frac{4}{5}, \frac{1}{5}\right)\)</span>. Trace-nya <span class="math inline">\(1{,}5\)</span>, jadi nilai eigen keduanya <span class="math inline">\(0{,}5\)</span>. Setiap bulan selisihnya tinggal setengah.</li>
+<li>Baris 1: <span class="math inline">\(0{,}30 + 0{,}12 + 0{,}08 = 0{,}5\)</span>. Baris 2: <span class="math inline">\(0{,}15 + 0{,}09 + 0{,}06 = 0{,}3\)</span>. Baris 3: <span class="math inline">\(0{,}05 + 0{,}09 + 0{,}06 = 0{,}2\)</span>. Cocok, dan jumlahnya 1.</li>
+<li>Baris <span class="math inline">\(P^T\)</span> adalah kolom <span class="math inline">\(P\)</span>, jadi setiap komponen <span class="math inline">\(P^T(1, \dots, 1)\)</span> adalah jumlah satu kolom <span class="math inline">\(P\)</span>, yaitu 1. Maka 1 adalah nilai eigen <span class="math inline">\(P^T\)</span>, dan menurut soal nomor 4 juga nilai eigen <span class="math inline">\(P\)</span>.</li>
+<li><span class="math inline">\((1, 4)\)</span> menjadi <span class="math inline">\((0{,}25;\ 1)\)</span>, lalu <span class="math inline">\((2{,}25;\ 4)\)</span> menjadi <span class="math inline">\((0{,}5625;\ 1)\)</span>, lalu <span class="math inline">\((2{,}5625;\ 5{,}25)\)</span> menjadi sekitar <span class="math inline">\((0{,}488;\ 1)\)</span>. Vektornya mendekati <span class="math inline">\((0{,}5;\ 1)\)</span>, yang searah dengan <span class="math inline">\((1, 2)\)</span>, dan pembaginya mendekati 5.</li>
+<li>Pada <span class="math inline">\(A\)</span>. Perbandingannya <span class="math inline">\(\frac{1}{5}\)</span>, sedangkan pada <span class="math inline">\(B\)</span> perbandingannya <span class="math inline">\(\frac{4}{5}\)</span>.</li>
+<li><span class="math inline">\(Q = \begin{bmatrix} 1 &amp; 1 \\ 2 &amp; -1 \end{bmatrix}\)</span>, <span class="math inline">\(D = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span>, dan <span class="math inline">\(Q^{-1} = \frac{1}{3}\begin{bmatrix} 1 &amp; 1 \\ 2 &amp; -1 \end{bmatrix}\)</span>. Pangkat tiganya <span class="math inline">\(\begin{bmatrix} 41 &amp; 42 \\ 84 &amp; 83 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(x_1 = x_3\)</span>, <span class="math inline">\(x_2 = \frac{1}{2}x_1\)</span>, dan <span class="math inline">\(x_4 = 0\)</span>, jadi skornya <span class="math inline">\(\left(\frac{2}{5}, \frac{1}{5}, \frac{2}{5}, 0\right)\)</span>. Tidak ada halaman yang menautkan ke halaman 4. Dengan <span class="math inline">\(d = 0{,}85\)</span>, halaman itu memperoleh <span class="math inline">\(\frac{0{,}15}{4} = 0{,}0375\)</span> dari lompatan acak.</li>
+<li><span class="math inline">\(\lambda^2 + 4\lambda - 21 = (\lambda - 3)(\lambda + 7)\)</span>. Untuk 3, vektor eigennya <span class="math inline">\((2, 1)\)</span>. Untuk <span class="math inline">\(-7\)</span>, vektor eigennya <span class="math inline">\((1, -2)\)</span>. Hasil kali titiknya <span class="math inline">\(2 - 2 = 0\)</span>.</li>
+<li>(1) Berbalik arah, nilai eigennya <span class="math inline">\(-1\)</span>. (2) Arahnya tetap, nilai eigennya 4. (3) Bukan vektor eigen, hasilnya <span class="math inline">\((0, 1)\)</span>. (4) Menjadi nol, nilai eigennya 0. (5) Arahnya tetap, nilai eigennya 1. (6) Bukan vektor eigen, hasilnya <span class="math inline">\((1, 1)\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-14" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-14">Selanjutnya di Bab 14</h2>
+<p>Sebuah foto 400 kali 600 piksel berisi 240 ribu angka. Bab 14 mencari arah-arah eigen dari data seperti itu, lalu membuang arah yang hampir tidak membawa keterangan. Fotonya masih bisa dikenali, padahal sebagian besar angkanya sudah dibuang.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, 5.2, 5.5, dan 9.2)</span>, <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.1, 5.2, 5.3, 5.8, dan 5.9)</span>, <span class="citation" data-cites="bryan2006">Bryan dan Leise (<a href="bab01.html#ref-bryan2006" role="doc-biblioref">2006</a>)</span>, serta video tentang vektor eigen di <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="daftar-pustaka-bab-13" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-13">Daftar Pustaka Bab 13</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, dan Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12 ed. Wiley.
+</div>
+<div id="ref-bryan2006" class="csl-entry" role="listitem">
+Bryan, Kurt, dan Tanya Leise. 2006. <span>“The $25,000,000,000 Eigenvector: The Linear Algebra behind <span>Google</span>.”</span> <em>SIAM Review</em> 48 (3): 569–81. <a href="https://doi.org/10.1137/050623280">https://doi.org/10.1137/050623280</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, dan Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, edisi global. Pearson.
+</div>
+<div id="ref-miller-eigen" class="csl-entry" role="listitem">
+Miller, Jeff. t.t. <em>Earliest Known Uses of Some of the Words of Mathematics: <span>E</span></em>. MacTutor History of Mathematics, University of St Andrews. Diakses 29 Desember 2026. <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/e/">https://mathshistory.st-andrews.ac.uk/Miller/mathword/e/</a>.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Seri video]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/bidang2d.js" defer=""></script>
+<script src="assets/js/warna.js" defer=""></script>
+<script src="assets/js/jodoh.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/foto.js" defer=""></script>
+<script src="assets/js/kali.js" defer=""></script>
+<script src="assets/js/pengubah.js" defer=""></script>
+<script src="assets/js/pecahan.js" defer=""></script>
+<script src="assets/js/obe.js" defer=""></script>
+<script src="assets/js/duagaris.js" defer=""></script>
+<script src="assets/js/bidang3d.js" defer=""></script>
+<script src="assets/js/batal.js" defer=""></script>
+<script src="assets/js/sandi.js" defer=""></script>
+<script src="assets/js/span2d.js" defer=""></script>
+<script src="assets/js/kuda.js" defer=""></script>
+<script src="assets/js/kubus.js" defer=""></script>
+<script src="assets/js/alamat.js" defer=""></script>
+<script src="assets/js/kolom.js" defer=""></script>
+<script src="assets/js/duatitik.js" defer=""></script>
+<script src="assets/js/kamera.js" defer=""></script>
+<script src="assets/js/tujuhkunci.js" defer=""></script>
+<script src="assets/js/jalan.js" defer=""></script>
+<script src="assets/js/pelupa.js" defer=""></script>
+<script src="assets/js/mesininvers.js" defer=""></script>
+<script src="assets/js/undo.js" defer=""></script>
+<script src="assets/js/garisterbaik.js" defer=""></script>
+<script src="assets/js/penggaris.js" defer=""></script>
+<script src="assets/js/kofaktor.js" defer=""></script>
+<script src="assets/js/sutradara.js" defer=""></script>
+<script src="assets/js/mejafoto.js" defer=""></script>
+<script src="assets/js/pemburu.js" defer=""></script>
+<script src="assets/js/ramalan.js" defer=""></script>
+<script src="assets/js/sebaran.js" defer=""></script>
+<script src="assets/js/penggeserpca.js" defer=""></script>
+<script src="assets/js/kartumatriks.js" defer=""></script>
+<script src="assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab12.html" class="pagination-link" aria-label="Transformasi Linear dalam Aksi: Grafika dan Citra">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab14.html" class="pagination-link" aria-label="Eigen untuk Data: PCA dan Kompresi Citra">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Aljabar Linear · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

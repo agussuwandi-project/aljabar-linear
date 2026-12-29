@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; The Big Map of Linear Algebra – Linear Algebra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./panduan-misi.html" rel="next">
+<link href="./bab14.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab15.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Linear Algebra</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readiness Check</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vectors</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matrices</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Systems of Linear Equations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrix Inverses and Secret Messages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Vector Spaces and Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Linear Independence, Basis, and Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Linear Transformations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Connecting Chapters 1 to 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: Large Systems and Computers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">The Matrix Inverse: An Undo Button</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinants and Cramer’s Rule</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Linear Transformations in Action: Graphics and Images</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Eigenvalues and Eigenvectors: The Stubborn Directions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Preparing for the Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Making Your Formula Sheet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Practice with New Numbers</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-peta15" id="toc-sec-peta15" class="nav-link active" data-scroll-target="#sec-peta15"><span class="header-section-number">15.1</span> A map of one semester</a>
+  <ul class="collapse">
+  <li><a href="#two-worlds-the-full-version" id="toc-two-worlds-the-full-version" class="nav-link" data-scroll-target="#two-worlds-the-full-version"><span class="header-section-number">15.1.1</span> Two worlds, the full version</a></li>
+  </ul></li>
+  <li><a href="#sec-pilih-alat15" id="toc-sec-pilih-alat15" class="nav-link" data-scroll-target="#sec-pilih-alat15"><span class="header-section-number">15.2</span> Choosing a tool</a></li>
+  <li><a href="#sec-kasus15" id="toc-sec-kasus15" class="nav-link" data-scroll-target="#sec-kasus15"><span class="header-section-number">15.3</span> Four cases from exhibition day</a></li>
+  <li><a href="#sec-salah15" id="toc-sec-salah15" class="nav-link" data-scroll-target="#sec-salah15"><span class="header-section-number">15.4</span> The most common mistakes</a></li>
+  <li><a href="#sec-pameran15" id="toc-sec-pameran15" class="nav-link" data-scroll-target="#sec-pameran15"><span class="header-section-number">15.5</span> Explaining your case</a></li>
+  <li><a href="#sec-praktik15" id="toc-sec-praktik15" class="nav-link" data-scroll-target="#sec-praktik15"><span class="header-section-number">15.6</span> Practice: the identity card</a></li>
+  <li><a href="#sec-rangkuman15" id="toc-sec-rangkuman15" class="nav-link" data-scroll-target="#sec-rangkuman15"><span class="header-section-number">15.7</span> Summary</a></li>
+  <li><a href="#sec-cek-paham15" id="toc-sec-cek-paham15" class="nav-link" data-scroll-target="#sec-cek-paham15"><span class="header-section-number">15.8</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan15" id="toc-sec-latihan15" class="nav-link" data-scroll-target="#sec-latihan15"><span class="header-section-number">15.9</span> Mixed exercises</a></li>
+  <li><a href="#sec-soal-kasus15" id="toc-sec-soal-kasus15" class="nav-link" data-scroll-target="#sec-soal-kasus15"><span class="header-section-number">15.10</span> Case problems</a></li>
+  <li><a href="#after-this-book" id="toc-after-this-book" class="nav-link" data-scroll-target="#after-this-book">After this book</a></li>
+  <li><a href="#references-for-chapter-15" id="toc-references-for-chapter-15" class="nav-link" data-scroll-target="#references-for-chapter-15">References for Chapter 15</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab15" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Big Map of Linear Algebra</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 15 Map</div><div class="kotak-isi">
+<p>Goal: after studying this chapter, you can connect the whole content of this book, then choose and combine the right tools for a case (Sub-CPMK 63 and 64).</p>
+<ul>
+<li>This chapter goes with meeting 15 and with your preparation before the UAS. There is no new material to memorize.</li>
+<li>Start from Section <a href="#sec-peta15" class="quarto-xref"><span>15.1</span></a> if you want to see how the chapters are connected.</li>
+<li>Start from Section <a href="#sec-latihan15" class="quarto-xref"><span>15.9</span></a> if you want to find out right away which parts are still weak.</li>
+<li>Start with Section <a href="#sec-soal-kasus15" class="quarto-xref"><span>15.10</span></a> if you want to practice long problems like those in the final exam.</li>
+</ul>
+</div></div>
+<p>Pameran Kasus 2 has just opened. A visitor stops at Dimas’s poster and asks, “What did you all learn this semester?”</p>
+<p>Dimas takes a breath. “Vectors. Then matrices. Then linear systems, inverses, vector spaces, span, basis, rank…” At the word <em>rank</em>, the visitor has already moved on to the next poster.</p>
+<p>Rani picks up a marker. “Do not recite the list. Draw how it all connects.”</p>
+<section id="sec-peta15" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-peta15"><span class="header-section-number">15.1</span> A map of one semester</h2>
+<div id="fig-peta-besar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Eight boxes connected by arrows. Vectors are arranged into matrices. Matrices are used for linear systems, vector spaces, and transformations. Linear systems lead to inverses and determinants. Transformations lead to eigenvalues, and eigenvalues lead to PCA.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-peta-besar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-peta-besar.svg" class="img-fluid figure-img" alt="Eight boxes connected by arrows. Vectors are arranged into matrices. Matrices are used for linear systems, vector spaces, and transformations. Linear systems lead to inverses and determinants. Transformations lead to eigenvalues, and eigenvalues lead to PCA.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-peta-besar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: A map of this book. Each arrow is a reason why the next chapter is needed. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>Rani draws <a href="#fig-peta-besar" class="quarto-xref">Figure&nbsp;<span>15.1</span></a> on the back of her poster. In the middle is the matrix, and almost every chapter is a different question about the same matrix.</p>
+<div id="tbl-enam-tanya" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-enam-tanya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.1: Six questions about one matrix
+</figcaption>
+<div aria-describedby="tbl-enam-tanya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 48%">
+<col style="width: 38%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question about <span class="math inline">\(A\)</span></th>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: center;">Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Which input gives the result <span class="math inline">\(\mathbf{b}\)</span>?</td>
+<td style="text-align: left;">elimination, inverse, Cramer’s rule</td>
+<td style="text-align: center;">3, 4, 9, 10, 11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">If nothing fits exactly, what comes closest?</td>
+<td style="text-align: left;">least squares</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Which results can be reached at all?</td>
+<td style="text-align: left;">span, basis, rank</td>
+<td style="text-align: center;">5, 6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Where do all the points go, and how large is the area?</td>
+<td style="text-align: left;">standard matrix, determinant</td>
+<td style="text-align: center;">7, 11, 12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Which directions do not turn?</td>
+<td style="text-align: left;">eigenvalues and eigenvectors</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Which directions matter most in the data?</td>
+<td style="text-align: left;">PCA</td>
+<td style="text-align: center;">14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 15.1 (One matrix, six answers)</div><div class="kotak-isi">
+<p>Let <span class="math inline">\(A = \begin{bmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}\)</span>. Answer each of the following questions with a tool from a different chapter.</p>
+<p><strong>Solution.</strong></p>
+<p>(a) What is the solution of <span class="math inline">\(A\mathbf{x} = (6, 8)\)</span>? Elimination gives <span class="math inline">\(x = 1\)</span> and <span class="math inline">\(y = 2\)</span>. Check: <span class="math inline">\(4 + 2 = 6\)</span> and <span class="math inline">\(2 + 6 = 8\)</span>.</p>
+<p>(b) How do we undo <span class="math inline">\(A\)</span>? Its determinant is <span class="math inline">\(4 \cdot 3 - 1 \cdot 2 = 10\)</span>, so <span class="math inline">\(A^{-1} = \frac{1}{10}\begin{bmatrix} 3 &amp; -1 \\ -2 &amp; 4 \end{bmatrix}\)</span>.</p>
+<p>(c) Can every <span class="math inline">\(\mathbf{b}\)</span> in R² be reached? Yes. The determinant is nonzero, so the rank is 2 and the columns form a basis of R².</p>
+<p>(d) By how much does the area change? It becomes ten times as large, and the orientation stays the same because the determinant is positive.</p>
+<p>(e) Which directions do not turn? The equation <span class="math inline">\(\lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0\)</span> gives <span class="math inline">\(\lambda = 5\)</span> with direction <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\(\lambda = 2\)</span> with direction <span class="math inline">\((1, -2)\)</span>.</p>
+<p>(f) Do these answers agree with each other? The sum of the eigenvalues is <span class="math inline">\(5 + 2 = 7\)</span>, the same as the trace. Their product is <span class="math inline">\(5 \cdot 2 = 10\)</span>, the same as the determinant in (b) and the area factor in (d). The unit square is stretched 5 times in one direction and 2 times in the other (<a href="#fig-kartu15" class="quarto-xref">Figure&nbsp;<span>15.2</span></a>).</p>
+</div></div>
+<div id="fig-kartu15" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A small blue unit square and a large yellow parallelogram with corners (0, 0), (4, 2), (5, 5), and (1, 3). Two red dashed lines pass through the origin, one along (1, 1) and one along (1, −2).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kartu15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kartu15.svg" class="img-fluid figure-img" style="width:52.0%" alt="A small blue unit square and a large yellow parallelogram with corners (0, 0), (4, 2), (5, 5), and (1, 3). Two red dashed lines pass through the origin, one along (1, 1) and one along (1, −2).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kartu15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: The unit square and its image under <span class="math inline">\(A\)</span> in Example 15.1. The red lines are the two directions that do not turn. Source: made by the author.
+</figcaption>
+</figure>
+</div>
+<p>Part (f) is a habit worth taking home. When two chapters calculate the same thing in different ways, use one to check the other.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Matrix Identity Card (about 10 minutes)</div><div class="kotak-isi">
+<ol>
+<li>Enter the matrix from Example 15.1, then match all the answers.</li>
+<li>Change one entry until the determinant is zero. Which rows on the card change along with it?</li>
+<li>Find a matrix that keeps areas the same but has no real eigenvalues. What motion is it?</li>
+</ol>
+<div class="sim" data-sim="kartumatriks"></div>
+</div></div>
+<section id="two-worlds-the-full-version" class="level3" data-number="15.1.1">
+<h3 data-number="15.1.1" class="anchored" data-anchor-id="two-worlds-the-full-version"><span class="header-section-number">15.1.1</span> Two worlds, the full version</h3>
+<p>In Chapter 8, <a href="bab08.html#tbl-dua-dunia" class="quarto-xref">Table&nbsp;<span>8.1</span></a> split the square matrices into two worlds. Six chapters later, the table has grown.</p>
+<div id="tbl-dua-dunia15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dua-dunia15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.2: Additions to the table of two worlds <span class="citation" data-cites="anton2019 lay2021">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 5.1</a>, pp.&nbsp;291–300; <a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay et al. 2021, sec. 5.2</a>, pp.&nbsp;306–313)</span>
+</figcaption>
+<div aria-describedby="tbl-dua-dunia15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 34%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Point of view</th>
+<th style="text-align: left;"><span class="math inline">\(A\)</span> has an inverse</th>
+<th style="text-align: left;"><span class="math inline">\(A\)</span> is singular</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Reduced row echelon form (Chapter 9)</td>
+<td style="text-align: left;"><span class="math inline">\(I\)</span></td>
+<td style="text-align: left;">has a zero row</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Determinant (Chapter 11)</td>
+<td style="text-align: left;">nonzero</td>
+<td style="text-align: left;">zero</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Area or volume (Chapter 11)</td>
+<td style="text-align: left;">does not become zero</td>
+<td style="text-align: left;">becomes zero</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inverse mapping (Chapter 12)</td>
+<td style="text-align: left;">possible</td>
+<td style="text-align: left;">impossible</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eigenvalues (Chapter 13)</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span> is not an eigenvalue</td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span> is an eigenvalue</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 15.2 (From one fact to many facts)</div><div class="kotak-isi">
+<p>A <span class="math inline">\(3 \times 3\)</span> matrix <span class="math inline">\(A\)</span> has eigenvalues <span class="math inline">\(0\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(5\)</span>. What do you know right away?</p>
+<p><strong>Solution.</strong> The determinant is <span class="math inline">\(0 \cdot 2 \cdot 5 = 0\)</span> and the trace is <span class="math inline">\(7\)</span>. Because <span class="math inline">\(0\)</span> is an eigenvalue, some nonzero vector is sent to <span class="math inline">\(\mathbf{0}\)</span>. So <span class="math inline">\(A\)</span> has no inverse, its columns are linearly dependent, and <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> has no solution for some <span class="math inline">\(\mathbf{b}\)</span>. The three eigenvalues are different, so the eigenspace for <span class="math inline">\(0\)</span> is only a line. That makes the nullity 1 and the rank 2.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-pilih-alat15" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-pilih-alat15"><span class="header-section-number">15.2</span> Choosing a tool</h2>
+<p>The following table continues <a href="bab08.html#tbl-pilih-alat" class="quarto-xref">Table&nbsp;<span>8.2</span></a> from Chapter 8.</p>
+<div id="tbl-pilih-alat15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pilih-alat15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.3: From question to tool, Chapters 9 to 14
+</figcaption>
+<div aria-describedby="tbl-pilih-alat15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 35%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">If the question is</th>
+<th style="text-align: left;">The tool is</th>
+<th style="text-align: left;">Read again</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">How do I write all solutions of a large system?</td>
+<td style="text-align: left;">Gauss–Jordan elimination</td>
+<td style="text-align: left;">Section <a href="bab09.html#sec-rref" class="quarto-xref"><span>9.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What if the right side keeps changing?</td>
+<td style="text-align: left;">inverse</td>
+<td style="text-align: left;">Section <a href="bab10.html#sec-pakai-invers" class="quarto-xref"><span>10.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Which line fits the data best?</td>
+<td style="text-align: left;">least squares</td>
+<td style="text-align: left;">Section <a href="bab10.html#sec-pakai-invers" class="quarto-xref"><span>10.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">By how much does the area change? Can it be undone?</td>
+<td style="text-align: left;">determinant</td>
+<td style="text-align: left;">Section <a href="bab11.html#sec-luas" class="quarto-xref"><span>11.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What if only one variable is asked for?</td>
+<td style="text-align: left;">Cramer’s rule</td>
+<td style="text-align: left;">Section <a href="bab11.html#sec-cramer" class="quarto-xref"><span>11.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How do I rotate and then shift a picture?</td>
+<td style="text-align: left;">homogeneous coordinates</td>
+<td style="text-align: left;">Section <a href="bab12.html#sec-afin" class="quarto-xref"><span>12.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What happens in the long run?</td>
+<td style="text-align: left;">eigenvector for <span class="math inline">\(\lambda = 1\)</span></td>
+<td style="text-align: left;">Section <a href="bab13.html#sec-markov" class="quarto-xref"><span>13.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How many numbers are enough to summarize the data?</td>
+<td style="text-align: left;">PCA and explained variance</td>
+<td style="text-align: left;">Section <a href="bab14.html#sec-variansi" class="quarto-xref"><span>14.4</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Some tools answer the same question at different costs. For a single large system, use elimination, because calculating an inverse takes more steps. Cramer’s rule is comfortable for small systems but far too expensive for large ones. The characteristic equation suits <span class="math inline">\(2 \times 2\)</span> matrices, while large matrices are handled with the power method or <code>np.linalg.eigh</code>.</p>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: which tool?">
+<script type="application/json">
+{"opsi": {"a": "Least squares", "b": "Determinant", "c": "Homogeneous coordinates", "d": "Eigenvalues and eigenvectors"},
+ "soal": [
+  {"q": "A sticker is stretched by a matrix. How many times as much ink does it need?", "a": "b", "why": "The amount of ink is proportional to the area, and the area is multiplied by the absolute value of the determinant."},
+  {"q": "Thirty data points almost form a line. Which line comes closest?", "a": "a", "why": "No line passes through every point, so we look for the one with the smallest sum of squared differences."},
+  {"q": "Every week some of the bike renters move to two other stops. After a year, how are they divided?", "a": "d", "why": "The long-run division is the eigenvector for the eigenvalue 1."},
+  {"q": "An icon is rotated about its center, then moved to the corner of the screen, with a single matrix.", "a": "c", "why": "The move is a translation, and translations become matrix multiplications in homogeneous coordinates."},
+  {"q": "A table with 40 columns of numbers should be summarized in two columns.", "a": "d", "why": "This is PCA, the eigenvectors of the covariance matrix."},
+  {"q": "A color filter is given as a matrix. Could its result be turned back?", "a": "b", "why": "A filter can be undone exactly when its determinant is nonzero."},
+  {"q": "Four measurements of temperature and voltage are not exactly on a line. What is the voltage at 30 degrees according to their trend line?", "a": "a", "why": "Find the trend line with least squares first, then substitute 30."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-kasus15" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-kasus15"><span class="header-section-number">15.3</span> Four cases from exhibition day</h2>
+<p>A case question differs from a calculation question. You have to write the matrix yourself, choose a tool, calculate, and then explain what the result means. The four cases below are worked in that order. All numbers are made up.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 15.3 (Wheels in the parking lot)</div><div class="kotak-isi">
+<p>A security guard counts 40 vehicles in the parking lot with 100 wheels. The vehicles are motorcycles, cars, and bicycles. (a) Can the count of each kind be determined? (b) Every motorcyclist leaves one helmet at the desk, and there are 24 helmets. What changes?</p>
+<p><strong>Solution.</strong> Let the number of motorcycles be <span class="math inline">\(x\)</span>, cars <span class="math inline">\(y\)</span>, and bicycles <span class="math inline">\(z\)</span>.</p>
+<p>(a) The conditions are <span class="math inline">\(x + y + z = 40\)</span> and <span class="math inline">\(2x + 4y + 2z = 100\)</span>. Gauss–Jordan elimination gives</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 40 \\ 2 &amp; 4 &amp; 2 &amp; 100 \end{array}\right] \;\longrightarrow\; \left[\begin{array}{ccc|c} 1 &amp; 0 &amp; 1 &amp; 30 \\ 0 &amp; 1 &amp; 0 &amp; 10 \end{array}\right].\]</span></p>
+<p>So <span class="math inline">\(y = 10\)</span> and <span class="math inline">\(x = 30 - t\)</span> with <span class="math inline">\(z = t\)</span> free. There are certainly 10 cars, but motorcycles and bicycles cannot be told apart, because both have two wheels. Only their total is known, which is 30.</p>
+<p>(b) The helmets add the condition <span class="math inline">\(x = 24\)</span>. Now <span class="math inline">\(t = 6\)</span>, so there are 24 motorcycles, 10 cars, and 6 bicycles. Check the wheels: <span class="math inline">\(48 + 40 + 12 = 100\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 15.4 (Visitors per hour)</div><div class="kotak-isi">
+<p>Sinta counts the new visitors at hours 0, 1, 2, and 3 after the opening: 4, 5, 12, and 15 people. Find the trend line, then estimate hour 4.</p>
+<p><strong>Solution.</strong> The line <span class="math inline">\(y = a + bt\)</span> cannot pass through all four points, so the tool is least squares. The normal equations are <span class="math inline">\(A^TA\mathbf{x} = A^T\mathbf{y}\)</span> with</p>
+<p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}, \qquad A^TA = \begin{bmatrix} 4 &amp; 6 \\ 6 &amp; 14 \end{bmatrix}, \qquad A^T\mathbf{y} = \begin{bmatrix} 36 \\ 74 \end{bmatrix}.\]</span></p>
+<p>The determinant of <span class="math inline">\(A^TA\)</span> is <span class="math inline">\(4 \cdot 14 - 6 \cdot 6 = 20\)</span>, so</p>
+<p><span class="math display">\[\begin{bmatrix} a \\ b \end{bmatrix} = \frac{1}{20}\begin{bmatrix} 14 &amp; -6 \\ -6 &amp; 4 \end{bmatrix}\begin{bmatrix} 36 \\ 74 \end{bmatrix} = \frac{1}{20}\begin{bmatrix} 60 \\ 80 \end{bmatrix} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}.\]</span></p>
+<p>The line is <span class="math inline">\(y = 3 + 4t\)</span>. The number of new visitors grows by about 4 people every hour, and the estimate for hour 4 is 19 people. The differences between the data and the line are <span class="math inline">\(1\)</span>, <span class="math inline">\(-2\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(0\)</span>, so the estimate can be off by one or two people. The line will not stay true forever either, because the exhibition closes in the afternoon.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 15.5 (The logo in the corner of the poster)</div><div class="kotak-isi">
+<p>Dewi wants a triangular logo with corners <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((2, 0)\)</span>, and <span class="math inline">\((0, 1)\)</span> to be rotated by 90° counterclockwise, enlarged 2 times, then shifted by <span class="math inline">\((8, 1)\)</span>. (a) Find a single matrix. (b) What is the area of the logo now? (c) Which point of the logo does the point <span class="math inline">\((6, 5)\)</span> on the poster come from?</p>
+<p><strong>Solution.</strong> (a) Rotating and enlarging become <span class="math inline">\(2\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix} = \begin{bmatrix} 0 &amp; -2 \\ 2 &amp; 0 \end{bmatrix}\)</span>. In homogeneous coordinates, the shift goes into the last column:</p>
+<p><span class="math display">\[M = \begin{bmatrix} 0 &amp; -2 &amp; 8 \\ 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>(b) The determinant of the <span class="math inline">\(2 \times 2\)</span> part is <span class="math inline">\(0 \cdot 0 - (-2) \cdot 2 = 4\)</span>. The original area is <span class="math inline">\(\frac{1}{2} \cdot 2 \cdot 1 = 1\)</span>, so the area is now 4. A shift does not change areas.</p>
+<p>(c) This is inverse mapping. Undo the shift first: <span class="math inline">\((6, 5) - (8, 1) = (-2, 4)\)</span>. Then multiply by the inverse:</p>
+<p><span class="math display">\[\frac{1}{4}\begin{bmatrix} 0 &amp; 2 \\ -2 &amp; 0 \end{bmatrix}\begin{bmatrix} -2 \\ 4 \end{bmatrix} = \frac{1}{4}\begin{bmatrix} 8 \\ 4 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}.\]</span></p>
+<p>The point <span class="math inline">\((2, 1)\)</span> lies outside the triangle, because its slanted side passes through <span class="math inline">\((2, 0)\)</span> and <span class="math inline">\((0, 1)\)</span>. So there is no logo at the point <span class="math inline">\((6, 5)\)</span> of the poster.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 15.6 (Two exhibition rooms)</div><div class="kotak-isi">
+<p>Every ten minutes, 40 percent of the visitors in Room A move to Room B, and 20 percent of the visitors in Room B move to Room A. The rest stay. (a) With 90 visitors, how many end up in each room? (b) Are those numbers reached quickly? (c) The visitors also rate the content and the look of the posters. The covariance matrix of the two ratings is <span class="math inline">\(\begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}\)</span>. Is one combined rating enough?</p>
+<p><strong>Solution.</strong> (a) In the order (A, B), <span class="math inline">\(P = \begin{bmatrix} 0.6 &amp; 0.2 \\ 0.4 &amp; 0.8 \end{bmatrix}\)</span>. The first row of <span class="math inline">\(P - I\)</span> gives <span class="math inline">\(0.4q_1 = 0.2q_2\)</span>, so <span class="math inline">\(q_2 = 2q_1\)</span> and the steady state is <span class="math inline">\(\left(\frac{1}{3}, \frac{2}{3}\right)\)</span>. In the end about 30 people are in Room A and 60 people in Room B.</p>
+<p>(b) The trace is <span class="math inline">\(1.4\)</span>, so the second eigenvalue is <span class="math inline">\(0.4\)</span>. The gap to the steady state shrinks to <span class="math inline">\(0.4\)</span> times its size every ten minutes. After half an hour <span class="math inline">\(0.4^3 = 0.064\)</span> of it is left, less than 7 percent.</p>
+<p>(c) The eigenvalues of the covariance matrix are 9 for <span class="math inline">\((1, 1)\)</span> and 1 for <span class="math inline">\((1, -1)\)</span>. The first component explains <span class="math inline">\(\frac{9}{10} = 90\)</span> percent, and its score is proportional to the average of the two ratings. One combined rating is enough, unless the committee wants to know which posters have good content but a weak look.</p>
+</div></div>
+<p>Notice the last sentences of each solution. The numbers are always followed by their meaning, and sometimes by their limits: what cannot be concluded, and when the answer stops being true.</p>
+<div class="oto oto-bangga maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-bangga.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>I counted all the wheels myself. Tricycles are not in the model, so I pretended not to see them.</p>
+</div></div>
+</section>
+<section id="sec-salah15" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-salah15"><span class="header-section-number">15.4</span> The most common mistakes</h2>
+<div id="tbl-salah15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-salah15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.4: Seven mistakes in Chapters 9 to 14
+</figcaption>
+<div aria-describedby="tbl-salah15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mistake</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A free variable is dropped</td>
+<td style="text-align: left;">A parametric solution is written as a single point</td>
+<td style="text-align: left;">Count the columns without a pivot. Each such column gives one parameter.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\det(2A)\)</span> is taken to be <span class="math inline">\(2\det A\)</span></td>
+<td style="text-align: left;">For <span class="math inline">\(A\)</span> of size <span class="math inline">\(3 \times 3\)</span> it is written as 2 times, but it is 8 times</td>
+<td style="text-align: left;">Every row is multiplied by 2, so the exponent is the number of rows.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inverse and transpose are mixed up in least squares</td>
+<td style="text-align: left;"><span class="math inline">\((A^TA)^{-1}A\mathbf{y}\)</span></td>
+<td style="text-align: left;">Check the sizes. <span class="math inline">\(A^T\mathbf{y}\)</span> must be as long as the number of variables.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The order of a composition is reversed</td>
+<td style="text-align: left;">“Rotate, then shift” is written as <span class="math inline">\(R\,T\)</span></td>
+<td style="text-align: left;">What is done first stands on the far right.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eigenvalues are read from an echelon form</td>
+<td style="text-align: left;">The diagonal after row operations is taken as the eigenvalues</td>
+<td style="text-align: left;">The sum of the eigenvalues must equal the trace of the original matrix.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The steady state is not normalized</td>
+<td style="text-align: left;"><span class="math inline">\((1, 2)\)</span> is used as probabilities</td>
+<td style="text-align: left;">The components must add up to 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The data are not centered before PCA</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{m-1}X^TX\)</span></td>
+<td style="text-align: left;">Every column of centered data must add up to zero.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-pameran15" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-pameran15"><span class="header-section-number">15.5</span> Explaining your case</h2>
+<p>At Pameran Kasus 2, you have about one minute to present your poster, and then you answer questions on your own. The five questions in Section <a href="panduan-pameran.html#sec-lima-pertanyaan" class="quarto-xref"><span>B.1</span></a> still apply. The difference is that the fourth and fifth questions now have complete answers: what the result means and how you checked it. A sample poster and a sample talk are in Section <a href="panduan-pameran.html#sec-contoh-pameran2" class="quarto-xref"><span>B.3</span></a>.</p>
+<p>The second question is the one that most often leaves people silent. Write the meaning of the rows and columns right on the poster, next to the matrix.</p>
+</section>
+<section id="sec-praktik15" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-praktik15"><span class="header-section-number">15.6</span> Practice: the identity card</h2>
+<p>You work on this notebook on your own. Open the skeleton <code>AL-P15-NIM.ipynb</code> shared in class, or create a new notebook with that name. It contains a single function that answers almost every question in <a href="#tbl-enam-tanya" class="quarto-xref">Table&nbsp;<span>15.1</span></a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kartu(A):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Every answer about one square matrix."""</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.array(A, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(A)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    det <span class="op">=</span> np.linalg.det(A)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    rank <span class="op">=</span> np.linalg.matrix_rank(A)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    nilai <span class="op">=</span> np.linalg.eigvals(A)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"rank     :"</span>, rank, <span class="st">"and nullity"</span>, n <span class="op">-</span> rank)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"det      :"</span>, <span class="bu">round</span>(det, <span class="dv">3</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"inverse  :"</span>, np.linalg.inv(A).<span class="bu">round</span>(<span class="dv">3</span>) <span class="cf">if</span> rank <span class="op">==</span> n <span class="cf">else</span> <span class="st">"none"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"eigen    :"</span>, np.sort_complex(nilai).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"match?   :"</span>, np.isclose(nilai.<span class="bu">sum</span>(), np.trace(A)),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>          np.isclose(nilai.prod(), det))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>kartu([[<span class="dv">4</span>, <span class="dv">1</span>], [<span class="dv">2</span>, <span class="dv">3</span>]])</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>kartu([[<span class="dv">2</span>, <span class="dv">4</span>], [<span class="dv">1</span>, <span class="dv">2</span>]])</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>kartu([[<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">0</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The last line of each card checks two relations: the sum of the eigenvalues equals the trace, and their product equals the determinant. Both stay true even if the eigenvalues are complex, as with the third matrix.</p>
+</section>
+<section id="sec-rangkuman15" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-rangkuman15"><span class="header-section-number">15.7</span> Summary</h2>
+<ul>
+<li>Almost everything in this book is a different question about one matrix.</li>
+<li>For a square matrix, “has an inverse”, “the determinant is nonzero”, and “zero is not an eigenvalue” are always true together or false together.</li>
+<li>Choose a tool from the question, then consider its cost.</li>
+<li>A case question is finished when the numbers have been given a meaning and checked.</li>
+<li>Use one chapter to check another, for example the trace and the determinant for eigenvalues.</li>
+</ul>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Suggested study plan</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Redraw <a href="#fig-peta-besar" class="quarto-xref">Figure&nbsp;<span>15.1</span></a> from memory, then compare.</label></li>
+<li><label><input type="checkbox">Work through the Chapter 15 Exercises without opening the book.</label></li>
+<li><label><input type="checkbox">Compare with the key, then mark the wrong numbers in <a href="#tbl-cek-diri15" class="quarto-xref">Table&nbsp;<span>15.5</span></a>.</label></li>
+<li><label><input type="checkbox">Reread the marked sections, then work through three exercises from that chapter.</label></li>
+<li><label><input type="checkbox">Make a formula sheet for the final exam with the help of Appendix <a href="panduan-lembar-rumus.html" class="quarto-xref"><span>C</span></a>.</label></li>
+<li><label><input type="checkbox">Work through all four case problems in Section <a href="#sec-soal-kasus15" class="quarto-xref"><span>15.10</span></a>, about 20 minutes for each case.</label></li>
+<li><label><input type="checkbox">Explain one of those cases to a friend in one minute.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham15" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="sec-cek-paham15"><span class="header-section-number">15.8</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>Why do “<span class="math inline">\(\det A = 0\)</span>”, “<span class="math inline">\(0\)</span> is an eigenvalue of <span class="math inline">\(A\)</span>”, and “<span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> has a solution other than zero” mean the same thing?</li>
+<li>When do you use least squares, and when ordinary elimination?</li>
+<li>Steady states and principal components are both eigenvectors. What is the difference?</li>
+<li>What do recovering a secret message in Chapter 4 and inverse mapping in Chapter 12 have in common?</li>
+<li>Your friend finds the eigenvalues 3 and 4 for a <span class="math inline">\(2 \times 2\)</span> matrix with trace 6. Without looking at the calculation, what can you say?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<ol>
+<li>All three say that some nonzero vector is sent to <span class="math inline">\(\mathbf{0}\)</span>. For the eigenvalue, write <span class="math inline">\(A\mathbf{v} = 0\mathbf{v} = \mathbf{0}\)</span>. For the determinant, a matrix like that has no inverse.</li>
+<li>Least squares is used when the system has no solution, usually because there are more data than variables. If a solution exists, elimination already finds it.</li>
+<li>A steady state is an eigenvector of a transition matrix for the eigenvalue 1, and its components are probabilities. A principal component is a unit eigenvector of a covariance matrix, and its eigenvalue is a variance.</li>
+<li>Both ask “where did this come from?” and answer with an inverse.</li>
+<li>Something must be wrong. The sum of the eigenvalues has to equal the trace, but <span class="math inline">\(3 + 4 = 7\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan15" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="sec-latihan15"><span class="header-section-number">15.9</span> Mixed exercises</h2>
+<p>The following exercises are shuffled on purpose and carry no chapter names. Before you calculate, write down the tool you are going to use.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 15 Exercises</div><div class="kotak-isi">
+<ol>
+<li>Find all solutions of the system <span class="math inline">\(x + 2y - z = 3\)</span> and <span class="math inline">\(2x + 4y + z = 9\)</span>.</li>
+<li>Calculate the determinant of <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 3 &amp; 1 \\ 2 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Does this matrix have an inverse?</li>
+<li>Find the eigenvalues and eigenvectors of <span class="math inline">\(\begin{bmatrix} 5 &amp; 3 \\ 1 &amp; 3 \end{bmatrix}\)</span>.</li>
+<li>Find the line <span class="math inline">\(y = a + bx\)</span> that fits <span class="math inline">\((-1, 2)\)</span>, <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 4)\)</span>, and <span class="math inline">\((2, 4)\)</span> best.</li>
+<li>A picture is mirrored over the <span class="math inline">\(y\)</span> axis, then shifted by <span class="math inline">\((3, -1)\)</span>. Write its <span class="math inline">\(3 \times 3\)</span> matrix and the image of the point <span class="math inline">\((2, 5)\)</span>.</li>
+<li>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(3 \times 3\)</span> with <span class="math inline">\(\det A = 5\)</span>. Calculate <span class="math inline">\(\det(2A)\)</span>, <span class="math inline">\(\det(A^{-1})\)</span>, and <span class="math inline">\(\det(A^2)\)</span>.</li>
+<li>Find the area of the parallelogram with sides <span class="math inline">\((3, 1)\)</span> and <span class="math inline">\((1, 4)\)</span>.</li>
+<li>Find the steady state of <span class="math inline">\(\begin{bmatrix} 0.5 &amp; 0.3 \\ 0.5 &amp; 0.7 \end{bmatrix}\)</span> and its second eigenvalue.</li>
+<li>Is 2 an eigenvalue of <span class="math inline">\(\begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>? Answer without finding all the eigenvalues.</li>
+<li>The covariance matrix of two variables is <span class="math inline">\(\begin{bmatrix} 3 &amp; 3 \\ 3 &amp; 11 \end{bmatrix}\)</span>. Find the first principal component and its explained variance.</li>
+<li>Solve <span class="math inline">\(3x + 2y = 12\)</span> and <span class="math inline">\(x - y = -1\)</span> with Cramer’s rule.</li>
+<li>A color filter replaces <span class="math inline">\((r, g, b)\)</span> with <span class="math inline">\((r + g,\ g + b,\ r + b)\)</span>. Can the original color be recovered?</li>
+<li>A <span class="math inline">\(200 \times 300\)</span> black-and-white photo is stored with 10 components. How many numbers are stored, and what percentage of the original is that?</li>
+<li>A system with 50 variables has to be solved (i) for one right side, (ii) for a hundred right sides that arrive one at a time. Which tool do you choose for each?</li>
+<li>A triangle with area 6 is rotated by 30°, then sheared, then enlarged 3 times. What is its area now?</li>
+<li>Centered data have covariance eigenvalues <span class="math inline">\(20\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(1\)</span>. How many components are needed for at least 95 percent?</li>
+<li>True or false? Give a reason. (i) <span class="math inline">\(A\)</span> and its echelon form have the same eigenvalues. (ii) If <span class="math inline">\(\det A = 2\)</span>, the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> has exactly one solution. (iii) A 90° rotation has no real eigenvalues, so it has no inverse. (iv) If a system has a solution, least squares finds that solution.</li>
+<li>Show that <span class="math inline">\(\det(PAP^{-1}) = \det A\)</span> for every <span class="math inline">\(P\)</span> that has an inverse.</li>
+<li>Work through all seven Quick Quiz questions in Section <a href="#sec-pilih-alat15" class="quarto-xref"><span>15.2</span></a> and write the reasons.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 15 Exercises</summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> gives <span class="math inline">\(3z = 3\)</span>, so <span class="math inline">\(z = 1\)</span> and <span class="math inline">\(x + 2y = 4\)</span>. All solutions are <span class="math inline">\((4, 0, 1) + t(-2, 1, 0)\)</span>.</li>
+<li>Expanding along row 1: <span class="math inline">\(1(3 \cdot 1 - 1 \cdot 0) - 2(0 \cdot 1 - 1 \cdot 2) = 3 + 4 = 7\)</span>. It has an inverse, because the determinant is nonzero.</li>
+<li><span class="math inline">\(\lambda^2 - 8\lambda + 12 = (\lambda - 6)(\lambda - 2)\)</span>. For 6, the eigenvector is <span class="math inline">\((3, 1)\)</span>. For 2, the eigenvector is <span class="math inline">\((1, -1)\)</span>.</li>
+<li><span class="math inline">\(A^TA = \begin{bmatrix} 4 &amp; 2 \\ 2 &amp; 6 \end{bmatrix}\)</span> and <span class="math inline">\(A^T\mathbf{y} = (10, 10)\)</span>. The solution is <span class="math inline">\(a = 2\)</span> and <span class="math inline">\(b = 1\)</span>, so <span class="math inline">\(y = 2 + x\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} -1 &amp; 0 &amp; 3 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. The image is <span class="math inline">\((-2 + 3,\ 5 - 1) = (1, 4)\)</span>.</li>
+<li><span class="math inline">\(2^3 \cdot 5 = 40\)</span>, <span class="math inline">\(\frac{1}{5}\)</span>, and <span class="math inline">\(25\)</span>.</li>
+<li><span class="math inline">\(\lvert 3 \cdot 4 - 1 \cdot 1 \rvert = 11\)</span>.</li>
+<li><span class="math inline">\(0.5q_1 = 0.3q_2\)</span>, so the steady state is <span class="math inline">\(\left(\frac{3}{8}, \frac{5}{8}\right)\)</span>. The trace is <span class="math inline">\(1.2\)</span>, so the second eigenvalue is <span class="math inline">\(0.2\)</span>.</li>
+<li>No.&nbsp;<span class="math inline">\(\det\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} = -2\)</span>, which is nonzero.</li>
+<li><span class="math inline">\(\lambda^2 - 14\lambda + 24 = (\lambda - 12)(\lambda - 2)\)</span>. For 12, the row <span class="math inline">\((-9, 3)\)</span> gives the direction <span class="math inline">\((1, 3)\)</span>, so the component is <span class="math inline">\(\frac{1}{\sqrt{10}}(1, 3)\)</span>. The explained variance is <span class="math inline">\(\frac{12}{14} \approx 86\)</span> percent.</li>
+<li>The determinant is <span class="math inline">\(-5\)</span>. <span class="math inline">\(x = \frac{-10}{-5} = 2\)</span> and <span class="math inline">\(y = \frac{-15}{-5} = 3\)</span>.</li>
+<li>Yes. The matrix is <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix}\)</span> with determinant <span class="math inline">\(1 \cdot 1 - 1 \cdot (0 - 1) = 2\)</span>.</li>
+<li><span class="math inline">\(10 \cdot 500 + 300 = 5{,}300\)</span> numbers out of <span class="math inline">\(60{,}000\)</span>, or about 8.8 percent.</li>
+<li>(i) Gaussian elimination, because it is the cheapest for one system. (ii) The inverse is calculated once, then multiplied by each right side.</li>
+<li>Rotations and shears do not change areas. Enlarging 3 times multiplies the area by 9, so the area is 54.</li>
+<li>The sum is 25. One component gives 80 percent and two components 96 percent, so two components.</li>
+<li>(i) False, row operations change the eigenvalues. (ii) True, because <span class="math inline">\(A\)</span> has an inverse. (iii) False, its inverse is the rotation by <span class="math inline">\(-90°\)</span>. What takes away an inverse is an eigenvalue of zero. (iv) True, because the difference can be made zero, and nothing is smaller than zero.</li>
+<li><span class="math inline">\(\det(PAP^{-1}) = \det P \cdot \det A \cdot \det(P^{-1}) = \det P \cdot \det A \cdot \frac{1}{\det P} = \det A\)</span>.</li>
+<li>Determinant, least squares, eigenvectors, homogeneous coordinates, eigenvectors, determinant, least squares.</li>
+</ol>
+</div></details>
+<div id="tbl-cek-diri15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cek-diri15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.5: Self-check: from exercise number to section
+</figcaption>
+<div aria-describedby="tbl-cek-diri15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">If this number is wrong</th>
+<th style="text-align: left;">Read again</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Chapter 9, Section <a href="bab09.html#sec-rref" class="quarto-xref"><span>9.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4, 14</td>
+<td style="text-align: left;">Chapter 10, Section <a href="bab10.html#sec-pakai-invers" class="quarto-xref"><span>10.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2, 6, 7, 11, 18</td>
+<td style="text-align: left;">Chapter 11, Sections <a href="bab11.html#sec-luas" class="quarto-xref"><span>11.1</span></a> to <a href="bab11.html#sec-cramer" class="quarto-xref"><span>11.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5, 12, 15</td>
+<td style="text-align: left;">Chapter 12, Sections <a href="bab12.html#sec-afin" class="quarto-xref"><span>12.1</span></a> to <a href="bab12.html#sec-balik" class="quarto-xref"><span>12.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3, 8, 9</td>
+<td style="text-align: left;">Chapter 13, Sections <a href="bab13.html#sec-karakteristik" class="quarto-xref"><span>13.2</span></a> and <a href="bab13.html#sec-markov" class="quarto-xref"><span>13.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10, 13, 16</td>
+<td style="text-align: left;">Chapter 14, Sections <a href="bab14.html#sec-pca" class="quarto-xref"><span>14.3</span></a> to <a href="bab14.html#sec-kompresi" class="quarto-xref"><span>14.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">17, 19</td>
+<td style="text-align: left;">This chapter, Sections <a href="#sec-peta15" class="quarto-xref"><span>15.1</span></a> and <a href="#sec-pilih-alat15" class="quarto-xref"><span>15.2</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-soal-kasus15" class="level2" data-menit="80" data-number="15.10">
+<h2 data-menit="80" data-number="15.10" class="anchored" data-anchor-id="sec-soal-kasus15"><span class="header-section-number">15.10</span> Case problems</h2>
+<p>The mixed exercises check one tool at a time. In the final exam, each problem tells one story with several questions, and your answers must explain. The form is the same as the case problems in Section <a href="bab08.html#sec-kasus8" class="quarto-xref"><span>8.10</span></a>, but the material comes from Chapters 9 to 14.</p>
+<p>Work on paper, without a calculator, with a new sheet of formulas (Appendix <a href="panduan-lembar-rumus.html" class="quarto-xref"><span>C</span></a>). Allow about 20 minutes for each case. Three questions that begin with the word Challenge are slightly harder than final exam problems, so do them after the others. Before you start, look at <a href="bab08.html#tbl-tiga-jawaban" class="quarto-xref">Table&nbsp;<span>8.6</span></a> again to remember what a complete answer looks like.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Case 1 (Seedlings for the campus garden)</div><div class="kotak-isi">
+<p>Dewi buys chili, tomato, and eggplant seedlings for the campus garden. One chili seedling costs 2 thousand rupiah and needs 3 liters of water a week. A tomato seedling costs 3 thousand rupiah and needs 4 liters. An eggplant seedling costs 4 thousand rupiah and needs 5 liters. The receipt is lost, and only three numbers are left: 12 seedlings, 33 thousand rupiah, and 45 liters of water a week.</p>
+<p>(a) Set up the linear system, then solve it with Gauss–Jordan elimination all the way to RREF. Write down every row operation. Give all solutions in parametric form.</p>
+<p>(b) Which solutions make sense as numbers of seedlings? Dewi remembers that she bought equally many chili and tomato seedlings. How many of each kind did she buy? Also explain why the water record adds no information at all.</p>
+<p>(c) On her next two purchases Dewi buys only chili and tomato seedlings. The first purchase is 10 seedlings for 24 thousand rupiah, and the second is 8 seedlings for 19 thousand rupiah. Find the inverse of <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}\)</span> with Gauss–Jordan elimination, check it, then use it for both purchases. Why can the system in part (a) not be solved this way?</p>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Case 2 (Weighing boxes)</div><div class="kotak-isi">
+<p>A shop ships boxes of types A, B, and C. Boxes of the same type have the same weight. To save time, several boxes are weighed together. One A and one B weigh 7 kilograms, two B and one C weigh 10 kilograms, and one A and one C weigh 5 kilograms.</p>
+<p>(a) Set up the linear system, then calculate the determinant of its coefficient matrix with cofactor expansion. Are the three weighings enough to find the weight of each type of box? Explain.</p>
+<p>(b) Find the weight of C with Cramer’s rule, then find the weights of A and B. Suppose the third weighing is replaced by one A, three B, and one C. Calculate the new determinant. Why does Cramer’s rule fail now, and what does that mean for the shop?</p>
+<p>(c) The scale is tested with known weights. When it is empty, it shows 1.1. With a weight of 2 kilograms it shows 2.8, and with a weight of 4 kilograms it shows 5.1. Find the line <span class="math inline">\(y = c_0 + c_1x\)</span> with least squares, where <span class="math inline">\(x\)</span> is the true weight and <span class="math inline">\(y\)</span> is the number on the scale. What do <span class="math inline">\(c_0\)</span> and <span class="math inline">\(c_1\)</span> mean for this scale? Challenge: if each of the three numbers at the start of the story is 1 kilogram too high, by how much is the weight of C that you found in part (b) too high?</p>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Case 3 (A rubber stamp)</div><div class="kotak-isi">
+<p>A stamp must be carved in reverse, like writing in a mirror, so that its print reads correctly. Rani’s drawing is a triangle with corners <span class="math inline">\(D(1, 0)\)</span>, <span class="math inline">\(E(3, 0)\)</span>, and <span class="math inline">\(F(1, 1)\)</span>. The drawing is reflected across the <span class="math inline">\(y\)</span>-axis with matrix <span class="math inline">\(C\)</span>, then rotated 90° counterclockwise with matrix <span class="math inline">\(R\)</span> so that it fits on the rubber, then enlarged 2 times with matrix <span class="math inline">\(S\)</span>.</p>
+<p>(a) Write down <span class="math inline">\(C\)</span>, <span class="math inline">\(R\)</span>, and <span class="math inline">\(S\)</span>, then calculate a single matrix <span class="math inline">\(M\)</span> for all three steps. Find the images of the three corners, then draw the original triangle and its image.</p>
+<p>(b) Calculate <span class="math inline">\(\det M\)</span>. What is the area of the triangle before and after? What does the sign of the determinant mean, and what happens to the print if Rani forgets to reflect her drawing?</p>
+<p>(c) Dimas rotates the drawing first and reflects it afterwards. Is the result the same? What if only the enlargement is moved to the front? Explain. Challenge: find the matrix that turns the drawing on the rubber back into the original drawing, then describe its steps one by one.</p>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Case 4 (Bikes to borrow)</div><div class="kotak-isi">
+<p>A campus lends 40 bikes from two places, the Gate and the Dorm. Every day, 40 percent of the bikes that are at the Gate in the morning end up at the Dorm, and 10 percent of the bikes that are at the Dorm in the morning end up at the Gate. The rest return to where they started.</p>
+<p>(a) Write the transition matrix <span class="math inline">\(P\)</span> in the order (Gate, Dorm). At first each place has 20 bikes. Calculate how many bikes are at each place after one day and after two days.</p>
+<p>(b) Find both eigenvalues of <span class="math inline">\(P\)</span> and its steady state. How many bikes are at each place in the end? Connect the second eigenvalue to your results in part (a). Does the final result change if all bikes start at the Gate?</p>
+<p>(c) Every day the staff also record the rainfall and the number of bikes borrowed. After centering, the covariance matrix of the two is <span class="math inline">\(K = \begin{bmatrix} 6 &amp; -2 \\ -2 &amp; 3 \end{bmatrix}\)</span>. Find its first principal component and explain what it means. How many components are needed if the explained variance must be at least 75 percent? What about 90 percent? Challenge: on one day the centered data is <span class="math inline">\((1, 2)\)</span>. What is its score on the first component, and what is lost if only that component is stored?</p>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to Case 1</summary><div class="kotak-isi">
+<p>(a) Let <span class="math inline">\(x\)</span> be the number of chili seedlings, <span class="math inline">\(y\)</span> the number of tomato seedlings, and <span class="math inline">\(z\)</span> the number of eggplant seedlings. The system is <span class="math inline">\(x + y + z = 12\)</span>, <span class="math inline">\(2x + 3y + 4z = 33\)</span>, and <span class="math inline">\(3x + 4y + 5z = 45\)</span>.</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 12 \\ 2 &amp; 3 &amp; 4 &amp; 33 \\ 3 &amp; 4 &amp; 5 &amp; 45 \end{array}\right]\]</span></p>
+<p>The operations <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span> give</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 12 \\ 0 &amp; 1 &amp; 2 &amp; 9 \\ 0 &amp; 1 &amp; 2 &amp; 9 \end{array}\right].\]</span></p>
+<p>The operations <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span> and <span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span> give the RREF.</p>
+<p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; -1 &amp; 3 \\ 0 &amp; 1 &amp; 2 &amp; 9 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right]\]</span></p>
+<p>The third column has no pivot, so <span class="math inline">\(z = t\)</span> is free (Property 9.2). All solutions are <span class="math inline">\(x = 3 + t\)</span>, <span class="math inline">\(y = 9 - 2t\)</span>, and <span class="math inline">\(z = t\)</span>. Check with <span class="math inline">\(t = 1\)</span>: 4 chili, 7 tomato, and 1 eggplant seedling make 12 seedlings, the price is <span class="math inline">\(8 + 21 + 4 = 33\)</span>, and the water is <span class="math inline">\(12 + 28 + 5 = 45\)</span>.</p>
+<p>(b) The number of seedlings must be a whole number and cannot be negative. The condition <span class="math inline">\(z \ge 0\)</span> gives <span class="math inline">\(t \ge 0\)</span>, and the condition <span class="math inline">\(y \ge 0\)</span> gives <span class="math inline">\(t \le 4.5\)</span>. So only <span class="math inline">\(t = 0, 1, 2, 3, 4\)</span> make sense, which is five possibilities. The system itself has infinitely many solutions, and it is the story that filters them.</p>
+<p>If there are equally many chili and tomato seedlings, <span class="math inline">\(3 + t = 9 - 2t\)</span>, so <span class="math inline">\(t = 2\)</span>. Dewi bought 5 chili, 5 tomato, and 2 eggplant seedlings. Check: <span class="math inline">\(5 + 5 + 2 = 12\)</span> and <span class="math inline">\(10 + 15 + 8 = 33\)</span>.</p>
+<p>The water record adds no information because its equation is the sum of the other two. The water each kind needs is always 1 more than its price, so <span class="math inline">\(45 = 12 + 33\)</span> could have been predicted before the water was measured.</p>
+<p>(c) Place the identity matrix next to <span class="math inline">\(M\)</span> (Property 10.1).</p>
+<p><span class="math display">\[\left[\begin{array}{cc|cc} 1 &amp; 1 &amp; 1 &amp; 0 \\ 2 &amp; 3 &amp; 0 &amp; 1 \end{array}\right]\]</span></p>
+<p>The operation <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>, followed by <span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span>, gives</p>
+<p><span class="math display">\[\left[\begin{array}{cc|cc} 1 &amp; 0 &amp; 3 &amp; -1 \\ 0 &amp; 1 &amp; -2 &amp; 1 \end{array}\right],\]</span></p>
+<p><span class="math display">\[M^{-1} = \begin{bmatrix} 3 &amp; -1 \\ -2 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Check: <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}\begin{bmatrix} 3 &amp; -1 \\ -2 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>. For the first purchase, <span class="math inline">\(x = 3 \cdot 10 - 24 = 6\)</span> and <span class="math inline">\(y = -2 \cdot 10 + 24 = 4\)</span>. For the second purchase, <span class="math inline">\(x = 3 \cdot 8 - 19 = 5\)</span> and <span class="math inline">\(y = -2 \cdot 8 + 19 = 3\)</span>. The inverse is calculated only once, because only the right-hand side changes.</p>
+<p>The coefficient matrix in part (a) has rank 2 although its size is <span class="math inline">\(3 \times 3\)</span>, so it has no inverse (Property 10.2). Several different purchases lead to the same receipt, so the receipt cannot tell which one it was.</p>
+</div></details>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to Case 2</summary><div class="kotak-isi">
+<p>(a) Let the weights of A, B, and C be <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> kilograms. The system is <span class="math inline">\(a + b = 7\)</span>, <span class="math inline">\(2b + c = 10\)</span>, and <span class="math inline">\(a + c = 5\)</span>.</p>
+<p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix}\]</span></p>
+<p>Expansion along the first row gives <span class="math inline">\(\det A = 1(2 \cdot 1 - 1 \cdot 0) - 1(0 \cdot 1 - 1 \cdot 1) + 0 = 2 + 1 = 3\)</span>. The determinant is not zero, so <span class="math inline">\(A\)</span> has an inverse and the system has exactly one solution (Property 11.5). The three weighings are enough.</p>
+<p>(b) Replace the third column with the right-hand side (Property 11.7).</p>
+<p><span class="math display">\[A_3 = \begin{bmatrix} 1 &amp; 1 &amp; 7 \\ 0 &amp; 2 &amp; 10 \\ 1 &amp; 0 &amp; 5 \end{bmatrix}\]</span></p>
+<p>Its determinant is <span class="math inline">\(1(10 - 0) - 1(0 - 10) + 7(0 - 2) = 10 + 10 - 14 = 6\)</span>, so <span class="math inline">\(c = \frac{6}{3} = 2\)</span>. The third weighing gives <span class="math inline">\(a = 5 - 2 = 3\)</span>, and the first weighing gives <span class="math inline">\(b = 7 - 3 = 4\)</span>. Check with the second weighing: <span class="math inline">\(2 \cdot 4 + 2 = 10\)</span>. So A, B, and C weigh 3, 4, and 2 kilograms.</p>
+<p>With the replacement, the third row is <span class="math inline">\((1, 3, 1)\)</span> and the determinant is <span class="math inline">\(1(2 - 3) - 1(0 - 1) = -1 + 1 = 0\)</span>. Cramer’s rule divides by the determinant, so it cannot be used. For the shop, this means that the weighing gives no new information. The scale holds the same boxes as the first and second weighings together, so it is certain to show <span class="math inline">\(7 + 10 = 17\)</span> kilograms. The weights cannot be found, no matter how good the scale is.</p>
+<p>(c) The data points are <span class="math inline">\((0,\ 1.1)\)</span>, <span class="math inline">\((2,\ 2.8)\)</span>, and <span class="math inline">\((4,\ 5.1)\)</span>. To avoid confusion with the matrix in part (a), call this matrix <span class="math inline">\(X\)</span>.</p>
+<p><span class="math display">\[X = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 2 \\ 1 &amp; 4 \end{bmatrix}, \quad \mathbf{y} = \begin{bmatrix} 1.1 \\ 2.8 \\ 5.1 \end{bmatrix}\]</span></p>
+<p><span class="math display">\[X^TX = \begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 20 \end{bmatrix}, \quad X^T\mathbf{y} = \begin{bmatrix} 9 \\ 26 \end{bmatrix}\]</span></p>
+<p>The normal equations are <span class="math inline">\(3c_0 + 6c_1 = 9\)</span> and <span class="math inline">\(6c_0 + 20c_1 = 26\)</span> (Property 10.3). Subtracting twice the first equation from the second gives <span class="math inline">\(8c_1 = 8\)</span>, so <span class="math inline">\(c_1 = 1\)</span> and <span class="math inline">\(c_0 = 1\)</span>. The line is <span class="math inline">\(y = 1 + x\)</span>. Check: the differences between the data and the line are <span class="math inline">\(0.1\)</span>, <span class="math inline">\(-0.2\)</span>, and <span class="math inline">\(0.1\)</span>, and they add up to zero.</p>
+<p>The value <span class="math inline">\(c_1 = 1\)</span> means that every additional kilogram is read as one more kilogram, so the steps of the scale are right. The value <span class="math inline">\(c_0 = 1\)</span> means that the scale already shows about 1 kilogram when it is empty. Every number it shows is about 1 kilogram too high.</p>
+<p>For the Challenge, the excess weights satisfy the same system with the right-hand side <span class="math inline">\((1, 1, 1)\)</span>. With Cramer’s rule,</p>
+<p><span class="math display">\[\det\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix} = 2 + 1 - 2 = 1.\]</span></p>
+<p>So the weight of C is <span class="math inline">\(\frac{1}{3}\)</span> kilogram too high, not 1 kilogram. The error of the scale is divided among the three boxes, and the matrix decides how.</p>
+</div></details>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to Case 3</summary><div class="kotak-isi">
+<div id="fig-kasus-stempel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A small blue triangle with corners (1, 0), (3, 0), and (1, 1). Below it, a larger yellow triangle with corners (0, −2), (0, −6), and (−2, −2). Arrows on the sides show the order D, E, F, which is counterclockwise on the original triangle and clockwise on its image.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kasus-stempel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kasus-stempel.svg" class="img-fluid figure-img" style="width:52.0%" alt="A small blue triangle with corners (1, 0), (3, 0), and (1, 1). Below it, a larger yellow triangle with corners (0, −2), (0, −6), and (−2, −2). Arrows on the sides show the order D, E, F, which is counterclockwise on the original triangle and clockwise on its image.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kasus-stempel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: The original drawing and the drawing on the rubber stamp in Case 3. Source: created by the author.
+</figcaption>
+</figure>
+</div>
+<p>(a) The three matrices are</p>
+<p><span class="math display">\[C = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, \quad R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix},\]</span></p>
+<p><span class="math display">\[S = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}.\]</span></p>
+<p>The step done first stands on the far right, so <span class="math inline">\(M = SRC\)</span>. The product <span class="math inline">\(RC\)</span> is <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{bmatrix}\)</span>, and then every entry is multiplied by 2.</p>
+<p><span class="math display">\[M = \begin{bmatrix} 0 &amp; -2 \\ -2 &amp; 0 \end{bmatrix}\]</span></p>
+<p>The point <span class="math inline">\((x, y)\)</span> is sent to <span class="math inline">\((-2y, -2x)\)</span>. The images are <span class="math inline">\(D'(0, -2)\)</span>, <span class="math inline">\(E'(0, -6)\)</span>, and <span class="math inline">\(F'(-2, -2)\)</span>. The drawing is in <a href="#fig-kasus-stempel" class="quarto-xref">Figure&nbsp;<span>15.3</span></a>.</p>
+<p>(b) <span class="math inline">\(\det M = 0 \cdot 0 - (-2)(-2) = -4\)</span>. The original area is <span class="math inline">\(\frac{1}{2} \cdot 2 \cdot 1 = 1\)</span>, and the area of the image is <span class="math inline">\(\frac{1}{2} \cdot 4 \cdot 2 = 4\)</span>, which equals <span class="math inline">\(\lvert \det M \rvert\)</span> times the original area (Property 11.1). The negative sign means that the orientation is reversed. The order <span class="math inline">\(D\)</span>, <span class="math inline">\(E\)</span>, <span class="math inline">\(F\)</span> used to be counterclockwise and is now clockwise. That is exactly what a stamp needs, because printing reverses the drawing once more and makes it right.</p>
+<p>If Rani forgets the reflection, the matrix is <span class="math inline">\(SR\)</span> with determinant 4. The area is still 4, so the size looks right. However, the sign is positive, so the print reads like writing in a mirror.</p>
+<p>(c) The result is different. If the rotation comes first, the matrix is</p>
+<p><span class="math display">\[SCR = 2\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix} = \begin{bmatrix} 0 &amp; 2 \\ 2 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>The point <span class="math inline">\(D(1, 0)\)</span> is now sent to <span class="math inline">\((0, 2)\)</span>, not <span class="math inline">\((0, -2)\)</span>. The reflection and the rotation cannot be swapped. The enlargement can be done at any time, because <span class="math inline">\(S = 2I\)</span>. For every matrix <span class="math inline">\(X\)</span>, <span class="math inline">\(SX = 2X = XS\)</span>.</p>
+<p>The matrix that turns it back is the inverse of <span class="math inline">\(M\)</span>.</p>
+<p><span class="math display">\[M^{-1} = \frac{1}{-4}\begin{bmatrix} 0 &amp; 2 \\ 2 &amp; 0 \end{bmatrix} = \begin{bmatrix} 0 &amp; -\frac{1}{2} \\ -\frac{1}{2} &amp; 0 \end{bmatrix}\]</span></p>
+<p>Because <span class="math inline">\(M = SRC\)</span>, its inverse is <span class="math inline">\(C^{-1}R^{-1}S^{-1}\)</span>. So the drawing is first shrunk to half its size, then rotated 90° clockwise, then reflected across the <span class="math inline">\(y\)</span>-axis. Check: <span class="math inline">\(M^{-1}\)</span> sends <span class="math inline">\(E'(0, -6)\)</span> to <span class="math inline">\((3, 0)\)</span>, which is the point <span class="math inline">\(E\)</span>.</p>
+</div></details>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to Case 4</summary><div class="kotak-isi">
+<p>(a) The first column is for bikes that are at the Gate in the morning, and the second column is for bikes at the Dorm. Each column adds up to 1.</p>
+<p><span class="math display">\[P = \begin{bmatrix} 0.6 &amp; 0.1 \\ 0.4 &amp; 0.9 \end{bmatrix}\]</span></p>
+<p>After one day, the Gate has <span class="math inline">\(0.6 \cdot 20 + 0.1 \cdot 20 = 14\)</span> bikes and the Dorm has 26. After two days, the Gate has <span class="math inline">\(0.6 \cdot 14 + 0.1 \cdot 26 = 8.4 + 2.6 = 11\)</span> bikes and the Dorm has 29.</p>
+<p>(b) The trace of <span class="math inline">\(P\)</span> is <span class="math inline">\(1.5\)</span> and its determinant is <span class="math inline">\(0.54 - 0.04 = 0.5\)</span>. The characteristic equation is <span class="math inline">\(\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5) = 0\)</span>, so the eigenvalues are 1 and <span class="math inline">\(0.5\)</span>.</p>
+<p>For the eigenvalue 1, the first row of <span class="math inline">\(P - I\)</span> gives <span class="math inline">\(-0.4q_1 + 0.1q_2 = 0\)</span>, so <span class="math inline">\(q_2 = 4q_1\)</span>. The components must add up to 1, so the steady state is <span class="math inline">\(\left(\frac{1}{5}, \frac{4}{5}\right)\)</span>. In the end there are about 8 bikes at the Gate and 32 at the Dorm. Check: every day <span class="math inline">\(0.4 \cdot 8 = 3.2\)</span> bikes move to the Dorm and <span class="math inline">\(0.1 \cdot 32 = 3.2\)</span> bikes move to the Gate, so the two are in balance.</p>
+<p>The second eigenvalue decides how fast that state is approached (Property 13.5). The difference between the number of bikes at the Gate and 8 is 12 at first, then <span class="math inline">\(14 - 8 = 6\)</span>, then <span class="math inline">\(11 - 8 = 3\)</span>. Every day half of the difference is left. If all bikes start at the Gate, the difference starts at 32 but still halves every day. The final result is the same.</p>
+<p>(c) The trace of <span class="math inline">\(K\)</span> is 9 and its determinant is <span class="math inline">\(18 - 4 = 14\)</span>, so <span class="math inline">\(\lambda^2 - 9\lambda + 14 = (\lambda - 7)(\lambda - 2) = 0\)</span>. For the eigenvalue 7, the first row of <span class="math inline">\(K - 7I\)</span> is <span class="math inline">\((-1, -2)\)</span>, so an eigenvector is <span class="math inline">\((2, -1)\)</span> and the first principal component is <span class="math inline">\(\frac{1}{\sqrt{5}}(2, -1)\)</span>. Its two entries have opposite signs. This means that on days with more rain than usual, fewer bikes than usual tend to be borrowed.</p>
+<p>The first component explains <span class="math inline">\(\frac{7}{9}\)</span> of the variance. For the 75 percent limit, compare <span class="math inline">\(\frac{7}{9}\)</span> with <span class="math inline">\(\frac{3}{4}\)</span>. Because <span class="math inline">\(7 \cdot 4 = 28\)</span> is greater than <span class="math inline">\(3 \cdot 9 = 27\)</span>, one component is enough. For the 90 percent limit, 7 is less than <span class="math inline">\(0.9 \cdot 9 = 8.1\)</span>, so both components must be stored. In that case no numbers are saved.</p>
+<p>For the Challenge, the score is <span class="math inline">\(\frac{1}{\sqrt{5}}(1 \cdot 2 + 2 \cdot (-1)) = 0\)</span>. If only the first component is stored, that day looks like an average day. In fact there was slightly more rain and more bikes were borrowed, not fewer. Days that do not follow the general pattern lose the most information.</p>
+</div></details>
+<p>After comparing, use this table to check how you answered as well.</p>
+<div id="tbl-cek-kasus15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cek-kasus15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.6: Check how you answered
+</figcaption>
+<div aria-describedby="tbl-cek-kasus15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 54%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Case</th>
+<th style="text-align: left;">What is often missing from the answer</th>
+<th style="text-align: left;">Read again</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">The statement that <span class="math inline">\(t\)</span> is free, and filtering the solutions with the story</td>
+<td style="text-align: left;">Sections <a href="bab09.html#sec-parametrik" class="quarto-xref"><span>9.2</span></a> and <a href="bab10.html#sec-invers-gj" class="quarto-xref"><span>10.1</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">What a zero determinant means in the story, and what <span class="math inline">\(c_0\)</span> and <span class="math inline">\(c_1\)</span> mean</td>
+<td style="text-align: left;">Sections <a href="bab11.html#sec-kofaktor" class="quarto-xref"><span>11.2</span></a>, <a href="bab11.html#sec-cramer" class="quarto-xref"><span>11.5</span></a>, and <a href="bab10.html#sec-kuadrat-terkecil" class="quarto-xref"><span>10.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">What the sign of the determinant means, and the reason for the order of the matrices</td>
+<td style="text-align: left;">Sections <a href="bab11.html#sec-luas" class="quarto-xref"><span>11.1</span></a> and <a href="bab12.html#sec-urutan12" class="quarto-xref"><span>12.2</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">The entries of the steady state must add up to 1, and what the eigenvector means</td>
+<td style="text-align: left;">Sections <a href="bab13.html#sec-markov" class="quarto-xref"><span>13.3</span></a> and <a href="bab14.html#sec-variansi" class="quarto-xref"><span>14.4</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="after-this-book" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="after-this-book">After this book</h2>
+<p>At the end of the exhibition, the first visitor comes back to Dimas’s poster. This time Dimas points at the map behind it. “We learned to ask about one thing,” he says, “in six ways.”</p>
+<p>You will still be using that map. Machine learning searches for matrices with millions of entries that make the differences as small as possible, and that is the idea of least squares. Computer graphics and robotics chain homogeneous matrices for every joint and camera. If you meet a matrix you do not know, start with <a href="#tbl-enam-tanya" class="quarto-xref">Table&nbsp;<span>15.1</span></a>.</p>
+<p>Further reading: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, chap. 5</a> to 7)</span> and <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, chap. 5</a> to 7)</span>.</p>
+</section>
+<section id="references-for-chapter-15" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-15">References for Chapter 15</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, and Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12th ed. Wiley.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, and Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, global edition. Pearson.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/bidang2d.js" defer=""></script>
+<script src="../assets/js/warna.js" defer=""></script>
+<script src="../assets/js/jodoh.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/foto.js" defer=""></script>
+<script src="../assets/js/kali.js" defer=""></script>
+<script src="../assets/js/pengubah.js" defer=""></script>
+<script src="../assets/js/pecahan.js" defer=""></script>
+<script src="../assets/js/obe.js" defer=""></script>
+<script src="../assets/js/duagaris.js" defer=""></script>
+<script src="../assets/js/bidang3d.js" defer=""></script>
+<script src="../assets/js/batal.js" defer=""></script>
+<script src="../assets/js/sandi.js" defer=""></script>
+<script src="../assets/js/span2d.js" defer=""></script>
+<script src="../assets/js/kuda.js" defer=""></script>
+<script src="../assets/js/kubus.js" defer=""></script>
+<script src="../assets/js/alamat.js" defer=""></script>
+<script src="../assets/js/kolom.js" defer=""></script>
+<script src="../assets/js/duatitik.js" defer=""></script>
+<script src="../assets/js/kamera.js" defer=""></script>
+<script src="../assets/js/tujuhkunci.js" defer=""></script>
+<script src="../assets/js/jalan.js" defer=""></script>
+<script src="../assets/js/pelupa.js" defer=""></script>
+<script src="../assets/js/mesininvers.js" defer=""></script>
+<script src="../assets/js/undo.js" defer=""></script>
+<script src="../assets/js/garisterbaik.js" defer=""></script>
+<script src="../assets/js/penggaris.js" defer=""></script>
+<script src="../assets/js/kofaktor.js" defer=""></script>
+<script src="../assets/js/sutradara.js" defer=""></script>
+<script src="../assets/js/mejafoto.js" defer=""></script>
+<script src="../assets/js/pemburu.js" defer=""></script>
+<script src="../assets/js/ramalan.js" defer=""></script>
+<script src="../assets/js/sebaran.js" defer=""></script>
+<script src="../assets/js/penggeserpca.js" defer=""></script>
+<script src="../assets/js/kartumatriks.js" defer=""></script>
+<script src="../assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab14.html" class="pagination-link" aria-label="Eigenvectors for Data: PCA and Image Compression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigenvectors for Data: PCA and Image Compression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./panduan-misi.html" class="pagination-link" aria-label="A Guide to the Misi">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">A Guide to the Misi</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Linear Algebra Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

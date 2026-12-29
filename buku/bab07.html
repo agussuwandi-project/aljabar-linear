@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Transformasi Linear – Aljabar Linear</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab08.html" rel="next">
+<link href="./bab06.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab07.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aljabar Linear</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Aljabar-Linear.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cek Bekal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vektor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matriks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sistem Persamaan Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Invers Matriks dan Pesan Rahasia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Panduan Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Persiapan Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Menyusun Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Latihan dengan Angka Baru</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-syarat" id="toc-sec-syarat" class="nav-link active" data-scroll-target="#sec-syarat"><span class="header-section-number">7.1</span> Syarat transformasi linear</a>
+  <ul class="collapse">
+  <li><a href="#pergeseran-bukan-transformasi-linear" id="toc-pergeseran-bukan-transformasi-linear" class="nav-link" data-scroll-target="#pergeseran-bukan-transformasi-linear"><span class="header-section-number">7.1.1</span> Pergeseran bukan transformasi linear</a></li>
+  </ul></li>
+  <li><a href="#sec-matriks-standar" id="toc-sec-matriks-standar" class="nav-link" data-scroll-target="#sec-matriks-standar"><span class="header-section-number">7.2</span> Matriks standar</a></li>
+  <li><a href="#sec-ragam" id="toc-sec-ragam" class="nav-link" data-scroll-target="#sec-ragam"><span class="header-section-number">7.3</span> Ragam transformasi di bidang</a>
+  <ul class="collapse">
+  <li><a href="#rotasi" id="toc-rotasi" class="nav-link" data-scroll-target="#rotasi"><span class="header-section-number">7.3.1</span> Rotasi</a></li>
+  <li><a href="#membaca-dan-membuat-matriks" id="toc-membaca-dan-membuat-matriks" class="nav-link" data-scroll-target="#membaca-dan-membuat-matriks"><span class="header-section-number">7.3.2</span> Membaca dan membuat matriks</a></li>
+  </ul></li>
+  <li><a href="#sec-komposisi" id="toc-sec-komposisi" class="nav-link" data-scroll-target="#sec-komposisi"><span class="header-section-number">7.4</span> Komposisi</a></li>
+  <li><a href="#sec-kernel" id="toc-sec-kernel" class="nav-link" data-scroll-target="#sec-kernel"><span class="header-section-number">7.5</span> Kernel dan jangkauan</a>
+  <ul class="collapse">
+  <li><a href="#titik-yang-bayangannya-sama" id="toc-titik-yang-bayangannya-sama" class="nav-link" data-scroll-target="#titik-yang-bayangannya-sama"><span class="header-section-number">7.5.1</span> Titik yang bayangannya sama</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik7" id="toc-sec-praktik7" class="nav-link" data-scroll-target="#sec-praktik7"><span class="header-section-number">7.6</span> Praktik: ikan dan matriks</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-ikan-sebagai-matriks" id="toc-langkah-1-ikan-sebagai-matriks" class="nav-link" data-scroll-target="#langkah-1-ikan-sebagai-matriks"><span class="header-section-number">7.6.1</span> Langkah 1: ikan sebagai matriks</a></li>
+  <li><a href="#langkah-2-matriks-standar-dari-sebuah-fungsi" id="toc-langkah-2-matriks-standar-dari-sebuah-fungsi" class="nav-link" data-scroll-target="#langkah-2-matriks-standar-dari-sebuah-fungsi"><span class="header-section-number">7.6.2</span> Langkah 2: matriks standar dari sebuah fungsi</a></li>
+  <li><a href="#langkah-3-cara-dimas-dan-rotasi" id="toc-langkah-3-cara-dimas-dan-rotasi" class="nav-link" data-scroll-target="#langkah-3-cara-dimas-dan-rotasi"><span class="header-section-number">7.6.3</span> Langkah 3: cara Dimas dan rotasi</a></li>
+  <li><a href="#langkah-4-uji-kedua-syarat-dengan-angka-acak" id="toc-langkah-4-uji-kedua-syarat-dengan-angka-acak" class="nav-link" data-scroll-target="#langkah-4-uji-kedua-syarat-dengan-angka-acak"><span class="header-section-number">7.6.4</span> Langkah 4: uji kedua syarat dengan angka acak</a></li>
+  <li><a href="#langkah-5-urutan-komposisi" id="toc-langkah-5-urutan-komposisi" class="nav-link" data-scroll-target="#langkah-5-urutan-komposisi"><span class="header-section-number">7.6.5</span> Langkah 5: urutan komposisi</a></li>
+  <li><a href="#langkah-6-kernel-kamera" id="toc-langkah-6-kernel-kamera" class="nav-link" data-scroll-target="#langkah-6-kernel-kamera"><span class="header-section-number">7.6.6</span> Langkah 6: kernel kamera</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri7" id="toc-sec-mandiri7" class="nav-link" data-scroll-target="#sec-mandiri7"><span class="header-section-number">7.7</span> Baca mandiri</a>
+  <ul class="collapse">
+  <li><a href="#kernel-dan-jangkauan-di-dalam-matriks" id="toc-kernel-dan-jangkauan-di-dalam-matriks" class="nav-link" data-scroll-target="#kernel-dan-jangkauan-di-dalam-matriks"><span class="header-section-number">7.7.1</span> Kernel dan jangkauan di dalam matriks</a></li>
+  <li><a href="#satu-satu-dan-pada" id="toc-satu-satu-dan-pada" class="nav-link" data-scroll-target="#satu-satu-dan-pada"><span class="header-section-number">7.7.2</span> Satu-satu dan pada</a></li>
+  <li><a href="#koordinat-homogen-dan-transformasi-afin" id="toc-koordinat-homogen-dan-transformasi-afin" class="nav-link" data-scroll-target="#koordinat-homogen-dan-transformasi-afin"><span class="header-section-number">7.7.3</span> Koordinat homogen dan transformasi afin</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman7" id="toc-sec-rangkuman7" class="nav-link" data-scroll-target="#sec-rangkuman7"><span class="header-section-number">7.8</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham7" id="toc-sec-cek-paham7" class="nav-link" data-scroll-target="#sec-cek-paham7"><span class="header-section-number">7.9</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan7" id="toc-sec-latihan7" class="nav-link" data-scroll-target="#sec-latihan7"><span class="header-section-number">7.10</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-8" id="toc-selanjutnya-di-bab-8" class="nav-link" data-scroll-target="#selanjutnya-di-bab-8">Selanjutnya di Bab 8</a></li>
+  <li><a href="#daftar-pustaka-bab-7" id="toc-daftar-pustaka-bab-7" class="nav-link" data-scroll-target="#daftar-pustaka-bab-7">Daftar Pustaka Bab 7</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab7" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 7</div><div class="kotak-isi">
+<p>Tujuan: setelah mempelajari bab ini, kamu mampu menguraikan syarat transformasi linear, matriks standarnya, serta kernel dan jangkauannya (Sub-CPMK 62, tingkat C2, memahami).</p>
+<ul>
+<li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-syarat" class="quarto-xref"><span>7.1</span></a> sampai <a href="#sec-kernel" class="quarto-xref"><span>7.5</span></a>.</li>
+<li>Pameran Kasus 1 di kelas (sekitar 100 menit): setiap mahasiswa memaparkan posternya.</li>
+<li>Praktik mandiri (tidak dinilai): Subbab <a href="#sec-praktik7" class="quarto-xref"><span>7.6</span></a>, di Google Colab.</li>
+<li>Baca mandiri (sekitar 60 menit): Subbab <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a>.</li>
+<li>Hasil minggu ini: Pameran Kasus 1 selesai, dan kamu siap menghadapi UTS pada minggu ke-8.</li>
+</ul>
+</div></div>
+<p>Dimas sedang membuat gim. Tokohnya seekor ikan, dan gambarnya terdiri dari 40 titik. Ia ingin ikan itu menukik 30 derajat, jadi ia menurunkan setiap titik sejauh setengah dari jarak mendatarnya. Ikannya memang menukik. Badannya juga ikut miring seperti jajargenjang (<a href="#fig-dimas" class="quarto-xref">Gambar&nbsp;<span>7.1</span></a>).</p>
+<p>“Bukan begitu caranya,” kata Rani. “Beri aku dua titik saja.”</p>
+<p>“Ikannya punya empat puluh titik.”</p>
+<p>“Dua. Tiga puluh delapan yang lain ikut sendiri.”</p>
+<div id="fig-dimas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga panel dengan ikan hijau di titik asal. Pada panel tengah badan ikan melar dan miring. Pada panel kanan bentuk ikan tetap utuh dan hanya arahnya yang berubah.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dimas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-dimas.svg" class="img-fluid figure-img" alt="Tiga panel dengan ikan hijau di titik asal. Pada panel tengah badan ikan melar dan miring. Pada panel kanan bentuk ikan tetap utuh dan hanya arahnya yang berubah.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dimas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan setengah dari jarak mendatarnya. Kanan: ikan yang benar-benar diputar 30 derajat searah jarum jam. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Kedengarannya seperti sulap. Di Bab 6 kita tahu bahwa dua vektor basis cukup untuk menulis semua vektor di bidang. Bab ini memperlihatkan bahwa dua vektor basis juga cukup untuk mengetahui seluruh gerakan, asalkan gerakannya memenuhi dua syarat.</p>
+<section id="sec-syarat" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-syarat"><span class="header-section-number">7.1</span> Syarat transformasi linear</h2>
+<p>Di Bab 2, matriks adalah mesin yang menerima sebuah vektor dan mengeluarkan vektor baru. Sekarang kita mulai dari mesinnya dahulu, tanpa menyebut matriks. Sebuah <strong>transformasi</strong> (<em>transformation</em>) <span class="math inline">\(T\)</span> dari Rⁿ ke Rᵐ adalah aturan yang mengirim setiap vektor di Rⁿ ke tepat satu vektor di Rᵐ. Lambang <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> dibaca “T dari R n ke R m”. Hasil pengirimannya, <span class="math inline">\(T(\mathbf{v})\)</span>, dibaca “T dari v” dan disebut bayangan <span class="math inline">\(\mathbf{v}\)</span>, seperti pada Definisi 2.6.</p>
+<p>Aturan seperti itu bisa apa saja. Yang istimewa adalah aturan yang rukun dengan dua operasi dasar vektor, yaitu penjumlahan dan perkalian skalar.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.1 (Transformasi linear)</div><div class="kotak-isi">
+<p>Transformasi <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> disebut <strong>transformasi linear</strong> (<em>linear transformation</em>) jika kedua syarat berikut berlaku untuk semua vektor <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> di Rⁿ dan semua skalar <span class="math inline">\(c\)</span>.</p>
+<ol>
+<li><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
+<li><span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.1, hlm. 309–317)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.8, hlm. 91–98)</span>.</p>
+</div></div>
+<p>Syarat 1 berkata bahwa urutannya bebas: menjumlahkan dahulu lalu mengirim sama hasilnya dengan mengirim dahulu lalu menjumlahkan. Syarat 2 berkata hal yang sama untuk perkalian skalar. Bagi seekor ikan, artinya garis lurus tidak pernah menjadi melengkung, petak yang rapi tetap menjadi petak yang rapi, dan titik asal tetap di tempatnya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.1 (Memeriksa kedua syarat)</div><div class="kotak-isi">
+<p>Tunjukkan bahwa <span class="math inline">\(T(x, y) = (x + 2y,\ 3x)\)</span> adalah transformasi linear.</p>
+<p><strong>Penyelesaian.</strong> Kedua syarat harus berlaku untuk semua vektor, jadi kita memakai huruf, bukan angka. Misalkan <span class="math inline">\(\mathbf{u} = (x_1, y_1)\)</span> dan <span class="math inline">\(\mathbf{v} = (x_2, y_2)\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 54%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(x_1 + x_2,\ y_1 + y_2)\)</span></td>
+<td style="text-align: left;">Penjumlahan dikerjakan dahulu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(= (x_1 + x_2 + 2y_1 + 2y_2,\ 3x_1 + 3x_2)\)</span></td>
+<td style="text-align: left;">Aturan <span class="math inline">\(T\)</span> dipakai.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(= (x_1 + 2y_1,\ 3x_1) + (x_2 + 2y_2,\ 3x_2)\)</span></td>
+<td style="text-align: left;">Suku milik <span class="math inline">\(\mathbf{u}\)</span> dan suku milik <span class="math inline">\(\mathbf{v}\)</span> dipisahkan. Hasilnya <span class="math inline">\(T(\mathbf{u}) + T(\mathbf{v})\)</span>, jadi syarat 1 berlaku.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(c\mathbf{u}) = (cx_1 + 2cy_1,\ 3cx_1)\)</span></td>
+<td style="text-align: left;">Aturan <span class="math inline">\(T\)</span> dipakai pada <span class="math inline">\((cx_1, cy_1)\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(= c(x_1 + 2y_1,\ 3x_1)\)</span></td>
+<td style="text-align: left;">Skalar <span class="math inline">\(c\)</span> dikeluarkan. Hasilnya <span class="math inline">\(cT(\mathbf{u})\)</span>, jadi syarat 2 berlaku.</td>
+</tr>
+</tbody>
+</table>
+<p>Kedua syarat berlaku, jadi <span class="math inline">\(T\)</span> linear.</p>
+</div></div>
+<p>Untuk membantah sebuah aturan, pekerjaannya lebih ringan. Satu contoh yang gagal sudah cukup.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.2 (Satu contoh yang gagal)</div><div class="kotak-isi">
+<p>Apakah <span class="math inline">\(S(x, y) = (xy,\ x)\)</span> linear?</p>
+<p><strong>Penyelesaian.</strong> Coba syarat 2 dengan <span class="math inline">\(\mathbf{u} = (1, 1)\)</span> dan <span class="math inline">\(c = 2\)</span>. Kalau dikalikan dahulu, <span class="math inline">\(S(2, 2) = (4, 2)\)</span>. Kalau dikirim dahulu, <span class="math inline">\(2S(1, 1) = 2(1, 1) = (2, 2)\)</span>. Hasilnya berbeda, jadi <span class="math inline">\(S\)</span> tidak linear. Penyebabnya adalah <span class="math inline">\(xy\)</span>: kalau <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> sama-sama menjadi dua kali, hasil kalinya menjadi empat kali.</p>
+</div></div>
+<p>Dua akibat dari Definisi 7.1 akan dipakai terus di bab ini.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.1 (Dua akibat dari syarat linear)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(T\)</span> transformasi linear, maka</p>
+<ol>
+<li><span class="math inline">\(T(\mathbf{0}) = \mathbf{0}\)</span>;</li>
+<li><span class="math inline">\(T(c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_r\mathbf{v}_r) = c_1T(\mathbf{v}_1) + c_2T(\mathbf{v}_2) + \cdots + c_rT(\mathbf{v}_r)\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.8, hlm. 91–98)</span>.</p>
+</div></div>
+<p>Butir 1 diperoleh dari syarat 2 dengan <span class="math inline">\(c = 0\)</span>, karena <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Butir 2 diperoleh dengan memakai syarat 1 dan syarat 2 berulang kali.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.3 (Menghitung tanpa mengetahui aturannya)</div><div class="kotak-isi">
+<p>Transformasi <span class="math inline">\(T\)</span> linear, dengan <span class="math inline">\(T(\mathbf{u}) = (2, 1)\)</span> dan <span class="math inline">\(T(\mathbf{v}) = (0, 3)\)</span>. Tentukan <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v})\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Menurut Sifat 7.1 butir 2, <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v}) = 3T(\mathbf{u}) - 2T(\mathbf{v}) = 3(2, 1) - 2(0, 3) = (6, -3)\)</span>. Kita bahkan tidak perlu tahu <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> itu vektor apa.</p>
+</div></div>
+<section id="pergeseran-bukan-transformasi-linear" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="pergeseran-bukan-transformasi-linear"><span class="header-section-number">7.1.1</span> Pergeseran bukan transformasi linear</h3>
+<p>Dalam gim, ikan tidak hanya berputar. Ia juga berenang, artinya semua titiknya digeser sejauh jarak yang sama. Pergeseran seperti ini disebut <strong>translasi</strong> (<em>translation</em>).</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.4 (Translasi)</div><div class="kotak-isi">
+<p>Aturan <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> menggeser ikan dua satuan ke kiri dan satu satuan ke atas. Apakah <span class="math inline">\(G\)</span> linear?</p>
+<p><strong>Penyelesaian.</strong> Kirim titik asalnya: <span class="math inline">\(G(0, 0) = (-2, 1)\)</span>. Menurut Sifat 7.1 butir 1, transformasi linear harus mengirim <span class="math inline">\(\mathbf{0}\)</span> ke <span class="math inline">\(\mathbf{0}\)</span>. Jadi <span class="math inline">\(G\)</span> tidak linear. Syarat 1 juga gagal. Pada <span class="math inline">\(G(\mathbf{u} + \mathbf{v})\)</span> pergeserannya terhitung sekali, sedangkan pada <span class="math inline">\(G(\mathbf{u}) + G(\mathbf{v})\)</span> pergeserannya terhitung dua kali.</p>
+</div></div>
+<p>Jadi berenang lebih sulit daripada berputar, setidaknya bagi matriks. Subbab <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a> memperlihatkan jalan keluarnya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.5 (Garis lurus yang tidak linear)</div><div class="kotak-isi">
+<p>Di sekolah, <span class="math inline">\(f(x) = 2x + 1\)</span> disebut fungsi linear karena grafiknya garis lurus. Apakah <span class="math inline">\(f\)</span> transformasi linear dari R ke R?</p>
+<p><strong>Penyelesaian.</strong> Bukan, karena <span class="math inline">\(f(0) = 1\)</span>, bukan 0. Kata “linear” di sini punya arti yang lebih ketat. Transformasi linear dari R ke R hanya yang berbentuk <span class="math inline">\(f(x) = mx\)</span>, yaitu garis lurus yang melalui titik asal.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: T(0) = 0 dianggap cukup</div><div class="kotak-isi">
+<p>Kalau <span class="math inline">\(T(\mathbf{0}) \neq \mathbf{0}\)</span>, transformasinya pasti tidak linear. Kebalikannya tidak berlaku. Aturan <span class="math inline">\(T(x, y) = (x^2,\ y)\)</span> mengirim <span class="math inline">\((0, 0)\)</span> ke <span class="math inline">\((0, 0)\)</span>, tetapi <span class="math inline">\(T(2, 0) = (4, 0)\)</span>, sedangkan <span class="math inline">\(2T(1, 0) = (2, 0)\)</span>. Memeriksa titik asal hanya bisa membantah, tidak bisa membuktikan.</p>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Kuis Kilat: linear atau tidak?">
+<script type="application/json">
+{"opsi": {"a": "Linear", "b": "Tidak linear"},
+ "soal": [
+  {"q": "T(x, y) = (5x, y)", "a": "a", "why": "Penjumlahan dan perkalian skalar boleh dikerjakan sebelum atau sesudahnya, dan hasilnya sama."},
+  {"q": "T(x, y) = (x + 1, y + 1)", "a": "b", "why": "Titik (0, 0) dikirim ke (1, 1). Ini translasi."},
+  {"q": "T(x, y) = (y, x)", "a": "a", "why": "Menukar kedua komponen memenuhi kedua syarat. Ini cermin terhadap garis y = x."},
+  {"q": "T(x, y) = (|x|, y)", "a": "b", "why": "T(−1, 0) = (1, 0), sedangkan −T(1, 0) = (−1, 0)."},
+  {"q": "T(x, y) = (0, 0)", "a": "a", "why": "Kedua ruas pada setiap syarat selalu (0, 0), jadi kedua syarat berlaku."},
+  {"q": "T(x, y) = (2x + y, 3)", "a": "b", "why": "Titik (0, 0) dikirim ke (0, 3), bukan ke (0, 0)."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-matriks-standar" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-matriks-standar"><span class="header-section-number">7.2</span> Matriks standar</h2>
+<p>Sekarang kita buka rahasia Rani. Hidung ikan berada di titik <span class="math inline">\((3, 1)\)</span>. Titik itu bisa ditulis dengan basis standar, yaitu <span class="math inline">\((3, 1) = 3\mathbf{e}_1 + 1\mathbf{e}_2\)</span>. Kalau gerakannya linear, Sifat 7.1 butir 2 memberi</p>
+<p><span class="math display">\[T(3, 1) = 3T(\mathbf{e}_1) + 1T(\mathbf{e}_2).\]</span></p>
+<p>Ruas kanan hanya memakai dua bayangan, yaitu <span class="math inline">\(T(\mathbf{e}_1)\)</span> dan <span class="math inline">\(T(\mathbf{e}_2)\)</span>. Titik lain pada badan ikan juga begitu, dengan koefisien yang berbeda. Itulah dua titik yang diminta Rani (<a href="#fig-dua-titik" class="quarto-xref">Gambar&nbsp;<span>7.2</span></a>).</p>
+<div id="fig-dua-titik" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua panel. Kiri: ikan di atas petak persegi, dengan jalan tiga langkah ke kanan dan satu langkah ke atas menuju hidungnya. Kanan: ikan di atas petak miring, dengan tiga langkah dan satu langkah yang sama pada petak yang baru.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dua-titik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-dua-titik.svg" class="img-fluid figure-img" alt="Dua panel. Kiri: ikan di atas petak persegi, dengan jalan tiga langkah ke kanan dan satu langkah ke atas menuju hidungnya. Kanan: ikan di atas petak miring, dengan tiga langkah dan satu langkah yang sama pada petak yang baru.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dua-titik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.2: Kiri: hidung ikan adalah 3 kali e₁ ditambah 1 kali e₂. Kanan: setelah transformasi, hidungnya adalah 3 kali bayangan e₁ ditambah 1 kali bayangan e₂. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Kombinasi linear dari dua vektor adalah hasil kali matriks dengan vektor (Sifat 2.4). Jadi kedua bayangan itu cukup dijadikan kolom sebuah matriks.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.2 (Setiap transformasi linear punya matriks)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> linear, maka ada tepat satu matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m \times n\)</span> sehingga <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di Rⁿ, yaitu</p>
+<p><span class="math display">\[A = \begin{bmatrix} T(\mathbf{e}_1) &amp; T(\mathbf{e}_2) &amp; \cdots &amp; T(\mathbf{e}_n) \end{bmatrix}.\]</span></p>
+<p>Sebaliknya, setiap transformasi matriks <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> adalah transformasi linear.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.2, hlm. 318–326)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.9, hlm. 99–108)</span>.</p>
+</div></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 49%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{x} = x_1\mathbf{e}_1 + \cdots + x_n\mathbf{e}_n\)</span></td>
+<td style="text-align: left;">Setiap vektor adalah kombinasi linear basis standar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{x}) = x_1T(\mathbf{e}_1) + \cdots + x_nT(\mathbf{e}_n)\)</span></td>
+<td style="text-align: left;">Sifat 7.1 butir 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span></td>
+<td style="text-align: left;">Kombinasi linear kolom-kolom <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(A\mathbf{x}\)</span> (Sifat 2.4).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A(\mathbf{u} + \mathbf{v}) = A\mathbf{u} + A\mathbf{v}\)</span> dan <span class="math inline">\(A(c\mathbf{u}) = c(A\mathbf{u})\)</span></td>
+<td style="text-align: left;">Untuk arah sebaliknya, kedua syarat berlaku karena sifat perkalian matriks (Sifat 2.2).</td>
+</tr>
+</tbody>
+</table>
+<p>Matriksnya hanya satu, karena kolom ke-<span class="math inline">\(j\)</span> harus sama dengan <span class="math inline">\(A\mathbf{e}_j\)</span>, dan nilai itu sudah ditentukan oleh <span class="math inline">\(T(\mathbf{e}_j)\)</span>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.2 (Matriks standar)</div><div class="kotak-isi">
+<p>Matriks <span class="math inline">\(A\)</span> pada Sifat 7.2 disebut <strong>matriks standar</strong> (<em>standard matrix</em>) dari <span class="math inline">\(T\)</span>. Kolom ke-<span class="math inline">\(j\)</span> matriks standar adalah bayangan vektor basis standar <span class="math inline">\(\mathbf{e}_j\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.9, hlm. 99–108)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.6 (Dari bayangan vektor basis)</div><div class="kotak-isi">
+<p>Transformasi linear <span class="math inline">\(T\)</span> mengirim <span class="math inline">\(\mathbf{e}_1\)</span> ke <span class="math inline">\((2, 1)\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> ke <span class="math inline">\((-1, 3)\)</span>. Tentukan matriks standarnya dan bayangan titik <span class="math inline">\((4, 2)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Bayangan <span class="math inline">\(\mathbf{e}_1\)</span> menjadi kolom pertama dan bayangan <span class="math inline">\(\mathbf{e}_2\)</span> menjadi kolom kedua:</p>
+<p><span class="math display">\[A = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 3 \end{bmatrix}.\]</span></p>
+<p>Bayangan titik <span class="math inline">\((4, 2)\)</span> adalah</p>
+<p><span class="math display">\[T(4, 2) = 4\begin{bmatrix} 2 \\ 1 \end{bmatrix} + 2\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 6 \\ 10 \end{bmatrix}.\]</span></p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: bayangan ditulis sebagai baris</div><div class="kotak-isi">
+<p>Pada Contoh 7.6, mahasiswa sering menulis <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ -1 &amp; 3 \end{bmatrix}\)</span>. Matriks itu mengirim <span class="math inline">\(\mathbf{e}_1\)</span> ke <span class="math inline">\((2, -1)\)</span>, padahal seharusnya ke <span class="math inline">\((2, 1)\)</span>. Cara memeriksanya cepat: kalikan matriksmu dengan <span class="math inline">\(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)</span>, lalu lihat apakah hasilnya <span class="math inline">\(T(\mathbf{e}_1)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.7 (Dari rumus)</div><div class="kotak-isi">
+<p>Tentukan matriks standar <span class="math inline">\(T(x, y, z) = (x - 2z,\ 3y + z)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Masukkan ketiga vektor basis satu per satu. Hasilnya <span class="math inline">\(T(1, 0, 0) = (1, 0)\)</span>, lalu <span class="math inline">\(T(0, 1, 0) = (0, 3)\)</span>, dan <span class="math inline">\(T(0, 0, 1) = (-2, 1)\)</span>. Jadi</p>
+<p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 0 &amp; -2 \\ 0 &amp; 3 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Ukurannya <span class="math inline">\(2 \times 3\)</span>, karena masukannya punya tiga komponen dan keluarannya dua. Barisnya juga bisa dibaca langsung dari rumus: baris pertama berisi koefisien <span class="math inline">\(x - 2z\)</span>, dan baris kedua berisi koefisien <span class="math inline">\(3y + z\)</span>.</p>
+</div></div>
+<p>Vektor basisnya tidak harus basis standar. Bayangan dua vektor yang bebas linear juga cukup, hanya saja ada satu langkah tambahan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.8 (Dari bayangan dua vektor lain)</div><div class="kotak-isi">
+<p>Transformasi linear <span class="math inline">\(T\)</span> memenuhi <span class="math inline">\(T(1, 1) = (3, 1)\)</span> dan <span class="math inline">\(T(1, -1) = (1, 5)\)</span>. Tentukan matriks standarnya.</p>
+<p><strong>Penyelesaian.</strong> Kita tulis dahulu vektor basis standar sebagai kombinasi linear dari <span class="math inline">\((1, 1)\)</span> dan <span class="math inline">\((1, -1)\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 56%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1 = \frac{1}{2}(1, 1) + \frac{1}{2}(1, -1)\)</span></td>
+<td style="text-align: left;">Komponen kedua saling meniadakan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{e}_1) = \frac{1}{2}(3, 1) + \frac{1}{2}(1, 5) = (2, 3)\)</span></td>
+<td style="text-align: left;">Sifat 7.1 butir 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_2 = \frac{1}{2}(1, 1) - \frac{1}{2}(1, -1)\)</span></td>
+<td style="text-align: left;">Komponen pertama saling meniadakan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T(\mathbf{e}_2) = \frac{1}{2}(3, 1) - \frac{1}{2}(1, 5) = (1, -2)\)</span></td>
+<td style="text-align: left;">Sifat 7.1 butir 2.</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 3 &amp; -2 \end{bmatrix}\)</span>. Cek: <span class="math inline">\(A\)</span> dikali <span class="math inline">\((1, 1)\)</span> menghasilkan <span class="math inline">\((3, 1)\)</span>, dan <span class="math inline">\(A\)</span> dikali <span class="math inline">\((1, -1)\)</span> menghasilkan <span class="math inline">\((1, 5)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Dua Titik Saja (sekitar 8 menit)</div><div class="kotak-isi">
+<ol>
+<li>Seret kedua ujung panah. Perhatikan bahwa seluruh badan ikan ikut berubah, padahal kamu hanya memindahkan dua titik.</li>
+<li>Tekan <strong>Tantangan</strong>, lalu seret kedua panah sampai ikan hijau menutupi ikan putus-putus. Catat matriksnya.</li>
+<li>Buat kedua panah searah. Apa yang terjadi pada ikan? Simpan jawabanmu untuk Subbab <a href="#sec-kernel" class="quarto-xref"><span>7.5</span></a>.</li>
+</ol>
+<div class="sim" data-sim="duatitik"></div>
+</div></div>
+</section>
+<section id="sec-ragam" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-ragam"><span class="header-section-number">7.3</span> Ragam transformasi di bidang</h2>
+<p>Dengan Sifat 7.2, membuat matriks untuk sebuah gerakan hanya memerlukan satu pertanyaan: ke mana <span class="math inline">\(\mathbf{e}_1\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> pergi? <a href="#tbl-ragam" class="quarto-xref">Tabel&nbsp;<span>7.1</span></a> mengumpulkan jawabannya untuk gerakan yang paling sering dipakai, dan <a href="#fig-ragam" class="quarto-xref">Gambar&nbsp;<span>7.3</span></a> memperlihatkan akibatnya pada ikan.</p>
+<div id="fig-ragam" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Enam panel: ikan dilebarkan, ikan dicerminkan terhadap sumbu y, ikan diputar 30 derajat, ikan digeser miring, ikan dicerminkan terhadap garis y = x, dan ikan yang diproyeksikan menjadi ruas garis pada garis y = x.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ragam.svg" class="img-fluid figure-img" alt="Enam panel: ikan dilebarkan, ikan dicerminkan terhadap sumbu y, ikan diputar 30 derajat, ikan digeser miring, ikan dicerminkan terhadap garis y = x, dan ikan yang diproyeksikan menjadi ruas garis pada garis y = x.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.3: Ikan yang sama setelah enam transformasi linear. Garis putus-putus adalah bentuk aslinya. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-ragam" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;7.1: Matriks standar beberapa transformasi di bidang <span class="citation" data-cites="anton2019 lay2021">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 1.8, hlm. 76–89; <a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay dkk. 2021</a>, Subbab 1.9, hlm. 99–108)</span>
+</figcaption>
+<div aria-describedby="tbl-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformasi</th>
+<th style="text-align: center;">Bayangan <span class="math inline">\(\mathbf{e}_1\)</span></th>
+<th style="text-align: center;">Bayangan <span class="math inline">\(\mathbf{e}_2\)</span></th>
+<th style="text-align: center;">Matriks standar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">skala dengan faktor <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((a, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, b)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} a &amp; 0 \\ 0 &amp; b \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cermin terhadap sumbu <span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, -1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cermin terhadap sumbu <span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((-1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cermin terhadap garis <span class="math inline">\(y = x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">geser miring mendatar</td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((k, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; k \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">geser miring tegak</td>
+<td style="text-align: center;"><span class="math inline">\((1, k)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ k &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">proyeksi ke sumbu <span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((1, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">proyeksi ke sumbu <span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 0)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\((0, 1)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Geser miring</strong> (<em>shear</em>) berbeda dari translasi. Pada translasi semua titik bergerak sama jauh. Pada geser miring, titik yang lebih tinggi bergerak lebih jauh, sedangkan titik pada sumbu <span class="math inline">\(x\)</span> diam.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.9 (Apa yang dilakukan Dimas)</div><div class="kotak-isi">
+<p>Dimas menurunkan setiap titik sejauh setengah dari jarak mendatarnya. Tuliskan matriksnya dan sebutkan jenisnya.</p>
+<p><strong>Penyelesaian.</strong> Aturannya <span class="math inline">\(M(x, y) = (x,\ y - \frac{1}{2}x)\)</span>. Bayangan <span class="math inline">\(\mathbf{e}_1\)</span> adalah <span class="math inline">\((1, -\frac{1}{2})\)</span>, dan <span class="math inline">\(\mathbf{e}_2\)</span> tetap di <span class="math inline">\((0, 1)\)</span>. Matriksnya</p>
+<p><span class="math display">\[M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix},\]</span></p>
+<p>yaitu geser miring tegak dengan <span class="math inline">\(k = -\frac{1}{2}\)</span>. Dimas tidak memutar ikannya. Ia memiringkannya.</p>
+</div></div>
+<section id="rotasi" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="rotasi"><span class="header-section-number">7.3.1</span> Rotasi</h3>
+<p>Memutar bidang dengan pusat titik asal disebut <strong>rotasi</strong> (<em>rotation</em>). Sudut positif berarti berlawanan arah jarum jam. Ke mana kedua vektor basis pergi kalau bidang diputar sebesar <span class="math inline">\(\theta\)</span>?</p>
+<div id="fig-rotasi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lingkaran berjari-jari 1. Vektor e satu berputar ke titik (cos θ, sin θ). Vektor e dua berputar ke titik (−sin θ, cos θ).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rotasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rotasi.svg" class="img-fluid figure-img" style="width:52.0%" alt="Lingkaran berjari-jari 1. Vektor e satu berputar ke titik (cos θ, sin θ). Vektor e dua berputar ke titik (−sin θ, cos θ).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rotasi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.4: Rotasi sebesar <span class="math inline">\(\theta\)</span>. Kedua vektor basis tetap panjangnya 1 dan tetap saling tegak lurus. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Vektor <span class="math inline">\(\mathbf{e}_1\)</span> panjangnya 1 dan setelah diputar membentuk sudut <span class="math inline">\(\theta\)</span> dengan sumbu <span class="math inline">\(x\)</span>. Menurut arti sinus dan kosinus, ujungnya berada di <span class="math inline">\((\cos\theta, \sin\theta)\)</span>. Vektor <span class="math inline">\(\mathbf{e}_2\)</span> selalu 90° di depan <span class="math inline">\(\mathbf{e}_1\)</span>, jadi ujungnya adalah titik tadi yang diputar 90° lagi. Di Bab 2 kita tahu bahwa rotasi 90° mengubah <span class="math inline">\((x, y)\)</span> menjadi <span class="math inline">\((-y, x)\)</span>. Hasilnya <span class="math inline">\((-\sin\theta, \cos\theta)\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.3 (Matriks rotasi)</div><div class="kotak-isi">
+<p>Rotasi sebesar <span class="math inline">\(\theta\)</span> berlawanan arah jarum jam dengan pusat titik asal punya matriks standar</p>
+<p><span class="math display">\[R_\theta = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 7.1, hlm. 129–131)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.9, hlm. 99–108)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(R_\theta\)</span> dibaca “R theta”.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.10 (Ikan yang benar-benar menukik)</div><div class="kotak-isi">
+<p>Putarlah hidung ikan <span class="math inline">\((3, 1)\)</span> sebesar 30° searah jarum jam. Periksa bahwa jaraknya dari titik asal tidak berubah.</p>
+<p><strong>Penyelesaian.</strong> Searah jarum jam berarti <span class="math inline">\(\theta = -30°\)</span>. Nilai kosinusnya <span class="math inline">\(\cos(-30°) = \frac{\sqrt{3}}{2} \approx 0{,}87\)</span>, dan nilai sinusnya <span class="math inline">\(\sin(-30°) = -\frac{1}{2}\)</span>. Maka</p>
+<p><span class="math display">\[R_{-30°}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \\ -\frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{3\sqrt{3} + 1}{2} \\ \frac{\sqrt{3} - 3}{2} \end{bmatrix} \approx \begin{bmatrix} 3{,}10 \\ -0{,}63 \end{bmatrix}.\]</span></p>
+<p>Kuadrat jarak semula adalah <span class="math inline">\(3^2 + 1^2 = 10\)</span>. Kuadrat jarak yang baru adalah <span class="math inline">\(\frac{(3\sqrt{3} + 1)^2 + (\sqrt{3} - 3)^2}{4} = \frac{(28 + 6\sqrt{3}) + (12 - 6\sqrt{3})}{4} = 10\)</span>. Jaraknya tetap. Dengan cara Dimas, hidungnya pindah ke <span class="math inline">\((3, -\frac{1}{2})\)</span>, dan kuadrat jaraknya menjadi <span class="math inline">\(9{,}25\)</span>. Itulah sebabnya bentuk ikannya rusak.</p>
+</div></div>
+<div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Pagi ini aku memutar kepalaku 360 derajat. Matriksnya ternyata matriks identitas. Aku tetap menyebutnya olahraga.</p>
+</div></div>
+</section>
+<section id="membaca-dan-membuat-matriks" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="membaca-dan-membuat-matriks"><span class="header-section-number">7.3.2</span> Membaca dan membuat matriks</h3>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.11 (Membaca matriks)</div><div class="kotak-isi">
+<p>Apa yang dilakukan setiap matriks berikut pada bidang: (i) <span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span>, dan (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}\)</span>?</p>
+<p><strong>Penyelesaian.</strong> Lihat kolomnya.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 36%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Matriks</th>
+<th style="text-align: left;"><span class="math inline">\(\mathbf{e}_1\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> pergi ke</th>
+<th style="text-align: left;">Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(i)</td>
+<td style="text-align: left;"><span class="math inline">\((-1, 0)\)</span> dan <span class="math inline">\((0, -1)\)</span></td>
+<td style="text-align: left;">Keduanya berbalik arah. Ini rotasi 180°.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(ii)</td>
+<td style="text-align: left;"><span class="math inline">\((1, 0)\)</span> dan <span class="math inline">\((0, 3)\)</span></td>
+<td style="text-align: left;">Gambar menjadi tiga kali lebih tinggi.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(iii)</td>
+<td style="text-align: left;"><span class="math inline">\((1, 0)\)</span> dan <span class="math inline">\((2, 1)\)</span></td>
+<td style="text-align: left;">Geser miring mendatar dengan <span class="math inline">\(k = 2\)</span>.</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.12 (Proyeksi ke garis y = x)</div><div class="kotak-isi">
+<p>Tentukan matriks standar proyeksi ortogonal ke garis <span class="math inline">\(y = x\)</span>, lalu tentukan bayangan hidung ikan <span class="math inline">\((3, 1)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Garis itu searah dengan <span class="math inline">\(\mathbf{d} = (1, 1)\)</span>. Rumus proyeksi pada Definisi 1.11 kita pakai pada <span class="math inline">\(\mathbf{e}_1\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span>:</p>
+<p><span class="math display">\[\frac{\mathbf{e}_1 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1),\]</span></p>
+<p><span class="math display">\[\frac{\mathbf{e}_2 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1).\]</span></p>
+<p>Kedua kolomnya sama, jadi <span class="math inline">\(P = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>. Bayangan hidungnya <span class="math inline">\(P(3, 1) = \frac{1}{2}(4, 4) = (2, 2)\)</span>. Titik <span class="math inline">\((2, 2)\)</span> memang terletak pada garis <span class="math inline">\(y = x\)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Huruf L di Lantai (sekitar 15 menit)</div><div class="kotak-isi">
+<p>Enam mahasiswa berdiri di lantai yang sudah diberi sumbu koordinat, pada titik <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((2, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, <span class="math inline">\((0, 2)\)</span>, dan <span class="math inline">\((0, 3)\)</span>. Mereka membentuk huruf L.</p>
+<ol>
+<li>Dosen menyebutkan sebuah matriks. Hanya dua orang yang boleh menghitung, yaitu yang berdiri di <span class="math inline">\((1, 0)\)</span> dan <span class="math inline">\((0, 1)\)</span>. Keduanya pindah ke tempat yang baru.</li>
+<li>Empat orang lain menentukan tempatnya dari kedua orang itu, tanpa menghitung perkalian matriks.</li>
+<li>Kelas menebak nama transformasinya. Ulangi dengan matriks yang lain.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-komposisi" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-komposisi"><span class="header-section-number">7.4</span> Komposisi</h2>
+<p>Ikan di dalam gim sering mengalami beberapa gerakan sekaligus. Ia dilebarkan supaya tampak kenyang, lalu diputar supaya menghadap ke atas. Dua gerakan yang dikerjakan berurutan adalah satu gerakan baru.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.3 (Komposisi)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^k\)</span> dan <span class="math inline">\(S: \mathbb{R}^k \to \mathbb{R}^m\)</span> transformasi linear. <strong>Komposisi</strong> (<em>composition</em>) <span class="math inline">\(S \circ T\)</span> adalah transformasi yang mengerjakan <span class="math inline">\(T\)</span> dahulu, lalu <span class="math inline">\(S\)</span>:</p>
+<p><span class="math display">\[(S \circ T)(\mathbf{x}) = S(T(\mathbf{x})).\]</span></p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.9, hlm. 90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 10.2, hlm. 183–185)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(S \circ T\)</span> dibaca “S komposisi T”. Yang ditulis di kanan bekerja lebih dahulu, karena dialah yang paling dekat dengan <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.4 (Matriks sebuah komposisi)</div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(A\)</span> matriks standar <span class="math inline">\(T\)</span> dan <span class="math inline">\(B\)</span> matriks standar <span class="math inline">\(S\)</span>, maka <span class="math inline">\(S \circ T\)</span> juga linear, dan matriks standarnya adalah <span class="math inline">\(BA\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.9, hlm. 90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 10.2, hlm. 183–185)</span>.</p>
+</div></div>
+<p>Alasannya satu baris: <span class="math inline">\(S(T(\mathbf{x})) = B(A\mathbf{x}) = (BA)\mathbf{x}\)</span>. Inilah jawaban atas pertanyaan yang mungkin kamu simpan sejak Bab 2, yaitu mengapa perkalian matriks didefinisikan dengan cara serumit itu. Aturannya disusun supaya hasil kali dua matriks tepat sama dengan dua gerakan yang dikerjakan berurutan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.13 (Lebar lalu putar, atau putar lalu lebar)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> melebarkan gambar dua kali, dan <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> memutarnya 90° berlawanan arah jarum jam. Bandingkan kedua urutannya.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 28%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Urutan</th>
+<th style="text-align: left;">Matriks gabungan</th>
+<th style="text-align: left;">Akibatnya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lebar dahulu, lalu putar</td>
+<td style="text-align: left;"><span class="math inline">\(RD = \begin{bmatrix} 0 &amp; -1 \\ 2 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1\)</span> pergi ke <span class="math inline">\((0, 2)\)</span>. Ikan panjang yang berdiri.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">putar dahulu, lalu lebar</td>
+<td style="text-align: left;"><span class="math inline">\(DR = \begin{bmatrix} 0 &amp; -2 \\ 1 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e}_2\)</span> pergi ke <span class="math inline">\((-2, 0)\)</span>. Ikan gemuk yang berdiri.</td>
+</tr>
+</tbody>
+</table>
+<p>Yang dilebarkan selalu arah mendatar. Pada urutan pertama, arah mendatar adalah panjang badan ikan. Pada urutan kedua, ikannya sudah berdiri, sehingga yang mendatar adalah tinggi badannya (<a href="#fig-komposisi" class="quarto-xref">Gambar&nbsp;<span>7.5</span></a>).</p>
+</div></div>
+<div id="fig-komposisi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua baris, masing-masing tiga gambar ikan. Baris atas berakhir dengan ikan yang panjang dan ramping. Baris bawah berakhir dengan ikan yang pendek dan gemuk.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-komposisi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-komposisi.svg" class="img-fluid figure-img" alt="Dua baris, masing-masing tiga gambar ikan. Baris atas berakhir dengan ikan yang panjang dan ramping. Baris bawah berakhir dengan ikan yang pendek dan gemuk.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-komposisi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.5: Baris atas: ikan dilebarkan dahulu, lalu diputar. Baris bawah: ikan diputar dahulu, lalu dilebarkan. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.14 (Dua rotasi)</div><div class="kotak-isi">
+<p>Hitung <span class="math inline">\(R_{30°}R_{30°}\)</span> dan jelaskan hasilnya.</p>
+<p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(\cos 30° = \frac{\sqrt{3}}{2}\)</span> dan <span class="math inline">\(\sin 30° = \frac{1}{2}\)</span>,</p>
+<p><span class="math display">\[\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \frac{3}{4} - \frac{1}{4} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{3}{4} - \frac{1}{4} \end{bmatrix} = \begin{bmatrix} \frac{1}{2} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
+<p>Hasilnya <span class="math inline">\(R_{60°}\)</span>. Memutar 30° dua kali memang sama dengan memutar 60° sekali. Secara umum <span class="math inline">\(R_\alpha R_\beta = R_{\alpha + \beta}\)</span>. Kalau hasil kali itu dikerjakan dengan huruf, entri baris 1 kolom 1 memberi <span class="math inline">\(\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta\)</span>. Rumus yang dahulu harus dihafal ternyata hanya perkalian dua matriks.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.15 (Membatalkan sebuah gerakan)</div><div class="kotak-isi">
+<p>Dimas ingin membatalkan geser miringnya, <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Matriks mana yang harus dipakai?</p>
+<p><strong>Penyelesaian.</strong> Yang dicari adalah transformasi yang komposisinya dengan <span class="math inline">\(M\)</span> tidak mengubah apa-apa, yaitu <span class="math inline">\(M^{-1}\)</span> dari Bab 4. Determinannya 1, jadi</p>
+<p><span class="math display">\[M^{-1} = \begin{bmatrix} 1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Artinya mudah ditebak: setiap titik yang tadi diturunkan setengah dari jarak mendatarnya sekarang dinaikkan sejauh itu juga. Dengan alasan yang sama, rotasi sebesar <span class="math inline">\(\theta\)</span> dibatalkan oleh rotasi sebesar <span class="math inline">\(-\theta\)</span>.</p>
+</div></div>
+</section>
+<section id="sec-kernel" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-kernel"><span class="header-section-number">7.5</span> Kernel dan jangkauan</h2>
+<p>Dimas ingin akuariumnya tiga dimensi. Layarnya tetap dua dimensi, jadi setiap titik <span class="math inline">\((x, y, z)\)</span> harus dikirim ke sebuah titik di layar. Ia memakai cara yang kamu kenal sejak sekolah, yaitu cara menggambar kubus di kertas berpetak: titik yang letaknya lebih jauh ke belakang digambar agak ke kanan atas. Kalau <span class="math inline">\(z\)</span> menyatakan jarak ke belakang, aturannya</p>
+<p><span class="math display">\[T(x, y, z) = \left(x + \tfrac{1}{2}z,\ y + \tfrac{1}{2}z\right).\]</span></p>
+<p>Matriks standarnya</p>
+<p><span class="math display">\[K = \begin{bmatrix} 1 &amp; 0 &amp; \frac{1}{2} \\ 0 &amp; 1 &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
+<p>Sekarang ada yang ganjil. Ikan di <span class="math inline">\((2, 2, 0)\)</span> digambar di titik <span class="math inline">\((2, 2)\)</span>. Ikan lain di <span class="math inline">\((1, 1, 2)\)</span> digambar di <span class="math inline">\((1 + 1, 1 + 1)\)</span>, yaitu titik <span class="math inline">\((2, 2)\)</span> juga. Dua ikan yang berjauhan menempati titik layar yang sama (<a href="#fig-kamera" class="quarto-xref">Gambar&nbsp;<span>7.6</span></a>). Untuk menjelaskan hal ini kita memerlukan dua himpunan.</p>
+<div id="fig-kamera" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kiri: ruang tiga dimensi dengan titik (2, 2, 0) dan (1, 1, 2) yang dihubungkan garis merah. Kanan: layar dua dimensi dengan satu titik di (2, 2).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kamera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kamera.svg" class="img-fluid figure-img" style="width:88.0%" alt="Kiri: ruang tiga dimensi dengan titik (2, 2, 0) dan (1, 1, 2) yang dihubungkan garis merah. Kanan: layar dua dimensi dengan satu titik di (2, 2).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kamera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.6: Dua ikan yang berbeda tempat, tetapi sama bayangannya di layar. Semua titik pada garis merah digambar di titik layar yang sama. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.4 (Kernel dan jangkauan)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> transformasi linear.</p>
+<ol>
+<li><strong>Kernel</strong> (<em>kernel</em>) <span class="math inline">\(T\)</span> adalah himpunan semua vektor di Rⁿ yang dikirim ke vektor nol, ditulis <span class="math inline">\(\ker(T)\)</span>.</li>
+<li><strong>Jangkauan</strong> (<em>range</em>) <span class="math inline">\(T\)</span> adalah himpunan semua bayangan di Rᵐ, ditulis <span class="math inline">\(\operatorname{ran}(T)\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.1, hlm. 446–458)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.1, hlm. 309–317)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2, hlm. 235–245)</span>.</p>
+</div></div>
+<p>Lambang <span class="math inline">\(\ker(T)\)</span> dibaca “kernel T”, dan <span class="math inline">\(\operatorname{ran}(T)\)</span> dibaca “jangkauan T”. Kernel berada di sisi masukan, sedangkan jangkauan berada di sisi keluaran. Kernel menunjukkan apa yang hilang, dan jangkauan menunjukkan apa yang bisa dihasilkan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.16 (Kernel dan jangkauan kamera Dimas)</div><div class="kotak-isi">
+<p>Tentukan kernel dan jangkauan <span class="math inline">\(T(x, y, z) = \left(x + \frac{1}{2}z,\ y + \frac{1}{2}z\right)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Kernelnya adalah solusi <span class="math inline">\(T(x, y, z) = (0, 0)\)</span>, yaitu <span class="math inline">\(x + \frac{1}{2}z = 0\)</span> dan <span class="math inline">\(y + \frac{1}{2}z = 0\)</span>. Isi <span class="math inline">\(z = 2t\)</span>, maka <span class="math inline">\(x = -t\)</span> dan <span class="math inline">\(y = -t\)</span>. Jadi</p>
+<p><span class="math display">\[\ker(T) = \{t(-1, -1, 2)\},\]</span></p>
+<p>yaitu sebuah garis melalui titik asal. Jangkauannya seluruh R², karena setiap titik layar <span class="math inline">\((a, b)\)</span> adalah bayangan <span class="math inline">\((a, b, 0)\)</span>.</p>
+</div></div>
+<p>Garis itu adalah arah pandang kameranya. Bergerak sepanjang garis itu tidak mengubah apa pun di layar.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.17 (Kernel dan jangkauan sebuah proyeksi)</div><div class="kotak-isi">
+<p>Tentukan kernel dan jangkauan proyeksi ke garis <span class="math inline">\(y = x\)</span> pada Contoh 7.12.</p>
+<p><strong>Penyelesaian.</strong> Rumusnya <span class="math inline">\(P(x, y) = \left(\frac{x + y}{2},\ \frac{x + y}{2}\right)\)</span>. Hasilnya <span class="math inline">\((0, 0)\)</span> hanya kalau <span class="math inline">\(x + y = 0\)</span>. Jadi kernelnya garis <span class="math inline">\(y = -x\)</span>, yaitu semua kelipatan <span class="math inline">\((1, -1)\)</span>. Kedua komponen bayangannya selalu sama, dan bilangan apa pun bisa muncul. Jadi jangkauannya garis <span class="math inline">\(y = x\)</span>, yaitu semua kelipatan <span class="math inline">\((1, 1)\)</span>.</p>
+</div></div>
+<div id="fig-kernel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bidang dengan garis y = x berwarna hijau sebagai jangkauan dan garis y = −x berwarna merah sebagai kernel. Garis-garis putus-putus sejajar kernel memotong garis hijau di satu titik.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kernel.svg" class="img-fluid figure-img" style="width:56.0%" alt="Bidang dengan garis y = x berwarna hijau sebagai jangkauan dan garis y = −x berwarna merah sebagai kernel. Garis-garis putus-putus sejajar kernel memotong garis hijau di satu titik.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. Semua titik pada satu garis putus-putus dikirim ke titik yang sama. Garis merah melalui titik asal adalah kernelnya. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.18 (Kernel dan jangkauan rotasi)</div><div class="kotak-isi">
+<p>Tentukan kernel dan jangkauan <span class="math inline">\(R_\theta\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Rotasi tidak mengubah panjang. Bayangan yang panjangnya 0 hanya bisa berasal dari vektor yang panjangnya 0, jadi <span class="math inline">\(\ker(R_\theta) = \{\mathbf{0}\}\)</span>. Setiap titik <span class="math inline">\(\mathbf{b}\)</span> di bidang juga bisa dicapai, yaitu dari titik <span class="math inline">\(R_{-\theta}\mathbf{b}\)</span>. Jadi <span class="math inline">\(\operatorname{ran}(R_\theta)\)</span> adalah seluruh R².</p>
+</div></div>
+<section id="titik-yang-bayangannya-sama" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="titik-yang-bayangannya-sama"><span class="header-section-number">7.5.1</span> Titik yang bayangannya sama</h3>
+<p>Dua ikan tadi berselisih <span class="math inline">\((1, 1, 2) - (2, 2, 0) = (-1, -1, 2)\)</span>, dan selisih itu ada di dalam kernel. Ini bukan kebetulan.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.5 (Kapan dua bayangan sama)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(T\)</span> linear. Maka <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> jika dan hanya jika <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> berada di <span class="math inline">\(\ker(T)\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.2, hlm. 459–470)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2, hlm. 235–245)</span>.</p>
+</div></div>
+<p>Alasannya, <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> sama artinya dengan <span class="math inline">\(T(\mathbf{u}) - T(\mathbf{v}) = \mathbf{0}\)</span>. Menurut Sifat 7.1 butir 2, ruas kirinya adalah <span class="math inline">\(T(\mathbf{u} - \mathbf{v})\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.19 (Di mana ikannya?)</div><div class="kotak-isi">
+<p>Pada layar Dimas, seekor ikan tampak di titik <span class="math inline">\((3, 1)\)</span>. Di mana saja ikan itu mungkin berada?</p>
+<p><strong>Penyelesaian.</strong> Salah satu tempatnya <span class="math inline">\((3, 1, 0)\)</span>. Menurut Sifat 7.5, tempat lain berselisih kelipatan <span class="math inline">\((-1, -1, 2)\)</span> dari tempat itu, jadi semuanya berbentuk <span class="math inline">\((3, 1, 0) + t(-1, -1, 2)\)</span>. Untuk <span class="math inline">\(t = 1\)</span> diperoleh <span class="math inline">\((2, 0, 2)\)</span>. Cek: <span class="math inline">\(T(2, 0, 2) = (2 + 1,\ 0 + 1) = (3, 1)\)</span>. Dari layar saja, tempat ikan yang sebenarnya tidak bisa dipastikan.</p>
+</div></div>
+<p>Transformasi yang kernelnya memuat vektor selain nol tidak bisa dibatalkan. Matriks persegi yang seperti ini adalah matriks singular (Bab 4), dan matriks yang tidak persegi, seperti <span class="math inline">\(K\)</span>, memang tidak punya invers.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Kamera Akuarium (sekitar 8 menit)</div><div class="kotak-isi">
+<ol>
+<li>Atur letak ikan merah dengan ketiga penggeser, lalu lihat letaknya di layar. Carilah dua tempat berbeda yang menghasilkan titik layar <span class="math inline">\((2, 2)\)</span>.</li>
+<li>Pakai penggeser <strong>sepanjang kernel</strong>. Apa yang berubah di akuarium, dan apa yang berubah di layar?</li>
+<li>Pilih kamera <strong>Dari depan</strong>. Ke arah mana kernelnya sekarang?</li>
+</ol>
+<div class="sim" data-sim="kamera"></div>
+</div></div>
+<div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="assets/img/veko-kedip.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Kalau ada barang hilang, periksa kernelnya dulu. Semua yang masuk ke sana keluar sebagai nol.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik7" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-praktik7"><span class="header-section-number">7.6</span> Praktik: ikan dan matriks</h2>
+<p>Notebook ini dikerjakan mandiri dan tidak dinilai. Buka kerangka <code>AL-P07-NIM.ipynb</code> yang dibagikan di kelas, atau buat notebook baru dengan nama itu.</p>
+<section id="langkah-1-ikan-sebagai-matriks" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="langkah-1-ikan-sebagai-matriks"><span class="header-section-number">7.6.1</span> Langkah 1: ikan sebagai matriks</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ikan <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="fl">1.8</span>, <span class="dv">3</span>, <span class="fl">2.2</span>, <span class="fl">1.7</span>, <span class="fl">1.4</span>, <span class="fl">0.8</span>, <span class="dv">0</span>, <span class="dv">0</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 [<span class="dv">0</span>, <span class="fl">0.7</span>, <span class="fl">0.2</span>, <span class="dv">1</span>, <span class="fl">1.6</span>, <span class="fl">2.2</span>, <span class="fl">1.6</span>, <span class="fl">1.3</span>, <span class="dv">2</span>, <span class="dv">0</span>]])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gambar(<span class="op">*</span>bentuk):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Gambar beberapa bentuk pada satu bidang."""</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> B <span class="kw">in</span> bentuk:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        plt.plot(B[<span class="dv">0</span>], B[<span class="dv">1</span>])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    plt.axis(<span class="st">"equal"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>gambar(ikan)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Setiap kolom <code>ikan</code> adalah satu titik. Perkalian <code>A @ ikan</code> mengirim semua titik sekaligus, karena setiap kolom hasilnya adalah <span class="math inline">\(A\)</span> dikali satu kolom.</p>
+</section>
+<section id="langkah-2-matriks-standar-dari-sebuah-fungsi" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="langkah-2-matriks-standar-dari-sebuah-fungsi"><span class="header-section-number">7.6.2</span> Langkah 2: matriks standar dari sebuah fungsi</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> matriks_standar(T, n):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Matriks yang kolomnya adalah bayangan e1 sampai en."""</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.column_stack([T(e) <span class="cf">for</span> e <span class="kw">in</span> np.eye(n)])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kamera(p):</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([p[<span class="dv">0</span>] <span class="op">+</span> p[<span class="dv">2</span>] <span class="op">/</span> <span class="dv">2</span>, p[<span class="dv">1</span>] <span class="op">+</span> p[<span class="dv">2</span>] <span class="op">/</span> <span class="dv">2</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> matriks_standar(kamera, <span class="dv">3</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(K)                      <span class="co"># [[1.  0.  0.5]</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                              <span class="co">#  [0.  1.  0.5]]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fungsi ini adalah Sifat 7.2 yang ditulis dalam satu baris.</p>
+</section>
+<section id="langkah-3-cara-dimas-dan-rotasi" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="langkah-3-cara-dimas-dan-rotasi"><span class="header-section-number">7.6.3</span> Langkah 3: cara Dimas dan rotasi</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> putar(derajat):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Matriks rotasi, positif berarti berlawanan arah jarum jam."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.radians(derajat)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([[np.cos(t), <span class="op">-</span>np.sin(t)],</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                     [np.sin(t),  np.cos(t)]])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([[<span class="dv">1</span>, <span class="dv">0</span>], [<span class="op">-</span><span class="fl">0.5</span>, <span class="dv">1</span>]])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>gambar(ikan, M <span class="op">@</span> ikan, putar(<span class="op">-</span><span class="dv">30</span>) <span class="op">@</span> ikan)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(putar(<span class="op">-</span><span class="dv">30</span>) <span class="op">@</span> [<span class="dv">3</span>, <span class="dv">1</span>], <span class="dv">2</span>))      <span class="co"># [ 3.1  -0.63]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Bandingkan gambarmu dengan <a href="#fig-dimas" class="quarto-xref">Gambar&nbsp;<span>7.1</span></a> dan angkanya dengan Contoh 7.10. Fungsi <code>np.cos</code> memerlukan sudut dalam radian, jadi derajat diubah dahulu dengan <code>np.radians</code>.</p>
+</section>
+<section id="langkah-4-uji-kedua-syarat-dengan-angka-acak" class="level3" data-number="7.6.4">
+<h3 data-number="7.6.4" class="anchored" data-anchor-id="langkah-4-uji-kedua-syarat-dengan-angka-acak"><span class="header-section-number">7.6.4</span> Langkah 4: uji kedua syarat dengan angka acak</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tampak_linear(T, n, kali<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""False kalau ada pasangan acak yang melanggar syarat linear."""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    acak <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(kali):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        u, v, c <span class="op">=</span> acak.normal(size<span class="op">=</span>n), acak.normal(size<span class="op">=</span>n), acak.normal()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> np.allclose(T(c <span class="op">*</span> u <span class="op">+</span> v), c <span class="op">*</span> T(u) <span class="op">+</span> T(v)):</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tampak_linear(kamera, <span class="dv">3</span>))                         <span class="co"># True</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tampak_linear(<span class="kw">lambda</span> p: p <span class="op">+</span> np.array([<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>]), <span class="dv">2</span>))   <span class="co"># False, translasi</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tampak_linear(<span class="kw">lambda</span> p: np.array([p[<span class="dv">0</span>] <span class="op">*</span> p[<span class="dv">1</span>], p[<span class="dv">0</span>]]), <span class="dv">2</span>))   <span class="co"># False</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Hasil <code>False</code> adalah bantahan yang sah, karena satu contoh yang gagal sudah cukup. Hasil <code>True</code> belum membuktikan apa-apa. Itu hanya berarti seratus percobaan tidak menemukan pelanggaran.</p>
+</section>
+<section id="langkah-5-urutan-komposisi" class="level3" data-number="7.6.5">
+<h3 data-number="7.6.5" class="anchored" data-anchor-id="langkah-5-urutan-komposisi"><span class="header-section-number">7.6.5</span> Langkah 5: urutan komposisi</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>]])</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>gambar(putar(<span class="dv">90</span>) <span class="op">@</span> D <span class="op">@</span> ikan, D <span class="op">@</span> putar(<span class="dv">90</span>) <span class="op">@</span> ikan)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(putar(<span class="dv">30</span>) <span class="op">@</span> putar(<span class="dv">30</span>), putar(<span class="dv">60</span>)))    <span class="co"># True</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="langkah-6-kernel-kamera" class="level3" data-number="7.6.6">
+<h3 data-number="7.6.6" class="anchored" data-anchor-id="langkah-6-kernel-kamera"><span class="header-section-number">7.6.6</span> Langkah 6: kernel kamera</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>arah <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(K <span class="op">@</span> arah)                                 <span class="co"># [0. 0.]</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(K <span class="op">@</span> (np.array([<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>]) <span class="op">+</span> t <span class="op">*</span> arah))   <span class="co"># selalu [3. 1.]</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linalg.matrix_rank(K)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, r, <span class="st">"| nulitas:"</span>, K.shape[<span class="dv">1</span>] <span class="op">-</span> r)    <span class="co"># rank: 2 | nulitas: 1</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Empat tempat yang berbeda menghasilkan titik layar yang sama, seperti pada Contoh 7.19.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Pertanyaan penutup</div><div class="kotak-isi">
+<p>Jawab di sel teks notebook:</p>
+<ol>
+<li>Tuliskan matriks yang mencerminkan ikan terhadap sumbu <span class="math inline">\(x\)</span>, lalu periksa dengan <code>gambar</code>.</li>
+<li>Dalam satu kalimat, jelaskan mengapa dua titik cukup untuk mengetahui gerakan seluruh badan ikan.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri7" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-mandiri7"><span class="header-section-number">7.7</span> Baca mandiri</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
+</div></div>
+<section id="kernel-dan-jangkauan-di-dalam-matriks" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="kernel-dan-jangkauan-di-dalam-matriks"><span class="header-section-number">7.7.1</span> Kernel dan jangkauan di dalam matriks</h3>
+<p>Kernel dan jangkauan sebenarnya dua teman lama dari Bab 6.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.6 (Kernel dan jangkauan dibaca dari matriks standar)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks standar <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
+<ol>
+<li><span class="math inline">\(\ker(T)\)</span> adalah ruang null <span class="math inline">\(A\)</span>, dan <span class="math inline">\(\operatorname{ran}(T)\)</span> adalah ruang kolom <span class="math inline">\(A\)</span>. Keduanya subruang.</li>
+<li><span class="math inline">\(\dim \ker(T) + \dim \operatorname{ran}(T) = n\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.1, hlm. 446–458)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2, hlm. 235–245)</span>.</p>
+</div></div>
+<p>Untuk butir 1, <span class="math inline">\(T(\mathbf{x}) = \mathbf{0}\)</span> sama artinya dengan <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>, dan bayangan <span class="math inline">\(A\mathbf{x}\)</span> adalah kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>. Butir 2 adalah teorema rank–nulitas (Sifat 6.9) dengan nama yang baru. Pada kamera Dimas, 3 dimensi masukan terbagi menjadi 2 dimensi yang tampak di layar dan 1 dimensi yang hilang.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.20 (Kernel dan jangkauan lewat eliminasi)</div><div class="kotak-isi">
+<p>Tentukan basis kernel dan basis jangkauan <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> dengan <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 2 &amp; 1 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; -1 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span>, memberi</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}.\]</span></p>
+<p>Pivotnya di kolom 1 dan 2, jadi basis jangkauannya kolom 1 dan 2 dari <span class="math inline">\(A\)</span>, yaitu <span class="math inline">\((1, 2, 1)\)</span> dan <span class="math inline">\((1, 1, 2)\)</span>. Untuk kernel, isi <span class="math inline">\(x_3 = s\)</span> dan <span class="math inline">\(x_4 = t\)</span>. Baris 2 memberi <span class="math inline">\(x_2 = -s + t\)</span>, dan baris 1 memberi <span class="math inline">\(x_1 = -x_2 - 2s = -s - t\)</span>. Jadi <span class="math inline">\(\mathbf{x} = s(-1, -1, 1, 0) + t(-1, 1, 0, 1)\)</span>, dan basis kernelnya <span class="math inline">\((-1, -1, 1, 0)\)</span> dan <span class="math inline">\((-1, 1, 0, 1)\)</span>. Dimensinya cocok, yaitu <span class="math inline">\(2 + 2 = 4\)</span>.</p>
+</div></div>
+</section>
+<section id="satu-satu-dan-pada" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="satu-satu-dan-pada"><span class="header-section-number">7.7.2</span> Satu-satu dan pada</h3>
+<p>Dua pertanyaan bisa diajukan pada setiap transformasi. Apakah ada dua masukan yang bayangannya sama? Apakah setiap keluaran bisa dicapai?</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.5 (Satu-satu dan pada)</div><div class="kotak-isi">
+<p>Transformasi <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> disebut <strong>satu-satu</strong> (<em>one-to-one</em>) jika vektor yang berbeda selalu punya bayangan yang berbeda. Transformasi itu disebut <strong>pada</strong> (<em>onto</em>) jika setiap vektor di Rᵐ adalah bayangan dari paling sedikit satu vektor.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.2, hlm. 459–470)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.9, hlm. 99–108)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 7.7 (Memeriksa satu-satu dan pada)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks standar <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
+<ol>
+<li><span class="math inline">\(T\)</span> satu-satu jika dan hanya jika <span class="math inline">\(\ker(T) = \{\mathbf{0}\}\)</span>, yaitu jika rank <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(n\)</span>.</li>
+<li><span class="math inline">\(T\)</span> pada jika dan hanya jika rank <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(m\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.2, hlm. 459–470)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.9, hlm. 99–108)</span>.</p>
+</div></div>
+<p>Butir 1 berasal dari Sifat 7.5: dua masukan yang berbeda punya bayangan yang sama tepat ketika kernelnya memuat vektor selain nol. Butir 2 berkata bahwa jangkauannya harus memenuhi seluruh Rᵐ, dan dimensi jangkauan adalah rank.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.21 (Empat kemungkinan)</div><div class="kotak-isi">
+<p>Tentukan apakah setiap transformasi berikut satu-satu dan apakah pada: rotasi <span class="math inline">\(R_\theta\)</span>, kamera Dimas, <span class="math inline">\(T(x, y) = (x, y, x + y)\)</span>, dan proyeksi ke garis <span class="math inline">\(y = x\)</span>.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 6%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformasi</th>
+<th style="text-align: center;">Rank</th>
+<th style="text-align: center;">Satu-satu</th>
+<th style="text-align: center;">Pada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">rotasi, R² ke R²</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">ya</td>
+<td style="text-align: center;">ya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kamera Dimas, R³ ke R²</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">tidak, karena <span class="math inline">\(n = 3\)</span></td>
+<td style="text-align: center;">ya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((x, y, x + y)\)</span>, R² ke R³</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">ya</td>
+<td style="text-align: center;">tidak, karena <span class="math inline">\(m = 3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">proyeksi, R² ke R²</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">tidak</td>
+<td style="text-align: center;">tidak</td>
+</tr>
+</tbody>
+</table>
+<p>Transformasi dari R³ ke R² tidak pernah satu-satu, karena rank-nya paling besar 2. Itulah sebabnya satu foto tidak cukup untuk mengetahui jarak sebuah benda dari kamera.</p>
+</div></div>
+</section>
+<section id="koordinat-homogen-dan-transformasi-afin" class="level3" data-number="7.7.3">
+<h3 data-number="7.7.3" class="anchored" data-anchor-id="koordinat-homogen-dan-transformasi-afin"><span class="header-section-number">7.7.3</span> Koordinat homogen dan transformasi afin</h3>
+<p>Translasi tidak linear, jadi tidak ada matriks <span class="math inline">\(2 \times 2\)</span> yang bisa mengerjakannya. Padahal gim memerlukan putaran dan pergeseran sekaligus. Jalan keluarnya adalah menambah satu komponen.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.6 (Transformasi afin dan koordinat homogen)</div><div class="kotak-isi">
+<p>Transformasi berbentuk <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> disebut <strong>transformasi afin</strong> (<em>affine transformation</em>). <strong>Koordinat homogen</strong> (<em>homogeneous coordinates</em>) dari titik <span class="math inline">\((x, y)\)</span> adalah <span class="math inline">\((x, y, 1)\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 8.1, hlm. 147–149)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7, hlm. 171–178)</span>.</p>
+</div></div>
+<p>Transformasi afin adalah transformasi linear yang dilanjutkan dengan translasi. Dalam koordinat homogen, transformasi afin menjadi satu perkalian matriks:</p>
+<p><span class="math display">\[\begin{bmatrix} a_{11} &amp; a_{12} &amp; b_1 \\ a_{21} &amp; a_{22} &amp; b_2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} a_{11}x + a_{12}y + b_1 \\ a_{21}x + a_{22}y + b_2 \\ 1 \end{bmatrix}.\]</span></p>
+<p>Angka 1 di komponen ketiga bertugas membawa masuk <span class="math inline">\(b_1\)</span> dan <span class="math inline">\(b_2\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.22 (Translasi sebagai matriks 3 × 3)</div><div class="kotak-isi">
+<p>Tuliskan <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> sebagai matriks <span class="math inline">\(3 \times 3\)</span>, lalu geser hidung ikan <span class="math inline">\((3, 1)\)</span>.</p>
+<p><strong>Penyelesaian.</strong> Bagian linearnya matriks identitas, dan pergeserannya <span class="math inline">\((-2, 1)\)</span> masuk ke kolom ketiga:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; -2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} 3 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}.\]</span></p>
+<p>Dua komponen pertamanya memberi titik <span class="math inline">\((1, 2)\)</span>, sama dengan <span class="math inline">\((3 - 2,\ 1 + 1)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.23 (Berputar pada hidungnya)</div><div class="kotak-isi">
+<p>Ikan harus berputar 90° berlawanan arah jarum jam dengan pusat di hidungnya, yaitu <span class="math inline">\((3, 1)\)</span>, bukan di titik asal. Tentukan matriks <span class="math inline">\(3 \times 3\)</span>-nya.</p>
+<p><strong>Penyelesaian.</strong> Kita hanya punya matriks untuk rotasi dengan pusat titik asal. Jadi pindahkan dahulu hidungnya ke titik asal, putar, lalu kembalikan.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Aturan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">geser hidung ke titik asal</td>
+<td style="text-align: left;"><span class="math inline">\((x, y)\)</span> menjadi <span class="math inline">\((x - 3,\ y - 1)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">putar 90°</td>
+<td style="text-align: left;"><span class="math inline">\((p, q)\)</span> menjadi <span class="math inline">\((-q,\ p)\)</span>, jadi hasilnya <span class="math inline">\((-y + 1,\ x - 3)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kembalikan</td>
+<td style="text-align: left;">ditambah <span class="math inline">\((3, 1)\)</span>, jadi hasilnya <span class="math inline">\((-y + 4,\ x - 2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Matriksnya <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Cek: hidung <span class="math inline">\((3, 1)\)</span> dikirim ke <span class="math inline">\((-1 + 4,\ 3 - 2) = (3, 1)\)</span>, jadi hidungnya memang diam. Matriks yang sama diperoleh dengan mengalikan ketiga matriks <span class="math inline">\(3 \times 3\)</span> dari kanan ke kiri.</p>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<p>Koordinat homogen diperkenalkan jauh sebelum ada komputer. Empat orang menemukannya sendiri-sendiri, yaitu Bobillier, Plücker, Feuerbach, dan Möbius, dan karya Möbius tentang hal ini terbit pada tahun 1827 <span class="citation" data-cites="ghali2008">(<a href="bab01.html#ref-ghali2008" role="doc-biblioref">Ghali 2008, bb. 12</a> dan 13)</span>. Sekarang koordinat ini banyak dipakai di program grafika komputer.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-rangkuman7" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-rangkuman7"><span class="header-section-number">7.8</span> Rangkuman</h2>
+<ul>
+<li>Transformasi linear memenuhi dua syarat: <span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span> dan <span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span>.</li>
+<li>Transformasi linear selalu mengirim vektor nol ke vektor nol. Karena itu translasi bukan transformasi linear.</li>
+<li>Setiap transformasi linear adalah perkalian dengan matriks standarnya. Kolom matriks standar adalah bayangan vektor basis standar.</li>
+<li>Komposisi dua transformasi linear adalah perkalian matriksnya. Yang bekerja lebih dahulu ditulis di kanan.</li>
+<li>Kernel berisi semua masukan yang dikirim ke nol, dan jangkauan berisi semua keluaran yang bisa dicapai.</li>
+<li>Dua masukan punya bayangan yang sama tepat ketika selisihnya berada di dalam kernel.</li>
+</ul>
+<p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang7" class="quarto-xref">Tabel&nbsp;<span>7.2</span></a>.</p>
+<div id="tbl-lambang7" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;7.2: Cara membaca lambang di Bab 7
+</figcaption>
+<div aria-describedby="tbl-lambang7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span></td>
+<td style="text-align: left;">T dari R n ke R m</td>
+<td style="text-align: left;">transformasi dengan masukan di Rⁿ dan keluaran di Rᵐ</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(T(\mathbf{v})\)</span></td>
+<td style="text-align: left;">T dari v</td>
+<td style="text-align: left;">bayangan <span class="math inline">\(\mathbf{v}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(R_\theta\)</span></td>
+<td style="text-align: left;">R theta</td>
+<td style="text-align: left;">matriks rotasi sebesar <span class="math inline">\(\theta\)</span> berlawanan arah jarum jam</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(S \circ T\)</span></td>
+<td style="text-align: left;">S komposisi T</td>
+<td style="text-align: left;"><span class="math inline">\(T\)</span> dikerjakan dahulu, lalu <span class="math inline">\(S\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\ker(T)\)</span></td>
+<td style="text-align: left;">kernel T</td>
+<td style="text-align: left;">semua masukan yang bayangannya <span class="math inline">\(\mathbf{0}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\operatorname{ran}(T)\)</span></td>
+<td style="text-align: left;">jangkauan T</td>
+<td style="text-align: left;">semua bayangan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\((x, y, 1)\)</span></td>
+<td style="text-align: left;">x, y, satu</td>
+<td style="text-align: left;">koordinat homogen titik <span class="math inline">\((x, y)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: transformasi linear, matriks standar, skala, cermin, rotasi, geser miring, proyeksi, translasi, komposisi, kernel, jangkauan, satu-satu, pada, transformasi afin, koordinat homogen.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Catat pertanyaan pengunjung yang belum bisa kamu jawab di Pameran Kasus 1, lalu cari jawabannya.</label></li>
+<li><label><input type="checkbox">Periksa apakah model Kasus Pilihanmu memuat transformasi linear, lalu catat matriksnya.</label></li>
+<li><label><input type="checkbox">Kerjakan notebook praktik di Subbab <a href="#sec-praktik7" class="quarto-xref"><span>7.6</span></a>.</label></li>
+<li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a>.</label></li>
+<li><label><input type="checkbox">Baca ulang rangkuman Bab 1 sampai Bab 7 untuk persiapan UTS.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham7" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-cek-paham7"><span class="header-section-number">7.9</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa translasi bukan transformasi linear?</li>
+<li>Berapa banyak bayangan yang harus diketahui untuk menentukan transformasi linear dari R² ke R²? Mengapa cukup sebanyak itu?</li>
+<li>Apa isi kolom kedua matriks standar?</li>
+<li>Gambar dicerminkan dengan <span class="math inline">\(C\)</span> dahulu, lalu diputar dengan <span class="math inline">\(R\)</span>. Tuliskan matriks tunggalnya.</li>
+<li>Kernel sebuah transformasi hanya berisi vektor nol. Apa artinya bagi dua titik yang berbeda?</li>
+<li>Matriks standar <span class="math inline">\(T\)</span> berukuran <span class="math inline">\(2 \times 3\)</span>. Mengapa kernelnya pasti memuat vektor selain nol?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<ol>
+<li>Translasi mengirim titik asal ke tempat lain, sedangkan transformasi linear harus mengirim <span class="math inline">\(\mathbf{0}\)</span> ke <span class="math inline">\(\mathbf{0}\)</span> (Sifat 7.1).</li>
+<li>Dua, asalkan kedua vektornya bebas linear. Kedua vektor itu basis untuk R², jadi setiap vektor lain adalah kombinasi linearnya, dan bayangannya ikut ditentukan.</li>
+<li>Bayangan <span class="math inline">\(\mathbf{e}_2\)</span>.</li>
+<li><span class="math inline">\(RC\)</span>. Yang bekerja lebih dahulu ditulis di kanan.</li>
+<li>Dua titik yang berbeda selalu punya bayangan yang berbeda (Sifat 7.5).</li>
+<li>Rank-nya paling besar 2, jadi dimensi kernelnya paling sedikit <span class="math inline">\(3 - 2 = 1\)</span>.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan7" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-latihan7"><span class="header-section-number">7.10</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 7</div><div class="kotak-isi">
+<p>Syarat linear</p>
+<ol>
+<li>Periksa apakah setiap transformasi berikut linear: (i) <span class="math inline">\(T(x, y) = (2x - y,\ x)\)</span>, (ii) <span class="math inline">\(T(x, y) = (x,\ y^2)\)</span>, (iii) <span class="math inline">\(T(x, y) = (x + y,\ x - 5)\)</span>.</li>
+<li>Transformasi <span class="math inline">\(T\)</span> linear, dengan <span class="math inline">\(T(\mathbf{u}) = (1, 4)\)</span> dan <span class="math inline">\(T(\mathbf{v}) = (2, -1)\)</span>. Tentukan <span class="math inline">\(T(2\mathbf{u} + 3\mathbf{v})\)</span>.</li>
+<li>Diketahui <span class="math inline">\(T(1, 0) = (1, 2)\)</span>, <span class="math inline">\(T(0, 1) = (3, 0)\)</span>, dan <span class="math inline">\(T(1, 1) = (4, 3)\)</span>. Mungkinkah <span class="math inline">\(T\)</span> linear?</li>
+<li>Tunjukkan dengan Definisi 7.1 bahwa <span class="math inline">\(T(\mathbf{x}) = 5\mathbf{x}\)</span> linear.</li>
+</ol>
+<p>Matriks standar</p>
+<ol start="5">
+<li>Tentukan matriks standar <span class="math inline">\(T(x, y) = (3x + y,\ -x,\ 2y)\)</span>.</li>
+<li>Transformasi linear <span class="math inline">\(T\)</span> mengirim <span class="math inline">\(\mathbf{e}_1\)</span> ke <span class="math inline">\((0, 2)\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> ke <span class="math inline">\((-1, 1)\)</span>. Tentukan matriks standarnya dan <span class="math inline">\(T(3, -2)\)</span>.</li>
+<li>Transformasi linear <span class="math inline">\(T\)</span> memenuhi <span class="math inline">\(T(2, 1) = (5, 0)\)</span> dan <span class="math inline">\(T(1, 1) = (3, 1)\)</span>. Tentukan matriks standarnya.</li>
+<li>Berapa ukuran matriks standar transformasi linear dari R⁵ ke R²?</li>
+</ol>
+<p>Ragam transformasi dan komposisi</p>
+<ol start="9">
+<li>Tuliskan matriks standar untuk (i) perbesaran tiga kali ke segala arah, (ii) geser miring mendatar dengan <span class="math inline">\(k = -1\)</span>, dan (iii) rotasi 60° berlawanan arah jarum jam.</li>
+<li>Apa yang dilakukan matriks (i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span> dan (ii) <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{bmatrix}\)</span> pada bidang?</li>
+<li>Putarlah titik <span class="math inline">\((2, 0)\)</span> dan <span class="math inline">\((1, 1)\)</span> sebesar 45° berlawanan arah jarum jam.</li>
+<li>Gambar dicerminkan terhadap sumbu <span class="math inline">\(y\)</span>, lalu digeser miring mendatar dengan <span class="math inline">\(k = 1\)</span>. Tentukan matriks gabungannya. Apakah hasilnya sama kalau urutannya ditukar?</li>
+<li>Gambar dicerminkan terhadap sumbu <span class="math inline">\(x\)</span>, lalu terhadap garis <span class="math inline">\(y = x\)</span>. Transformasi tunggal apa yang menghasilkan akibat yang sama?</li>
+<li>Tentukan matriks standar proyeksi ortogonal ke garis <span class="math inline">\(y = 2x\)</span>.</li>
+</ol>
+<p>Kernel dan jangkauan</p>
+<ol start="15">
+<li>Tentukan kernel dan jangkauan <span class="math inline">\(T(x, y) = (x - y,\ 2x - 2y)\)</span>.</li>
+<li>Sebuah kamera memakai aturan <span class="math inline">\(T(x, y, z) = (x - z,\ y)\)</span>. Tentukan kernelnya, lalu sebutkan dua titik lain yang bayangannya sama dengan bayangan <span class="math inline">\((1, 1, 1)\)</span>.</li>
+<li>Matriks standar <span class="math inline">\(T: \mathbb{R}^4 \to \mathbb{R}^2\)</span> punya rank 2. Tentukan dimensi kernel dan dimensi jangkauannya.</li>
+</ol>
+<p>Bacaan mandiri</p>
+<ol start="18">
+<li>Tentukan apakah setiap transformasi berikut satu-satu dan apakah pada: (i) <span class="math inline">\(T(x, y) = (x,\ x + y,\ y)\)</span> dan (ii) <span class="math inline">\(T(x, y, z) = (x + y,\ y + z)\)</span>.</li>
+<li>Tentukan matriks <span class="math inline">\(3 \times 3\)</span> untuk rotasi 90° berlawanan arah jarum jam yang dilanjutkan dengan pergeseran sejauh <span class="math inline">\((2, 0)\)</span>. Tentukan juga matriksnya kalau urutannya ditukar, lalu bandingkan bayangan titik <span class="math inline">\((1, 1)\)</span>.</li>
+<li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-syarat" class="quarto-xref"><span>7.1</span></a> dan tulis alasannya.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 7</summary><div class="kotak-isi">
+<ol>
+<li>(i) Linear, dengan matriks standar <span class="math inline">\(\begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>. (ii) Tidak, karena <span class="math inline">\(T(0, 2) = (0, 4)\)</span>, sedangkan <span class="math inline">\(2T(0, 1) = (0, 2)\)</span>. (iii) Tidak, karena <span class="math inline">\(T(0, 0) = (0, -5)\)</span>.</li>
+<li><span class="math inline">\(2(1, 4) + 3(2, -1) = (8, 5)\)</span>.</li>
+<li>Tidak. Kalau <span class="math inline">\(T\)</span> linear, <span class="math inline">\(T(1, 1)\)</span> harus sama dengan <span class="math inline">\((1, 2) + (3, 0) = (4, 2)\)</span>.</li>
+<li><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = 5(\mathbf{u} + \mathbf{v}) = 5\mathbf{u} + 5\mathbf{v} = T(\mathbf{u}) + T(\mathbf{v})\)</span>, dan <span class="math inline">\(T(c\mathbf{u}) = 5(c\mathbf{u}) = c(5\mathbf{u}) = cT(\mathbf{u})\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 3 &amp; 1 \\ -1 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 2 &amp; 1 \end{bmatrix}\)</span>, dan <span class="math inline">\(T(3, -2) = 3(0, 2) - 2(-1, 1) = (2, 4)\)</span>.</li>
+<li>Karena <span class="math inline">\(\mathbf{e}_1 = (2, 1) - (1, 1)\)</span>, maka <span class="math inline">\(T(\mathbf{e}_1) = (2, -1)\)</span>. Karena <span class="math inline">\(\mathbf{e}_2 = 2(1, 1) - (2, 1)\)</span>, maka <span class="math inline">\(T(\mathbf{e}_2) = (1, 2)\)</span>. Matriksnya <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ -1 &amp; 2 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(2 \times 5\)</span>.</li>
+<li>(i) <span class="math inline">\(\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span>. (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{bmatrix}\)</span>. (iii) <span class="math inline">\(\frac{1}{2}\begin{bmatrix} 1 &amp; -\sqrt{3} \\ \sqrt{3} &amp; 1 \end{bmatrix}\)</span>.</li>
+<li>(i) Tinggi gambar menjadi setengahnya. (ii) Gambar dicerminkan terhadap garis <span class="math inline">\(y = -x\)</span>, karena <span class="math inline">\((1, 0)\)</span> pergi ke <span class="math inline">\((0, -1)\)</span> dan <span class="math inline">\((0, 1)\)</span> pergi ke <span class="math inline">\((-1, 0)\)</span>.</li>
+<li><span class="math inline">\((\sqrt{2}, \sqrt{2})\)</span> dan <span class="math inline">\((0, \sqrt{2})\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} -1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span>. Kalau urutannya ditukar, hasilnya <span class="math inline">\(\begin{bmatrix} -1 &amp; -1 \\ 0 &amp; 1 \end{bmatrix}\)</span>, jadi tidak sama.</li>
+<li><span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, yaitu rotasi 90° berlawanan arah jarum jam. Dua cermin menghasilkan satu putaran.</li>
+<li><span class="math inline">\(\frac{1}{5}\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}\)</span>, dari proyeksi <span class="math inline">\(\mathbf{e}_1\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> pada <span class="math inline">\((1, 2)\)</span>.</li>
+<li>Kernelnya garis <span class="math inline">\(y = x\)</span>, yaitu semua kelipatan <span class="math inline">\((1, 1)\)</span>. Jangkauannya garis <span class="math inline">\(y = 2x\)</span>, yaitu semua kelipatan <span class="math inline">\((1, 2)\)</span>.</li>
+<li><span class="math inline">\(\ker(T) = \{t(1, 0, 1)\}\)</span>. Contoh titik lain: <span class="math inline">\((0, 1, 0)\)</span> dan <span class="math inline">\((2, 1, 2)\)</span>. Ketiganya digambar di <span class="math inline">\((0, 1)\)</span>.</li>
+<li>Dimensi jangkauannya 2, dan dimensi kernelnya <span class="math inline">\(4 - 2 = 2\)</span>.</li>
+<li>(i) Satu-satu, tetapi tidak pada, karena rank-nya 2 dan keluarannya di R³. (ii) Pada, tetapi tidak satu-satu, karena rank-nya 2 dan masukannya di R³.</li>
+<li>Putar lalu geser: <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, dan <span class="math inline">\((1, 1)\)</span> dikirim ke <span class="math inline">\((1, 1)\)</span>. Geser lalu putar: <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, dan <span class="math inline">\((1, 1)\)</span> dikirim ke <span class="math inline">\((-1, 3)\)</span>.</li>
+<li>Linear, tidak linear, linear, tidak linear, linear, tidak linear.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-8" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-8">Selanjutnya di Bab 8</h2>
+<p>Bab 8 tidak membawa materi baru. Isinya latihan memilih alat dari ketujuh bab pertama, dan bab itu dibaca mandiri sebelum UTS. Setelah UTS, kita kembali ke SPL dengan soal yang jauh lebih besar, dan komputer yang mengerjakan eliminasinya. Ikan Dimas akan berenang lagi pada minggu ke-12, saat matriks dipakai untuk mengolah foto dan animasi.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, 1.9, 8.1, dan 8.2)</span>, <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.1 dan 8.2)</span>, <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.8, 1.9, dan 2.7)</span>, <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 7.1 dan 8.1)</span>, serta video tentang transformasi linear di <span class="citation" data-cites="sanderson2016">Sanderson (<a href="bab01.html#ref-sanderson2016" role="doc-biblioref">2016</a>)</span>.</p>
+</section>
+<section id="daftar-pustaka-bab-7" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-7">Daftar Pustaka Bab 7</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, dan Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12 ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, dan Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-ghali2008" class="csl-entry" role="listitem">
+Ghali, Sherif. 2008. <em>Introduction to Geometric Computing</em>. Springer. <a href="https://doi.org/10.1007/978-1-84800-115-2">https://doi.org/10.1007/978-1-84800-115-2</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, dan Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, edisi global. Pearson.
+</div>
+<div id="ref-sanderson2016" class="csl-entry" role="listitem">
+Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Seri video]</em>. 3Blue1Brown. <a href="https://www.3blue1brown.com/topics/linear-algebra">https://www.3blue1brown.com/topics/linear-algebra</a>.
+</div>
+<div id="ref-strang2023" class="csl-entry" role="listitem">
+Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6 ed. Wellesley-Cambridge Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/bidang2d.js" defer=""></script>
+<script src="assets/js/warna.js" defer=""></script>
+<script src="assets/js/jodoh.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/foto.js" defer=""></script>
+<script src="assets/js/kali.js" defer=""></script>
+<script src="assets/js/pengubah.js" defer=""></script>
+<script src="assets/js/pecahan.js" defer=""></script>
+<script src="assets/js/obe.js" defer=""></script>
+<script src="assets/js/duagaris.js" defer=""></script>
+<script src="assets/js/bidang3d.js" defer=""></script>
+<script src="assets/js/batal.js" defer=""></script>
+<script src="assets/js/sandi.js" defer=""></script>
+<script src="assets/js/span2d.js" defer=""></script>
+<script src="assets/js/kuda.js" defer=""></script>
+<script src="assets/js/kubus.js" defer=""></script>
+<script src="assets/js/alamat.js" defer=""></script>
+<script src="assets/js/kolom.js" defer=""></script>
+<script src="assets/js/duatitik.js" defer=""></script>
+<script src="assets/js/kamera.js" defer=""></script>
+<script src="assets/js/tujuhkunci.js" defer=""></script>
+<script src="assets/js/jalan.js" defer=""></script>
+<script src="assets/js/pelupa.js" defer=""></script>
+<script src="assets/js/mesininvers.js" defer=""></script>
+<script src="assets/js/undo.js" defer=""></script>
+<script src="assets/js/garisterbaik.js" defer=""></script>
+<script src="assets/js/penggaris.js" defer=""></script>
+<script src="assets/js/kofaktor.js" defer=""></script>
+<script src="assets/js/sutradara.js" defer=""></script>
+<script src="assets/js/mejafoto.js" defer=""></script>
+<script src="assets/js/pemburu.js" defer=""></script>
+<script src="assets/js/ramalan.js" defer=""></script>
+<script src="assets/js/sebaran.js" defer=""></script>
+<script src="assets/js/penggeserpca.js" defer=""></script>
+<script src="assets/js/kartumatriks.js" defer=""></script>
+<script src="assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab06.html" class="pagination-link" aria-label="Bebas Linear, Basis, dan Rank">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab08.html" class="pagination-link" aria-label="Merangkai Bab 1 sampai 7">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Aljabar Linear · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

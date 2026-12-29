@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Invers Matriks: Tombol Batal – Aljabar Linear</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab11.html" rel="next">
+<link href="./bab09.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a86cc71eaca067b377c4398893ce0639.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2004c4040a9dac184981a5ee2fd8f34c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab10.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aljabar Linear</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Aljabar-Linear.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cek-bekal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cek Bekal</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Vektor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Matriks</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sistem Persamaan Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Invers Matriks dan Pesan Rahasia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ruang Vektor dan Span</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bebas Linear, Basis, dan Rank</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transformasi Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Transformasi Linear dalam Aksi: Grafika dan Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Nilai dan Vektor Eigen: Arah yang Keras Kepala</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Eigen untuk Data: PCA dan Kompresi Citra</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Peta Besar Aljabar Linear</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-misi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Panduan Misi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-pameran.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Persiapan Pameran Kasus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./panduan-lembar-rumus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Menyusun Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./latihan-angka.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Latihan dengan Angka Baru</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-invers-gj" id="toc-sec-invers-gj" class="nav-link active" data-scroll-target="#sec-invers-gj"><span class="header-section-number">10.1</span> Tiga soal dalam satu eliminasi</a></li>
+  <li><a href="#sec-syarat-invers" id="toc-sec-syarat-invers" class="nav-link" data-scroll-target="#sec-syarat-invers"><span class="header-section-number">10.2</span> Filter yang tidak bisa dibatalkan</a></li>
+  <li><a href="#sec-pakai-invers" id="toc-sec-pakai-invers" class="nav-link" data-scroll-target="#sec-pakai-invers"><span class="header-section-number">10.3</span> Kapan invers berguna</a></li>
+  <li><a href="#sec-kuadrat-terkecil" id="toc-sec-kuadrat-terkecil" class="nav-link" data-scroll-target="#sec-kuadrat-terkecil"><span class="header-section-number">10.4</span> Data yang tidak mau segaris</a>
+  <ul class="collapse">
+  <li><a href="#persamaan-normal" id="toc-persamaan-normal" class="nav-link" data-scroll-target="#persamaan-normal"><span class="header-section-number">10.4.1</span> Persamaan normal</a></li>
+  </ul></li>
+  <li><a href="#sec-praktik10" id="toc-sec-praktik10" class="nav-link" data-scroll-target="#sec-praktik10"><span class="header-section-number">10.5</span> Praktik: undo dan garis tren</a>
+  <ul class="collapse">
+  <li><a href="#langkah-1-fungsi-invers" id="toc-langkah-1-fungsi-invers" class="nav-link" data-scroll-target="#langkah-1-fungsi-invers"><span class="header-section-number">10.5.1</span> Langkah 1: fungsi invers</a></li>
+  <li><a href="#langkah-2-filter-senja-dan-pembatalnya" id="toc-langkah-2-filter-senja-dan-pembatalnya" class="nav-link" data-scroll-target="#langkah-2-filter-senja-dan-pembatalnya"><span class="header-section-number">10.5.2</span> Langkah 2: filter senja dan pembatalnya</a></li>
+  <li><a href="#langkah-3-filter-hitam-putih" id="toc-langkah-3-filter-hitam-putih" class="nav-link" data-scroll-target="#langkah-3-filter-hitam-putih"><span class="header-section-number">10.5.3</span> Langkah 3: filter hitam-putih</a></li>
+  <li><a href="#langkah-4-garis-tren" id="toc-langkah-4-garis-tren" class="nav-link" data-scroll-target="#langkah-4-garis-tren"><span class="header-section-number">10.5.4</span> Langkah 4: garis tren</a></li>
+  </ul></li>
+  <li><a href="#sec-mandiri10" id="toc-sec-mandiri10" class="nav-link" data-scroll-target="#sec-mandiri10"><span class="header-section-number">10.6</span> Baca mandiri</a>
+  <ul class="collapse">
+  <li><a href="#teorema-matriks-invertibel" id="toc-teorema-matriks-invertibel" class="nav-link" data-scroll-target="#teorema-matriks-invertibel"><span class="header-section-number">10.6.1</span> Teorema matriks invertibel</a></li>
+  <li><a href="#mengapa-cara-berdampingan-itu-bekerja" id="toc-mengapa-cara-berdampingan-itu-bekerja" class="nav-link" data-scroll-target="#mengapa-cara-berdampingan-itu-bekerja"><span class="header-section-number">10.6.2</span> Mengapa cara berdampingan itu bekerja</a></li>
+  <li><a href="#gaussjordan-untuk-sandi-hill" id="toc-gaussjordan-untuk-sandi-hill" class="nav-link" data-scroll-target="#gaussjordan-untuk-sandi-hill"><span class="header-section-number">10.6.3</span> Gauss–Jordan untuk sandi Hill</a></li>
+  <li><a href="#mengapa-eliminasi-lebih-disarankan-daripada-invers" id="toc-mengapa-eliminasi-lebih-disarankan-daripada-invers" class="nav-link" data-scroll-target="#mengapa-eliminasi-lebih-disarankan-daripada-invers"><span class="header-section-number">10.6.4</span> Mengapa eliminasi lebih disarankan daripada invers</a></li>
+  <li><a href="#regresi-dengan-lebih-dari-satu-variabel-pengayaan" id="toc-regresi-dengan-lebih-dari-satu-variabel-pengayaan" class="nav-link" data-scroll-target="#regresi-dengan-lebih-dari-satu-variabel-pengayaan"><span class="header-section-number">10.6.5</span> Regresi dengan lebih dari satu variabel (pengayaan)</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman10" id="toc-sec-rangkuman10" class="nav-link" data-scroll-target="#sec-rangkuman10"><span class="header-section-number">10.7</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham10" id="toc-sec-cek-paham10" class="nav-link" data-scroll-target="#sec-cek-paham10"><span class="header-section-number">10.8</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan10" id="toc-sec-latihan10" class="nav-link" data-scroll-target="#sec-latihan10"><span class="header-section-number">10.9</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-11" id="toc-selanjutnya-di-bab-11" class="nav-link" data-scroll-target="#selanjutnya-di-bab-11">Selanjutnya di Bab 11</a></li>
+  <li><a href="#daftar-pustaka-bab-10" id="toc-daftar-pustaka-bab-10" class="nav-link" data-scroll-target="#daftar-pustaka-bab-10">Daftar Pustaka Bab 10</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab10" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Invers Matriks: Tombol Batal</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 10</div><div class="kotak-isi">
+<p>Tujuan: setelah mempelajari bab ini, kamu mampu menghitung invers matriks dengan eliminasi Gauss–Jordan, menentukan kapan invers tidak ada, menyelesaikan SPL dengan invers, dan menentukan garis regresi dengan persamaan normal (Sub-CPMK 63, tingkat C3, menerapkan).</p>
+<ul>
+<li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-invers-gj" class="quarto-xref"><span>10.1</span></a> sampai <a href="#sec-kuadrat-terkecil" class="quarto-xref"><span>10.4</span></a>.</li>
+<li>Praktik di kelas (sekitar 100 menit): Subbab <a href="#sec-praktik10" class="quarto-xref"><span>10.5</span></a>, di Google Colab.</li>
+<li>Baca mandiri (sekitar 60 menit): Subbab <a href="#sec-mandiri10" class="quarto-xref"><span>10.6</span></a>.</li>
+<li>Hasil minggu ini: Misi 3 bagian 1C (tombol undo) dan Kasus Pilihan bagian 2 mulai dikerjakan, dan Kuis 3 dibuka di Edlink.</li>
+</ul>
+</div></div>
+<p>Sinta mengirim foto pantai ke grup. Langitnya jingga, pasirnya jingga, dan Dimas yang berdiri di tengah juga jingga.</p>
+<p>“Bagus filternya,” tulis Rani. “Foto aslinya mana?”</p>
+<p>“Terhapus. Tinggal yang ini.”</p>
+<p>“Kamu masih ingat angka filternya?”</p>
+<p>Sinta masih ingat. Sepuluh menit kemudian Rani mengirim balik foto aslinya, tepat sampai ke warna baju Dimas (<a href="#fig-senja" class="quarto-xref">Gambar&nbsp;<span>10.1</span></a>).</p>
+<div id="fig-senja" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga gambar pantai. Kiri: langit biru dan laut biru. Tengah: gambar yang sama dengan warna jingga. Kanan: gambar yang kembali sama dengan gambar kiri.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-senja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-senja.svg" class="img-fluid figure-img" alt="Tiga gambar pantai. Kiri: langit biru dan laut biru. Tengah: gambar yang sama dengan warna jingga. Kanan: gambar yang kembali sama dengan gambar kiri.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-senja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filternya dibatalkan. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<p>Di Bab 4, kita membatalkan matriks <span class="math inline">\(2 \times 2\)</span> dengan sebuah rumus. Warna piksel punya tiga angka, jadi matriks filternya <span class="math inline">\(3 \times 3\)</span>, dan rumus itu tidak berlaku lagi. Yang tetap berlaku adalah mesin Gauss–Jordan dari Bab 9. Bab ini memakainya untuk dua pekerjaan: membatalkan sesuatu yang masih bisa dibatalkan, dan mencari jawaban terbaik saat SPL-nya sama sekali tidak punya solusi.</p>
+<section id="sec-invers-gj" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-invers-gj"><span class="header-section-number">10.1</span> Tiga soal dalam satu eliminasi</h2>
+<p>Mencari invers <span class="math inline">\(A\)</span> berarti mencari matriks <span class="math inline">\(X\)</span> dengan <span class="math inline">\(AX = I\)</span>. Bacalah persamaan itu kolom demi kolom. Untuk matriks <span class="math inline">\(3 \times 3\)</span>, kolom-kolom <span class="math inline">\(X\)</span> adalah tiga vektor yang belum diketahui, dan masing-masing memenuhi satu SPL:</p>
+<p><span class="math display">\[A\mathbf{x}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \qquad A\mathbf{x}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}, \qquad A\mathbf{x}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}.\]</span></p>
+<p>Matriks koefisien ketiga SPL itu sama. Karena itu, langkah eliminasinya juga sama, dan ketiga ruas kanannya boleh dikerjakan sekaligus. Letakkan ketiganya berdampingan di kanan <span class="math inline">\(A\)</span>. Yang terbentuk adalah <span class="math inline">\(\left[A \mid I\right]\)</span>, dibaca “A diperbesar dengan I”.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 10.1 (Invers dengan Gauss–Jordan)</div><div class="kotak-isi">
+<p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Kerjakan eliminasi Gauss–Jordan pada <span class="math inline">\(\left[A \mid I\right]\)</span>.</p>
+<ol>
+<li>Jika bagian kirinya berubah menjadi <span class="math inline">\(I\)</span>, bagian kanannya adalah <span class="math inline">\(A^{-1}\)</span>.</li>
+<li>Jika bagian kirinya mendapat baris nol, <span class="math inline">\(A\)</span> tidak punya invers.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.5, hlm. 53–61)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.2, hlm. 135–144)</span>.</p>
+</div></div>
+<p>Ditulis singkat, <span class="math inline">\(\left[A \mid I\right]\)</span> menjadi <span class="math inline">\(\left[I \mid A^{-1}\right]\)</span>. Contoh 4.12 sebenarnya sudah melakukan hal ini. Bedanya, di sana hasil pada <span class="math inline">\(A\)</span> dan hasil pada <span class="math inline">\(I\)</span> ditulis di dua kolom tabel yang terpisah.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.1 (Dibandingkan dengan rumus)</div><div class="kotak-isi">
+<p>Tentukan invers dari <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}\)</span> dengan Gauss–Jordan, lalu cocokkan dengan rumus <span class="math inline">\(2 \times 2\)</span>.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|cc} 2 &amp; 6 &amp; 1 &amp; 0 \\ 1 &amp; 4 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A\)</span> dan <span class="math inline">\(I\)</span> berdampingan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow \frac{1}{2}R_1\)</span></td>
+<td style="text-align: left;">Pivot pertama menjadi 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 3 &amp; \frac{1}{2} &amp; 0 \\ 1 &amp; 4 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Bagian kanan ikut dibagi 2.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 3 &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 1 &amp; -\frac{1}{2} &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Pivot kedua sudah 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - 3R_2\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 0 &amp; 2 &amp; -3 \\ 0 &amp; 1 &amp; -\frac{1}{2} &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Bagian kiri sudah <span class="math inline">\(I\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi <span class="math inline">\(A^{-1} = \begin{bmatrix} 2 &amp; -3 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Menurut Sifat 4.2, determinannya <span class="math inline">\(2 \cdot 4 - 6 \cdot 1 = 2\)</span> dan inversnya <span class="math inline">\(\frac{1}{2}\begin{bmatrix} 4 &amp; -6 \\ -1 &amp; 2 \end{bmatrix}\)</span>. Hasilnya sama.</p>
+</div></div>
+<p>Untuk matriks <span class="math inline">\(2 \times 2\)</span>, rumusnya lebih cepat. Untuk matriks <span class="math inline">\(3 \times 3\)</span> ke atas, Gauss–Jordan-lah yang kita pakai.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.2 (Membatalkan filter senja)</div><div class="kotak-isi">
+<p>Filter Sinta mengubah warna piksel <span class="math inline">\((m, h, b)\)</span>, yaitu merah, hijau, dan biru, menjadi <span class="math inline">\((2m + h,\ m + h,\ h + b)\)</span>. Tentukan matriks filternya dan matriks pembatalnya.</p>
+<p><strong>Penyelesaian.</strong> Matriks filternya <span class="math inline">\(F = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\)</span>. Angkanya sengaja dibuat bulat supaya mudah dihitung.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 2 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> dan <span class="math inline">\(I\)</span> berdampingan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftrightarrow R_2\)</span></td>
+<td style="text-align: left;">Pivotnya menjadi 1 tanpa pecahan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>, lalu <span class="math inline">\(R_2 \leftarrow -R_2\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 1, lalu membuat pivot kedua 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Kolom 1 selesai.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 2.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; -2 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Bagian kiri sudah <span class="math inline">\(I\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Matriks pembatalnya <span class="math inline">\(F^{-1} = \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}\)</span>.</p>
+</div></div>
+<p>Hitungan sepanjang itu mudah tergelincir. Untungnya memeriksanya murah: kalikan <span class="math inline">\(A\)</span> dengan hasilmu, dan lihat apakah yang keluar <span class="math inline">\(I\)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.3 (Memeriksa hasilnya)</div><div class="kotak-isi">
+<p>Periksa invers pada Contoh 10.2, lalu coba pada satu piksel.</p>
+<p><strong>Penyelesaian.</strong> Kalikan <span class="math inline">\(F\)</span> dengan hasilnya:</p>
+<p><span class="math display">\[\begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Sekarang ambil piksel <span class="math inline">\((4, 2, 3)\)</span>. Filternya memberi <span class="math inline">\((2 \cdot 4 + 2,\ 4 + 2,\ 2 + 3) = (10, 6, 5)\)</span>. Pembatalnya memberi <span class="math inline">\((10 - 6,\ -10 + 12,\ 10 - 12 + 5) = (4, 2, 3)\)</span>. Warnanya kembali.</p>
+</div></div>
+<p>Definisi 4.1 meminta <span class="math inline">\(AB = I\)</span> dan <span class="math inline">\(BA = I\)</span>. Untuk matriks persegi, memeriksa salah satunya sudah cukup, karena yang lain pasti ikut benar <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 1.6, hlm. 62–68)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.4 (Entri kiri atas nol)</div><div class="kotak-isi">
+<p>Tentukan invers dari <span class="math inline">\(A = \begin{bmatrix} 0 &amp; 1 &amp; 2 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 4 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 0 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 4 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Entri kiri atas nol, jadi baris harus ditukar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftrightarrow R_2\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span></td>
+<td style="text-align: left;">Kedua bagian ikut ditukar dan dikurangi.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 3 &amp; 0 &amp; -1 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Kolom 1 selesai.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - R_2\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 2.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 0 &amp; -1 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Kolom 2 selesai, dan pivot ketiga sudah 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 + R_3\)</span> dan <span class="math inline">\(R_2 \leftarrow R_2 - 2R_3\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 3.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 0 &amp; 0 &amp; -2 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 &amp; 3 &amp; 2 &amp; -2 \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Bagian kiri sudah <span class="math inline">\(I\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi <span class="math inline">\(A^{-1} = \begin{bmatrix} -2 &amp; 0 &amp; 1 \\ 3 &amp; 2 &amp; -2 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}\)</span>. Cek baris 1 dari <span class="math inline">\(AA^{-1}\)</span>: <span class="math inline">\(0 \cdot (-2, 0, 1) + 1 \cdot (3, 2, -2) + 2 \cdot (-1, -1, 1) = (1, 0, 0)\)</span>.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: bagian kanan tertinggal</div><div class="kotak-isi">
+<p>Setiap OBE berlaku untuk seluruh baris, yaitu enam angka pada matriks <span class="math inline">\(3 \times 3\)</span>. Yang paling sering lupa adalah menukar bagian kanan saat bagian kirinya ditukar, dan membagi bagian kanan saat pivotnya dijadikan 1. Pemeriksaan <span class="math inline">\(AA^{-1} = I\)</span> akan menangkap keduanya.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Mesin Invers (sekitar 8 menit)</div><div class="kotak-isi">
+<ol>
+<li>Pilih <strong>Filter senja</strong>, lalu tekan <strong>Langkah berikutnya</strong> satu demi satu. Perhatikan bagaimana <span class="math inline">\(I\)</span> berpindah dari kanan ke kiri.</li>
+<li>Pilih <strong>Perlu ditukar</strong>. Tebak bagian kanannya sebelum menekan tombol.</li>
+<li>Pilih <strong>Tanpa invers</strong>. Di langkah mana kamu tahu bahwa mesinnya harus berhenti?</li>
+</ol>
+<div class="sim" data-sim="mesininvers"></div>
+</div></div>
+</section>
+<section id="sec-syarat-invers" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-syarat-invers"><span class="header-section-number">10.2</span> Filter yang tidak bisa dibatalkan</h2>
+<p>Seminggu kemudian Sinta mengirim foto hitam-putih. “Ini juga bisa dikembalikan, kan? Angkanya masih kusimpan.”</p>
+<p>Kali ini Rani angkat tangan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.5 (Baris yang habis)</div><div class="kotak-isi">
+<p>Coba tentukan invers dari <span class="math inline">\(B = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 7 \\ 3 &amp; 7 &amp; 10 \end{bmatrix}\)</span>.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 0 &amp; 0 \\ 2 &amp; 5 &amp; 7 &amp; 0 &amp; 1 &amp; 0 \\ 3 &amp; 7 &amp; 10 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(B\)</span> dan <span class="math inline">\(I\)</span> berdampingan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span></td>
+<td style="text-align: left;">Membersihkan kolom 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; -2 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; -3 &amp; 0 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Bagian kiri baris 2 dan baris 3 sama.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span></td>
+<td style="text-align: left;">Menolkan entri di bawah pivot kedua.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{ccc|ccc} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; -2 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; -1 &amp; -1 &amp; 1 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Bagian kiri baris 3 habis.</td>
+</tr>
+</tbody>
+</table>
+<p>Bagian kiri tidak mungkin lagi menjadi <span class="math inline">\(I\)</span>, jadi <span class="math inline">\(B\)</span> tidak punya invers. Bagian kanan baris 3 bahkan memberi tahu sebabnya. Angka <span class="math inline">\((-1, -1, 1)\)</span> berarti <span class="math inline">\(-1\)</span> kali baris 1, ditambah <span class="math inline">\(-1\)</span> kali baris 2, ditambah baris 3 sama dengan nol. Dengan kata lain, baris 3 adalah jumlah baris 1 dan baris 2.</p>
+</div></div>
+<p>Foto hitam-putih mengalami hal yang sama. Ketiga angka warna diganti dengan satu angka kecerahan, dan dua warna yang berbeda bisa mendapat angka yang sama.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.6 (Mengapa foto hitam-putih tidak bisa dikembalikan)</div><div class="kotak-isi">
+<p>Sebuah filter hitam-putih menghitung <span class="math inline">\(y = 0{,}3m + 0{,}6h + 0{,}1b\)</span>, lalu memakai <span class="math inline">\(y\)</span> untuk ketiga warna. Tunjukkan bahwa filter ini tidak bisa dibatalkan.</p>
+<p><strong>Penyelesaian.</strong> Matriks filternya</p>
+<p><span class="math display">\[G = \begin{bmatrix} 0{,}3 &amp; 0{,}6 &amp; 0{,}1 \\ 0{,}3 &amp; 0{,}6 &amp; 0{,}1 \\ 0{,}3 &amp; 0{,}6 &amp; 0{,}1 \end{bmatrix}.\]</span></p>
+<p>Ketiga barisnya sama, jadi setelah kolom 1 dibersihkan, baris 2 dan baris 3 habis. Pivotnya hanya satu, dan <span class="math inline">\(G\)</span> tidak punya invers.</p>
+<p>Alasannya terlihat pada warnanya. Warna <span class="math inline">\((100, 50, 50)\)</span> memberi <span class="math inline">\(y = 30 + 30 + 5 = 65\)</span>. Warna <span class="math inline">\((20, 95, 20)\)</span> memberi <span class="math inline">\(y = 6 + 57 + 2 = 65\)</span>. Merah bata dan hijau daun berubah menjadi abu-abu yang sama. Dari angka 65 saja, tidak ada yang bisa tahu mana warna asalnya.</p>
+</div></div>
+<div class="oto oto-pusing maskot-veko"><span class="oto-ava"><img src="assets/img/veko-pusing.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
+<p>Jangan tanya aku warna bajunya. Yang sampai kepadaku cuma angka 65.</p>
+</div></div>
+<p>Selisih kedua warna itu, yaitu <span class="math inline">\((80, -45, 30)\)</span>, dikirim <span class="math inline">\(G\)</span> ke nol. Di Bab 7 kita menyebutnya anggota kernel. Selama kernelnya memuat vektor selain nol, ada masukan berbeda yang menghasilkan keluaran yang sama, dan pembatalan menjadi mustahil.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 10.2 (Syarat matriks punya invers)</div><div class="kotak-isi">
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n \times n\)</span>, pernyataan berikut semuanya benar atau semuanya salah:</p>
+<ol>
+<li><span class="math inline">\(A\)</span> punya invers;</li>
+<li>RREF <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I\)</span>, yaitu <span class="math inline">\(A\)</span> punya <span class="math inline">\(n\)</span> pivot;</li>
+<li>rank <span class="math inline">\(A\)</span> adalah <span class="math inline">\(n\)</span>;</li>
+<li>kolom-kolom <span class="math inline">\(A\)</span> bebas linear.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.3, hlm. 145–149)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.5, hlm. 53–61, dan Subbab 4.9, hlm. 276–290)</span>.</p>
+</div></div>
+<p>Jadi kamu boleh memeriksa syarat mana pun yang paling mudah. Kalau satu syarat gagal, semuanya gagal. Bentuk lengkap sifat ini ada di bagian baca mandiri.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.7 (Mencari nilai yang merusak invers)</div><div class="kotak-isi">
+<p>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 3 &amp; k \end{bmatrix}\)</span> tidak punya invers?</p>
+<p><strong>Penyelesaian.</strong> Untuk mencari syaratnya, bagian kanan tidak perlu ditulis. Operasi <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, memberi</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 3 &amp; k \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; k - 2 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; k - 4 \end{bmatrix}.\]</span></p>
+<p>Pivot ketiga hilang tepat ketika <span class="math inline">\(k - 4 = 0\)</span>. Jadi hanya <span class="math inline">\(k = 4\)</span> yang membuat matriks ini singular. Untuk nilai <span class="math inline">\(k\)</span> yang lain, inversnya ada.</p>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Kuis Kilat: bisa dibatalkan?">
+<script type="application/json">
+{"opsi": {"a": "Bisa", "b": "Tidak bisa"},
+ "soal": [
+  {"q": "Filter yang menukar merah dengan biru", "a": "a", "why": "Tukar sekali lagi, dan warnanya kembali. Matriksnya punya 3 pivot."},
+  {"q": "Filter yang membuang warna biru, sehingga angka birunya selalu 0", "a": "b", "why": "Dua warna yang hanya berbeda birunya menjadi sama. Baris ketiganya nol."},
+  {"q": "Setelah eliminasi pada [A | I], bagian kiri baris terakhir (0, 0, 0)", "a": "b", "why": "Bagian kiri tidak mungkin menjadi I."},
+  {"q": "Matriks 3 × 3 dengan rank 3", "a": "a", "why": "Rank sama dengan banyaknya kolom, jadi semua syarat pada Sifat 10.2 terpenuhi."},
+  {"q": "Matriks 3 × 3 yang kolom ketiganya dua kali kolom pertama", "a": "b", "why": "Kolomnya bergantung linear."},
+  {"q": "Matriks persegi A, dan SPL Ax = b punya tepat satu solusi untuk sebuah b", "a": "a", "why": "Solusi tunggal berarti tidak ada variabel bebas, jadi setiap kolom punya pivot."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-pakai-invers" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-pakai-invers"><span class="header-section-number">10.3</span> Kapan invers berguna</h2>
+<p>Sifat 4.3 berkata bahwa solusi <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> adalah <span class="math inline">\(\mathbf{x} = A^{-1}\mathbf{b}\)</span>. Untuk satu ruas kanan, menghitung invers dahulu adalah jalan memutar. Invers baru terasa manfaatnya kalau ruas kanannya banyak, atau kalau kamu ingin tahu pengaruh setiap data.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.8 (Tiga piksel sekaligus)</div><div class="kotak-isi">
+<p>Tiga piksel dari foto Sinta berwarna <span class="math inline">\((10, 6, 5)\)</span>, <span class="math inline">\((7, 5, 4)\)</span>, dan <span class="math inline">\((3, 2, 6)\)</span> setelah filter senja. Tentukan warna aslinya.</p>
+<p><strong>Penyelesaian.</strong> Susun ketiga piksel sebagai kolom sebuah matriks, lalu kalikan sekali dengan <span class="math inline">\(F^{-1}\)</span> dari Contoh 10.2:</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}\begin{bmatrix} 10 &amp; 7 &amp; 3 \\ 6 &amp; 5 &amp; 2 \\ 5 &amp; 4 &amp; 6 \end{bmatrix} = \begin{bmatrix} 4 &amp; 2 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 3 &amp; 1 &amp; 5 \end{bmatrix}.\]</span></p>
+<p>Warna aslinya <span class="math inline">\((4, 2, 3)\)</span>, <span class="math inline">\((2, 3, 1)\)</span>, dan <span class="math inline">\((1, 1, 5)\)</span>. Foto dengan satu juta piksel dikerjakan dengan cara yang sama. Matriksnya hanya menjadi lebih lebar, dan inversnya tetap dihitung sekali saja.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.9 (Kalau satu struk salah catat)</div><div class="kotak-isi">
+<p>Matriks koefisien pada Contoh 3.9 punya invers</p>
+<p><span class="math display">\[A^{-1} = \frac{1}{5}\begin{bmatrix} 9 &amp; -1 &amp; -2 \\ -7 &amp; 3 &amp; 1 \\ 3 &amp; -2 &amp; 1 \end{bmatrix}.\]</span></p>
+<p>Total belanjaan kedua ternyata 22 ribu rupiah, bukan 21 ribu. Tanpa mengulang eliminasi, tentukan harga yang baru.</p>
+<p><strong>Penyelesaian.</strong> Ruas kanannya berubah dari <span class="math inline">\(\mathbf{b}\)</span> menjadi <span class="math inline">\(\mathbf{b} + (0, 1, 0)\)</span>. Solusi barunya</p>
+<p><span class="math display">\[A^{-1}\left(\mathbf{b} + \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}\right) = A^{-1}\mathbf{b} + A^{-1}\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}.\]</span></p>
+<p>Suku pertama adalah harga yang lama, yaitu <span class="math inline">\((5, 3, 2)\)</span>. Suku kedua adalah kolom kedua <span class="math inline">\(A^{-1}\)</span>, yaitu <span class="math inline">\(\left(-\frac{1}{5}, \frac{3}{5}, -\frac{2}{5}\right)\)</span>. Jadi kopi turun 200 rupiah menjadi 4.800, roti naik 600 rupiah menjadi 3.600, dan susu turun 400 rupiah menjadi 1.600.</p>
+</div></div>
+<p>Contoh itu memberi arti pada setiap kolom <span class="math inline">\(A^{-1}\)</span>: kolom ke-<span class="math inline">\(j\)</span> adalah perubahan solusi kalau data ke-<span class="math inline">\(j\)</span> naik satu satuan. Kolom dengan angka yang besar menandai data yang harus dicatat paling hati-hati. Pertanyaan seperti ini juga ada di Kasus Pilihan bagian 2.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Tombol Undo (sekitar 8 menit)</div><div class="kotak-isi">
+<ol>
+<li>Pakai filter <strong>Senja</strong>, lalu tekan <strong>Undo</strong>. Berapa selisih terbesarnya?</li>
+<li>Ubah cara menyimpannya menjadi <strong>bulat 0 sampai 255</strong>, lalu ulangi. Bagian foto mana yang rusak, dan mengapa?</li>
+<li>Pakai filter <strong>Hitam-putih</strong>. Apa yang terjadi pada tombol Undo?</li>
+</ol>
+<div class="sim" data-sim="undo"></div>
+</div></div>
+</section>
+<section id="sec-kuadrat-terkecil" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="sec-kuadrat-terkecil"><span class="header-section-number">10.4</span> Data yang tidak mau segaris</h2>
+<p>Sejauh ini kita mencari solusi yang tepat. Data dari kehidupan nyata jarang serapi itu.</p>
+<p>Rani mencatat ongkos ojek dalam ribu rupiah selama empat hari. Ia menduga ongkosnya terdiri dari tarif dasar <span class="math inline">\(c_0\)</span> ditambah tarif per kilometer <span class="math inline">\(c_1\)</span>.</p>
+<div id="tbl-ojek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ojek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.1: Empat perjalanan Rani. Sumber: data rekaan
+</figcaption>
+<div aria-describedby="tbl-ojek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jarak <span class="math inline">\(x\)</span> (km)</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ongkos <span class="math inline">\(y\)</span> (ribu rupiah)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">17</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.10 (Empat persamaan, dua peubah)</div><div class="kotak-isi">
+<p>Tunjukkan bahwa tidak ada garis <span class="math inline">\(y = c_0 + c_1x\)</span> yang melewati keempat titik pada <a href="#tbl-ojek" class="quarto-xref">Tabel&nbsp;<span>10.1</span></a>.</p>
+<p><strong>Penyelesaian.</strong> Setiap perjalanan memberi satu persamaan: <span class="math inline">\(c_0 + c_1 = 8\)</span>, <span class="math inline">\(c_0 + 2c_1 = 9\)</span>, <span class="math inline">\(c_0 + 3c_1 = 12\)</span>, dan <span class="math inline">\(c_0 + 4c_1 = 17\)</span>. Dalam bentuk matriks,</p>
+<p><span class="math display">\[\underbrace{\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}}_{A}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \underbrace{\begin{bmatrix} 8 \\ 9 \\ 12 \\ 17 \end{bmatrix}}_{\mathbf{b}}.\]</span></p>
+<p>Dua persamaan pertama memberi <span class="math inline">\(c_1 = 1\)</span> dan <span class="math inline">\(c_0 = 7\)</span>. Masukkan ke persamaan ketiga: <span class="math inline">\(7 + 3 = 10\)</span>, padahal seharusnya 12. SPL-nya tidak konsisten.</p>
+</div></div>
+<p>SPL ini tidak punya solusi, tetapi pertanyaan Rani tetap masuk akal: garis mana yang paling cocok? Untuk menjawabnya, kita perlu ukuran untuk “paling cocok”.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 10.1 (Selisih dan kuadrat terkecil)</div><div class="kotak-isi">
+<p>Untuk SPL <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> dan sebuah tebakan <span class="math inline">\(\mathbf{x}\)</span>, vektor</p>
+<p><span class="math display">\[\mathbf{e} = \mathbf{b} - A\mathbf{x}\]</span></p>
+<p>disebut <strong>selisih</strong> (<em>residual</em>). <strong>Solusi kuadrat terkecil</strong> (<em>least squares solution</em>) adalah <span class="math inline">\(\mathbf{x}\)</span> yang membuat <span class="math inline">\(\lVert \mathbf{e} \rVert^2 = e_1^2 + e_2^2 + \cdots + e_m^2\)</span> sekecil mungkin.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 6.4, hlm. 376–384)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 12.1, hlm. 225–226)</span>.</p>
+</div></div>
+<p>Komponen <span class="math inline">\(\mathbf{e}\)</span> adalah nilai data dikurangi nilai garis, satu untuk setiap titik. Selisihnya dikuadratkan supaya selisih positif dan negatif tidak saling menghapus, dan supaya satu kesalahan besar lebih merugikan daripada beberapa kesalahan kecil.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.11 (Membandingkan dua tebakan)</div><div class="kotak-isi">
+<p>Dimas menebak garis <span class="math inline">\(y = 7 + x\)</span>, dan Sinta menebak <span class="math inline">\(y = 5 + 3x\)</span>. Garis siapa yang lebih cocok dengan data Rani?</p>
+<p><strong>Penyelesaian.</strong> Hitung selisih setiap titik, lalu jumlahkan kuadratnya.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">Data</th>
+<th style="text-align: center;">Garis Dimas</th>
+<th style="text-align: center;">Selisih</th>
+<th style="text-align: center;">Garis Sinta</th>
+<th style="text-align: center;">Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Jumlah kuadrat selisih garis Dimas <span class="math inline">\(0 + 0 + 4 + 36 = 40\)</span>. Untuk garis Sinta, <span class="math inline">\(0 + 4 + 4 + 0 = 8\)</span>. Garis Sinta jauh lebih cocok, walaupun garis Dimas melewati dua titik pertama dengan tepat. Apakah ada yang lebih baik daripada 8?</p>
+</div></div>
+<div id="fig-ojek" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua grafik ongkos terhadap jarak dengan empat titik. Kiri: garis 5 + 3x dengan dua persegi berluas 4. Kanan: garis 4 + 3x dengan empat persegi berluas 1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ojek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ojek.svg" class="img-fluid figure-img" alt="Dua grafik ongkos terhadap jarak dengan empat titik. Kiri: garis 5 + 3x dengan dua persegi berluas 4. Kanan: garis 4 + 3x dengan empat persegi berluas 1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ojek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.2: Setiap persegi mewakili satu selisih yang dikuadratkan. Kiri: tebakan Sinta, jumlah luasnya 8. Kanan: garis terbaik, jumlah luasnya 4. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<section id="persamaan-normal" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="persamaan-normal"><span class="header-section-number">10.4.1</span> Persamaan normal</h3>
+<p>Semua tebakan memberi vektor <span class="math inline">\(A\mathbf{x}\)</span>, dan semua vektor itu berada di ruang kolom <span class="math inline">\(A\)</span>. Data <span class="math inline">\(\mathbf{b}\)</span> berada di luarnya. Jadi soalnya sama dengan mencari titik di ruang kolom yang paling dekat dengan <span class="math inline">\(\mathbf{b}\)</span>. Di Subbab <a href="bab01.html#sec-mandiri" class="quarto-xref"><span>1.7</span></a> kamu sudah melihat jawabannya untuk sebuah garis: titik terdekat adalah proyeksi, dan selisihnya tegak lurus garis itu. Di sini pun begitu. Selisih yang paling pendek tegak lurus dengan setiap kolom <span class="math inline">\(A\)</span> (<a href="#fig-proyeksi-kolom" class="quarto-xref">Gambar&nbsp;<span>10.3</span></a>).</p>
+<div id="fig-proyeksi-kolom" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sebuah bidang miring berlabel ruang kolom A. Vektor b keluar dari bidang. Dari ujung b turun garis putus-putus tegak lurus ke bidang, berakhir di Ax. Garis itu berlabel e.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-proyeksi-kolom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-proyeksi-kolom.svg" class="img-fluid figure-img" style="width:62.0%" alt="Sebuah bidang miring berlabel ruang kolom A. Vektor b keluar dari bidang. Dari ujung b turun garis putus-putus tegak lurus ke bidang, berakhir di Ax. Garis itu berlabel e.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-proyeksi-kolom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar sebagai bidang. Titik terdekat dengan <span class="math inline">\(\mathbf{b}\)</span> adalah kaki garis tegak lurus dari <span class="math inline">\(\mathbf{b}\)</span>. Sumber: dibuat penulis.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 10.3 (Persamaan normal)</div><div class="kotak-isi">
+<p>Solusi kuadrat terkecil <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> adalah solusi SPL</p>
+<p><span class="math display">\[A^TA\mathbf{x} = A^T\mathbf{b},\]</span></p>
+<p>yang disebut <strong>persamaan normal</strong> (<em>normal equations</em>). Jika kolom-kolom <span class="math inline">\(A\)</span> bebas linear, <span class="math inline">\(A^TA\)</span> punya invers dan solusinya tunggal.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 6.4, hlm. 376–384)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 12.2, hlm. 227–230)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 6.5, hlm. 406–413)</span>.</p>
+</div></div>
+<p>Persamaan itu langsung keluar dari kata tegak lurus.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Setiap kolom <span class="math inline">\(A\)</span> tegak lurus <span class="math inline">\(\mathbf{e}\)</span>.</td>
+<td style="text-align: left;">Selisih terpendek tegak lurus ruang kolom.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A^T\mathbf{e} = \mathbf{0}\)</span></td>
+<td style="text-align: left;">Baris <span class="math inline">\(A^T\)</span> adalah kolom <span class="math inline">\(A\)</span>, jadi setiap entrinya satu hasil kali titik.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A^T(\mathbf{b} - A\mathbf{x}) = \mathbf{0}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbf{e} = \mathbf{b} - A\mathbf{x}\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A^TA\mathbf{x} = A^T\mathbf{b}\)</span></td>
+<td style="text-align: left;">Suku yang memuat <span class="math inline">\(\mathbf{x}\)</span> dipindahkan.</td>
+</tr>
+</tbody>
+</table>
+<p>Lambang <span class="math inline">\(A^TA\)</span> dibaca “A transpose A”. Ukurannya kecil: kalau peubahnya dua, <span class="math inline">\(A^TA\)</span> selalu <span class="math inline">\(2 \times 2\)</span>, berapa pun banyaknya data.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.12 (Garis terbaik untuk ongkos ojek)</div><div class="kotak-isi">
+<p>Tentukan garis kuadrat terkecil untuk data Rani.</p>
+<p><strong>Penyelesaian.</strong> Hitung kedua hasil kalinya lebih dahulu:</p>
+<p><span class="math display">\[A^TA = \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; 4 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \\ 1 &amp; 4 \end{bmatrix} = \begin{bmatrix} 4 &amp; 10 \\ 10 &amp; 30 \end{bmatrix},\]</span></p>
+<p><span class="math display">\[A^T\mathbf{b} = \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; 4 \end{bmatrix}\begin{bmatrix} 8 \\ 9 \\ 12 \\ 17 \end{bmatrix} = \begin{bmatrix} 46 \\ 130 \end{bmatrix}.\]</span></p>
+<p>Lalu selesaikan SPL <span class="math inline">\(2 \times 2\)</span>-nya.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|c} 4 &amp; 10 &amp; 46 \\ 10 &amp; 30 &amp; 130 \end{array}\right]\)</span></td>
+<td style="text-align: left;">Persamaan normal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - \frac{5}{2}R_1\)</span></td>
+<td style="text-align: left;">Pengalinya <span class="math inline">\(\frac{10}{4} = \frac{5}{2}\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\left[\begin{array}{cc|c} 4 &amp; 10 &amp; 46 \\ 0 &amp; 5 &amp; 15 \end{array}\right]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(30 - 25 = 5\)</span> dan <span class="math inline">\(130 - 115 = 15\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c_1 = 3\)</span>, lalu <span class="math inline">\(4c_0 + 30 = 46\)</span>, jadi <span class="math inline">\(c_0 = 4\)</span></td>
+<td style="text-align: left;">Substitusi balik.</td>
+</tr>
+</tbody>
+</table>
+<p>Garisnya <span class="math inline">\(y = 4 + 3x\)</span>. Artinya, tarif dasarnya kira-kira 4 ribu rupiah dan setiap kilometer menambah 3 ribu rupiah.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.13 (Memeriksa dan meramal)</div><div class="kotak-isi">
+<p>Periksa garis pada Contoh 10.12, lalu ramalkan ongkos untuk 6 km.</p>
+<p><strong>Penyelesaian.</strong> Nilai garis di keempat jarak adalah 7, 10, 13, dan 16. Selisihnya <span class="math inline">\(\mathbf{e} = (8 - 7,\ 9 - 10,\ 12 - 13,\ 17 - 16) = (1, -1, -1, 1)\)</span>.</p>
+<ul>
+<li>Jumlah kuadratnya <span class="math inline">\(1 + 1 + 1 + 1 = 4\)</span>, lebih kecil daripada 8 milik Sinta.</li>
+<li>Hasil kali titik dengan kolom pertama <span class="math inline">\(A\)</span> adalah <span class="math inline">\(1 - 1 - 1 + 1 = 0\)</span>. Jadi jumlah semua selisihnya nol.</li>
+<li>Hasil kali titik dengan kolom kedua <span class="math inline">\(A\)</span> adalah <span class="math inline">\(1 \cdot 1 + 2 \cdot (-1) + 3 \cdot (-1) + 4 \cdot 1 = 0\)</span>.</li>
+</ul>
+<p>Selisihnya tegak lurus dengan kedua kolom, jadi hitungannya benar. Untuk 6 km, ramalannya <span class="math inline">\(4 + 3 \cdot 6 = 22\)</span> ribu rupiah.</p>
+</div></div>
+<p>Garis yang diperoleh dengan cara ini disebut <strong>garis regresi</strong> (<em>regression line</em>). Perhatikan apa yang baru saja terjadi: dari empat contoh perjalanan, kita menentukan dua angka, lalu memakainya untuk meramal perjalanan yang belum pernah terjadi. Itulah bentuk paling sederhana dari pembelajaran mesin (<em>machine learning</em>). Model yang lebih besar punya lebih banyak angka yang harus ditentukan, tetapi pertanyaannya sama: angka mana yang membuat selisihnya paling kecil <span class="citation" data-cites="lay2021">(<a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay dkk. 2021</a>, Subbab 6.6, hlm. 414–422)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.14 (Baterai yang menurun)</div><div class="kotak-isi">
+<p>Dimas mencatat sisa baterai ponselnya: 94% pada awal, 82% setelah 2 jam, 66% setelah 4 jam, dan 46% setelah 6 jam. Tentukan garis regresinya. Kapan baterainya diperkirakan habis?</p>
+<p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(x\)</span> dalam jam dan <span class="math inline">\(y\)</span> dalam persen, kolom kedua <span class="math inline">\(A\)</span> berisi 0, 2, 4, 6. Banyaknya data 4, jumlah <span class="math inline">\(x\)</span> adalah 12, dan jumlah <span class="math inline">\(x^2\)</span> adalah <span class="math inline">\(0 + 4 + 16 + 36 = 56\)</span>. Jumlah <span class="math inline">\(y\)</span> adalah 288, dan jumlah <span class="math inline">\(xy\)</span> adalah <span class="math inline">\(0 + 164 + 264 + 276 = 704\)</span>. Persamaan normalnya</p>
+<p><span class="math display">\[\begin{bmatrix} 4 &amp; 12 \\ 12 &amp; 56 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \begin{bmatrix} 288 \\ 704 \end{bmatrix}.\]</span></p>
+<p>Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span> memberi <span class="math inline">\(20c_1 = -160\)</span>, jadi <span class="math inline">\(c_1 = -8\)</span>. Lalu <span class="math inline">\(4c_0 - 96 = 288\)</span>, jadi <span class="math inline">\(c_0 = 96\)</span>. Garisnya <span class="math inline">\(y = 96 - 8x\)</span>: baterainya berkurang sekitar 8% setiap jam. Nilainya nol saat <span class="math inline">\(x = 12\)</span>.</p>
+<p>Angka 12 jam itu harus dibaca dengan hati-hati, karena letaknya jauh di luar data. Selisihnya juga berpola, yaitu <span class="math inline">\((-2, 2, 2, -2)\)</span>: garisnya terlalu tinggi di kedua ujung dan terlalu rendah di tengah. Penurunannya tampak makin cepat, jadi baterainya mungkin habis lebih awal.</p>
+</div></div>
+<p>Pada kedua contoh, isi <span class="math inline">\(A^TA\)</span> dan <span class="math inline">\(A^T\mathbf{b}\)</span> mengikuti pola yang sama. Untuk <span class="math inline">\(m\)</span> titik,</p>
+<p><span class="math display">\[A^TA = \begin{bmatrix} m &amp; \text{jumlah } x \\ \text{jumlah } x &amp; \text{jumlah } x^2 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} \text{jumlah } y \\ \text{jumlah } xy \end{bmatrix}.\]</span></p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.15 (Rata-rata juga kuadrat terkecil)</div><div class="kotak-isi">
+<p>Panjang sebuah meja diukur tiga kali, hasilnya 119, 121, dan 123 cm. Berapa satu angka <span class="math inline">\(c\)</span> yang paling cocok menurut kuadrat terkecil?</p>
+<p><strong>Penyelesaian.</strong> SPL-nya <span class="math inline">\(c = 119\)</span>, <span class="math inline">\(c = 121\)</span>, dan <span class="math inline">\(c = 123\)</span>. Matriks <span class="math inline">\(A\)</span> hanya punya satu kolom yang isinya 1, 1, 1. Jadi <span class="math inline">\(A^TA = 3\)</span> dan <span class="math inline">\(A^T\mathbf{b} = 119 + 121 + 123 = 363\)</span>. Persamaan normalnya <span class="math inline">\(3c = 363\)</span>, dan <span class="math inline">\(c = 121\)</span>.</p>
+<p>Itu rata-ratanya. Setiap kali menghitung rata-rata, kamu sebenarnya sedang mengerjakan kuadrat terkecil.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: kolom satuan terlupa</div><div class="kotak-isi">
+<p>Garis <span class="math inline">\(y = c_0 + c_1x\)</span> punya dua peubah, jadi <span class="math inline">\(A\)</span> harus punya dua kolom. Kolom pertamanya berisi angka 1 semua, untuk <span class="math inline">\(c_0\)</span>. Kalau kolom itu lupa ditulis, yang kamu cari adalah garis <span class="math inline">\(y = c_1x\)</span>, yaitu garis yang dipaksa melalui titik asal. Untuk ongkos ojek, itu berarti tidak ada tarif dasar.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Garis Terbaik (sekitar 10 menit)</div><div class="kotak-isi">
+<ol>
+<li>Geser <span class="math inline">\(c_0\)</span> dan <span class="math inline">\(c_1\)</span> sampai jumlah luas perseginya sekecil mungkin. Berapa hasil terbaikmu?</li>
+<li>Tekan <strong>Garis terbaik</strong>. Seberapa dekat tebakanmu?</li>
+<li>Pilih <strong>Satu titik nyasar</strong>. Seberapa jauh satu titik itu menarik garisnya?</li>
+</ol>
+<div class="sim" data-sim="garisterbaik"></div>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<p>Siapa yang menemukan kuadrat terkecil? Legendre menerbitkannya lebih dahulu, pada tahun 1805. Gauss baru menerbitkannya pada tahun 1809, tetapi ia menyatakan sudah memakainya sejak 1795. Perselisihan keduanya disebut sebagai perebutan penemuan yang paling terkenal dalam sejarah statistika <span class="citation" data-cites="stigler1981">(<a href="bab01.html#ref-stigler1981" role="doc-biblioref">Stigler 1981</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Garis Tren (sekitar 15 menit)</div><div class="kotak-isi">
+<ol>
+<li>Lima mahasiswa menulis nama lengkapnya di papan. Teman sebangkunya mencatat banyaknya huruf dan waktu menulisnya dalam detik.</li>
+<li>Kelas menggambar kelima titik, lalu setiap baris bangku menebak satu garis dan menghitung jumlah kuadrat selisihnya.</li>
+<li>Susun persamaan normalnya bersama-sama, lalu bandingkan dengan tebakan terbaik.</li>
+<li>Ramalkan waktu menulis untuk nama yang paling panjang di kelas, lalu uji.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-praktik10" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-praktik10"><span class="header-section-number">10.5</span> Praktik: undo dan garis tren</h2>
+<p>Buka kerangka <code>AL-P10-NIM.ipynb</code> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Salin dahulu fungsi <code>gauss_jordan</code> dari notebook minggu lalu.</p>
+<section id="langkah-1-fungsi-invers" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="langkah-1-fungsi-invers"><span class="header-section-number">10.5.1</span> Langkah 1: fungsi invers</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> invers(A):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Invers dengan [A | I]. Hasilnya None kalau A tidak punya invers."""</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.array(A, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(A)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    R, pivot <span class="op">=</span> gauss_jordan(np.column_stack([A, np.eye(n)]))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> pivot <span class="op">!=</span> <span class="bu">list</span>(<span class="bu">range</span>(n)):       <span class="co"># ada kolom A yang tidak punya pivot</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> R[:, n:]                   <span class="co"># bagian kanan</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>F <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>]])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers(F))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(F <span class="op">@</span> invers(F), np.eye(<span class="dv">3</span>)))        <span class="co"># True</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(invers(F), np.linalg.inv(F)))     <span class="co"># True</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">7</span>], [<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">10</span>]]))   <span class="co"># None</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fungsi <code>np.column_stack</code> menempelkan <span class="math inline">\(A\)</span> dan <span class="math inline">\(I\)</span> berdampingan. Baris terakhir adalah matriks dari Contoh 10.5. Coba juga <code>np.linalg.inv</code> pada matriks itu, lalu bandingkan pesannya.</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: membandingkan bilangan desimal dengan nol</div><div class="kotak-isi">
+<p>Matriks berikut singular, karena baris keduanya tiga kali baris pertama. Fungsi kita tidak menyadarinya, dan <code>np.linalg.inv</code> pun ikut tertipu.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers([[<span class="fl">0.1</span>, <span class="fl">0.3</span>], [<span class="fl">0.3</span>, <span class="fl">0.9</span>]]))     <span class="co"># angkanya sangat besar</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Karena pembulatan, entri yang seharusnya 0 menjadi sekitar <span class="math inline">\(10^{-16}\)</span>, lalu dianggap pivot. Obatnya, di dalam <code>gauss_jordan</code> ganti syarat <code>M[i, k] != 0</code> dengan <code>abs(M[i, k]) &gt; 1e-12</code>. Setelah itu hasilnya <code>None</code>.</p>
+</div></div>
+</section>
+<section id="langkah-2-filter-senja-dan-pembatalnya" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="langkah-2-filter-senja-dan-pembatalnya"><span class="header-section-number">10.5.2</span> Langkah 2: filter senja dan pembatalnya</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">160</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>foto <span class="op">=</span> np.zeros((<span class="dv">100</span>, <span class="dv">160</span>, <span class="dv">3</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>foto[:<span class="dv">60</span>] <span class="op">=</span> np.array([<span class="fl">0.45</span>, <span class="fl">0.70</span>, <span class="fl">0.95</span>])                     <span class="co"># langit</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>foto[<span class="dv">60</span>:<span class="dv">80</span>] <span class="op">=</span> np.array([<span class="fl">0.10</span>, <span class="fl">0.45</span>, <span class="fl">0.65</span>])                   <span class="co"># laut</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>foto[<span class="dv">80</span>:] <span class="op">=</span> np.array([<span class="fl">0.90</span>, <span class="fl">0.80</span>, <span class="fl">0.60</span>])                     <span class="co"># pasir</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>foto[:<span class="dv">60</span>] <span class="op">+=</span> <span class="fl">0.15</span> <span class="op">*</span> t[<span class="va">None</span>, :, <span class="va">None</span>] <span class="op">*</span> np.array([<span class="dv">1</span>, <span class="fl">0.3</span>, <span class="dv">0</span>])  <span class="co"># makin terang</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>senja <span class="op">=</span> np.array([[<span class="fl">1.0</span>, <span class="fl">0.35</span>, <span class="fl">0.10</span>],</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.1</span>, <span class="fl">0.75</span>, <span class="fl">0.05</span>],</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.0</span>, <span class="fl">0.10</span>, <span class="fl">0.50</span>]])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>hasil <span class="op">=</span> foto <span class="op">@</span> senja.T              <span class="co"># setiap piksel dikalikan matriks senja</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>kembali <span class="op">=</span> hasil <span class="op">@</span> invers(senja).T</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"selisih terbesar:"</span>, <span class="bu">abs</span>(foto <span class="op">-</span> kembali).<span class="bu">max</span>())</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>gambar, sumbu <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">3</span>))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>nama <span class="op">=</span> [<span class="st">"asli"</span>, <span class="st">"senja"</span>, <span class="st">"kembali"</span>]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> s, isi, judul <span class="kw">in</span> <span class="bu">zip</span>(sumbu, [foto, hasil, kembali], nama):</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    s.imshow(isi.clip(<span class="dv">0</span>, <span class="dv">1</span>))<span class="op">;</span> s.set_title(judul)<span class="op">;</span> s.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Warna di sini memakai skala 0 sampai 1. Di dalam matriks <code>foto</code>, setiap piksel adalah baris, bukan kolom. Karena itu, <span class="math inline">\(F\mathbf{x}\)</span> ditulis sebagai <code>foto @ senja.T</code>, sesuai dengan Sifat 2.3. Ganti <code>foto</code> dengan fotomu sendiri setelah kode ini berjalan.</p>
+<p>Selisihnya kira-kira <span class="math inline">\(10^{-16}\)</span>, yaitu galat pembulatan. Sekarang simpan hasilnya seperti ponsel menyimpan foto, yaitu dipotong dan dibulatkan menjadi bilangan 0 sampai 255:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>simpan <span class="op">=</span> (hasil.clip(<span class="dv">0</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="dv">255</span>).<span class="bu">round</span>() <span class="op">/</span> <span class="dv">255</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rusak <span class="op">=</span> simpan <span class="op">@</span> invers(senja).T</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"selisih terbesar:"</span>, <span class="bu">abs</span>(foto <span class="op">-</span> rusak).<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Kali ini selisihnya jauh lebih besar. Bagian yang terpotong di angka 1 sudah kehilangan keterangan, dan tidak ada invers yang bisa mengembalikannya. Itulah alasan Misi 3 meminta hasil filter disimpan sebagai <code>float</code>.</p>
+</section>
+<section id="langkah-3-filter-hitam-putih" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="langkah-3-filter-hitam-putih"><span class="header-section-number">10.5.3</span> Langkah 3: filter hitam-putih</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>kelabu <span class="op">=</span> np.array([[<span class="fl">0.3</span>, <span class="fl">0.6</span>, <span class="fl">0.1</span>]] <span class="op">*</span> <span class="dv">3</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers(kelabu))                               <span class="co"># None</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(kelabu <span class="op">@</span> [<span class="dv">100</span>, <span class="dv">50</span>, <span class="dv">50</span>], kelabu <span class="op">@</span> [<span class="dv">20</span>, <span class="dv">95</span>, <span class="dv">20</span>])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fungsi kita menolak filter ini. Baris terakhir menunjukkan sebabnya: dua warna yang berbeda memberi hasil yang sama.</p>
+</section>
+<section id="langkah-4-garis-tren" class="level3" data-number="10.5.4">
+<h3 data-number="10.5.4" class="anchored" data-anchor-id="langkah-4-garis-tren"><span class="header-section-number">10.5.4</span> Langkah 4: garis tren</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">12</span>, <span class="dv">17</span>])</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(x)), x])     <span class="co"># kolom satuan, lalu kolom x</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.T <span class="op">@</span> A)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.T <span class="op">@</span> y)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> invers(A.T <span class="op">@</span> A) <span class="op">@</span> (A.T <span class="op">@</span> y)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(c)                                      <span class="co"># [4. 3.]</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>c2 <span class="op">=</span> np.linalg.lstsq(A, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(c, c2))                     <span class="co"># True</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> y <span class="op">-</span> A <span class="op">@</span> c</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(e, (e <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>())      <span class="co"># selisih dan jumlah kuadratnya</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.T <span class="op">@</span> e)                <span class="co"># cek tegak lurus</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>garis <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">50</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y, color<span class="op">=</span><span class="st">"tab:red"</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>plt.plot(garis, c[<span class="dv">0</span>] <span class="op">+</span> c[<span class="dv">1</span>] <span class="op">*</span> garis)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"jarak (km)"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"ongkos (ribu rupiah)"</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fungsi <code>np.linalg.lstsq</code> mencari solusi kuadrat terkecil tanpa menyusun persamaan normal. Hasil <code>A.T @ e</code> seharusnya nol. Kalau yang muncul angka seperti <code>1e-14</code>, itu galat pembulatan.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
+<ol>
+<li>Setelah eliminasi, bagian kiri <span class="math inline">\(\left[A \mid I\right]\)</span> punya baris nol. Apa kesimpulanmu tentang <span class="math inline">\(A\)</span>?</li>
+<li>Sebutkan satu alasan mengapa selisih dikuadratkan sebelum dijumlahkan.</li>
+</ol>
+</div></div>
+</section>
+</section>
+<section id="sec-mandiri10" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="sec-mandiri10"><span class="header-section-number">10.6</span> Baca mandiri</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
+</div></div>
+<section id="teorema-matriks-invertibel" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="teorema-matriks-invertibel"><span class="header-section-number">10.6.1</span> Teorema matriks invertibel</h3>
+<p>Sifat 10.2 menyebut empat pernyataan. Sepanjang buku ini, sebenarnya kita sudah mengumpulkan lebih banyak.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 10.4 (Teorema matriks invertibel)</div><div class="kotak-isi">
+<p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n \times n\)</span>, pernyataan berikut semuanya benar atau semuanya salah:</p>
+<ol>
+<li><span class="math inline">\(A\)</span> punya invers;</li>
+<li>RREF <span class="math inline">\(A\)</span> adalah <span class="math inline">\(I\)</span>;</li>
+<li><span class="math inline">\(A\)</span> adalah hasil kali matriks-matriks elementer;</li>
+<li>SPL <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> hanya punya solusi trivial;</li>
+<li>SPL <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> punya tepat satu solusi untuk setiap <span class="math inline">\(\mathbf{b}\)</span>;</li>
+<li>kolom-kolom <span class="math inline">\(A\)</span> bebas linear;</li>
+<li>kolom-kolom <span class="math inline">\(A\)</span> merentang Rⁿ;</li>
+<li>rank <span class="math inline">\(A\)</span> adalah <span class="math inline">\(n\)</span> dan nulitasnya 0;</li>
+<li>kernel transformasi <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> hanya berisi <span class="math inline">\(\mathbf{0}\)</span>.</li>
+</ol>
+<p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.3, hlm. 145–149)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>.</p>
+</div></div>
+<p>Semua butir itu membicarakan hal yang sama, yaitu apakah setiap kolom punya pivot. Di Bab 11 daftar ini bertambah satu butir lagi, tentang determinan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.16 (Memakai teorema tanpa menghitung invers)</div><div class="kotak-isi">
+<p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3 \times 3\)</span> memenuhi <span class="math inline">\(A\begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix} = \mathbf{0}\)</span>. Apa saja yang langsung kamu ketahui?</p>
+<p><strong>Penyelesaian.</strong> SPL <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> punya solusi selain nol, jadi butir 4 salah. Karena itu semua butir lain juga salah. <span class="math inline">\(A\)</span> singular, rank-nya paling besar 2, kolomnya bergantung linear, dan ada <span class="math inline">\(\mathbf{b}\)</span> yang membuat <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> tidak punya solusi. Hubungan kolomnya bahkan terbaca: 2 kali kolom pertama sama dengan kolom ketiga.</p>
+</div></div>
+</section>
+<section id="mengapa-cara-berdampingan-itu-bekerja" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="mengapa-cara-berdampingan-itu-bekerja"><span class="header-section-number">10.6.2</span> Mengapa cara berdampingan itu bekerja</h3>
+<p>Di Bab 4 kita melihat bahwa setiap OBE sama dengan mengalikan dari kiri dengan sebuah matriks elementer. Misalkan <span class="math inline">\(E_1, E_2, \dots, E_k\)</span> mengubah <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(E_k \cdots E_2E_1A = I\)</span></td>
+<td style="text-align: left;">Semua OBE itu mengubah <span class="math inline">\(A\)</span> menjadi <span class="math inline">\(I\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(E_k \cdots E_2E_1 = A^{-1}\)</span></td>
+<td style="text-align: left;">Matriks yang hasil kalinya dengan <span class="math inline">\(A\)</span> sama dengan <span class="math inline">\(I\)</span> adalah inversnya.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(E_k \cdots E_2E_1I = A^{-1}\)</span></td>
+<td style="text-align: left;">OBE yang sama dikerjakan pada <span class="math inline">\(I\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Baris terakhir menjelaskan bagian kanan <span class="math inline">\(\left[A \mid I\right]\)</span>. Matriks <span class="math inline">\(I\)</span> hanya mencatat semua operasi yang kamu kerjakan, dan catatan lengkapnya adalah <span class="math inline">\(A^{-1}\)</span>.</p>
+</section>
+<section id="gaussjordan-untuk-sandi-hill" class="level3" data-number="10.6.3">
+<h3 data-number="10.6.3" class="anchored" data-anchor-id="gaussjordan-untuk-sandi-hill"><span class="header-section-number">10.6.3</span> Gauss–Jordan untuk sandi Hill</h3>
+<p>Di Bab 4, kunci pembuka sandi Hill dihitung dengan rumus <span class="math inline">\(2 \times 2\)</span>. Gauss–Jordan juga bisa dipakai, asalkan semua hitungannya memakai sisa pembagian oleh 26. Pembagian dengan pivot diganti dengan perkalian dengan invers modulo 26-nya (Definisi 4.6). Baris pivot harus dipilih yang pivotnya punya invers modulo 26, yaitu bilangan ganjil yang bukan kelipatan 13.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.17 (Kunci pembuka dengan eliminasi)</div><div class="kotak-isi">
+<p>Tentukan kunci pembuka untuk <span class="math inline">\(K = \begin{bmatrix} 5 &amp; 8 \\ 1 &amp; 3 \end{bmatrix}\)</span> modulo 26.</p>
+<p><strong>Penyelesaian.</strong> Setelah setiap operasi, ganti setiap entri dengan sisa pembagiannya oleh 26.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Operasi</th>
+<th style="text-align: center;">Hasil modulo 26</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftrightarrow R_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 3 &amp; 0 &amp; 1 \\ 5 &amp; 8 &amp; 1 &amp; 0 \end{array}\right]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow R_2 - 5R_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 3 &amp; 0 &amp; 1 \\ 0 &amp; 19 &amp; 1 &amp; 21 \end{array}\right]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_2 \leftarrow 11R_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 3 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 11 &amp; 23 \end{array}\right]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_1 \leftarrow R_1 - 3R_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\left[\begin{array}{cc|cc} 1 &amp; 0 &amp; 19 &amp; 10 \\ 0 &amp; 1 &amp; 11 &amp; 23 \end{array}\right]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Pada operasi kedua, <span class="math inline">\(8 - 15 = -7\)</span> dan sisanya 19. Pada operasi ketiga, pengalinya 11 karena <span class="math inline">\(11 \cdot 19 = 209 = 8 \cdot 26 + 1\)</span>. Kunci pembukanya <span class="math inline">\(\begin{bmatrix} 19 &amp; 10 \\ 11 &amp; 23 \end{bmatrix}\)</span>. Cek entri pertama <span class="math inline">\(K\)</span> kali hasilnya: <span class="math inline">\(5 \cdot 19 + 8 \cdot 11 = 183 = 7 \cdot 26 + 1\)</span>, jadi sisanya 1.</p>
+<p>Cara ini juga berlaku untuk kunci <span class="math inline">\(3 \times 3\)</span>, yang tidak punya rumus sesingkat rumus <span class="math inline">\(2 \times 2\)</span>.</p>
+</div></div>
+</section>
+<section id="mengapa-eliminasi-lebih-disarankan-daripada-invers" class="level3" data-number="10.6.4">
+<h3 data-number="10.6.4" class="anchored" data-anchor-id="mengapa-eliminasi-lebih-disarankan-daripada-invers"><span class="header-section-number">10.6.4</span> Mengapa eliminasi lebih disarankan daripada invers</h3>
+<p>Untuk menyelesaikan satu SPL, <code>np.linalg.solve(A, b)</code> lebih baik daripada <code>np.linalg.inv(A) @ b</code>. Alasannya dua.</p>
+<p>Pertama, biayanya. Untuk <span class="math inline">\(n\)</span> yang besar, eliminasi memerlukan kira-kira <span class="math inline">\(\frac{2}{3}n^3\)</span> operasi, sedangkan mencari <span class="math inline">\(A^{-1}\)</span> lewat <span class="math inline">\(\left[A \mid I\right]\)</span> memerlukan kira-kira <span class="math inline">\(2n^3\)</span> operasi <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 9.3, hlm. 528–531)</span>. Jadi invers memerlukan sekitar tiga kali lipat pekerjaan. Kedua, setiap operasi membawa galat pembulatan, dan jalan yang lebih panjang mengumpulkan lebih banyak galat.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.18 (Kapan invers tetap masuk akal?)</div><div class="kotak-isi">
+<p>Untuk setiap keadaan berikut, pilih eliminasi atau invers: (i) satu SPL dengan 5.000 peubah, (ii) matriks filter <span class="math inline">\(3 \times 3\)</span> yang dipakai untuk dua juta piksel, (iii) ingin tahu pengaruh setiap data terhadap jawaban.</p>
+<p><strong>Penyelesaian.</strong></p>
+<ul>
+<li>(i) Eliminasi. Ruas kanannya hanya satu.</li>
+<li>(ii) Invers. Menghitungnya hampir gratis karena matriksnya kecil, dan hasilnya dipakai berulang kali.</li>
+<li>(iii) Invers. Kolom-kolom <span class="math inline">\(A^{-1}\)</span> adalah jawabannya, seperti pada Contoh 10.9.</li>
+</ul>
+</div></div>
+</section>
+<section id="regresi-dengan-lebih-dari-satu-variabel-pengayaan" class="level3" data-number="10.6.5">
+<h3 data-number="10.6.5" class="anchored" data-anchor-id="regresi-dengan-lebih-dari-satu-variabel-pengayaan"><span class="header-section-number">10.6.5</span> Regresi dengan lebih dari satu variabel (pengayaan)</h3>
+<p>Rani merasa ongkosnya juga dipengaruhi hujan. Ia menambah satu kolom pada matriksnya: isinya 1 kalau hujan dan 0 kalau tidak. Modelnya menjadi <span class="math inline">\(y = c_0 + c_1x + c_2h\)</span>. Persamaan normalnya tidak berubah bentuk, hanya ukurannya menjadi <span class="math inline">\(3 \times 3\)</span> <span class="citation" data-cites="boyd2018">(<a href="bab01.html#ref-boyd2018" role="doc-biblioref">Boyd dan Vandenberghe 2018</a>, Subbab 13.1, hlm. 245–259)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 10.19 (Jarak dan hujan)</div><div class="kotak-isi">
+<p>Tentukan <span class="math inline">\(c_0\)</span>, <span class="math inline">\(c_1\)</span>, dan <span class="math inline">\(c_2\)</span> dari lima perjalanan berikut.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jarak <span class="math inline">\(x\)</span> (km)</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hujan <span class="math inline">\(h\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ongkos <span class="math inline">\(y\)</span> (ribu rupiah)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Penyelesaian.</strong> Kolom <span class="math inline">\(A\)</span> berturut-turut berisi angka 1 semua, jarak, dan hujan. Entri <span class="math inline">\(A^TA\)</span> adalah hasil kali titik antarkolomnya:</p>
+<p><span class="math display">\[A^TA = \begin{bmatrix} 5 &amp; 12 &amp; 2 \\ 12 &amp; 34 &amp; 6 \\ 2 &amp; 6 &amp; 2 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} 60 \\ 162 \\ 30 \end{bmatrix}.\]</span></p>
+<p>Eliminasi Gauss–Jordan memberi <span class="math inline">\((c_0, c_1, c_2) = (4, 3, 2)\)</span>. Cek baris 1: <span class="math inline">\(5 \cdot 4 + 12 \cdot 3 + 2 \cdot 2 = 60\)</span>. Tarif dasarnya 4 ribu, setiap kilometer 3 ribu, dan hujan menambah sekitar 2 ribu rupiah.</p>
+</div></div>
+<p>Di Python, <code>np.linalg.lstsq(A, y, rcond=None)</code> mengerjakan semuanya, berapa pun banyaknya kolom.</p>
+</section>
+</section>
+<section id="sec-rangkuman10" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="sec-rangkuman10"><span class="header-section-number">10.7</span> Rangkuman</h2>
+<ul>
+<li>Invers dicari dengan mengubah <span class="math inline">\(\left[A \mid I\right]\)</span> menjadi <span class="math inline">\(\left[I \mid A^{-1}\right]\)</span>. Periksa hasilnya dengan <span class="math inline">\(AA^{-1} = I\)</span>.</li>
+<li>Kalau bagian kirinya mendapat baris nol, <span class="math inline">\(A\)</span> tidak punya invers.</li>
+<li><span class="math inline">\(A\)</span> punya invers tepat ketika semua kolomnya punya pivot. Itu sama artinya dengan rank penuh dan kolom yang bebas linear.</li>
+<li>Kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(A^{-1}\)</span> adalah perubahan solusi kalau data ke-<span class="math inline">\(j\)</span> naik satu satuan.</li>
+<li>SPL dari data biasanya tidak punya solusi yang tepat. Solusi kuadrat terkecilnya dicari dengan persamaan normal <span class="math inline">\(A^TA\mathbf{x} = A^T\mathbf{b}\)</span>.</li>
+<li>Pada garis regresi, jumlah semua selisihnya nol, dan selisihnya tegak lurus dengan setiap kolom <span class="math inline">\(A\)</span>.</li>
+<li>Untuk satu ruas kanan, eliminasi lebih murah dan lebih teliti daripada invers.</li>
+</ul>
+<p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang10" class="quarto-xref">Tabel&nbsp;<span>10.2</span></a>.</p>
+<div id="tbl-lambang10" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.2: Cara membaca lambang di Bab 10
+</figcaption>
+<div aria-describedby="tbl-lambang10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\left[A \mid I\right]\)</span></td>
+<td style="text-align: left;">A diperbesar dengan I</td>
+<td style="text-align: left;"><span class="math inline">\(A\)</span> dan <span class="math inline">\(I\)</span> ditulis berdampingan</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(A^{-1}\)</span></td>
+<td style="text-align: left;">A invers</td>
+<td style="text-align: left;">pembatal <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{e}\)</span></td>
+<td style="text-align: left;">vektor e</td>
+<td style="text-align: left;">selisih, yaitu data dikurangi nilai model</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\lVert \mathbf{e} \rVert^2\)</span></td>
+<td style="text-align: left;">norma e kuadrat</td>
+<td style="text-align: left;">jumlah kuadrat semua selisih</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A^TA\)</span></td>
+<td style="text-align: left;">A transpose A</td>
+<td style="text-align: left;">matriks pada ruas kiri persamaan normal</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(c_0\)</span>, <span class="math inline">\(c_1\)</span></td>
+<td style="text-align: left;">c nol, c satu</td>
+<td style="text-align: left;">titik potong dan kemiringan garis regresi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(E_k \cdots E_1\)</span></td>
+<td style="text-align: left;">E k sampai E satu</td>
+<td style="text-align: left;">rangkaian OBE, yang paling kanan dikerjakan lebih dahulu</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: invers, matriks singular, rank penuh, selisih, kuadrat terkecil, persamaan normal, garis regresi, pembelajaran mesin, teorema matriks invertibel.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Tulis fungsi <code>invers</code> dan periksa dengan <span class="math inline">\(AA^{-1} = I\)</span> (Misi 3 bagian 1C).</label></li>
+<li><label><input type="checkbox">Beri filter pada fotomu sendiri, lalu batalkan. Simpan hasil filternya sebagai <code>float</code> (Misi 3 bagian 1C).</label></li>
+<li><label><input type="checkbox">Mulai menyusun SPL Kasus Pilihan bagian 2.</label></li>
+<li><label><input type="checkbox">Kerjakan Kuis 3 di Edlink.</label></li>
+<li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri10" class="quarto-xref"><span>10.6</span></a>.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham10" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="sec-cek-paham10"><span class="header-section-number">10.8</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa ketiga SPL pada <span class="math inline">\(AX = I\)</span> bisa dikerjakan dalam satu eliminasi?</li>
+<li>Filter hitam-putih menghapus keterangan apa?</li>
+<li>Kolom kedua <span class="math inline">\(A^{-1}\)</span> berisi angka <span class="math inline">\((0, 0, 10)\)</span>. Apa artinya kalau data kedua salah catat satu satuan?</li>
+<li>Mengapa SPL dari 20 titik data hampir selalu tidak punya solusi yang tepat?</li>
+<li>Jumlah selisih sebuah garis pada datanya adalah 5. Mungkinkah garis itu garis regresi?</li>
+<li>Mengapa <span class="math inline">\(A^TA\)</span> untuk garis regresi selalu berukuran <span class="math inline">\(2 \times 2\)</span>, walaupun datanya seribu?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<ol>
+<li>Matriks koefisiennya sama, jadi OBE yang diperlukan juga sama. Yang berbeda hanya ruas kanannya.</li>
+<li>Perbandingan ketiga warnanya. Yang tersisa hanya kecerahannya, jadi warna-warna yang kecerahannya sama tidak bisa dibedakan lagi.</li>
+<li>Peubah ketiga berubah 10 satuan, sedangkan dua peubah lainnya tetap. Data kedua harus dicatat dengan sangat hati-hati.</li>
+<li>Peubahnya hanya dua, sedangkan persamaannya 20. Semua titik harus tepat segaris supaya semuanya terpenuhi.</li>
+<li>Tidak. Selisih garis regresi tegak lurus dengan kolom satuan, jadi jumlahnya nol.</li>
+<li><span class="math inline">\(A\)</span> berukuran <span class="math inline">\(1000 \times 2\)</span>, jadi <span class="math inline">\(A^TA\)</span> berukuran <span class="math inline">\(2 \times 2\)</span>. Entrinya hanya berisi jumlah-jumlah.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan10" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="sec-latihan10"><span class="header-section-number">10.9</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 10</div><div class="kotak-isi">
+<p>Invers dengan Gauss–Jordan</p>
+<ol>
+<li>Tentukan invers dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 1 &amp; 5 \end{bmatrix}\)</span> dan <span class="math inline">\(\begin{bmatrix} 2 &amp; 4 \\ 3 &amp; 5 \end{bmatrix}\)</span> dengan Gauss–Jordan.</li>
+<li>Tentukan invers dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 3 &amp; 3 \end{bmatrix}\)</span>.</li>
+<li>Tentukan invers dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 2 \\ 1 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; 3 \end{bmatrix}\)</span>, lalu periksa dengan perkalian.</li>
+<li>Tunjukkan bahwa <span class="math inline">\(\begin{bmatrix} 1 &amp; -1 &amp; 2 \\ 2 &amp; 1 &amp; 4 \\ 3 &amp; 0 &amp; 6 \end{bmatrix}\)</span> tidak punya invers. Kombinasi baris apa yang habis?</li>
+<li>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 3 \\ 2 &amp; 5 &amp; k \end{bmatrix}\)</span> tidak punya invers?</li>
+</ol>
+<p>Filter</p>
+<ol start="6">
+<li>Sebuah filter mengubah <span class="math inline">\((m, h, b)\)</span> menjadi <span class="math inline">\((m + h + b,\ h + b,\ b)\)</span>. Tentukan pembatalnya, lalu tentukan warna asli dari <span class="math inline">\((9, 5, 2)\)</span>.</li>
+<li>Foto pada Contoh 10.2 tidak sengaja diberi filter senja dua kali. Satu pikselnya sekarang <span class="math inline">\((26, 16, 11)\)</span>. Tentukan warna aslinya.</li>
+<li>Sebuah filter membuat angka hijau sama dengan angka merah, sedangkan merah dan birunya tetap. Tuliskan matriksnya. Apakah filter ini bisa dibatalkan? Berikan dua warna yang hasilnya sama.</li>
+</ol>
+<p>Memakai invers</p>
+<ol start="9">
+<li>Pakai hasil soal 2 untuk menyelesaikan <span class="math inline">\(A\mathbf{x} = (4, 9, 6)\)</span>. Lalu tentukan solusinya kalau data kedua ternyata 10.</li>
+<li>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(4 \times 4\)</span> dan nulitasnya 1. Sebutkan tiga hal lain yang langsung kamu ketahui.</li>
+</ol>
+<p>Kuadrat terkecil</p>
+<ol start="11">
+<li>Tunjukkan bahwa tidak ada garis yang melewati <span class="math inline">\((1, 4)\)</span>, <span class="math inline">\((2, 4)\)</span>, <span class="math inline">\((4, 8)\)</span>, dan <span class="math inline">\((5, 12)\)</span>. Lalu tentukan garis regresinya.</li>
+<li>Hitung selisih garis pada soal 11 dan jumlah kuadratnya. Bandingkan dengan garis <span class="math inline">\(y = 2 + 2x\)</span>.</li>
+<li>Tinggi kecambah pada hari ke-0, 1, 3, dan 4 adalah 3, 4, 10, dan 15 cm. Tentukan garis regresinya dan ramalkan tingginya pada hari ke-6.</li>
+<li>Sebuah kawat diukur empat kali: 12,1, 11,8, 12,4, dan 12,1 cm. Tentukan nilai kuadrat terkecilnya.</li>
+<li>Tiga data punya nilai <span class="math inline">\(x\)</span> yang sama, yaitu 2, 2, dan 2. Susun <span class="math inline">\(A^TA\)</span>. Apa yang salah, dan apa arti gambarnya?</li>
+<li>Tunjukkan bahwa <span class="math inline">\(A^TA\)</span> selalu simetris.</li>
+<li>Seorang teman memperoleh selisih <span class="math inline">\((2, -1, 0, 1)\)</span> untuk garis regresinya. Tanpa melihat datanya, bagaimana kamu tahu bahwa ia salah hitung?</li>
+</ol>
+<p>Dari bacaan mandiri</p>
+<ol start="18">
+<li>Tentukan kunci pembuka untuk <span class="math inline">\(K = \begin{bmatrix} 3 &amp; 2 \\ 1 &amp; 1 \end{bmatrix}\)</span> modulo 26 dengan Gauss–Jordan.</li>
+<li>Sebuah komputer memerlukan 2 detik untuk menyelesaikan satu SPL besar dengan eliminasi. Taksirlah waktunya kalau yang dihitung adalah inversnya.</li>
+<li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-syarat-invers" class="quarto-xref"><span>10.2</span></a> dan tulis alasannya.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 10</summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\(\begin{bmatrix} 5 &amp; -4 \\ -1 &amp; 1 \end{bmatrix}\)</span> dan <span class="math inline">\(\begin{bmatrix} -\frac{5}{2} &amp; 2 \\ \frac{3}{2} &amp; -1 \end{bmatrix}\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 6 &amp; -3 &amp; 1 \\ -3 &amp; 2 &amp; -1 \\ 1 &amp; -1 &amp; 1 \end{bmatrix}\)</span>. Setelah kolom 1 bersih, baris 2 menjadi <span class="math inline">\((0, 1, 1 \mid -2, 1, 0)\)</span> dan baris 3 menjadi <span class="math inline">\((0, 1, 2 \mid -1, 0, 1)\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 7 &amp; -2 &amp; -4 \\ -2 &amp; 1 &amp; 1 \\ -1 &amp; 0 &amp; 1 \end{bmatrix}\)</span>.</li>
+<li>Setelah <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span>, bagian kiri baris 2 dan baris 3 sama-sama <span class="math inline">\((0, 3, 0)\)</span>. Baris 3 adalah jumlah baris 1 dan baris 2.</li>
+<li><span class="math inline">\(k = 5\)</span>. Pivot ketiganya <span class="math inline">\(k - 5\)</span>.</li>
+<li>Pembatalnya <span class="math inline">\(\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Warna aslinya <span class="math inline">\((4, 3, 2)\)</span>.</li>
+<li>Kalikan dua kali dengan <span class="math inline">\(F^{-1}\)</span>: <span class="math inline">\((26, 16, 11)\)</span> menjadi <span class="math inline">\((10, 6, 5)\)</span>, lalu menjadi <span class="math inline">\((4, 2, 3)\)</span>.</li>
+<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Tidak bisa, karena kolom keduanya nol. Contohnya, <span class="math inline">\((5, 1, 2)\)</span> dan <span class="math inline">\((5, 9, 2)\)</span> sama-sama menjadi <span class="math inline">\((5, 5, 2)\)</span>.</li>
+<li><span class="math inline">\(\mathbf{x} = (3, 0, 1)\)</span>. Kalau data kedua naik 1, tambahkan kolom kedua <span class="math inline">\(A^{-1}\)</span>: <span class="math inline">\((3, 0, 1) + (-3, 2, -1) = (0, 2, 0)\)</span>.</li>
+<li>Contohnya: <span class="math inline">\(A\)</span> singular, rank-nya 3, kolomnya bergantung linear, dan RREF-nya bukan <span class="math inline">\(I\)</span>.</li>
+<li>Dua titik pertama memberi garis mendatar <span class="math inline">\(y = 4\)</span>, dan titik ketiga tidak berada di sana. Persamaan normalnya <span class="math inline">\(\begin{bmatrix} 4 &amp; 12 \\ 12 &amp; 46 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \begin{bmatrix} 28 \\ 104 \end{bmatrix}\)</span>. Garisnya <span class="math inline">\(y = 1 + 2x\)</span>.</li>
+<li>Selisihnya <span class="math inline">\((1, -1, -1, 1)\)</span> dan jumlah kuadratnya 4. Untuk <span class="math inline">\(y = 2 + 2x\)</span>, selisihnya <span class="math inline">\((0, -2, -2, 0)\)</span> dan jumlah kuadratnya 8.</li>
+<li>Persamaan normalnya <span class="math inline">\(\begin{bmatrix} 4 &amp; 8 \\ 8 &amp; 26 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \begin{bmatrix} 32 \\ 94 \end{bmatrix}\)</span>. Garisnya <span class="math inline">\(y = 2 + 3x\)</span>, dan ramalan untuk hari ke-6 adalah 20 cm.</li>
+<li>Rata-ratanya, yaitu <span class="math inline">\(\frac{48{,}4}{4} = 12{,}1\)</span> cm.</li>
+<li><span class="math inline">\(A^TA = \begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 12 \end{bmatrix}\)</span> singular, karena baris 2 adalah 2 kali baris 1. Ketiga titik berada pada satu garis tegak, dan garis tegak tidak bisa ditulis sebagai <span class="math inline">\(y = c_0 + c_1x\)</span>.</li>
+<li>Menurut Sifat 2.3, <span class="math inline">\((A^TA)^T = A^T(A^T)^T = A^TA\)</span>.</li>
+<li>Jumlah selisihnya <span class="math inline">\(2 - 1 + 0 + 1 = 2\)</span>, padahal harus nol.</li>
+<li><span class="math inline">\(\begin{bmatrix} 1 &amp; 24 \\ 25 &amp; 3 \end{bmatrix}\)</span>. Tanpa modulo, inversnya <span class="math inline">\(\begin{bmatrix} 1 &amp; -2 \\ -1 &amp; 3 \end{bmatrix}\)</span>.</li>
+<li>Kira-kira 3 kali lipat, yaitu 6 detik.</li>
+<li>Bisa, tidak bisa, tidak bisa, bisa, tidak bisa, bisa.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-11" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-11">Selanjutnya di Bab 11</h2>
+<p>Untuk matriks <span class="math inline">\(2 \times 2\)</span>, satu angka sudah cukup untuk mengetahui apakah inversnya ada. Di Bab 11 kita mencari angka seperti itu untuk matriks yang lebih besar. Angka itu ternyata juga mengukur berapa kali lipat sebuah gambar membesar.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.5, 1.6, 6.4, dan 6.5)</span>, <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.2, 2.3, 6.5, dan 6.6)</span>, serta <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, bb. 12</a> dan 13)</span>.</p>
+</section>
+<section id="daftar-pustaka-bab-10" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-10">Daftar Pustaka Bab 10</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-anton2019" class="csl-entry" role="listitem">
+Anton, Howard, Chris Rorres, dan Anton Kaul. 2019. <em>Elementary Linear Algebra: Applications Version</em>. 12 ed. Wiley.
+</div>
+<div id="ref-boyd2018" class="csl-entry" role="listitem">
+Boyd, Stephen, dan Lieven Vandenberghe. 2018. <em>Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares</em>. Cambridge University Press. <a href="https://web.stanford.edu/~boyd/vmls/">https://web.stanford.edu/~boyd/vmls/</a>.
+</div>
+<div id="ref-lay2021" class="csl-entry" role="listitem">
+Lay, David C., Steven R. Lay, dan Judi J. McDonald. 2021. <em>Linear Algebra and Its Applications</em>. 6, edisi global. Pearson.
+</div>
+<div id="ref-stigler1981" class="csl-entry" role="listitem">
+Stigler, Stephen M. 1981. <span>“Gauss and the Invention of Least Squares.”</span> <em>The Annals of Statistics</em> 9 (3): 465–74.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/bidang2d.js" defer=""></script>
+<script src="assets/js/warna.js" defer=""></script>
+<script src="assets/js/jodoh.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/foto.js" defer=""></script>
+<script src="assets/js/kali.js" defer=""></script>
+<script src="assets/js/pengubah.js" defer=""></script>
+<script src="assets/js/pecahan.js" defer=""></script>
+<script src="assets/js/obe.js" defer=""></script>
+<script src="assets/js/duagaris.js" defer=""></script>
+<script src="assets/js/bidang3d.js" defer=""></script>
+<script src="assets/js/batal.js" defer=""></script>
+<script src="assets/js/sandi.js" defer=""></script>
+<script src="assets/js/span2d.js" defer=""></script>
+<script src="assets/js/kuda.js" defer=""></script>
+<script src="assets/js/kubus.js" defer=""></script>
+<script src="assets/js/alamat.js" defer=""></script>
+<script src="assets/js/kolom.js" defer=""></script>
+<script src="assets/js/duatitik.js" defer=""></script>
+<script src="assets/js/kamera.js" defer=""></script>
+<script src="assets/js/tujuhkunci.js" defer=""></script>
+<script src="assets/js/jalan.js" defer=""></script>
+<script src="assets/js/pelupa.js" defer=""></script>
+<script src="assets/js/mesininvers.js" defer=""></script>
+<script src="assets/js/undo.js" defer=""></script>
+<script src="assets/js/garisterbaik.js" defer=""></script>
+<script src="assets/js/penggaris.js" defer=""></script>
+<script src="assets/js/kofaktor.js" defer=""></script>
+<script src="assets/js/sutradara.js" defer=""></script>
+<script src="assets/js/mejafoto.js" defer=""></script>
+<script src="assets/js/pemburu.js" defer=""></script>
+<script src="assets/js/ramalan.js" defer=""></script>
+<script src="assets/js/sebaran.js" defer=""></script>
+<script src="assets/js/penggeserpca.js" defer=""></script>
+<script src="assets/js/kartumatriks.js" defer=""></script>
+<script src="assets/js/latihanbaru.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab09.html" class="pagination-link" aria-label="Gauss–Jordan: SPL Besar dan Komputer">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gauss–Jordan: SPL Besar dan Komputer</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab11.html" class="pagination-link" aria-label="Determinan dan Aturan Cramer">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Determinan dan Aturan Cramer</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Aljabar Linear · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
