@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1149,6 +1149,7 @@ Gambar&nbsp;13.4: Tautan di antara tiga halaman. Angka pada panah adalah peluang
 <p>Jika <span class="math inline">\(A^T = A\)</span>, semua nilai eigen <span class="math inline">\(A\)</span> real, vektor eigen untuk nilai eigen yang berbeda saling tegak lurus, dan <span class="math inline">\(A\)</span> selalu bisa didiagonalkan.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 7.2, hlm. 408–415)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.1, hlm. 443–448)</span>.</p>
 </div></div>
+<p>Sifat ini dikenal dengan nama <strong>teorema spektral</strong> (<em>spectral theorem</em>). Kata spektrum dipakai untuk himpunan semua nilai eigen sebuah matriks.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 13.15 (Dua arah yang tegak lurus)</div><div class="kotak-isi">
 <p>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 7 &amp; 3 \\ 3 &amp; -1 \end{bmatrix}\)</span>, lalu periksa bahwa kedua arahnya tegak lurus.</p>
 <p><strong>Penyelesaian.</strong> Trace-nya 6 dan determinannya <span class="math inline">\(-16\)</span>, jadi <span class="math inline">\(\lambda^2 - 6\lambda - 16 = (\lambda - 8)(\lambda + 2) = 0\)</span>. Untuk <span class="math inline">\(\lambda = 8\)</span>, baris pertamanya <span class="math inline">\((-1, 3)\)</span> memberi <span class="math inline">\((3, 1)\)</span>. Untuk <span class="math inline">\(\lambda = -2\)</span>, baris pertamanya <span class="math inline">\((9, 3)\)</span> memberi <span class="math inline">\((1, -3)\)</span>. Hasil kali titiknya <span class="math inline">\(3 - 3 = 0\)</span>, jadi keduanya tegak lurus.</p>
@@ -1232,7 +1233,7 @@ Tabel&nbsp;13.1: Cara membaca lambang di Bab 13
 </div>
 </figure>
 </div>
-<p>Istilah penting: nilai eigen, vektor eigen, ruang eigen, persamaan karakteristik, trace, vektor peluang, matriks transisi, rantai Markov, keadaan tunak, iterasi pangkat, diagonalisasi, PageRank, faktor redaman.</p>
+<p>Istilah penting: nilai eigen, vektor eigen, ruang eigen, persamaan karakteristik, trace, vektor peluang, matriks transisi, rantai Markov, keadaan tunak, iterasi pangkat, diagonalisasi, teorema spektral, PageRank, faktor redaman.</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Pilih satu: cuaca Markov atau PageRank mini (Misi 4 bagian 2A).</label></li>

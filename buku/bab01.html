@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -810,17 +810,18 @@ Gambar&nbsp;1.3: Vektor <span class="math inline">\(\mathbf{u} = (2, 1)\)</span>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 1.1 (Sifat aljabar vektor)</div><div class="kotak-isi">
 <p>Untuk semua vektor <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> di Rⁿ dan semua skalar <span class="math inline">\(a, b\)</span>:</p>
 <ol>
-<li><span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span></li>
-<li><span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span></li>
-<li><span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span></li>
-<li><span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span></li>
-<li><span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span></li>
-<li><span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span></li>
-<li><span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span></li>
-<li><span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span></li>
+<li><strong>Komutatif</strong> (<em>commutative</em>): <span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span></li>
+<li><strong>Asosiatif</strong> (<em>associative</em>): <span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span></li>
+<li><strong>Identitas penjumlahan</strong> (<em>additive identity</em>): <span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span></li>
+<li><strong>Invers penjumlahan</strong> (<em>additive inverse</em>): <span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span></li>
+<li><strong>Distributif</strong> (<em>distributive</em>) terhadap penjumlahan vektor: <span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span></li>
+<li>Distributif terhadap penjumlahan skalar: <span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span></li>
+<li>Asosiatif pada perkalian skalar: <span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span></li>
+<li>Identitas perkalian skalar: <span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span></li>
 </ol>
-<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 3.1, hlm. 146–157)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 3.1, hlm. 146–157)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 1.2, hlm. 11–14, dan Subbab 1.3, hlm. 15–18)</span>.</p>
 </div></div>
+<p>Nama-nama ini sama dengan nama hukum pada bilangan. Komutatif berarti urutannya boleh ditukar. Asosiatif berarti pengelompokannya boleh diubah. Distributif berarti pengalinya boleh dibagikan ke setiap suku di dalam kurung. Identitas adalah anggota yang tidak mengubah apa pun, yaitu vektor <span class="math inline">\(\mathbf{0}\)</span> pada penjumlahan dan bilangan 1 pada perkalian skalar. Nama yang sama dipakai lagi untuk matriks di Bab 2 dan ruang vektor di Bab 5.</p>
 <p>Sifat-sifat ini tidak perlu dihafal, karena semuanya berasal dari sifat bilangan real. Contohnya, butir 1 diturunkan seperti ini.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1050,9 +1051,9 @@ Gambar&nbsp;1.4: Panjang vektor di R³ dihitung dengan Pythagoras dua kali: seka
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 1.2 (Sifat norma)</div><div class="kotak-isi">
 <p>Untuk setiap vektor <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> di Rⁿ dan setiap skalar <span class="math inline">\(k\)</span> berlaku:</p>
 <ol>
-<li><span class="math inline">\(\lVert \mathbf{u} \rVert \geq 0\)</span>, dan <span class="math inline">\(\lVert \mathbf{u} \rVert = 0\)</span> hanya jika <span class="math inline">\(\mathbf{u}\)</span> vektor nol.</li>
-<li><span class="math inline">\(\lVert k\mathbf{u} \rVert = |k|\,\lVert \mathbf{u} \rVert\)</span>.</li>
-<li><span class="math inline">\(\lVert \mathbf{u} + \mathbf{v} \rVert \leq \lVert \mathbf{u} \rVert + \lVert \mathbf{v} \rVert\)</span> (ketaksamaan segitiga, <em>triangle inequality</em>).</li>
+<li>Tidak pernah negatif (<em>nonnegativity</em>): <span class="math inline">\(\lVert \mathbf{u} \rVert \geq 0\)</span>, dan <span class="math inline">\(\lVert \mathbf{u} \rVert = 0\)</span> hanya jika <span class="math inline">\(\mathbf{u}\)</span> vektor nol.</li>
+<li><strong>Homogenitas</strong> (<em>homogeneity</em>): <span class="math inline">\(\lVert k\mathbf{u} \rVert = |k|\,\lVert \mathbf{u} \rVert\)</span>.</li>
+<li><strong>Ketaksamaan segitiga</strong> (<em>triangle inequality</em>): <span class="math inline">\(\lVert \mathbf{u} + \mathbf{v} \rVert \leq \lVert \mathbf{u} \rVert + \lVert \mathbf{v} \rVert\)</span>.</li>
 </ol>
 <p>Sumber: <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 3.1, hlm. 45–47)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 3.2, Teorema 3.2.1, hlm. 159)</span>.</p>
 </div></div>
@@ -1221,13 +1222,14 @@ Gambar&nbsp;1.4: Panjang vektor di R³ dihitung dengan Pythagoras dua kali: seka
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 1.3 (Sifat hasil kali titik)</div><div class="kotak-isi">
 <p>Untuk semua vektor <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> di Rⁿ dan skalar <span class="math inline">\(k\)</span>:</p>
 <ol>
-<li><span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}\)</span></li>
-<li><span class="math inline">\(\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}\)</span></li>
-<li><span class="math inline">\((k\mathbf{u}) \cdot \mathbf{v} = k\,(\mathbf{u} \cdot \mathbf{v})\)</span></li>
-<li><span class="math inline">\(\mathbf{u} \cdot \mathbf{u} = \lVert \mathbf{u} \rVert^2\)</span></li>
+<li>Komutatif: <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}\)</span></li>
+<li>Distributif terhadap penjumlahan vektor: <span class="math inline">\(\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}\)</span></li>
+<li>Asosiatif dengan perkalian skalar: <span class="math inline">\((k\mathbf{u}) \cdot \mathbf{v} = k\,(\mathbf{u} \cdot \mathbf{v})\)</span></li>
+<li>Hubungan dengan norma: <span class="math inline">\(\mathbf{u} \cdot \mathbf{u} = \lVert \mathbf{u} \rVert^2\)</span></li>
 </ol>
-<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 3.2, hlm. 158–172)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 3.2, hlm. 158–172)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 1.4, hlm. 19–21)</span>.</p>
 </div></div>
+<p>Nama sifat bisa berbeda antarbuku. Di <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>)</span>, butir 1 disebut sifat simetri (<em>symmetry</em>) dan butir 3 disebut homogenitas. Isinya sama.</p>
 <p>Butir 4 menghubungkan hasil kali titik dengan norma, dan penurunannya singkat.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1993,7 +1995,7 @@ Tabel&nbsp;1.4: Cara membaca lambang di Bab 1
 </div>
 </figure>
 </div>
-<p>Istilah penting: vektor, komponen, vektor posisi, vektor nol, Rⁿ, skalar, kombinasi linear, norma, vektor satuan, normalisasi, jarak, hasil kali titik, ortogonal, kemiripan kosinus, proyeksi ortogonal.</p>
+<p>Istilah penting: vektor, komponen, vektor posisi, vektor nol, Rⁿ, skalar, komutatif, asosiatif, distributif, identitas, kombinasi linear, norma, homogenitas, ketaksamaan segitiga, vektor satuan, normalisasi, jarak, hasil kali titik, ortogonal, kemiripan kosinus, proyeksi ortogonal.</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri" class="quarto-xref"><span>1.7</span></a>.</label></li>

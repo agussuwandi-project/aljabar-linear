@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -815,7 +815,7 @@ Figure&nbsp;11.4: The three terms of the expansion along the first row. The dele
 <p>The determinant of a matrix can be computed by cofactor expansion along any row or any column. The result is always the same.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.1</a>, pp.&nbsp;118–125)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.1</a>, Theorem 1, pp.&nbsp;196–202)</span>.</p>
 </div></div>
-<p>Since you are free to choose, pick the row or column with the most zeros. A zero entry makes its term zero, so its minor does not need to be computed.</p>
+<p>This way of computing is also known as <strong>Laplace expansion</strong>. Since you are free to choose, pick the row or column with the most zeros. A zero entry makes its term zero, so its minor does not need to be computed.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.5 (Finding the laziest column)</div><div class="kotak-isi">
 <p>Compute the determinant of <span class="math inline">\(B = \begin{bmatrix} 3 &amp; 0 &amp; 2 \\ 5 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> Column 2 has two zeros, so only the entry <span class="math inline">\(-1\)</span> in row 2, column 2 is left. Its sign is <span class="math inline">\((-1)^{2+2} = 1\)</span>. Delete row 2 and column 2:</p>
@@ -991,9 +991,9 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 <li><span class="math inline">\(\det(kA) = k^n \det A\)</span>;</li>
 <li>if <span class="math inline">\(A\)</span> has an inverse, <span class="math inline">\(\det(A^{-1}) = \dfrac{1}{\det A}\)</span>.</li>
 </ol>
-<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.2</a>, pp.&nbsp;126–132, and Section 2.3, pp.&nbsp;133–145)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.2</a>, pp.&nbsp;126–132, and Section 2.3, pp.&nbsp;133–145)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.2</a>, pp.&nbsp;203–211)</span>.</p>
 </div></div>
-<p>Item 1 is easy to remember through areas. If <span class="math inline">\(B\)</span> makes an area 3 times as large, and then <span class="math inline">\(A\)</span> makes it 2 times as large again, together they make it 6 times as large. Item 4 follows from item 1, because <span class="math inline">\(\det A \cdot \det(A^{-1}) = \det I = 1\)</span>. Undoing a transformation gives the area back.</p>
+<p>Item 1 is called the <strong>multiplicative property</strong>, and it is easy to remember through areas. If <span class="math inline">\(B\)</span> makes an area 3 times as large, and then <span class="math inline">\(A\)</span> makes it 2 times as large again, together they make it 6 times as large. Item 4 follows from item 1, because <span class="math inline">\(\det A \cdot \det(A^{-1}) = \det I = 1\)</span>. Undoing a transformation gives the area back.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.11 (Checking a product)</div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 5 \end{bmatrix}\)</span>. Check item 1.</p>
 <p><strong>Solution.</strong> <span class="math inline">\(\det A = 4 - 6 = -2\)</span> and <span class="math inline">\(\det B = 10 - 0 = 10\)</span>, so the product is <span class="math inline">\(-20\)</span>. Now compute <span class="math inline">\(AB = \begin{bmatrix} 2 &amp; 11 \\ 6 &amp; 23 \end{bmatrix}\)</span>. Its determinant is <span class="math inline">\(46 - 66 = -20\)</span>. They agree.</p>
@@ -1402,7 +1402,7 @@ Table&nbsp;11.1: How to read the symbols in Chapter 11
 </div>
 </figure>
 </div>
-<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: determinant (determinan), orientation (orientasi), minor (minor), cofactor (kofaktor), cofactor expansion (ekspansi kofaktor), rule of Sarrus (aturan Sarrus), row reduction (reduksi baris), Cramer’s rule (aturan Cramer), adjoint (adjoin), cross product (hasil kali silang).</p>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: determinant (determinan), orientation (orientasi), minor (minor), cofactor (kofaktor), cofactor expansion (ekspansi kofaktor), Laplace expansion (ekspansi Laplace), rule of Sarrus (aturan Sarrus), row reduction (reduksi baris), multiplicative property (sifat multiplikatif), Cramer’s rule (aturan Cramer), adjoint (adjoin), cross product (hasil kali silang).</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Compute the determinant of the matrix from your NIM in two ways, and record the effect of each row operation (Misi 3, part 2A).</label></li>

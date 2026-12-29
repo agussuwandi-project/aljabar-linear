@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -826,7 +826,7 @@ Gambar&nbsp;11.4: Tiga suku pada ekspansi sepanjang baris pertama. Baris dan kol
 <p>Determinan sebuah matriks bisa dihitung dengan ekspansi kofaktor sepanjang baris mana pun atau kolom mana pun. Hasilnya selalu sama.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.1, hlm. 118–125)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.1, Teorema 1, hlm. 196–202)</span>.</p>
 </div></div>
-<p>Karena bebas, pilihlah baris atau kolom yang paling banyak nolnya. Entri nol membuat sukunya nol, jadi minornya tidak perlu dihitung.</p>
+<p>Cara menghitung ini juga dikenal dengan nama <strong>ekspansi Laplace</strong> (<em>Laplace expansion</em>). Karena bebas, pilihlah baris atau kolom yang paling banyak nolnya. Entri nol membuat sukunya nol, jadi minornya tidak perlu dihitung.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.5 (Mencari kolom yang paling malas)</div><div class="kotak-isi">
 <p>Hitung determinan <span class="math inline">\(B = \begin{bmatrix} 3 &amp; 0 &amp; 2 \\ 5 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kolom 2 punya dua nol, jadi yang tersisa hanya entri <span class="math inline">\(-1\)</span> di baris 2 kolom 2. Tandanya <span class="math inline">\((-1)^{2+2} = 1\)</span>. Hapus baris 2 dan kolom 2:</p>
@@ -1002,9 +1002,9 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 <li><span class="math inline">\(\det(kA) = k^n \det A\)</span>;</li>
 <li>jika <span class="math inline">\(A\)</span> punya invers, <span class="math inline">\(\det(A^{-1}) = \dfrac{1}{\det A}\)</span>.</li>
 </ol>
-<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.2, hlm. 126–132, dan Subbab 2.3, hlm. 133–145)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.2, hlm. 126–132, dan Subbab 2.3, hlm. 133–145)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.2, hlm. 203–211)</span>.</p>
 </div></div>
-<p>Butir 1 mudah diingat lewat luas. Kalau <span class="math inline">\(B\)</span> membuat luasnya 3 kali lipat, lalu <span class="math inline">\(A\)</span> membuatnya 2 kali lipat lagi, keduanya bersama-sama membuatnya 6 kali lipat. Butir 4 mengikuti butir 1, karena <span class="math inline">\(\det A \cdot \det(A^{-1}) = \det I = 1\)</span>. Pembatalan mengembalikan luasnya seperti semula.</p>
+<p>Butir 1 disebut <strong>sifat multiplikatif</strong> (<em>multiplicative property</em>), dan mudah diingat lewat luas. Kalau <span class="math inline">\(B\)</span> membuat luasnya 3 kali lipat, lalu <span class="math inline">\(A\)</span> membuatnya 2 kali lipat lagi, keduanya bersama-sama membuatnya 6 kali lipat. Butir 4 mengikuti butir 1, karena <span class="math inline">\(\det A \cdot \det(A^{-1}) = \det I = 1\)</span>. Pembatalan mengembalikan luasnya seperti semula.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.11 (Memeriksa hasil kali)</div><div class="kotak-isi">
 <p>Diketahui <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 5 \end{bmatrix}\)</span>. Periksa butir 1.</p>
 <p><strong>Penyelesaian.</strong> <span class="math inline">\(\det A = 4 - 6 = -2\)</span> dan <span class="math inline">\(\det B = 10 - 0 = 10\)</span>, jadi hasil kalinya <span class="math inline">\(-20\)</span>. Sekarang hitung <span class="math inline">\(AB = \begin{bmatrix} 2 &amp; 11 \\ 6 &amp; 23 \end{bmatrix}\)</span>. Determinannya <span class="math inline">\(46 - 66 = -20\)</span>. Cocok.</p>
@@ -1413,7 +1413,7 @@ Tabel&nbsp;11.1: Cara membaca lambang di Bab 11
 </div>
 </figure>
 </div>
-<p>Istilah penting: determinan, orientasi, minor, kofaktor, ekspansi kofaktor, aturan Sarrus, reduksi baris, aturan Cramer, adjoin, hasil kali silang.</p>
+<p>Istilah penting: determinan, orientasi, minor, kofaktor, ekspansi kofaktor, ekspansi Laplace, aturan Sarrus, reduksi baris, sifat multiplikatif, aturan Cramer, adjoin, hasil kali silang.</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Hitung determinan matriks dari NIM-mu dengan dua cara, dan catat akibat setiap OBE (Misi 3 bagian 2A).</label></li>

@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1058,9 +1058,9 @@ Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.2 (The three-condition test for a subspace)</div><div class="kotak-isi">
 <p>A subset <span class="math inline">\(W\)</span> of a vector space <span class="math inline">\(V\)</span> is a subspace of <span class="math inline">\(V\)</span> if and only if the following three conditions are met.</p>
 <ol>
-<li>The zero vector <span class="math inline">\(\mathbf{0}\)</span> is in <span class="math inline">\(W\)</span>.</li>
-<li>If <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are in <span class="math inline">\(W\)</span>, then <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(W\)</span>.</li>
-<li>If <span class="math inline">\(\mathbf{u}\)</span> is in <span class="math inline">\(W\)</span> and <span class="math inline">\(k\)</span> is a scalar, then <span class="math inline">\(k\mathbf{u}\)</span> is in <span class="math inline">\(W\)</span>.</li>
+<li>Contains the zero vector: <span class="math inline">\(\mathbf{0}\)</span> is in <span class="math inline">\(W\)</span>.</li>
+<li>Closed under addition: if <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are in <span class="math inline">\(W\)</span>, then <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(W\)</span>.</li>
+<li>Closed under scalar multiplication: if <span class="math inline">\(\mathbf{u}\)</span> is in <span class="math inline">\(W\)</span> and <span class="math inline">\(k\)</span> is a scalar, then <span class="math inline">\(k\mathbf{u}\)</span> is in <span class="math inline">\(W\)</span>.</li>
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
 </div></div>
@@ -1312,16 +1312,16 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.4 (The ten axioms of a vector space)</div><div class="kotak-isi">
 <p><span class="math inline">\(V\)</span> is a vector space if for all <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in <span class="math inline">\(V\)</span> and all scalars <span class="math inline">\(a, b\)</span>:</p>
 <ol>
-<li><span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(V\)</span>;</li>
-<li><span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span>;</li>
-<li><span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span>;</li>
-<li>there is a vector <span class="math inline">\(\mathbf{0}\)</span> in <span class="math inline">\(V\)</span> such that <span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span>;</li>
-<li>every <span class="math inline">\(\mathbf{u}\)</span> has a negative <span class="math inline">\(-\mathbf{u}\)</span> in <span class="math inline">\(V\)</span> such that <span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span>;</li>
-<li><span class="math inline">\(a\mathbf{u}\)</span> is in <span class="math inline">\(V\)</span>;</li>
-<li><span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span>;</li>
-<li><span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span>;</li>
-<li><span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span>;</li>
-<li><span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span>.</li>
+<li>closed under addition: <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(V\)</span>;</li>
+<li>commutative: <span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span>;</li>
+<li>associative: <span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span>;</li>
+<li>additive identity: there is a vector <span class="math inline">\(\mathbf{0}\)</span> in <span class="math inline">\(V\)</span> such that <span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span>;</li>
+<li>additive inverse: every <span class="math inline">\(\mathbf{u}\)</span> has a negative <span class="math inline">\(-\mathbf{u}\)</span> in <span class="math inline">\(V\)</span> such that <span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span>;</li>
+<li>closed under scalar multiplication: <span class="math inline">\(a\mathbf{u}\)</span> is in <span class="math inline">\(V\)</span>;</li>
+<li>distributive over vector addition: <span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span>;</li>
+<li>distributive over scalar addition: <span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span>;</li>
+<li>associative for scalar multiplication: <span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span>;</li>
+<li>identity for scalar multiplication: <span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span>.</li>
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
 </div></div>

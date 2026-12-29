@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1376,17 +1376,18 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 2.2 (Sifat aljabar matriks)</div><div class="kotak-isi">
 <p>Untuk matriks <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> yang ukurannya sesuai dan skalar <span class="math inline">\(k\)</span>:</p>
 <ol>
-<li><span class="math inline">\(A + B = B + A\)</span></li>
-<li><span class="math inline">\((A + B) + C = A + (B + C)\)</span></li>
-<li><span class="math inline">\((AB)C = A(BC)\)</span></li>
-<li><span class="math inline">\(A(B + C) = AB + AC\)</span></li>
-<li><span class="math inline">\((A + B)C = AC + BC\)</span></li>
-<li><span class="math inline">\(k(AB) = (kA)B = A(kB)\)</span></li>
-<li><span class="math inline">\(AI = A\)</span> dan <span class="math inline">\(IA = A\)</span></li>
+<li>Komutatif pada penjumlahan: <span class="math inline">\(A + B = B + A\)</span></li>
+<li>Asosiatif pada penjumlahan: <span class="math inline">\((A + B) + C = A + (B + C)\)</span></li>
+<li>Asosiatif pada perkalian: <span class="math inline">\((AB)C = A(BC)\)</span></li>
+<li>Distributif dari kiri: <span class="math inline">\(A(B + C) = AB + AC\)</span></li>
+<li>Distributif dari kanan: <span class="math inline">\((A + B)C = AC + BC\)</span></li>
+<li>Asosiatif dengan perkalian skalar: <span class="math inline">\(k(AB) = (kA)B = A(kB)\)</span></li>
+<li>Identitas perkalian: <span class="math inline">\(AI = A\)</span> dan <span class="math inline">\(IA = A\)</span></li>
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.4, hlm. 40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 10.1, hlm. 177–182)</span>.</p>
 </div></div>
 <p>Daftar ini mirip dengan sifat bilangan biasa. Yang sengaja tidak ada adalah <span class="math inline">\(AB = BA\)</span>, karena memang tidak berlaku (Sifat 2.1). Itulah sebabnya butir 4 dan butir 5 ditulis terpisah: mengalikan dari kiri tidak sama dengan mengalikan dari kanan.</p>
+<p>Penjumlahan dan perkalian skalar matriks juga memenuhi semua sifat yang sejajar dengan Sifat 1.1, misalnya <span class="math inline">\(A + 0 = A\)</span>, <span class="math inline">\(A + (-A) = 0\)</span>, dan <span class="math inline">\(k(A + B) = kA + kB\)</span>. Alasannya sama, yaitu keduanya dihitung entri demi entri.</p>
 <p>Butir 4 bisa diperiksa dengan sifat hasil kali titik dari Bab 1. Cukup lihat satu entri, yaitu baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span>.</p>
 <table class="caption-top table">
 <colgroup>

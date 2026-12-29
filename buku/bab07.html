@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -628,8 +628,8 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 7.1 (Transformasi linear)</div><div class="kotak-isi">
 <p>Transformasi <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> disebut <strong>transformasi linear</strong> (<em>linear transformation</em>) jika kedua syarat berikut berlaku untuk semua vektor <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> di Rⁿ dan semua skalar <span class="math inline">\(c\)</span>.</p>
 <ol>
-<li><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
-<li><span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
+<li><strong>Aditivitas</strong> (<em>additivity</em>): <span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
+<li>Homogenitas (<em>homogeneity</em>): <span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.1, hlm. 309–317)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.8, hlm. 91–98)</span>.</p>
 </div></div>
@@ -687,7 +687,7 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.8, hlm. 91–98)</span>.</p>
 </div></div>
-<p>Butir 1 diperoleh dari syarat 2 dengan <span class="math inline">\(c = 0\)</span>, karena <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Butir 2 diperoleh dengan memakai syarat 1 dan syarat 2 berulang kali.</p>
+<p>Butir 1 diperoleh dari syarat 2 dengan <span class="math inline">\(c = 0\)</span>, karena <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Butir 2 disebut <strong>prinsip superposisi</strong> (<em>superposition principle</em>), dan diperoleh dengan memakai syarat 1 dan syarat 2 berulang kali.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 7.3 (Menghitung tanpa mengetahui aturannya)</div><div class="kotak-isi">
 <p>Transformasi <span class="math inline">\(T\)</span> linear, dengan <span class="math inline">\(T(\mathbf{u}) = (2, 1)\)</span> dan <span class="math inline">\(T(\mathbf{v}) = (0, 3)\)</span>. Tentukan <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v})\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Menurut Sifat 7.1 butir 2, <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v}) = 3T(\mathbf{u}) - 2T(\mathbf{v}) = 3(2, 1) - 2(0, 3) = (6, -3)\)</span>. Kita bahkan tidak perlu tahu <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> itu vektor apa.</p>
@@ -1466,7 +1466,7 @@ Tabel&nbsp;7.2: Cara membaca lambang di Bab 7
 </div>
 </figure>
 </div>
-<p>Istilah penting: transformasi linear, matriks standar, skala, cermin, rotasi, geser miring, proyeksi, translasi, komposisi, kernel, jangkauan, satu-satu, pada, transformasi afin, koordinat homogen.</p>
+<p>Istilah penting: transformasi linear, aditivitas, homogenitas, prinsip superposisi, matriks standar, skala, cermin, rotasi, geser miring, proyeksi, translasi, komposisi, kernel, jangkauan, satu-satu, pada, transformasi afin, koordinat homogen.</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Catat pertanyaan pengunjung yang belum bisa kamu jawab di Pameran Kasus 1, lalu cari jawabannya.</label></li>

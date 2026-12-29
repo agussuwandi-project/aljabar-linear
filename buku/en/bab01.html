@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -799,17 +799,18 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.1 (Algebraic properties of vectors)</div><div class="kotak-isi">
 <p>For all vectors <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in Rⁿ and all scalars <span class="math inline">\(a, b\)</span>:</p>
 <ol>
-<li><span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span></li>
-<li><span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span></li>
-<li><span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span></li>
-<li><span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span></li>
-<li><span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span></li>
-<li><span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span></li>
-<li><span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span></li>
-<li><span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span></li>
+<li><strong>Commutative</strong>: <span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span></li>
+<li><strong>Associative</strong>: <span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span></li>
+<li><strong>Additive identity</strong>: <span class="math inline">\(\mathbf{u} + \mathbf{0} = \mathbf{u}\)</span></li>
+<li><strong>Additive inverse</strong>: <span class="math inline">\(\mathbf{u} + (-\mathbf{u}) = \mathbf{0}\)</span></li>
+<li><strong>Distributive</strong> over vector addition: <span class="math inline">\(a(\mathbf{u} + \mathbf{v}) = a\mathbf{u} + a\mathbf{v}\)</span></li>
+<li>Distributive over scalar addition: <span class="math inline">\((a + b)\mathbf{u} = a\mathbf{u} + b\mathbf{u}\)</span></li>
+<li>Associative for scalar multiplication: <span class="math inline">\(a(b\mathbf{u}) = (ab)\mathbf{u}\)</span></li>
+<li>Identity for scalar multiplication: <span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span></li>
 </ol>
-<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.1</a>, pp.&nbsp;146–157)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.1</a>, pp.&nbsp;146–157)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 1.2</a>, pp.&nbsp;11–14, and Section 1.3, pp.&nbsp;15–18)</span>.</p>
 </div></div>
+<p>These names are the same as the names of the laws for numbers. Commutative means that the order can be swapped. Associative means that the grouping can be changed. Distributive means that the multiplier can be shared out to every term inside the parentheses. An identity is the member that changes nothing, namely the vector <span class="math inline">\(\mathbf{0}\)</span> for addition and the number 1 for scalar multiplication. The same names are used again for matrices in Chapter 2 and for vector spaces in Chapter 5.</p>
 <p>You do not need to memorize these properties, because all of them come from the properties of real numbers. Item 1, for example, is derived like this.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1039,9 +1040,9 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.2 (Properties of the norm)</div><div class="kotak-isi">
 <p>For all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ and every scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
-<li><span class="math inline">\(\lVert \mathbf{u} \rVert \geq 0\)</span>, and <span class="math inline">\(\lVert \mathbf{u} \rVert = 0\)</span> only if <span class="math inline">\(\mathbf{u}\)</span> is the zero vector.</li>
-<li><span class="math inline">\(\lVert k\mathbf{u} \rVert = |k|\,\lVert \mathbf{u} \rVert\)</span>.</li>
-<li><span class="math inline">\(\lVert \mathbf{u} + \mathbf{v} \rVert \leq \lVert \mathbf{u} \rVert + \lVert \mathbf{v} \rVert\)</span> (the triangle inequality).</li>
+<li>Never negative (nonnegativity): <span class="math inline">\(\lVert \mathbf{u} \rVert \geq 0\)</span>, and <span class="math inline">\(\lVert \mathbf{u} \rVert = 0\)</span> only if <span class="math inline">\(\mathbf{u}\)</span> is the zero vector.</li>
+<li><strong>Homogeneity</strong>: <span class="math inline">\(\lVert k\mathbf{u} \rVert = |k|\,\lVert \mathbf{u} \rVert\)</span>.</li>
+<li><strong>Triangle inequality</strong>: <span class="math inline">\(\lVert \mathbf{u} + \mathbf{v} \rVert \leq \lVert \mathbf{u} \rVert + \lVert \mathbf{v} \rVert\)</span>.</li>
 </ol>
 <p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 3.1</a>, pp.&nbsp;45–47)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, Theorem 3.2.1, p.&nbsp;159)</span>.</p>
 </div></div>
@@ -1210,13 +1211,14 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.3 (Properties of the dot product)</div><div class="kotak-isi">
 <p>For all vectors <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in Rⁿ and every scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
-<li><span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}\)</span></li>
-<li><span class="math inline">\(\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}\)</span></li>
-<li><span class="math inline">\((k\mathbf{u}) \cdot \mathbf{v} = k\,(\mathbf{u} \cdot \mathbf{v})\)</span></li>
-<li><span class="math inline">\(\mathbf{u} \cdot \mathbf{u} = \lVert \mathbf{u} \rVert^2\)</span></li>
+<li>Commutative: <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}\)</span></li>
+<li>Distributive over vector addition: <span class="math inline">\(\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}\)</span></li>
+<li>Associative with scalar multiplication: <span class="math inline">\((k\mathbf{u}) \cdot \mathbf{v} = k\,(\mathbf{u} \cdot \mathbf{v})\)</span></li>
+<li>Link to the norm: <span class="math inline">\(\mathbf{u} \cdot \mathbf{u} = \lVert \mathbf{u} \rVert^2\)</span></li>
 </ol>
-<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, pp.&nbsp;158–172)</span>.</p>
+<p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, pp.&nbsp;158–172)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 1.4</a>, pp.&nbsp;19–21)</span>.</p>
 </div></div>
+<p>The names of these properties can differ between books. In <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>)</span>, item 1 is called the symmetry property and item 3 is called homogeneity. The content is the same.</p>
 <p>Item 4 connects the dot product with the norm, and its derivation is short.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1982,7 +1984,7 @@ Table&nbsp;1.4: How to read the symbols in Chapter 1
 </div>
 </figure>
 </div>
-<p>Key terms, with the Indonesian words used in class, quizzes, and exams: vector (<em>vektor</em>), component (<em>komponen</em>), position vector (<em>vektor posisi</em>), zero vector (<em>vektor nol</em>), Rⁿ, scalar (<em>skalar</em>), linear combination (<em>kombinasi linear</em>), norm (<em>norma</em>), unit vector (<em>vektor satuan</em>), normalization (<em>normalisasi</em>), distance (<em>jarak</em>), dot product (<em>hasil kali titik</em>), angle (<em>sudut</em>), acute (<em>lancip</em>), right (<em>siku</em>), obtuse (<em>tumpul</em>), orthogonal (<em>ortogonal</em> or <em>tegak lurus</em>), cosine similarity (<em>kemiripan kosinus</em>), orthogonal projection (<em>proyeksi ortogonal</em>).</p>
+<p>Key terms, with the Indonesian words used in class, quizzes, and exams: vector (<em>vektor</em>), component (<em>komponen</em>), position vector (<em>vektor posisi</em>), zero vector (<em>vektor nol</em>), Rⁿ, scalar (<em>skalar</em>), commutative (<em>komutatif</em>), associative (<em>asosiatif</em>), distributive (<em>distributif</em>), identity (<em>identitas</em>), linear combination (<em>kombinasi linear</em>), norm (<em>norma</em>), homogeneity (<em>homogenitas</em>), triangle inequality (<em>ketaksamaan segitiga</em>), unit vector (<em>vektor satuan</em>), normalization (<em>normalisasi</em>), distance (<em>jarak</em>), dot product (<em>hasil kali titik</em>), angle (<em>sudut</em>), acute (<em>lancip</em>), right (<em>siku</em>), obtuse (<em>tumpul</em>), orthogonal (<em>ortogonal</em> or <em>tegak lurus</em>), cosine similarity (<em>kemiripan kosinus</em>), orthogonal projection (<em>proyeksi ortogonal</em>).</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>This week’s to-do list</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri" class="quarto-xref"><span>1.7</span></a>.</label></li>

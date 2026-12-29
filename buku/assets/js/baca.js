@@ -36,6 +36,33 @@
       if (perlu && !e.hasAttribute("tabindex")) { e.tabIndex = 0; e.dataset.gulir = "1"; } else if (!perlu && e.dataset.gulir) { e.removeAttribute("tabindex"); delete e.dataset.gulir; }
     });
   }
+  // rumus di daftar sifat dan definisi: yang muat satu baris tidak dipatahkan; yang hampir muat diperkecil sedikit (paling banyak 12 persen)
+  // penandanya dipasang di pembungkus (span.math), karena pustaka rumus bisa mengganti mjx-container setelah selesai
+  function rumusUtuh() {
+    const L = [...document.querySelectorAll(".kotak-sifat ol > li span.math.inline, .kotak-definisi ol > li span.math.inline")].filter((e) => e.querySelector("mjx-container"));
+    L.forEach((e) => {
+      e.classList.remove("rumus-utuh"); e.style.fontSize = "";
+      const n = e.nextSibling, t = n && n.nodeType === 3 && /^[;.,]/.test(n.data) ? n.data[0] : ""; // tanda baca ikut rumusnya, supaya tidak turun sendirian
+      if (t) { n.data = n.data.slice(1); e.append(t); }
+    });
+    const ukur = L.map((e) => {
+      const li = e.closest("li"), g = getComputedStyle(li); e.classList.add("rumus-utuh"); e.style.position = "absolute"; e.style.width = "max-content";
+      const w = e.getBoundingClientRect().width; e.style.position = e.style.width = ""; e.classList.remove("rumus-utuh");
+      return [w, li.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight) - 8];
+    });
+    L.forEach((e, i) => {
+      const [w, ada] = ukur[i]; if (!w || w * 0.88 > ada) return;
+      if (w > ada) e.style.fontSize = (100 * ada / w).toFixed(1) + "%";
+      e.classList.add("rumus-utuh");
+    });
+  }
+  // dikerjakan begitu rumus di kotak-kotak itu tampil, lalu sekali lagi setelah huruf dan pustaka rumus selesai
+  function siapkanRumus(k) {
+    const L = [...document.querySelectorAll(".kotak-sifat ol > li span.math.inline, .kotak-definisi ol > li span.math.inline")]; if (!L.length) return;
+    if (!L.every((e) => e.querySelector("mjx-container"))) { if (k < 150) setTimeout(() => siapkanRumus(k + 1), 150); return; }
+    rumusUtuh(); const m = window.MathJax && window.MathJax.startup && window.MathJax.startup.promise; if (m) m.then(() => setTimeout(rumusUtuh, 150));
+  }
+  let lebar = innerWidth, tr; if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => siapkanRumus(0)); else siapkanRumus(0); window.addEventListener("resize", () => { if (innerWidth === lebar) return; lebar = innerWidth; clearTimeout(tr); tr = setTimeout(rumusUtuh, 250); });
   window.addEventListener("load", () => setTimeout(gulirPapanKetik, 600)); let tg; window.addEventListener("resize", () => { clearTimeout(tg); tg = setTimeout(gulirPapanKetik, 300); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

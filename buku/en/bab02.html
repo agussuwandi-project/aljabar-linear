@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1365,17 +1365,18 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.2 (Algebraic properties of matrices)</div><div class="kotak-isi">
 <p>For matrices <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> of suitable sizes and a scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
-<li><span class="math inline">\(A + B = B + A\)</span></li>
-<li><span class="math inline">\((A + B) + C = A + (B + C)\)</span></li>
-<li><span class="math inline">\((AB)C = A(BC)\)</span></li>
-<li><span class="math inline">\(A(B + C) = AB + AC\)</span></li>
-<li><span class="math inline">\((A + B)C = AC + BC\)</span></li>
-<li><span class="math inline">\(k(AB) = (kA)B = A(kB)\)</span></li>
-<li><span class="math inline">\(AI = A\)</span> and <span class="math inline">\(IA = A\)</span></li>
+<li>Commutative for addition: <span class="math inline">\(A + B = B + A\)</span></li>
+<li>Associative for addition: <span class="math inline">\((A + B) + C = A + (B + C)\)</span></li>
+<li>Associative for multiplication: <span class="math inline">\((AB)C = A(BC)\)</span></li>
+<li>Left distributive: <span class="math inline">\(A(B + C) = AB + AC\)</span></li>
+<li>Right distributive: <span class="math inline">\((A + B)C = AC + BC\)</span></li>
+<li>Associative with scalar multiplication: <span class="math inline">\(k(AB) = (kA)B = A(kB)\)</span></li>
+<li>Multiplicative identity: <span class="math inline">\(AI = A\)</span> and <span class="math inline">\(IA = A\)</span></li>
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.1</a>, pp.&nbsp;177–182)</span>.</p>
 </div></div>
 <p>This list resembles the properties of ordinary numbers. What is missing on purpose is <span class="math inline">\(AB = BA\)</span>, because it does not hold (Property 2.1). That is why items 4 and 5 are written separately: multiplying from the left is not the same as multiplying from the right.</p>
+<p>Matrix addition and scalar multiplication also satisfy all the properties that parallel Property 1.1, for example <span class="math inline">\(A + 0 = A\)</span>, <span class="math inline">\(A + (-A) = 0\)</span>, and <span class="math inline">\(k(A + B) = kA + kB\)</span>. The reason is the same: both are computed entry by entry.</p>
 <p>Item 4 can be checked with the properties of the dot product from Chapter 1. It is enough to look at one entry, the one in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>.</p>
 <table class="caption-top table">
 <colgroup>

@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-318d526f661a6915e933eff3ed25e6dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-07e8c947e798c5266ce6ca4184473023.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -617,8 +617,8 @@ Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowe
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.1 (Linear transformation)</div><div class="kotak-isi">
 <p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called a <strong>linear transformation</strong> if the following two conditions hold for all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ and all scalars <span class="math inline">\(c\)</span>.</p>
 <ol>
-<li><span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
-<li><span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
+<li><strong>Additivity</strong>: <span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
+<li>Homogeneity: <span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.1</a>, pp.&nbsp;309–317)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.8</a>, pp.&nbsp;91–98)</span>.</p>
 </div></div>
@@ -676,7 +676,7 @@ Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowe
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.8</a>, pp.&nbsp;91–98)</span>.</p>
 </div></div>
-<p>Item 1 follows from condition 2 with <span class="math inline">\(c = 0\)</span>, because <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Item 2 follows by using condition 1 and condition 2 repeatedly.</p>
+<p>Item 1 follows from condition 2 with <span class="math inline">\(c = 0\)</span>, because <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Item 2 is called the <strong>superposition principle</strong>, and it follows by using condition 1 and condition 2 repeatedly.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.3 (Computing without knowing the rule)</div><div class="kotak-isi">
 <p>The transformation <span class="math inline">\(T\)</span> is linear, with <span class="math inline">\(T(\mathbf{u}) = (2, 1)\)</span> and <span class="math inline">\(T(\mathbf{v}) = (0, 3)\)</span>. Find <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v})\)</span>.</p>
 <p><strong>Solution.</strong> By Property 7.1 item 2, <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v}) = 3T(\mathbf{u}) - 2T(\mathbf{v}) = 3(2, 1) - 2(0, 3) = (6, -3)\)</span>. We do not even need to know which vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are.</p>
@@ -1455,7 +1455,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 </div>
 </figure>
 </div>
-<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linear transformation (transformasi linear), standard matrix (matriks standar), scaling (skala), reflection (cermin), rotation (rotasi), shear (geser miring), projection (proyeksi), translation (translasi), composition (komposisi), kernel (kernel), range (jangkauan), one-to-one (satu-satu), onto (pada), affine transformation (transformasi afin), homogeneous coordinates (koordinat homogen).</p>
+<p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linear transformation (transformasi linear), additivity (aditivitas), homogeneity (homogenitas), superposition principle (prinsip superposisi), standard matrix (matriks standar), scaling (skala), reflection (cermin), rotation (rotasi), shear (geser miring), projection (proyeksi), translation (translasi), composition (komposisi), kernel (kernel), range (jangkauan), one-to-one (satu-satu), onto (pada), affine transformation (transformasi afin), homogeneous coordinates (koordinat homogen).</p>
 <div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Write down the visitors’ questions that you could not answer at Pameran Kasus 1, then find the answers.</label></li>
