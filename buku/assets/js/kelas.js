@@ -174,7 +174,7 @@
   // simulasi diperkecil atau diperbesar supaya utuh dalam satu layar
   function paskan(m) {
     m.style.zoom = ""; m.classList.remove("mk-panggung"); m.querySelectorAll(".mk-peraga").forEach((x) => x.classList.remove("mk-peraga")); const ulang = () => window.dispatchEvent(new Event("resize")); ulang(); if (innerWidth <= 1000) return;
-    const ada = main.clientHeight - 50 * K, P = [...m.children].find((e) => !e.matches(".sim-head, .sim-options, ol, table") && e.offsetHeight >= 230 && e.offsetWidth <= 600 && e.querySelector("svg, canvas"));
+    const ada = main.clientHeight - 50 * K, P = [...m.children].find((e) => !e.matches(".sim-head, .sim-options, ol, table") && (e.offsetHeight >= 230 || e.matches(".mk-gambar")) && e.offsetWidth <= 600 && e.querySelector("svg, canvas"));
     if (P) { // layar kerja di kiri dan pengaturnya di kanan, supaya gambarnya besar
       const w = P.offsetWidth; m.classList.add("mk-panggung"); P.classList.add("mk-peraga"); m.style.setProperty("--peraga", w + "px"); m.style.setProperty("--barisan", String(m.children.length));
       for (let z = 1.5 * K; z >= 0.6; z -= 0.04) { m.style.zoom = z.toFixed(3); ulang(); if (m.getBoundingClientRect().height <= ada && m.offsetWidth - w - 70 >= 250) return; }

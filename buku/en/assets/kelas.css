@@ -110,3 +110,7 @@ body.mk main .sim { --judul: #21346B; --tinta: #1D2333; --garis: #DAD7CC; --emas
 body.mk main .quarto-float figcaption, body.mk main caption { position: relative; z-index: 3; }
 body.mk[data-mk="sampul"] .mk-atas > div { width: 52vw; } body.mk[data-mk="sampul"] .mk-judul { overflow-wrap: normal; text-wrap: balance; } body.mk[data-mk="sampul"] .mk-atas { padding-top: 24vh; }
 body.mk.mk-bergambar main .visual + p.mk-b { color: #FFFDF8; margin-top: .6em !important; }
+/* kode di dalam kalimat: kapsul terang di layar terang, kapsul tipis di atas warna gelap */
+body.mk main code:not(.sourceCode):not(pre code):not(.sim code) { background-color: rgba(33,52,107,.09); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+body.mk[data-mk="giat"] main code:not(.sourceCode):not(pre code):not(.sim code), body.mk[data-mk="pembatas"] main code:not(.sourceCode):not(pre code):not(.sim code), body.mk main .mk-soal code:not(.sourceCode):not(pre code) { background-color: rgba(255,255,255,.17); color: #FFFDF8; }
+body.mk main .sim code { background-color: rgba(33,52,107,.09); color: #1D2333; }
