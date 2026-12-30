@@ -981,7 +981,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <div class="visual-teks">
 <ol>
 <li>Tulis matriks diperbesarnya, lalu mulai dari kolom paling kiri.</li>
-<li>Pastikan entri teratas di kolom itu bukan nol. Kalau nol, tukar barisnya dengan baris di bawahnya yang entrinya bukan nol. Entri itulah pivotnya.</li>
+<li>Pastikan entri teratas di kolom itu bukan nol. Kalau nol, tukar barisnya dengan baris di bawahnya yang entrinya bukan nol. Entri itulah pivotnya. Kalau entri di bawahnya juga nol semua, lanjutkan ke kolom berikutnya.</li>
 <li>Jadikan semua entri di bawah pivot nol dengan operasi <span class="math inline">\(R_i \leftarrow R_i - mR_j\)</span>. Baris <span class="math inline">\(R_j\)</span> adalah baris pivot. Bilangan <span class="math inline">\(m\)</span> disebut <strong>pengali</strong> (<em>multiplier</em>), yaitu entri yang mau dinolkan dibagi pivotnya.</li>
 <li>Biarkan baris pivot itu, lalu ulangi langkah 2 dan 3 untuk baris-baris di bawahnya.</li>
 <li>Setelah bentuk eselon baris tercapai, kerjakan substitusi balik.</li>
@@ -1123,7 +1123,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <h2 data-number="3.4" class="anchored" data-anchor-id="sec-jenis-solusi"><span class="header-section-number">3.4</span> Tiga jenis solusi dan maknanya</h2>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Sampai di sini setiap SPL punya tepat satu solusi. Ternyata tidak selalu begitu. Untuk dua peubah, alasannya terlihat dari gambar. Setiap persamaan adalah sebuah garis, dan solusi SPL adalah titik yang berada di kedua garis sekaligus. Dua garis pada bidang hanya punya tiga kemungkinan (<a href="#fig-tiga-jenis" class="quarto-xref">Gambar&nbsp;<span>3.4</span></a>).</p>
+<p>Semua SPL yang sudah kita selesaikan punya tepat satu solusi. Ternyata tidak selalu begitu. Untuk dua peubah, alasannya terlihat dari gambar. Setiap persamaan adalah sebuah garis, dan solusi SPL adalah titik yang berada di kedua garis sekaligus. Dua garis pada bidang hanya punya tiga kemungkinan (<a href="#fig-tiga-jenis" class="quarto-xref">Gambar&nbsp;<span>3.4</span></a>).</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Tiga keadaan dua garis: berpotongan di satu titik, sejajar, dan berimpit"><img src="assets/img/il03-tigagaris.svg" alt="" width="346" height="259"></div>
 </div>

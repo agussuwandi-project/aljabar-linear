@@ -1523,7 +1523,7 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 <h3 data-number="10.6.3" class="anchored" data-anchor-id="gaussjordan-untuk-sandi-hill"><span class="header-section-number">10.6.3</span> Gauss–Jordan untuk sandi Hill</h3>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Di Bab 4, kunci pembuka sandi Hill dihitung dengan rumus <span class="math inline">\(2 \times 2\)</span>. Gauss–Jordan juga bisa dipakai, asalkan semua hitungannya memakai sisa pembagian oleh 26. Pembagian dengan pivot diganti dengan perkalian dengan invers modulo 26-nya (Definisi 4.6). Baris pivot harus dipilih yang pivotnya punya invers modulo 26, yaitu bilangan ganjil yang bukan kelipatan 13.</p>
+<p>Di Bab 4, kunci pembuka sandi Hill dihitung dengan rumus <span class="math inline">\(2 \times 2\)</span>. Gauss–Jordan juga bisa dipakai, asalkan semua hitungannya memakai sisa pembagian oleh 26. Pembagian dengan pivot diganti dengan perkalian dengan invers modulo 26-nya (Definisi 4.6). Baris pivot harus dipilih yang pivotnya punya invers modulo 26, yaitu bilangan ganjil yang bukan kelipatan 13. Kalau tidak ada baris yang memenuhi syarat, tambahkan dahulu satu baris ke baris lain. Misalnya, entri 2 dan 13 sama-sama tidak memenuhi syarat, tetapi jumlahnya, yaitu 15, memenuhi.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Lingkaran berisi 26 huruf dengan anak kunci di tengahnya"><img src="assets/img/il10-hill.svg" alt="" width="346" height="259"></div>
 </div>

@@ -1090,7 +1090,7 @@ Gambar&nbsp;13.2: Peluang hujan dari hari ke hari untuk dua permulaan yang berbe
 <h2 data-number="13.4" class="anchored" data-anchor-id="sec-pangkat"><span class="header-section-number">13.4</span> Mencari vektor eigen dengan mengalikan terus</h2>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Pada rantai Markov, perkalian berulang membawa vektor apa pun ke vektor eigen untuk nilai eigen terbesar. Hal yang sama terjadi pada matriks lain, asalkan panjangnya dijaga.</p>
+<p>Pada rantai Markov yang semua entri matriksnya positif, perkalian berulang membawa vektor peluang apa pun ke vektor eigen untuk nilai eigen terbesar. Hal yang sama terjadi pada matriks lain, asalkan panjangnya dijaga.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Panah-panah yang setiap langkahnya makin mendekati satu arah"><img src="assets/img/il13-iterasi.svg" alt="" width="346" height="259"></div>
 </div>
@@ -1376,7 +1376,7 @@ Gambar&nbsp;13.4: Tautan di antara tiga halaman. Angka pada panah adalah peluang
 <li>Nilai eigen dicari dari <span class="math inline">\(\det(A - \lambda I) = 0\)</span>. Vektor eigennya mengisi ruang null <span class="math inline">\(A - \lambda I\)</span>.</li>
 <li>Untuk matriks <span class="math inline">\(2 \times 2\)</span>, jumlah nilai eigennya sama dengan trace, dan hasil kalinya sama dengan determinan.</li>
 <li>Keadaan tunak rantai Markov adalah vektor eigen untuk <span class="math inline">\(\lambda = 1\)</span> yang jumlah komponennya 1. Nilai eigen kedua menentukan seberapa cepat keadaan awal dilupakan.</li>
-<li>Iterasi pangkat menemukan vektor eigen terbesar hanya dengan perkalian berulang.</li>
+<li>Iterasi pangkat menemukan vektor eigen untuk nilai eigen yang nilai mutlaknya paling besar, hanya dengan perkalian berulang.</li>
 <li>Matriks simetris punya vektor-vektor eigen yang saling tegak lurus.</li>
 </ul>
 <p>Semua lambang di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang13" class="quarto-xref">Tabel&nbsp;<span>13.1</span></a>.</p>

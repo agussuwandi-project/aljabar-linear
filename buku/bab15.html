@@ -871,7 +871,7 @@ Tabel&nbsp;15.3: Dari pertanyaan ke alat, Bab 9 sampai 14
 </div>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Beberapa alat menjawab pertanyaan yang sama dengan biaya berbeda. Untuk satu SPL besar, pakai eliminasi, karena menghitung invers memerlukan lebih banyak langkah. Aturan Cramer nyaman untuk SPL kecil, tetapi terlalu mahal untuk yang besar. Persamaan karakteristik cocok untuk matriks <span class="math inline">\(2 \times 2\)</span>, sedangkan matriks besar dikerjakan dengan iterasi pangkat atau <code>np.linalg.eigh</code>.</p>
+<p>Beberapa alat menjawab pertanyaan yang sama dengan biaya berbeda. Untuk satu SPL besar, pakai eliminasi, karena menghitung invers memerlukan lebih banyak langkah. Aturan Cramer nyaman untuk SPL kecil, tetapi terlalu mahal untuk yang besar. Persamaan karakteristik cocok untuk matriks <span class="math inline">\(2 \times 2\)</span>, sedangkan matriks besar dikerjakan dengan iterasi pangkat atau <code>np.linalg.eig</code>. Kalau matriksnya simetris, pakai <code>np.linalg.eigh</code>.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Batang biaya eliminasi paling pendek, invers lebih panjang, dan aturan Cramer paling panjang"><img src="assets/img/il15-biaya.svg" alt="" width="346" height="259"></div>
 </div>

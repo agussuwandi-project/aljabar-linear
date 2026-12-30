@@ -1280,7 +1280,7 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>This cipher comes from a 1929 paper by Lester S. Hill <span class="citation" data-cites="hill1929">(<a href="bab01.html#ref-hill1929" role="doc-biblioref">Hill 1929</a>)</span>. Hill also designed a device for it. Together with Louis Weisner he received a patent for a machine called the <em>Message Protector</em>. Its gear wheels multiply and add the numbers of the message, then give the remainders <span class="citation" data-cites="hill1932">(<a href="bab01.html#ref-hill1932" role="doc-biblioref">Weisner and Hill 1932</a>)</span>.</p>
+<p>This cipher comes from a 1929 paper by Lester S. Hill <span class="citation" data-cites="hill1929">(<a href="bab01.html#ref-hill1929" role="doc-biblioref">Hill 1929</a>)</span>. Hill also designed a device for it. Together with Louis Weisner he received a patent for a machine called the <em>Message Protector</em>. The toothed wheels and chains inside it multiply and add the numbers of the message, then give the remainders <span class="citation" data-cites="hill1932">(<a href="bab01.html#ref-hill1932" role="doc-biblioref">Weisner and Hill 1932</a>)</span>.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Three interlocking gears"><img src="assets/img/il04-rodagigi.svg" alt="" width="346" height="259"></div>
 </div>
@@ -1697,7 +1697,7 @@ Table&nbsp;4.3: Pairs of numbers that are inverses of each other modulo 26. The 
 </table>
 <p>That is Rani’s key. Now Dimas can read all of their messages, and the surprise is ruined.</p>
 </div></div>
-<p>Two guessed pairs of letters are enough, because the whole cipher is just one matrix multiplication. Even if Dimas cannot guess, a computer can simply try every key. There are <span class="math inline">\(26^4\)</span> or 456,976 possible matrices, and only 157,248 of them can be used as a key. That is a very small number for a computer.</p>
+<p>Two guessed pairs of letters are enough, as long as the matrix <span class="math inline">\(X\)</span> built from them can be undone. The reason is that the whole cipher is just one matrix multiplication. Even if Dimas cannot guess, a computer can simply try every key. There are <span class="math inline">\(26^4\)</span> or 456,976 possible matrices, and only 157,248 of them can be used as a key. That is a very small number for a computer.</p>
 <p>So the Hill cipher is good for learning, but not safe for real secrets. Ciphers in use today, such as AES (<em>Advanced Encryption Standard</em>), still multiply the data by a matrix and open it with the inverse. The difference is that the multiplication alternates with steps that are deliberately not linear, and everything is repeated many times <span class="citation" data-cites="nist2023">(<a href="bab01.html#ref-nist2023" role="doc-biblioref">National Institute of Standards and Technology 2023</a>)</span>. Those nonlinear steps are what make Dimas’s method fail.</p>
 </section>
 </section>

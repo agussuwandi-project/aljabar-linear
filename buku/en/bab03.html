@@ -970,7 +970,7 @@ Figure&nbsp;3.3: Row echelon form. The pivots (marked with squares) go down the 
 <div class="visual-teks">
 <ol>
 <li>Write the augmented matrix, then start with the leftmost column.</li>
-<li>Make sure the top entry in that column is not zero. If it is zero, swap its row with a row below it that has a nonzero entry there. This entry is the pivot.</li>
+<li>Make sure the top entry in that column is not zero. If it is zero, swap its row with a row below it that has a nonzero entry there. This entry is the pivot. If all the entries below it are zero as well, move on to the next column.</li>
 <li>Turn all entries below the pivot into zero with the operation <span class="math inline">\(R_i \leftarrow R_i - mR_j\)</span>. The row <span class="math inline">\(R_j\)</span> is the pivot row. The number <span class="math inline">\(m\)</span> is called the <strong>multiplier</strong>: the entry you want to turn into zero divided by the pivot.</li>
 <li>Leave the pivot row alone, then repeat steps 2 and 3 for the rows below it.</li>
 <li>Once you reach row echelon form, do back substitution.</li>
@@ -1112,7 +1112,7 @@ Figure&nbsp;3.3: Row echelon form. The pivots (marked with squares) go down the 
 <h2 data-number="3.4" class="anchored" data-anchor-id="sec-jenis-solusi"><span class="header-section-number">3.4</span> Three types of solutions and what they mean</h2>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>So far, every linear system has had exactly one solution. That is not always the case. For two variables, a picture shows why. Every equation is a line, and a solution of the system is a point that lies on both lines at the same time. Two lines in a plane have only three possibilities (<a href="#fig-tiga-jenis" class="quarto-xref">Figure&nbsp;<span>3.4</span></a>).</p>
+<p>Every linear system we have solved so far had exactly one solution. That is not always the case. For two variables, a picture shows why. Every equation is a line, and a solution of the system is a point that lies on both lines at the same time. Two lines in a plane have only three possibilities (<a href="#fig-tiga-jenis" class="quarto-xref">Figure&nbsp;<span>3.4</span></a>).</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Three cases for two lines: meeting at one point, parallel, and coincident"><img src="assets/img/il03-tigagaris.svg" alt="" width="346" height="259"></div>
 </div>

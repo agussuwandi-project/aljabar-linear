@@ -860,7 +860,7 @@ Table&nbsp;15.3: From question to tool, Chapters 9 to 14
 </div>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Some tools answer the same question at different costs. For a single large system, use elimination, because calculating an inverse takes more steps. Cramer’s rule is comfortable for small systems but far too expensive for large ones. The characteristic equation suits <span class="math inline">\(2 \times 2\)</span> matrices, while large matrices are handled with the power method or <code>np.linalg.eigh</code>.</p>
+<p>Some tools answer the same question at different costs. For a single large system, use elimination, because calculating an inverse takes more steps. Cramer’s rule is comfortable for small systems but far too expensive for large ones. The characteristic equation suits <span class="math inline">\(2 \times 2\)</span> matrices, while large matrices are handled with the power method or <code>np.linalg.eig</code>. If the matrix is symmetric, use <code>np.linalg.eigh</code>.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="The cost bar of elimination is the shortest, the inverse is longer, and Cramer's rule is the longest"><img src="assets/img/il15-biaya.svg" alt="" width="346" height="259"></div>
 </div>

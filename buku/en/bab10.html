@@ -1512,7 +1512,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <h3 data-number="10.6.3" class="anchored" data-anchor-id="gaussjordan-for-the-hill-cipher"><span class="header-section-number">10.6.3</span> Gauss–Jordan for the Hill cipher</h3>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>In Chapter 4, the key that opens a Hill cipher was computed with the <span class="math inline">\(2 \times 2\)</span> formula. Gauss–Jordan works too, as long as all calculations use remainders after division by 26. Dividing by a pivot is replaced by multiplying by its inverse modulo 26 (Definition 4.6). The pivot row must have a pivot with an inverse modulo 26, which means an odd number that is not a multiple of 13.</p>
+<p>In Chapter 4, the key that opens a Hill cipher was computed with the <span class="math inline">\(2 \times 2\)</span> formula. Gauss–Jordan works too, as long as all calculations use remainders after division by 26. Dividing by a pivot is replaced by multiplying by its inverse modulo 26 (Definition 4.6). The pivot row must have a pivot with an inverse modulo 26, which means an odd number that is not a multiple of 13. If no row qualifies, add one row to another first. For example, the entries 2 and 13 both fail, but their sum, 15, qualifies.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="A circle of 26 letters with a key in the middle"><img src="assets/img/il10-hill.svg" alt="" width="346" height="259"></div>
 </div>

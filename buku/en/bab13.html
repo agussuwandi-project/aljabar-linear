@@ -1079,7 +1079,7 @@ Figure&nbsp;13.2: The probability of rain from day to day for two different star
 <h2 data-number="13.4" class="anchored" data-anchor-id="sec-pangkat"><span class="header-section-number">13.4</span> Finding an eigenvector by multiplying again and again</h2>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>In a Markov chain, repeated multiplication takes any vector to the eigenvector for the largest eigenvalue. The same thing happens with other matrices, as long as the length is kept in check.</p>
+<p>In a Markov chain whose matrix has only positive entries, repeated multiplication takes any probability vector to the eigenvector for the largest eigenvalue. The same thing happens with other matrices, as long as the length is kept in check.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Arrows that get closer to one direction at every step"><img src="assets/img/il13-iterasi.svg" alt="" width="346" height="259"></div>
 </div>
@@ -1365,7 +1365,7 @@ Figure&nbsp;13.4: The links among the three pages. The number on an arrow is the
 <li>Eigenvalues come from <span class="math inline">\(\det(A - \lambda I) = 0\)</span>. The eigenvectors fill the null space of <span class="math inline">\(A - \lambda I\)</span>.</li>
 <li>For a <span class="math inline">\(2 \times 2\)</span> matrix, the sum of the eigenvalues equals the trace, and their product equals the determinant.</li>
 <li>The steady state of a Markov chain is the eigenvector for <span class="math inline">\(\lambda = 1\)</span> whose components add up to 1. The second eigenvalue determines how quickly the starting state is forgotten.</li>
-<li>The power method finds the dominant eigenvector using nothing but repeated multiplication.</li>
+<li>The power method finds the eigenvector for the eigenvalue with the largest absolute value, using nothing but repeated multiplication.</li>
 <li>A symmetric matrix has eigenvectors that are perpendicular to each other.</li>
 </ul>
 <p>All symbols in this chapter and how to read them are collected in <a href="#tbl-lambang13" class="quarto-xref">Table&nbsp;<span>13.1</span></a>.</p>

@@ -1291,7 +1291,7 @@ Gambar&nbsp;4.6: Jam dengan 26 huruf. Hitungan ke-40 melewati Z, lalu berhenti d
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Sandi ini berasal dari makalah Lester S. Hill pada tahun 1929 <span class="citation" data-cites="hill1929">(<a href="bab01.html#ref-hill1929" role="doc-biblioref">Hill 1929</a>)</span>. Hill juga merancang alatnya. Bersama Louis Weisner, ia mendapat paten untuk mesin bernama <em>Message Protector</em>. Roda-roda giginya mengalikan dan menjumlahkan angka-angka pesan, lalu memberi sisa pembagiannya <span class="citation" data-cites="hill1932">(<a href="bab01.html#ref-hill1932" role="doc-biblioref">Weisner dan Hill 1932</a>)</span>.</p>
+<p>Sandi ini berasal dari makalah Lester S. Hill pada tahun 1929 <span class="citation" data-cites="hill1929">(<a href="bab01.html#ref-hill1929" role="doc-biblioref">Hill 1929</a>)</span>. Hill juga merancang alatnya. Bersama Louis Weisner, ia mendapat paten untuk mesin bernama <em>Message Protector</em>. Roda-roda bergigi dan rantai di dalamnya mengalikan dan menjumlahkan angka-angka pesan, lalu memberi sisa pembagiannya <span class="citation" data-cites="hill1932">(<a href="bab01.html#ref-hill1932" role="doc-biblioref">Weisner dan Hill 1932</a>)</span>.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Tiga roda gigi yang saling terkait"><img src="assets/img/il04-rodagigi.svg" alt="" width="346" height="259"></div>
 </div>
@@ -1708,7 +1708,7 @@ Tabel&nbsp;4.3: Pasangan bilangan yang saling invers modulo 26. Tabel ini juga b
 </table>
 <p>Itulah kunci Rani. Sekarang Dimas bisa membaca semua pesan mereka, dan kejutannya gagal.</p>
 </div></div>
-<p>Dua pasang huruf yang tertebak sudah cukup, karena seluruh sandi hanyalah satu perkalian matriks. Kalaupun Dimas tidak bisa menebak, komputer tinggal mencoba semua kunci. Ada <span class="math inline">\(26^4\)</span> atau 456.976 matriks yang mungkin, dan hanya 157.248 di antaranya yang bisa dipakai sebagai kunci. Jumlah itu sangat sedikit bagi komputer.</p>
+<p>Dua pasang huruf yang tertebak sudah cukup, asalkan matriks <span class="math inline">\(X\)</span> yang disusun darinya dapat dibatalkan. Penyebabnya, seluruh sandi hanyalah satu perkalian matriks. Kalaupun Dimas tidak bisa menebak, komputer tinggal mencoba semua kunci. Ada <span class="math inline">\(26^4\)</span> atau 456.976 matriks yang mungkin, dan hanya 157.248 di antaranya yang bisa dipakai sebagai kunci. Jumlah itu sangat sedikit bagi komputer.</p>
 <p>Jadi sandi Hill bagus untuk belajar, tetapi tidak aman untuk rahasia sungguhan. Sandi yang dipakai sekarang, misalnya AES (<em>Advanced Encryption Standard</em>), tetap mengalikan data dengan sebuah matriks dan membukanya dengan inversnya. Bedanya, perkalian itu diselingi langkah yang sengaja dibuat tidak linear, dan semuanya diulang berkali-kali <span class="citation" data-cites="nist2023">(<a href="bab01.html#ref-nist2023" role="doc-biblioref">National Institute of Standards and Technology 2023</a>)</span>. Langkah tidak linear itulah yang membuat cara Dimas tidak lagi berhasil.</p>
 </section>
 </section>

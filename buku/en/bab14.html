@@ -780,7 +780,7 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: forgetting to center</span></div><div class="kotak-isi">
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>The formula <span class="math inline">\(B^TB\)</span> uses centered data. If you use <span class="math inline">\(X^TX\)</span> instead, the first direction almost always points to the mean of the data, not along its spread. The sign that you forgot: the columns do not add up to zero.</p>
+<p>The formula <span class="math inline">\(B^TB\)</span> uses centered data. If you use <span class="math inline">\(X^TX\)</span> instead and the mean of the data is far from zero, the first direction tends to point to the mean of the data, not along its spread. The sign that you forgot: the columns do not add up to zero.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="The red direction points to the mean of the data, while the green one follows its spread"><img src="assets/img/il14-lupa.svg" alt="" width="346" height="259"></div>
 </div>
@@ -1496,7 +1496,7 @@ Table&nbsp;14.1: How to read the symbols in Chapter 14
 </ol>
 <details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
-<li>Along the coordinate axes. The matrix <span class="math inline">\(C\)</span> is already diagonal, so its eigenvectors are <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span>.</li>
+<li>Along the coordinate axes. The matrix <span class="math inline">\(C\)</span> is already diagonal, so its eigenvectors are <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span>. If the two variances happen to be equal, every direction is equally good.</li>
 <li>Both are right. An eigenvector may be multiplied by <span class="math inline">\(-1\)</span>, and the line stays the same.</li>
 <li>All points lie in one two-dimensional plane through their mean. The other three eigenvalues are zero.</li>
 <li>The rows of the tiles are almost all alike, so a few patterns are enough. The rows of the grass differ from each other, so the variance is split over many components.</li>
