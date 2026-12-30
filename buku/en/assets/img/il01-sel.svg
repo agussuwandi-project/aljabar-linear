@@ -1135,26 +1135,62 @@ z
    </g>
    <g id="text_8">
     <g id="patch_9">
-     <path d="M 264.991875 207.037 
+     <path d="M 271.625937 207.037 
 L 304.02 207.037 
 Q 307.7 207.037 307.7 203.357 
 L 307.7 188.683 
 Q 307.7 185.003 304.02 185.003 
-L 264.991875 185.003 
-Q 261.311875 185.003 261.311875 188.683 
-L 261.311875 203.357 
-Q 261.311875 207.037 264.991875 207.037 
+L 271.625937 185.003 
+Q 267.945937 185.003 267.945937 188.683 
+L 267.945937 203.357 
+Q 267.945937 207.037 271.625937 207.037 
 z
 " style="fill: #a66a12"/>
     </g>
-    <!-- output -->
-    <g style="fill: #ffffff" transform="translate(264.991875 199.999) scale(0.115 -0.115)">
-     <use xlink:href="#SpaceGrotesk-Bold-2c"/>
-     <use xlink:href="#SpaceGrotesk-Bold-32" transform="translate(61.203125 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-31" transform="translate(122.796875 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-2d" transform="translate(168.390625 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-32" transform="translate(232.1875 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-31" transform="translate(293.78125 0)"/>
+    <!-- result -->
+    <g style="fill: #ffffff" transform="translate(271.625937 199.999) scale(0.115 -0.115)">
+     <defs>
+      <path id="SpaceGrotesk-Bold-30" d="M 1766 -90 
+Q 1146 -90 749 179 
+Q 352 448 269 947 
+L 1011 1139 
+Q 1056 915 1161 787 
+Q 1267 659 1424 604 
+Q 1581 550 1766 550 
+Q 2048 550 2182 649 
+Q 2317 749 2317 896 
+Q 2317 1043 2189 1123 
+Q 2061 1203 1779 1254 
+L 1600 1286 
+Q 1267 1350 992 1462 
+Q 717 1574 550 1772 
+Q 384 1971 384 2285 
+Q 384 2758 729 3011 
+Q 1075 3264 1638 3264 
+Q 2170 3264 2522 3027 
+Q 2874 2790 2982 2406 
+L 2234 2176 
+Q 2182 2419 2025 2521 
+Q 1869 2624 1638 2624 
+Q 1408 2624 1286 2544 
+Q 1165 2464 1165 2323 
+Q 1165 2170 1293 2096 
+Q 1421 2022 1638 1984 
+L 1818 1952 
+Q 2176 1888 2467 1782 
+Q 2758 1677 2928 1481 
+Q 3098 1286 3098 954 
+Q 3098 454 2736 182 
+Q 2374 -90 1766 -90 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGrotesk-Bold-2f"/>
+     <use xlink:href="#SpaceGrotesk-Bold-22" transform="translate(37.796875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-30" transform="translate(95.5 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-32" transform="translate(147.90625 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-29" transform="translate(209.5 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-31" transform="translate(236.09375 0)"/>
     </g>
    </g>
    <g id="text_9">
@@ -1275,40 +1311,6 @@ L 1267 768
 L 3341 768 
 L 3341 0 
 L 422 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="SpaceGrotesk-Bold-30" d="M 1766 -90 
-Q 1146 -90 749 179 
-Q 352 448 269 947 
-L 1011 1139 
-Q 1056 915 1161 787 
-Q 1267 659 1424 604 
-Q 1581 550 1766 550 
-Q 2048 550 2182 649 
-Q 2317 749 2317 896 
-Q 2317 1043 2189 1123 
-Q 2061 1203 1779 1254 
-L 1600 1286 
-Q 1267 1350 992 1462 
-Q 717 1574 550 1772 
-Q 384 1971 384 2285 
-Q 384 2758 729 3011 
-Q 1075 3264 1638 3264 
-Q 2170 3264 2522 3027 
-Q 2874 2790 2982 2406 
-L 2234 2176 
-Q 2182 2419 2025 2521 
-Q 1869 2624 1638 2624 
-Q 1408 2624 1286 2544 
-Q 1165 2464 1165 2323 
-Q 1165 2170 1293 2096 
-Q 1421 2022 1638 1984 
-L 1818 1952 
-Q 2176 1888 2467 1782 
-Q 2758 1677 2928 1481 
-Q 3098 1286 3098 954 
-Q 3098 454 2736 182 
-Q 2374 -90 1766 -90 
 z
 " transform="scale(0.015625)"/>
      </defs>

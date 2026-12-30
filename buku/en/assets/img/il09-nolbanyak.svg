@@ -44,8 +44,8 @@ z
 " style="fill: #a66a12; stroke: #a66a12; stroke-width: 3; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <!-- 0,00…001 -->
-    <g style="fill: #21346b" transform="translate(92.291719 106.804) scale(0.34 -0.34)">
+    <!-- 0.00…001 -->
+    <g style="fill: #21346b" transform="translate(92.225312 106.804) scale(0.34 -0.34)">
      <defs>
       <path id="SpaceGrotesk-Bold-38" d="M 2074 -90 
 Q 1280 -90 800 348 
@@ -72,21 +72,15 @@ Q 1139 1146 1372 893
 Q 1606 640 2074 640 
 z
 " transform="scale(0.015625)"/>
-      <path id="SpaceGrotesk-Bold-55" d="M 506 -941 
-L 506 -506 
-L 755 -506 
-Q 1050 -506 1050 -211 
-L 1050 -6 
-L 941 -6 
-Q 685 -6 515 147 
-Q 346 301 346 538 
-Q 346 794 515 954 
-Q 685 1114 941 1114 
-Q 1203 1114 1369 950 
-Q 1536 787 1536 512 
-L 1536 -224 
-Q 1536 -941 819 -941 
-L 506 -941 
+      <path id="SpaceGrotesk-Bold-54" d="M 960 -90 
+Q 698 -90 522 80 
+Q 346 250 346 518 
+Q 346 787 522 956 
+Q 698 1126 960 1126 
+Q 1216 1126 1389 956 
+Q 1562 787 1562 518 
+Q 1562 250 1389 80 
+Q 1216 -90 960 -90 
 z
 " transform="scale(0.015625)"/>
       <path id="SpaceGrotesk-Bold-58" d="M 960 -90 
@@ -133,13 +127,13 @@ z
 " transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#SpaceGrotesk-Bold-38"/>
-     <use xlink:href="#SpaceGrotesk-Bold-55" transform="translate(63.59375 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(91.796875 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(156.59375 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-58" transform="translate(220.1875 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(298.78125 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(363.578125 0)"/>
-     <use xlink:href="#SpaceGrotesk-Bold-39" transform="translate(428.375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-54" transform="translate(63.59375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(92.1875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(156.984375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-58" transform="translate(220.578125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(299.171875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(363.96875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-39" transform="translate(428.765625 0)"/>
     </g>
    </g>
    <g id="text_2">

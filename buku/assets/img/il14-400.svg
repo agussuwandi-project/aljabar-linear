@@ -42,15 +42,15 @@ z
 " clip-path="url(#p940cd081d3)" style="fill: #e5e3da; stroke: #8a8f9e; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 256.176 220.32 
-L 292.464 220.32 
-Q 293.76 220.32 293.76 219.024 
-L 293.76 182.736 
-Q 293.76 181.44 292.464 181.44 
-L 256.176 181.44 
-Q 254.88 181.44 254.88 182.736 
-L 254.88 219.024 
-Q 254.88 220.32 256.176 220.32 
+    <path d="M 266.112 220.32 
+L 282.528 220.32 
+Q 283.392 220.32 283.392 219.456 
+L 283.392 203.04 
+Q 283.392 202.176 282.528 202.176 
+L 266.112 202.176 
+Q 265.248 202.176 265.248 203.04 
+L 265.248 219.456 
+Q 265.248 220.32 266.112 220.32 
 z
 " clip-path="url(#p940cd081d3)" style="fill: #0e8c6e"/>
    </g>
@@ -211,7 +211,7 @@ z
    </g>
    <g id="text_2">
     <!-- 400 -->
-    <g style="fill: #0e8c6e" transform="translate(255.00125 166.76) scale(0.2 -0.2)">
+    <g style="fill: #0e8c6e" transform="translate(255.00125 186.2) scale(0.2 -0.2)">
      <use xlink:href="#SpaceGrotesk-Bold-3c"/>
      <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(63.59375 0)"/>
      <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(128.390625 0)"/>
