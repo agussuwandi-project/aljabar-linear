@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -596,7 +596,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 2 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 2 Map</span></div><div class="kotak-isi">
 <p>Goal: after this chapter, you can explain what a matrix is, its types and operations, the condition for multiplying matrices and why the order must not be swapped, and the roles of matrices as vector transformers and as photos (Sub-CPMK 61, level C2, understanding).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-notasi-matriks" class="quarto-xref"><span>2.1</span></a> to <a href="#sec-pengubah" class="quarto-xref"><span>2.5</span></a>.</li>
@@ -620,7 +620,7 @@ Figure&nbsp;2.1: A black-and-white photo with 5 rows and 4 columns. Left: the ph
 <p>There is one question we will answer in the middle of this chapter. Putting on socks and then shoes is clearly different from putting on shoes and then socks. Putting on a hat and then a watch, however, is the same as doing it the other way round. Do you think multiplying two matrices is more like socks and shoes, or more like a hat and a watch? Write down your guess first. The answer is in Section <a href="#sec-kali" class="quarto-xref"><span>2.4</span></a>.</p>
 <section id="sec-notasi-matriks" class="level2 page-columns page-full" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-notasi-matriks"><span class="header-section-number">2.1</span> Matrices and their notation</h2>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.1 (Matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.1 (Matrix)</span></div><div class="kotak-isi">
 <p>A <strong>matrix</strong> is a rectangular arrangement of numbers in rows and columns, written</p>
 <p><span class="math display">\[A = \begin{bmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{bmatrix}.\]</span></p>
 <p>Each number in it is called an <strong>entry</strong>. The entry <span class="math inline">\(a_{ij}\)</span> is in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>. A matrix with <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns has size <span class="math inline">\(m \times n\)</span>. Two matrices are equal if and only if they have the same size and all entries in the same position are equal.</p>
@@ -632,13 +632,13 @@ Figure&nbsp;2.1: A black-and-white photo with 5 rows and 4 columns. Left: the ph
 <p>The entry <span class="math inline">\(a_{ij}\)</span> is read “a i j”. The first number points to the row, and the second number points to the column. So <span class="math inline">\(a_{12}\)</span> is read “a one two”, not “a twelve”.</p>
 <p>The dots <span class="math inline">\(\cdots\)</span> and <span class="math inline">\(\vdots\)</span> are read “and so on”, to the right or downward.</p>
 </div></div><p>Rows run horizontally, and columns run vertically. A matrix is named with a capital letter, for example <span class="math inline">\(A\)</span>, and its entries use the same letter in lower case, for example <span class="math inline">\(a_{12}\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.1 (Size and entries)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.1 (Size and entries)</span></div><div class="kotak-isi">
 <p>The photo of the letter F in <a href="#fig-foto-matriks" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> is stored as the matrix</p>
 <p><span class="math display">\[F = \begin{bmatrix} 30 &amp; 50 &amp; 70 &amp; 200 \\ 40 &amp; 190 &amp; 195 &amp; 205 \\ 50 &amp; 60 &amp; 200 &amp; 210 \\ 60 &amp; 195 &amp; 205 &amp; 215 \\ 70 &amp; 200 &amp; 210 &amp; 220 \end{bmatrix}.\]</span></p>
 <p>Find the size of <span class="math inline">\(F\)</span>, then find <span class="math inline">\(f_{14}\)</span> and <span class="math inline">\(f_{41}\)</span>.</p>
 <p><strong>Solution.</strong> The matrix <span class="math inline">\(F\)</span> has 5 rows and 4 columns, so its size is <span class="math inline">\(5 \times 4\)</span> and it has <span class="math inline">\(5 \cdot 4 = 20\)</span> entries. The entry <span class="math inline">\(f_{14}\)</span> is in row 1, column 4, so it is 200. The entry <span class="math inline">\(f_{41}\)</span> is in row 4, column 1, so it is 60. The two entries differ because the order of the indices decides the position: row first, then column.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.2 (Equality of two matrices)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.2 (Equality of two matrices)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> so that</p>
 <p><span class="math display">\[\begin{bmatrix} x + 1 &amp; 3 \\ 4 &amp; 2y \end{bmatrix} = \begin{bmatrix} 5 &amp; 3 \\ 4 &amp; 10 \end{bmatrix}.\]</span></p>
 <p><strong>Solution.</strong> By Definition 2.1, entries in the same position must be equal. The entry in row 1, column 1 gives <span class="math inline">\(x + 1 = 5\)</span>, so <span class="math inline">\(x = 4\)</span>. The entry in row 2, column 2 gives <span class="math inline">\(2y = 10\)</span>, so <span class="math inline">\(y = 5\)</span>. The other two entries, 3 and 4, are already equal on both sides.</p>
@@ -657,10 +657,10 @@ Figure&nbsp;2.1: A black-and-white photo with 5 rows and 4 columns. Left: the ph
 <li>The quiz scores of 32 students on 4 quizzes form a <span class="math inline">\(32 \times 4\)</span> matrix.</li>
 <li>A black-and-white photo of 400 × 300 pixels is a matrix with 120,000 entries. The entries are called brightness values, from 0 (black) to 255 (white).</li>
 </ul>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>The word <em>matrix</em> was first used in mathematics by James Joseph Sylvester in 1850. Before that, it had long meant the place from which something else originates. For Sylvester, what was “born” from a matrix was a determinant, which we study in Chapter 11. Not everyone liked the name. Lewis Carroll, the author of <em>Alice in Wonderland</em> and also a mathematician, preferred to call it a <em>block</em> <span class="citation" data-cites="miller-matrix">(<a href="bab01.html#ref-miller-matrix" role="doc-biblioref">Miller, n.d.</a>)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Human Photo (about 15 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Human Photo (about 15 minutes)</span></div><div class="kotak-isi">
 <p>Twelve students stand in 3 rows and 4 columns. Each person holds one sheet of paper, dark or light, so that a picture appears when seen from the front.</p>
 <ol>
 <li>The lecturer names a position, for example “row 2, column 3”. The person standing there raises the paper.</li>
@@ -674,7 +674,7 @@ Figure&nbsp;2.1: A black-and-white photo with 5 rows and 4 columns. Left: the ph
 <section id="sec-jenis" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="sec-jenis"><span class="header-section-number">2.2</span> Types of matrices and the transpose</h2>
 <p>Some kinds of matrices appear so often that they have names. The entries <span class="math inline">\(a_{11}, a_{22}, a_{33}\)</span>, and so on, whose row number equals their column number, form the <strong>main diagonal</strong>. It runs from the top left to the bottom right.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.2 (Types of matrices)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.2 (Types of matrices)</span></div><div class="kotak-isi">
 <ol>
 <li>A <strong>zero matrix</strong> is a matrix whose entries are all 0, written <span class="math inline">\(0\)</span> or <span class="math inline">\(0_{m \times n}\)</span>.</li>
 <li>A <strong>square matrix</strong> is a matrix with as many rows as columns.</li>
@@ -724,20 +724,20 @@ Table&nbsp;2.1: Examples of matrix types of size 2 × 2
 <p>These names are more than something to memorize. The identity matrix plays the role of the number 1 in multiplication (Section <a href="#sec-pengubah" class="quarto-xref"><span>2.5</span></a>), and an upper triangular matrix is the form we aim for when solving systems of linear equations in Chapter 3.</p>
 <section id="the-transpose" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="the-transpose"><span class="header-section-number">2.2.1</span> The transpose</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.3 (Transpose and symmetric matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.3 (Transpose and symmetric matrix)</span></div><div class="kotak-isi">
 <p>The <strong>transpose</strong> of a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(m \times n\)</span> is the matrix <span class="math inline">\(A^T\)</span> of size <span class="math inline">\(n \times m\)</span> obtained by turning every row of <span class="math inline">\(A\)</span> into a column:</p>
 <p><span class="math display">\[(A^T)_{ij} = a_{ji}.\]</span></p>
 <p>A square matrix that satisfies <span class="math inline">\(A^T = A\)</span> is called a <strong>symmetric matrix</strong>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39, and Section 1.7, pp.&nbsp;69–75)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.3</a>, pp.&nbsp;115–117)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(A^T\)</span> is read “A transpose”. The letter <span class="math inline">\(T\)</span> here is not an exponent. The symbol <span class="math inline">\((A^T)_{ij}\)</span> is read “the entry in row i, column j of A transpose”. The formula says that this entry is taken from row <span class="math inline">\(j\)</span>, column <span class="math inline">\(i\)</span> of the matrix <span class="math inline">\(A\)</span>, so the row number and the column number trade places.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.3 (Finding a transpose)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.3 (Finding a transpose)</span></div><div class="kotak-isi">
 <p>Find the transpose of <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> Row 1, which is 1, 2, 3, becomes column 1. Row 2, which is 4, 5, 6, becomes column 2:</p>
 <p><span class="math display">\[A^T = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}.\]</span></p>
 <p>The size changes from <span class="math inline">\(2 \times 3\)</span> to <span class="math inline">\(3 \times 2\)</span>. Check one entry with Definition 2.3: <span class="math inline">\((A^T)_{31} = a_{13} = 3\)</span>, and the entry in row 3, column 1 of <span class="math inline">\(A^T\)</span> is indeed 3.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.4 (Recognizing matrix types)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.4 (Recognizing matrix types)</span></div><div class="kotak-isi">
 <p>Name the type of each matrix below.</p>
 <p><span class="math display">\[P = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}, \quad Q = \begin{bmatrix} 1 &amp; 4 \\ 0 &amp; 2 \end{bmatrix}, \quad R = \begin{bmatrix} 2 &amp; 7 \\ 7 &amp; 1 \end{bmatrix}, \quad S = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 3 &amp; 1 &amp; 0 \end{bmatrix}.\]</span></p>
 <p><strong>Solution.</strong></p>
@@ -748,7 +748,7 @@ Table&nbsp;2.1: Examples of matrix types of size 2 × 2
 <li><span class="math inline">\(S\)</span> is not a square matrix, because it has 2 rows and 3 columns. So <span class="math inline">\(S\)</span> is not diagonal, triangular, or symmetric.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.5 (Finding entries that make a matrix symmetric)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.5 (Finding entries that make a matrix symmetric)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span> so that <span class="math inline">\(\begin{bmatrix} 1 &amp; a + 2 &amp; 5 \\ 4 &amp; 0 &amp; b \\ c &amp; -1 &amp; 3 \end{bmatrix}\)</span> is symmetric.</p>
 <p><strong>Solution.</strong> A symmetric matrix satisfies <span class="math inline">\(a_{ij} = a_{ji}\)</span>, so entries that mirror each other across the main diagonal must be equal. The pair in row 1, column 2 and row 2, column 1 gives <span class="math inline">\(a + 2 = 4\)</span>, so <span class="math inline">\(a = 2\)</span>. The pair in row 1, column 3 and row 3, column 1 gives <span class="math inline">\(c = 5\)</span>. The pair in row 2, column 3 and row 3, column 2 gives <span class="math inline">\(b = -1\)</span>.</p>
 </div></div>
@@ -767,14 +767,14 @@ Figure&nbsp;2.2: The photo of the letter F and three ways to rearrange its entri
 </section>
 <section id="sec-jumlah-matriks" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="sec-jumlah-matriks"><span class="header-section-number">2.3</span> Addition and scalar multiplication</h2>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.4 (Matrix addition and scalar multiplication)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.4 (Matrix addition and scalar multiplication)</span></div><div class="kotak-isi">
 <p>For matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> of the same size and a scalar <span class="math inline">\(k\)</span>,</p>
 <p><span class="math display">\[(A + B)_{ij} = a_{ij} + b_{ij}, \qquad (kA)_{ij} = k\,a_{ij}.\]</span></p>
 <p>The difference is defined as <span class="math inline">\(A - B = A + (-1)B\)</span>. Matrices of different sizes cannot be added.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.3</a>, pp.&nbsp;115–117)</span>.</p>
 </div></div>
 <p>The rule is exactly the same as for vectors in Definition 1.2. The only difference is that the numbers are now arranged in rows and columns.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.6 (Computing matrix operations)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.6 (Computing matrix operations)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 4 &amp; -1 \\ 2 &amp; 5 \end{bmatrix}\)</span>, compute <span class="math inline">\(A + B\)</span> and <span class="math inline">\(2A - 3B\)</span>.</p>
 <p><strong>Solution.</strong> Addition is computed entry by entry:</p>
 <p><span class="math display">\[A + B = \begin{bmatrix} 1 + 4 &amp; 2 + (-1) \\ 3 + 2 &amp; 0 + 5 \end{bmatrix} = \begin{bmatrix} 5 &amp; 1 \\ 5 &amp; 5 \end{bmatrix}.\]</span></p>
@@ -800,13 +800,13 @@ Figure&nbsp;2.3: Three edits of the photo of the letter F. Red frames mark entri
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.7 (Editing a 2 × 2 photo)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.7 (Editing a 2 × 2 photo)</span></div><div class="kotak-isi">
 <p>A small photo is stored as <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span>. Compute the photo with 50 added to its brightness, the photo with 1.5 times the contrast, and the negative.</p>
 <p><strong>Solution.</strong></p>
 <p><span class="math display">\[G + 50J = \begin{bmatrix} 150 &amp; 250 \\ 110 &amp; 230 \end{bmatrix}, \quad 1.5\,G = \begin{bmatrix} 150 &amp; 300 \\ 90 &amp; 270 \end{bmatrix}, \quad 255J - G = \begin{bmatrix} 155 &amp; 55 \\ 195 &amp; 75 \end{bmatrix}.\]</span></p>
 <p>In the second photo, the entries 300 and 270 exceed 255. The screen cuts both of them off to 255, so two pixels that used to be different (200 and 180) now look equally white. This is why a photo with too much contrast loses detail in its bright areas.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Mini Photo Editor (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Mini Photo Editor (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Raise the brightness until the first entry exceeds 255. What is the value of <span class="math inline">\(t\)</span> then, and which entry is cut off first?</li>
 <li>Set <span class="math inline">\(t\)</span> back to 0, then find the largest value of <span class="math inline">\(k\)</span> that does not cut off a single entry.</li>
@@ -814,7 +814,7 @@ Figure&nbsp;2.3: Three edits of the photo of the letter F. Red frames mark entri
 </ol>
 <div class="sim" data-sim="foto"></div>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: adding matrices of different sizes</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: adding matrices of different sizes</span></div><div class="kotak-isi">
 <p>A <span class="math inline">\(2 \times 3\)</span> matrix and a <span class="math inline">\(3 \times 2\)</span> matrix both have six entries, but they cannot be added. The entry in row 1, column 3 of the first matrix has no partner in the second matrix. What must be equal is the number of rows and the number of columns, not the number of entries.</p>
 </div></div>
 </section>
@@ -905,7 +905,7 @@ Figure&nbsp;2.4: The entry in row 1, column 2 of <span class="math inline">\(AB\
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.5 (Matrix multiplication)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.5 (Matrix multiplication)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(A\)</span> has size <span class="math inline">\(m \times r\)</span> and <span class="math inline">\(B\)</span> has size <span class="math inline">\(r \times n\)</span>, then the <strong>matrix product</strong> <span class="math inline">\(AB\)</span> is the matrix of size <span class="math inline">\(m \times n\)</span> with entries</p>
 <p><span class="math display">\[(AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ir}b_{rj},\]</span></p>
 <p>that is, the dot product of row <span class="math inline">\(i\)</span> of <span class="math inline">\(A\)</span> and column <span class="math inline">\(j\)</span> of <span class="math inline">\(B\)</span>. If the number of columns of <span class="math inline">\(A\)</span> differs from the number of rows of <span class="math inline">\(B\)</span>, then <span class="math inline">\(AB\)</span> is undefined.</p>
@@ -923,7 +923,7 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 </figure>
 </div>
 <p>Why must the inner numbers be equal? Every entry of <span class="math inline">\(AB\)</span> is the dot product of one row of <span class="math inline">\(A\)</span> and one column of <span class="math inline">\(B\)</span>. A dot product needs two vectors with the same number of components. The length of a row of <span class="math inline">\(A\)</span> is the number of columns of <span class="math inline">\(A\)</span>, and the length of a column of <span class="math inline">\(B\)</span> is the number of rows of <span class="math inline">\(B\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.8 (Shopping in two shops)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.8 (Shopping in two shops)</span></div><div class="kotak-isi">
 <p>Write <a href="#tbl-belanja" class="quarto-xref">Table&nbsp;<span>2.2</span></a> as a matrix <span class="math inline">\(A\)</span> and <a href="#tbl-harga" class="quarto-xref">Table&nbsp;<span>2.3</span></a> as a matrix <span class="math inline">\(B\)</span>, then compute <span class="math inline">\(AB\)</span>. Who should shop in which shop?</p>
 <p><strong>Solution.</strong> The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 3\)</span>, and <span class="math inline">\(B\)</span> has size <span class="math inline">\(3 \times 2\)</span>. The inner numbers are both 3, so <span class="math inline">\(AB\)</span> is defined and has size <span class="math inline">\(2 \times 2\)</span>.</p>
 <table class="caption-top table">
@@ -960,7 +960,7 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 <p><span class="math display">\[AB = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 3 \end{bmatrix} \begin{bmatrix} 5 &amp; 4 \\ 3 &amp; 4 \\ 2 &amp; 3 \end{bmatrix} = \begin{bmatrix} 13 &amp; 12 \\ 17 &amp; 21 \end{bmatrix}.\]</span></p>
 <p>The rows of the result still stand for people, and the columns still stand for shops. Andi pays less in Shop Q (12 thousand rupiah), while Dewi pays less in Shop P (17 thousand rupiah).</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.9 (Multiplying two 2 × 2 matrices)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.9 (Multiplying two 2 × 2 matrices)</span></div><div class="kotak-isi">
 <p>Compute <span class="math inline">\(AB\)</span> for <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> Put your left finger on a row of <span class="math inline">\(A\)</span> and your right finger on a column of <span class="math inline">\(B\)</span>. The left finger moves to the right, and the right finger moves down. Multiply each pair you point at, then add:</p>
 <p><span class="math display">\[AB = \begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 &amp; 1 \cdot 6 + 2 \cdot 8 \\ 3 \cdot 5 + 4 \cdot 7 &amp; 3 \cdot 6 + 4 \cdot 8 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 6 + 16 \\ 15 + 28 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}.\]</span></p>
@@ -969,10 +969,10 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 <div class="oto oto-mikir maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-mikir.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Not sure where to start? Ask first: which row and which column is this entry in? The row number tells you which row of the left matrix to use, and the column number tells you which column of the right matrix to use.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: multiplying entries in the same position</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: multiplying entries in the same position</span></div><div class="kotak-isi">
 <p>Matrix multiplication is not entry-by-entry multiplication. For the matrices in Example 2.9, multiplying the entries in the same position gives <span class="math inline">\(\begin{bmatrix} 5 &amp; 12 \\ 21 &amp; 32 \end{bmatrix}\)</span>, but the correct result is <span class="math inline">\(\begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. If every entry of your result comes from a single multiplication with no addition, redo the computation.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.10 (Checking the size condition)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.10 (Checking the size condition)</span></div><div class="kotak-isi">
 <p>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(B\)</span> has size <span class="math inline">\(3 \times 4\)</span>, and <span class="math inline">\(C\)</span> has size <span class="math inline">\(2 \times 2\)</span>. Which of <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span>, <span class="math inline">\(CA\)</span>, and <span class="math inline">\(AC\)</span> are defined? What are their sizes?</p>
 <p><strong>Solution.</strong> Write the sizes side by side, then compare the two inner numbers.</p>
 <table class="caption-top table">
@@ -1029,13 +1029,13 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 <section id="the-order-of-multiplication-must-not-be-swapped" class="level3" data-number="2.4.2">
 <h3 data-number="2.4.2" class="anchored" data-anchor-id="the-order-of-multiplication-must-not-be-swapped"><span class="header-section-number">2.4.2</span> The order of multiplication must not be swapped</h3>
 <p>Now we answer the question from the start of the chapter. For ordinary numbers, <span class="math inline">\(3 \cdot 5\)</span> equals <span class="math inline">\(5 \cdot 3\)</span>. Is it the same for matrices?</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.11 (Swapping the order)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.11 (Swapping the order)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> in Example 2.9, compute <span class="math inline">\(BA\)</span> and compare it with <span class="math inline">\(AB\)</span>.</p>
 <p><strong>Solution.</strong> Now the rows come from <span class="math inline">\(B\)</span> and the columns come from <span class="math inline">\(A\)</span>:</p>
 <p><span class="math display">\[BA = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 18 &amp; 10 + 24 \\ 7 + 24 &amp; 14 + 32 \end{bmatrix} = \begin{bmatrix} 23 &amp; 34 \\ 31 &amp; 46 \end{bmatrix}.\]</span></p>
 <p>In Example 2.9 we found <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. Not a single entry is the same, even though we multiplied the same two matrices.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.1 (Matrix multiplication is not commutative)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 2.1 (Matrix multiplication is not commutative)</span></div><div class="kotak-isi">
 <p>In general <span class="math inline">\(AB \neq BA\)</span>. There are three possible reasons:</p>
 <ol>
 <li>one of <span class="math inline">\(AB\)</span> and <span class="math inline">\(BA\)</span> is undefined;</li>
@@ -1046,12 +1046,12 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 </div></div>
 <p>Commutative means “the order can be swapped without changing the result”. Example 2.10 shows the first possibility: <span class="math inline">\(AB\)</span> is defined, while <span class="math inline">\(BA\)</span> is not. Example 2.8 shows the second: <span class="math inline">\(AB\)</span> has size <span class="math inline">\(2 \times 2\)</span>, while <span class="math inline">\(BA\)</span> has size <span class="math inline">\(3 \times 3\)</span>. Example 2.11 shows the third.</p>
 <p>So matrix multiplication is like socks and shoes. Some pairs do behave like a hat and a watch, but they are exceptions. Two diagonal matrices are an example:</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.12 (A pair that can be swapped)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.12 (A pair that can be swapped)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span> and <span class="math inline">\(E = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}\)</span>, compare <span class="math inline">\(DE\)</span> and <span class="math inline">\(ED\)</span>.</p>
 <p><strong>Solution.</strong> <span class="math display">\[DE = \begin{bmatrix} 2 \cdot 4 &amp; 0 \\ 0 &amp; 3 \cdot 5 \end{bmatrix} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 15 \end{bmatrix}, \qquad ED = \begin{bmatrix} 4 \cdot 2 &amp; 0 \\ 0 &amp; 5 \cdot 3 \end{bmatrix} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 15 \end{bmatrix}.\]</span></p>
 <p>They are equal. In diagonal matrices, each diagonal entry only meets its own partner, so the computation goes back to ordinary multiplication of numbers. One matching example does not make a general rule: we still must not swap the order without checking.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.13 (Finding an unknown entry)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.13 (Finding an unknown entry)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(x\)</span> so that <span class="math inline">\(\begin{bmatrix} 1 &amp; x \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 7 \\ 0 &amp; 1 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> The value of <span class="math inline">\(x\)</span> only affects the entry in row 1, column 2. That entry is the dot product of the row <span class="math inline">\((1, x)\)</span> and the column <span class="math inline">\((3, 1)\)</span>, which is <span class="math inline">\(1 \cdot 3 + x \cdot 1 = 3 + x\)</span>. To make it equal to 7, <span class="math inline">\(x\)</span> must be 4. The other three entries already match: <span class="math inline">\(1 \cdot 1 + x \cdot 0 = 1\)</span>, <span class="math inline">\(0 \cdot 1 + 1 \cdot 0 = 0\)</span>, and <span class="math inline">\(0 \cdot 3 + 1 \cdot 1 = 1\)</span>.</p>
 </div></div>
@@ -1059,7 +1059,7 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 <section id="mirroring-a-photo-with-matrix-multiplication" class="level3" data-number="2.4.3">
 <h3 data-number="2.4.3" class="anchored" data-anchor-id="mirroring-a-photo-with-matrix-multiplication"><span class="header-section-number">2.4.3</span> Mirroring a photo with matrix multiplication</h3>
 <p>The matrix <span class="math inline">\(C = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> has a special job: swapping. What gets swapped depends on the side from which <span class="math inline">\(C\)</span> is multiplied.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.14 (Mirroring a 2 × 2 photo)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.14 (Mirroring a 2 × 2 photo)</span></div><div class="kotak-isi">
 <p>For the photo <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span> from Example 2.7, compute <span class="math inline">\(GC\)</span> and <span class="math inline">\(CG\)</span>, then explain the effect.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1094,7 +1094,7 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 </table>
 <p>The same matrix produces two different effects. Multiplied from the right, <span class="math inline">\(C\)</span> changes the columns. Multiplied from the left, <span class="math inline">\(C\)</span> changes the rows. This is a real example of Property 2.1: <span class="math inline">\(GC \neq CG\)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Matrix Multiplication Step by Step (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Matrix Multiplication Step by Step (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Click the four entries of the result one by one. Before reading the computation, say which row and which column will light up.</li>
 <li>Press <strong>Swap order</strong>. How many entries change?</li>
@@ -1109,8 +1109,8 @@ Figure&nbsp;2.5: The size condition for matrix multiplication. Source: made by t
 <p>So far we have seen a matrix as a table. The second point of view is far more important: a matrix is a machine that takes in a vector and puts out a new vector.</p>
 <p>If <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 2\)</span> and <span class="math inline">\(\mathbf{x}\)</span> is a <span class="math inline">\(2 \times 1\)</span> column vector, then <span class="math inline">\(A\mathbf{x}\)</span> has size <span class="math inline">\(2 \times 1\)</span>, so the result is a vector again:</p>
 <p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{bmatrix}.\]</span></p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.6 (Matrix transformation)</div><div class="kotak-isi">
-<p>If <span class="math inline">\(A\)</span> is a matrix of size <span class="math inline">\(m \times n\)</span>, then the rule that maps every vector <span class="math inline">\(\mathbf{x}\)</span> in Rⁿ to the vector <span class="math inline">\(A\mathbf{x}\)</span> in Rᵐ is called a <strong>matrix transformation</strong>. The vector <span class="math inline">\(A\mathbf{x}\)</span> is called the <strong>image</strong> of <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.6 (Matrix transformation)</span></div><div class="kotak-isi">
+<p>If <span class="math inline">\(A\)</span> is a matrix of size <span class="math inline">\(m \times n\)</span>, then the rule that maps every vector <span class="math inline">\(\mathbf{x}\)</span> in R<sup>n</sup> to the vector <span class="math inline">\(A\mathbf{x}\)</span> in R<sup>m</sup> is called a <strong>matrix transformation</strong>. The vector <span class="math inline">\(A\mathbf{x}\)</span> is called the <strong>image</strong> of <span class="math inline">\(\mathbf{x}\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.4</a>, pp.&nbsp;118–121)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(A\mathbf{x}\)</span> is read “A times vector x” or “A x”. To map means to send every input to exactly one output.</p>
@@ -1124,16 +1124,16 @@ Figure&nbsp;2.6: The letter F transformed by four matrices. The dotted line is t
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.15 (Three matrices, one vector)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.15 (Three matrices, one vector)</span></div><div class="kotak-isi">
 <p>Find the image of <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}\)</span> under three matrices from <a href="#fig-pengubah" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>, namely <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math inline">\(B = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} 2 \cdot 2 + 0 \cdot 3 \\ 0 \cdot 2 + 1 \cdot 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}, \quad B\mathbf{x} = \begin{bmatrix} -2 \\ 3 \end{bmatrix}, \quad R\mathbf{x} = \begin{bmatrix} 0 \cdot 2 + (-1) \cdot 3 \\ 1 \cdot 2 + 0 \cdot 3 \end{bmatrix} = \begin{bmatrix} -3 \\ 2 \end{bmatrix}.\]</span></p>
 <p>The matrix <span class="math inline">\(A\)</span> doubles the horizontal component and leaves the vertical component alone, so shapes become wider. The matrix <span class="math inline">\(B\)</span> only flips the sign of the horizontal component, so shapes are mirrored across the <span class="math inline">\(y\)</span>-axis. The matrix <span class="math inline">\(R\)</span> rotates vectors 90° counterclockwise. We can check the rotation with the dot product from Chapter 1: <span class="math inline">\((2, 3) \cdot (-3, 2) = -6 + 6 = 0\)</span>, so the old vector and the new vector are indeed perpendicular. The norm also stays the same, namely <span class="math inline">\(\sqrt{13}\)</span>.</p>
 </div></div>
-<p>The identity matrix is a machine that does nothing. For every <span class="math inline">\(\mathbf{x}\)</span> in R²,</p>
+<p>The identity matrix is a machine that does nothing. For every <span class="math inline">\(\mathbf{x}\)</span> in R<sup>2</sup>,</p>
 <p><span class="math display">\[I\mathbf{x} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 1 \cdot x_1 + 0 \cdot x_2 \\ 0 \cdot x_1 + 1 \cdot x_2 \end{bmatrix} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \mathbf{x}.\]</span></p>
 <p>For the same reason, <span class="math inline">\(AI = A\)</span> and <span class="math inline">\(IA = A\)</span> for every matrix <span class="math inline">\(A\)</span> of a suitable size. This is the same role that the number 1 plays in ordinary multiplication. The zero matrix, on the other hand, sends every vector to <span class="math inline">\(\mathbf{0}\)</span>, so the original shape is lost completely.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Shape Transformer (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Shape Transformer (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Press <strong>Shear</strong> and look at the point (2, 3). Where does it move? Check by hand.</li>
 <li>Start from <strong>Identity</strong> and slide the entry in row 1, column 1 from 1 to −1. What happens when it is exactly 0?</li>
@@ -1145,7 +1145,7 @@ Figure&nbsp;2.6: The letter F transformed by four matrices. The dotted line is t
 <h3 data-number="2.5.1" class="anchored" data-anchor-id="running-two-machines-in-a-row"><span class="header-section-number">2.5.1</span> Running two machines in a row</h3>
 <p>Suppose a vector is processed by the matrix <span class="math inline">\(R\)</span> first, and the result is then processed by the matrix <span class="math inline">\(C\)</span>. The final result is <span class="math inline">\(C(R\mathbf{x})\)</span>. Matrix multiplication has the property <span class="math inline">\(C(R\mathbf{x}) = (CR)\mathbf{x}\)</span> (Property 2.2 item 3 in Section <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>). This means that two machines can be combined into one machine, namely <span class="math inline">\(CR\)</span>.</p>
 <p>Pay attention to the order. The matrix that works first, <span class="math inline">\(R\)</span>, is written on the right, because <span class="math inline">\(R\)</span> has to be right next to <span class="math inline">\(\mathbf{x}\)</span>. We read a product of matrices from right to left.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.16 (Rotate then mirror, or the other way round)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.16 (Rotate then mirror, or the other way round)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> rotate by 90° counterclockwise and let <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span> mirror across the <span class="math inline">\(x\)</span>-axis. Compare the two orders for <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1194,14 +1194,14 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <section id="one-layer-of-a-neural-network" class="level3" data-number="2.5.2">
 <h3 data-number="2.5.2" class="anchored" data-anchor-id="one-layer-of-a-neural-network"><span class="header-section-number">2.5.2</span> One layer of a neural network</h3>
 <p>A matrix as a vector transformer is also at work inside programs that recognize photos. Such a program is built with <strong>machine learning</strong>, a way of making programs that find their own rules from example data. One of its models, the <strong>neural network</strong>, is made of several layers. Each layer receives a vector, multiplies it by a matrix, and then adds another vector.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.7 (One layer of a neural network)</div><div class="kotak-isi">
-<p>One <strong>layer</strong> of a neural network with input <span class="math inline">\(\mathbf{x}\)</span> in Rⁿ computes the output <span class="math inline">\(\mathbf{y}\)</span> in Rᵐ with the formula</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.7 (One layer of a neural network)</span></div><div class="kotak-isi">
+<p>One <strong>layer</strong> of a neural network with input <span class="math inline">\(\mathbf{x}\)</span> in R<sup>n</sup> computes the output <span class="math inline">\(\mathbf{y}\)</span> in R<sup>m</sup> with the formula</p>
 <p><span class="math display">\[\mathbf{y} = W\mathbf{x} + \mathbf{b}.\]</span></p>
-<p>The matrix <span class="math inline">\(W\)</span> of size <span class="math inline">\(m \times n\)</span> is called the <strong>weights</strong>, and the vector <span class="math inline">\(\mathbf{b}\)</span> in Rᵐ is called the <strong>bias</strong>.</p>
+<p>The matrix <span class="math inline">\(W\)</span> of size <span class="math inline">\(m \times n\)</span> is called the <strong>weights</strong>, and the vector <span class="math inline">\(\mathbf{b}\)</span> in R<sup>m</sup> is called the <strong>bias</strong>.</p>
 <p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 8.1</a>, pp.&nbsp;147–149)</span> for rules of the form matrix times vector plus vector; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 10.1</a>, pp.&nbsp;372–380)</span> for their use in neural networks.</p>
 </div></div>
 <p>The formula is read “y equals W times vector x plus vector b”. Each row of <span class="math inline">\(W\)</span> produces one output number, the dot product of that row with <span class="math inline">\(\mathbf{x}\)</span>. The bias raises or lowers that number.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.17 (Beach or night?)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.17 (Beach or night?)</span></div><div class="kotak-isi">
 <p>Sinta’s photo app guesses the type of a photo from two numbers, the brightness level and the blue level, each from 0 to 10. Its layer uses <span class="math inline">\(W = \begin{bmatrix} 1 &amp; 2 \\ -2 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{b} = \begin{bmatrix} -10 \\ 8 \end{bmatrix}\)</span>. The first output number is the score for “beach”, and the second is the score for “night”. The app picks the type with the larger score. What is its guess for a photo with <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 8 \\ 6 \end{bmatrix}\)</span>?</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1254,7 +1254,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)      <span class="co"># [[19 22] [43 50]]</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">@</span> A)      <span class="co"># [[23 34] [31 46]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>NumPy indices start at 0, so the entry <span class="math inline">\(a_{12}\)</span> is written <code>A[0, 1]</code>. Compare <code>A @ B</code> with Example 2.9 and <code>B @ A</code> with Example 2.11.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: treating A * B as matrix multiplication</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: treating A * B as matrix multiplication</span></div><div class="kotak-isi">
 <p>Just as with vectors, the sign <code>*</code> multiplies entries in the same position. Matrix multiplication uses the sign <code>@</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">*</span> B)    <span class="co"># [[ 5 12] [21 32]], not matrix multiplication</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)    <span class="co"># [[19 22] [43 50]], matrix multiplication</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1297,7 +1297,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>       judul<span class="op">=</span>[<span class="st">"original"</span>, <span class="st">"brightness + 60"</span>, <span class="st">"contrast 1.5 times"</span>, <span class="st">"negative"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In NumPy, <code>F + 60</code> already means that 60 is added to every entry, so there is no need to create the matrix <span class="math inline">\(J\)</span>. Also count how many pixels are cut off in the photo <code>kontras</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((kontras <span class="op">&gt;</span> <span class="dv">255</span>).<span class="bu">sum</span>(), <span class="st">"pixels out of"</span>, kontras.size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: a brightened photo shows dark patches</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: a brightened photo shows dark patches</span></div><div class="kotak-isi">
 <p>The photo is loaded with the type <code>uint8</code>, whole numbers that can only store 0 to 255. When a result exceeds 255, the count wraps around and starts again from 0.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>contoh <span class="op">=</span> np.array([<span class="dv">200</span>, <span class="dv">100</span>], dtype<span class="op">=</span>np.uint8)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contoh <span class="op">+</span> <span class="dv">100</span>)                  <span class="co"># [ 44 200]</span></span>
@@ -1337,7 +1337,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 </section>
 <section id="case-market-about-20-minutes" class="level3" data-number="2.6.7">
 <h3 data-number="2.6.7" class="anchored" data-anchor-id="case-market-about-20-minutes"><span class="header-section-number">2.6.7</span> Case Market (about 20 minutes)</h3>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Case Market (Pasar Kasus)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Case Market (Pasar Kasus)</span></div><div class="kotak-isi">
 <p>Today you choose the Chosen Case (<em>Kasus Pilihan</em>) topic you will work on until the end of the semester.</p>
 <ol>
 <li>Read the list of topics in the Student Assignment Plan (<em>Rencana Tugas Mahasiswa</em>). Pick the two topics that interest you most.</li>
@@ -1346,7 +1346,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <li>Write one sentence: which part of your topic can be written as a matrix, and what do its rows and columns mean?</li>
 </ol>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of your notebook, then hand it in:</p>
 <ol>
 <li>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(3 \times 2\)</span>, and <span class="math inline">\(B\)</span> has size <span class="math inline">\(2 \times 4\)</span>. What is the size of <span class="math inline">\(AB\)</span>? Is <span class="math inline">\(BA\)</span> defined?</li>
@@ -1357,12 +1357,12 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 </section>
 <section id="sec-mandiri2" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="sec-mandiri2"><span class="header-section-number">2.7</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 60 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and Misi. Read slowly and work through every example.</p>
 </div></div>
 <section id="properties-of-matrix-operations" class="level3" data-number="2.7.1">
 <h3 data-number="2.7.1" class="anchored" data-anchor-id="properties-of-matrix-operations"><span class="header-section-number">2.7.1</span> Properties of matrix operations</h3>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.2 (Algebraic properties of matrices)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 2.2 (Algebraic properties of matrices)</span></div><div class="kotak-isi">
 <p>For matrices <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> of suitable sizes and a scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
 <li>Commutative for addition: <span class="math inline">\(A + B = B + A\)</span></li>
@@ -1408,7 +1408,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.3 (Properties of the transpose)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 2.3 (Properties of the transpose)</span></div><div class="kotak-isi">
 <p>For matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> of suitable sizes:</p>
 <ol>
 <li><span class="math inline">\((A^T)^T = A\)</span></li>
@@ -1418,7 +1418,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>.</p>
 </div></div>
 <p>Item 3 reverses the order. The sizes show why. If <span class="math inline">\(A\)</span> has size <span class="math inline">\(2 \times 3\)</span> and <span class="math inline">\(B\)</span> has size <span class="math inline">\(3 \times 4\)</span>, then <span class="math inline">\((AB)^T\)</span> has size <span class="math inline">\(4 \times 2\)</span>. The product <span class="math inline">\(B^T A^T\)</span> also has size <span class="math inline">\(4 \times 2\)</span>, while <span class="math inline">\(A^T B^T\)</span> is not even defined, because <span class="math inline">\(A^T\)</span> has size <span class="math inline">\(3 \times 2\)</span> and <span class="math inline">\(B^T\)</span> has size <span class="math inline">\(4 \times 3\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.18 (The transpose of a product)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.18 (The transpose of a product)</span></div><div class="kotak-isi">
 <p>Check Property 2.3 item 3 for <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> From Example 2.9, <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>, so <span class="math inline">\((AB)^T = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}\)</span>. The right side is</p>
 <p><span class="math display">\[B^T A^T = \begin{bmatrix} 5 &amp; 7 \\ 6 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 15 + 28 \\ 6 + 16 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}.\]</span></p>
@@ -1428,7 +1428,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <section id="the-product-ax-as-a-linear-combination-of-columns" class="level3" data-number="2.7.2">
 <h3 data-number="2.7.2" class="anchored" data-anchor-id="the-product-ax-as-a-linear-combination-of-columns"><span class="header-section-number">2.7.2</span> The product Ax as a linear combination of columns</h3>
 <p>There is a second way to read <span class="math inline">\(A\mathbf{x}\)</span>. It will be the key to Chapters 5 and 6.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 2.4 (Ax is a linear combination of the columns of A)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 2.4 (Ax is a linear combination of the columns of A)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n\)</span> are the columns of the matrix <span class="math inline">\(A\)</span>, then</p>
 <p><span class="math display">\[A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.3</a>, pp.&nbsp;25–39)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.3</a>, pp.&nbsp;18–26)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 6.4</a>, pp.&nbsp;118–121)</span>.</p>
@@ -1460,7 +1460,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.19 (Two ways to compute Ax)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.19 (Two ways to compute Ax)</span></div><div class="kotak-isi">
 <p>Compute <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} 2 \\ 1 \end{bmatrix}\)</span> in two ways.</p>
 <p><strong>Solution.</strong> The row-times-column way gives <span class="math inline">\((1 \cdot 2 + 3 \cdot 1,\ 2 \cdot 2 + 1 \cdot 1) = (5, 5)\)</span>. The linear combination of columns gives</p>
 <p><span class="math display">\[2 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + 1 \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 + 3 \\ 4 + 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 5 \end{bmatrix}.\]</span></p>
@@ -1469,13 +1469,13 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 </section>
 <section id="powers-of-a-matrix" class="level3" data-number="2.7.3">
 <h3 data-number="2.7.3" class="anchored" data-anchor-id="powers-of-a-matrix"><span class="header-section-number">2.7.3</span> Powers of a matrix</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 2.8 (Power of a matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 2.8 (Power of a matrix)</span></div><div class="kotak-isi">
 <p>For a square matrix <span class="math inline">\(A\)</span> and a positive integer <span class="math inline">\(n\)</span>, the <strong>matrix power</strong> <span class="math inline">\(A^n\)</span> is the product of <span class="math inline">\(A\)</span> with itself, with <span class="math inline">\(n\)</span> factors:</p>
 <p><span class="math display">\[A^n = \underbrace{A\,A \cdots A}_{n \text{ factors}}, \qquad A^0 = I.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.3</a>, pp.&nbsp;186–188)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(A^2\)</span> is read “A squared”, and <span class="math inline">\(A^n\)</span> is read “A to the power n”. The matrix must be square so that the sizes fit when it is multiplied by itself. Seen as a machine, <span class="math inline">\(A^3\mathbf{x}\)</span> means that <span class="math inline">\(\mathbf{x}\)</span> goes through the same machine three times.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.20 (A pattern in matrix powers)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.20 (A pattern in matrix powers)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span>, compute <span class="math inline">\(M^2\)</span> and <span class="math inline">\(M^3\)</span>, then guess <span class="math inline">\(M^{10}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <p><span class="math display">\[M^2 = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}, \qquad M^3 = M^2 M = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
@@ -1488,7 +1488,7 @@ Figure&nbsp;2.7: The vector <span class="math inline">\(\mathbf{x} = (2, 1)\)</s
 <p>A color photo is turned into black and white by combining the three matrices:</p>
 <p><span class="math display">\[Y = 0.299\,R + 0.587\,G + 0.114\,B.\]</span></p>
 <p>This formula uses only Definition 2.4, scalar multiplication and addition. It looks like a linear combination from Chapter 1, except that we combine matrices. The weights come from a digital television standard <span class="citation" data-cites="itu601">(<a href="bab01.html#ref-itu601" role="doc-biblioref">International Telecommunication Union 2011</a>)</span> and are also used by the command <code>convert("L")</code> in Step 2. Green has the largest weight because the human eye is most sensitive to green light. The three weights add up to 1, so white <span class="math inline">\((255, 255, 255)\)</span> stays 255.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 2.21 (From color to black and white)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 2.21 (From color to black and white)</span></div><div class="kotak-isi">
 <p>Compute the brightness values of orange <span class="math inline">\((255, 140, 0)\)</span> and blue <span class="math inline">\((40, 90, 220)\)</span> from Example 1.4.</p>
 <p><strong>Solution.</strong> For orange, <span class="math inline">\(Y = 0.299 \cdot 255 + 0.587 \cdot 140 + 0.114 \cdot 0 = 76.245 + 82.18 + 0 = 158.425\)</span>, which rounds to 158. For blue, <span class="math inline">\(Y = 0.299 \cdot 40 + 0.587 \cdot 90 + 0.114 \cdot 220 = 11.96 + 52.83 + 25.08 = 89.87\)</span>, which rounds to 90. Orange looks brighter than blue in a black-and-white photo, which agrees with how the two colors feel when we look at them.</p>
 </div></div>
@@ -1602,7 +1602,7 @@ Table&nbsp;2.4: How to read the symbols in Chapter 2
 </figure>
 </div>
 <p>Key terms, with the Indonesian words used in class, quizzes, and exams: matrix (<em>matriks</em>), entry (<em>entri</em>), size (<em>ukuran</em>), row (<em>baris</em>), column (<em>kolom</em>), column vector (<em>vektor kolom</em>), row vector (<em>vektor baris</em>), main diagonal (<em>diagonal utama</em>), zero matrix (<em>matriks nol</em>), square matrix (<em>matriks persegi</em>), diagonal matrix (<em>matriks diagonal</em>), identity matrix (<em>matriks identitas</em>), upper and lower triangular matrix (<em>matriks segitiga atas</em> and <em>segitiga bawah</em>), transpose (<em>transpose</em>), symmetric matrix (<em>matriks simetris</em>), matrix product (<em>hasil kali matriks</em>), commutative (<em>komutatif</em>), matrix transformation (<em>transformasi matriks</em>), image (<em>bayangan</em>), machine learning (<em>pembelajaran mesin</em>), neural network (<em>jaringan saraf</em>), layer (<em>lapisan</em>), weights (<em>bobot</em>), bias (<em>bias</em>), matrix power (<em>pangkat matriks</em>).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>This week’s to-do list</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s to-do list</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>.</label></li>
 <li><label><input type="checkbox">Start Misi 1C, the first version of your photo editor. The full instructions are in the Student Assignment Plan (<em>Rencana Tugas Mahasiswa</em>) for Misi 1 on Edlink. The whole of Misi 1 is due at the end of week 4.</label></li>
@@ -1623,7 +1623,7 @@ Table&nbsp;2.4: How to read the symbols in Chapter 2
 <li>In <span class="math inline">\(CR\mathbf{x}\)</span>, which matrix works first? How do you know?</li>
 <li>Why is the identity matrix called a machine that does nothing?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers: Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers: Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>They cannot be added, because their sizes differ (Definition 2.4). They can be multiplied: <span class="math inline">\(3 \times 2\)</span> times <span class="math inline">\(2 \times 3\)</span> gives a <span class="math inline">\(3 \times 3\)</span> matrix, and the opposite order gives a <span class="math inline">\(2 \times 2\)</span> matrix.</li>
 <li>Every entry of the product is the dot product of one row and one column, so there must be an addition (Definition 2.5).</li>
@@ -1637,7 +1637,7 @@ Table&nbsp;2.4: How to read the symbols in Chapter 2
 <section id="sec-latihan2" class="level2" data-number="2.10">
 <h2 data-number="2.10" class="anchored" data-anchor-id="sec-latihan2"><span class="header-section-number">2.10</span> Exercises</h2>
 <p>These exercises are not graded. Work them out by hand, write the steps and reasons as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exercises for Chapter 2</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 2</span></div><div class="kotak-isi">
 <p>Matrices, types, and the transpose</p>
 <ol>
 <li>Given <span class="math inline">\(K = \begin{bmatrix} 4 &amp; -1 &amp; 0 \\ 2 &amp; 7 &amp; 5 \end{bmatrix}\)</span>, find its size, <span class="math inline">\(k_{12}\)</span>, <span class="math inline">\(k_{21}\)</span>, and <span class="math inline">\(K^T\)</span>.</li>
@@ -1672,7 +1672,7 @@ Table&nbsp;2.4: How to read the symbols in Chapter 2
 <li>One layer of a neural network uses <span class="math inline">\(W = \begin{bmatrix} 2 &amp; -1 \\ 0 &amp; 3 \\ 1 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{b} = \begin{bmatrix} 1 \\ -4 \\ 0 \end{bmatrix}\)</span>. How many numbers are in its input and in its output? Compute the output for <span class="math inline">\(\mathbf{x} = (3, 2)\)</span>.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to the Exercises for Chapter 2</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers to the Exercises for Chapter 2</span></summary><div class="kotak-isi">
 <ol>
 <li>The size is <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(k_{12} = -1\)</span>, <span class="math inline">\(k_{21} = 2\)</span>, and <span class="math inline">\(K^T = \begin{bmatrix} 4 &amp; 2 \\ -1 &amp; 7 \\ 0 &amp; 5 \end{bmatrix}\)</span>.</li>
 <li><span class="math inline">\(p = 6\)</span>, then <span class="math inline">\(6 + q = 10\)</span> gives <span class="math inline">\(q = 4\)</span>.</li>
@@ -1765,6 +1765,7 @@ Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesle
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

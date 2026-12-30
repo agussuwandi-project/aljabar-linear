@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -592,7 +592,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 3</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 3</span></div><div class="kotak-isi">
 <p>Tujuan: setelah mempelajari bab ini, kamu mampu menjelaskan bentuk <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>, operasi baris elementer, langkah eliminasi Gauss, serta jenis solusi sistem persamaan linear beserta makna geometrinya (Sub-CPMK 61, tingkat C2, memahami).</p>
 <ul>
 <li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-spl" class="quarto-xref"><span>3.1</span></a> sampai <a href="#sec-jenis-solusi" class="quarto-xref"><span>3.4</span></a>.</li>
@@ -623,14 +623,14 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <section id="sec-spl" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-spl"><span class="header-section-number">3.1</span> Persamaan linear dan SPL</h2>
 <p>Misalkan <span class="math inline">\(x\)</span> adalah harga satu es teh dan <span class="math inline">\(y\)</span> adalah harga satu gorengan, keduanya dalam ribu rupiah. Besaran yang nilainya belum diketahui seperti ini disebut <strong>peubah</strong> (<em>variable</em>). Struk Andi berkata <span class="math inline">\(x + 2y = 8\)</span>, dan struk Dewi berkata <span class="math inline">\(3x + 4y = 20\)</span>.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.1 (Persamaan linear)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.1 (Persamaan linear)</span></div><div class="kotak-isi">
 <p><strong>Persamaan linear</strong> (<em>linear equation</em>) dalam peubah <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> adalah persamaan yang dapat ditulis sebagai</p>
 <p><span class="math display">\[a_1x_1 + a_2x_2 + \cdots + a_nx_n = b,\]</span></p>
 <p>dengan <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> dan <span class="math inline">\(b\)</span> bilangan yang diketahui, dan <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> tidak semuanya nol. Bilangan <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> disebut <strong>koefisien</strong> (<em>coefficient</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 8.3, hlm. 152–158)</span>.</p>
 </div></div>
 <p>Pada persamaan linear, setiap peubah hanya dikali dengan sebuah bilangan, lalu semuanya dijumlahkan. Peubahnya tidak dipangkatkan, tidak dikalikan dengan peubah lain, dan tidak berada di dalam akar atau di penyebut. Kalau peubahnya hanya dua atau tiga, kita biasanya menulis <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, dan <span class="math inline">\(z\)</span> supaya lebih ringkas.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.1 (Linear atau bukan)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.1 (Linear atau bukan)</span></div><div class="kotak-isi">
 <p>Manakah yang merupakan persamaan linear: (i) <span class="math inline">\(3x - 2y = 7\)</span>, (ii) <span class="math inline">\(y = 4x + 1\)</span>, (iii) <span class="math inline">\(x + y^2 = 5\)</span>, (iv) <span class="math inline">\(xy = 12\)</span>, dan (v) <span class="math inline">\(\dfrac{1}{x} + y = 3\)</span>?</p>
 <p><strong>Penyelesaian.</strong></p>
 <ul>
@@ -641,12 +641,12 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <li>Persamaan (v) bukan linear, karena <span class="math inline">\(x\)</span> berada di penyebut.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.2 (SPL dan solusinya)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.2 (SPL dan solusinya)</span></div><div class="kotak-isi">
 <p><strong>Sistem persamaan linear</strong> (<em>system of linear equations</em>), disingkat SPL, adalah kumpulan satu atau lebih persamaan linear dalam peubah yang sama. <strong>Solusi</strong> (<em>solution</em>) SPL adalah susunan nilai peubah yang memenuhi semua persamaan itu sekaligus.</p>
 <p>SPL yang punya paling sedikit satu solusi disebut <strong>konsisten</strong> (<em>consistent</em>), dan SPL yang tidak punya solusi disebut <strong>tidak konsisten</strong> (<em>inconsistent</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.2 (Memeriksa calon solusi)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.2 (Memeriksa calon solusi)</span></div><div class="kotak-isi">
 <p>Periksa apakah <span class="math inline">\((2, 3)\)</span> dan <span class="math inline">\((4, 2)\)</span> merupakan solusi SPL dari struk Andi dan Dewi, yaitu <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(3x + 4y = 20\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Masukkan nilainya ke kedua persamaan.</p>
 <ul>
@@ -659,7 +659,7 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="dari-spl-ke-matriks"><span class="header-section-number">3.1.1</span> Dari SPL ke matriks</h3>
 <p>Ruas kiri struk Andi, yaitu <span class="math inline">\(1 \cdot x + 2 \cdot y\)</span>, adalah hasil kali titik baris <span class="math inline">\((1, 2)\)</span> dan vektor <span class="math inline">\((x, y)\)</span>. Ruas kiri struk Dewi adalah hasil kali titik baris <span class="math inline">\((3, 4)\)</span> dan vektor yang sama. Menurut Definisi 2.5, kedua hasil kali titik itu dapat ditulis sebagai satu perkalian matriks:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 8 \\ 20 \end{bmatrix}.\]</span></p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.3 (Bentuk matriks dan matriks diperbesar)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.3 (Bentuk matriks dan matriks diperbesar)</span></div><div class="kotak-isi">
 <p>SPL dengan <span class="math inline">\(m\)</span> persamaan dan <span class="math inline">\(n\)</span> peubah dapat ditulis sebagai <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>. Matriks <span class="math inline">\(A\)</span> yang berukuran <span class="math inline">\(m \times n\)</span> berisi semua koefisiennya dan disebut <strong>matriks koefisien</strong> (<em>coefficient matrix</em>). Vektor <span class="math inline">\(\mathbf{x}\)</span> berisi peubahnya, dan vektor <span class="math inline">\(\mathbf{b}\)</span> berisi ruas kanannya.</p>
 <p><strong>Matriks diperbesar</strong> (<em>augmented matrix</em>) SPL itu adalah matriks koefisien yang ditambah satu kolom berisi <span class="math inline">\(\mathbf{b}\)</span>, ditulis <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10, dan Subbab 1.3, hlm. 25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 8.3, hlm. 152–158)</span>.</p>
@@ -667,23 +667,23 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <p>Lambang <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> dibaca “A kali vektor x sama dengan vektor b”. Lambang <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span> dibaca “matriks A diperbesar dengan b”. Untuk struk Andi dan Dewi,</p>
 <p><span class="math display">\[\left[A \mid \mathbf{b}\right] = \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 3 &amp; 4 &amp; 20 \end{array}\right].\]</span></p>
 <p>Garis tegaknya hanya pemisah, pengganti tanda sama dengan. Setiap baris adalah satu persamaan, dan setiap kolom di sebelah kiri garis adalah milik satu peubah. Nama peubahnya tidak ditulis lagi, karena letak kolom sudah memberi tahu.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.3 (Dari cerita ke matriks diperbesar)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.3 (Dari cerita ke matriks diperbesar)</span></div><div class="kotak-isi">
 <p>Tiga orang berbelanja kopi, roti, dan susu di toko yang sama. Belanjaan pertama berisi 1 kopi, 1 roti, dan 1 susu seharga 10 ribu rupiah. Belanjaan kedua berisi 2 kopi, 3 roti, dan 1 susu seharga 21 ribu rupiah. Belanjaan ketiga berisi 1 kopi, 3 roti, dan 4 susu seharga 22 ribu rupiah. Tulis SPL, bentuk <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>, dan matriks diperbesarnya.</p>
 <p><strong>Penyelesaian.</strong> Misalkan <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, dan <span class="math inline">\(z\)</span> adalah harga satu kopi, satu roti, dan satu susu dalam ribu rupiah. Setiap belanjaan memberi satu persamaan: <span class="math inline">\(x + y + z = 10\)</span>, <span class="math inline">\(2x + 3y + z = 21\)</span>, dan <span class="math inline">\(x + 3y + 4z = 22\)</span>. Jadi</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; 3 &amp; 4 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 10 \\ 21 \\ 22 \end{bmatrix}, \qquad \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 10 \\ 2 &amp; 3 &amp; 1 &amp; 21 \\ 1 &amp; 3 &amp; 4 &amp; 22 \end{array}\right].\]</span></p>
 <p>Kita akan menyelesaikan SPL ini di Contoh 3.9.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.4 (Peubah yang tidak muncul)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.4 (Peubah yang tidak muncul)</span></div><div class="kotak-isi">
 <p>Tulis matriks diperbesar dari SPL <span class="math inline">\(x - 3z = 4\)</span>, <span class="math inline">\(2x + y = 1\)</span>, dan <span class="math inline">\(5z = y + 10\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Persamaan ketiga ditulis ulang dulu supaya semua peubah berada di ruas kiri, yaitu <span class="math inline">\(-y + 5z = 10\)</span>. Peubah yang tidak muncul punya koefisien 0. Misalnya, persamaan pertama sama dengan <span class="math inline">\(1x + 0y - 3z = 4\)</span>. Hasilnya</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 0 &amp; -3 &amp; 4 \\ 2 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 5 &amp; 10 \end{array}\right].\]</span></p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.5 (Dari matriks diperbesar ke SPL)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.5 (Dari matriks diperbesar ke SPL)</span></div><div class="kotak-isi">
 <p>Tulis SPL dari matriks diperbesar <span class="math inline">\(\left[\begin{array}{cc|c} 2 &amp; -1 &amp; 4 \\ 0 &amp; 4 &amp; 8 \end{array}\right]\)</span>, lalu tentukan solusinya.</p>
 <p><strong>Penyelesaian.</strong> Baris 1 berarti <span class="math inline">\(2x - y = 4\)</span>, dan baris 2 berarti <span class="math inline">\(4y = 8\)</span>. Baris 2 hanya memuat satu peubah, jadi langsung diperoleh <span class="math inline">\(y = 2\)</span>. Masukkan ke baris 1: <span class="math inline">\(2x - 2 = 4\)</span>, jadi <span class="math inline">\(x = 3\)</span>. Solusinya <span class="math inline">\((3, 2)\)</span>.</p>
 <p>Perhatikan betapa mudahnya SPL ini, karena entri kiri bawahnya nol. Angka nol itulah yang akan kita kejar.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: urutan peubah tidak sama di setiap baris</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: urutan peubah tidak sama di setiap baris</span></div><div class="kotak-isi">
 <p>Persamaan <span class="math inline">\(2x + 3y = 7\)</span> dan <span class="math inline">\(5y + x = 9\)</span> sering langsung disalin menjadi baris <span class="math inline">\((2, 3 \mid 7)\)</span> dan <span class="math inline">\((5, 1 \mid 9)\)</span>. Baris kedua itu keliru, karena koefisien <span class="math inline">\(x\)</span> masuk ke kolom <span class="math inline">\(y\)</span>. Susun dulu setiap persamaan dengan urutan peubah yang sama, sehingga baris keduanya menjadi <span class="math inline">\((1, 5 \mid 9)\)</span>.</p>
 </div></div>
 </section>
@@ -691,7 +691,7 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <section id="sec-obe" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="sec-obe"><span class="header-section-number">3.2</span> Operasi baris elementer</h2>
 <p>SPL pada Contoh 3.5 mudah karena baris terakhirnya hanya memuat satu peubah. Rencana kita sederhana: ubah SPL apa pun menjadi SPL yang semudah itu, tanpa mengubah solusinya. Ada tiga tindakan yang aman.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.4 (Operasi baris elementer)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.4 (Operasi baris elementer)</span></div><div class="kotak-isi">
 <p><strong>Operasi baris elementer</strong> (<em>elementary row operation</em>), disingkat OBE, adalah salah satu dari tiga tindakan berikut pada baris-baris matriks:</p>
 <ol>
 <li>menukar letak dua baris;</li>
@@ -742,7 +742,7 @@ Tabel&nbsp;3.1: Tiga operasi baris elementer, masing-masing dengan satu contoh
 </figure>
 </div>
 <p>Baris yang berubah hanya baris di sebelah kiri panah. Pada operasi <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span>, baris 1 dipakai untuk menghitung, tetapi baris 1 sendiri tetap seperti semula.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 3.1 (OBE tidak mengubah solusi)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 3.1 (OBE tidak mengubah solusi)</span></div><div class="kotak-isi">
 <p>Jika matriks diperbesar sebuah SPL diubah dengan operasi baris elementer, SPL yang baru punya solusi yang sama persis dengan SPL semula.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10)</span>.</p>
 </div></div>
@@ -783,7 +783,7 @@ Tabel&nbsp;3.2: Setiap OBE punya pembatal
 </figure>
 </div>
 <p>Tabel itu juga menjelaskan mengapa pengalinya tidak boleh nol. Baris yang sudah dikalikan nol menjadi nol semua, dan isinya tidak bisa dikembalikan.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.6 (Harga es teh dan gorengan)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.6 (Harga es teh dan gorengan)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL dari struk Andi dan Dewi dengan OBE.</p>
 <p><strong>Penyelesaian.</strong> Kita ingin entri kiri bawah menjadi nol, yang berarti <span class="math inline">\(x\)</span> hilang dari persamaan kedua. Persamaan kedua memuat <span class="math inline">\(3x\)</span>, sedangkan persamaan pertama memuat <span class="math inline">\(1x\)</span>. Jadi persamaan kedua dikurangi 3 kali persamaan pertama.</p>
 <table class="caption-top table">
@@ -826,7 +826,7 @@ Gambar&nbsp;3.2: Garis-garis dari SPL struk kantin sebelum dan sesudah satu OBE.
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.7 (Satu OBE dengan bilangan negatif)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.7 (Satu OBE dengan bilangan negatif)</span></div><div class="kotak-isi">
 <p>Diketahui baris 1 adalah <span class="math inline">\((2, -1, 3 \mid 4)\)</span> dan baris 2 adalah <span class="math inline">\((-4, 5, 1 \mid -2)\)</span>. Operasi apa yang membuat entri pertama baris 2 menjadi nol? Hitung baris 2 yang baru.</p>
 <p><strong>Penyelesaian.</strong> Entri pertama baris 2 adalah <span class="math inline">\(-4\)</span>, dan 2 kali entri pertama baris 1 adalah 4. Jumlahnya nol, jadi operasinya <span class="math inline">\(R_2 \leftarrow R_2 + 2R_1\)</span>. Hitung setiap entrinya:</p>
 <ul>
@@ -837,14 +837,14 @@ Gambar&nbsp;3.2: Garis-garis dari SPL struk kantin sebelum dan sesudah satu OBE.
 </ul>
 <p>Baris 2 yang baru adalah <span class="math inline">\((0, 3, 7 \mid 6)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: ruas kanan tertinggal</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: ruas kanan tertinggal</span></div><div class="kotak-isi">
 <p>Operasi baris berlaku untuk seluruh baris, termasuk entri di kanan garis tegak. Kalau pada Contoh 3.6 ruas kanannya lupa dikurangi, baris 2 menjadi <span class="math inline">\((0, -2 \mid 20)\)</span> dan harga gorengan menjadi <span class="math inline">\(-10\)</span> ribu rupiah. Hasil yang tidak masuk akal seperti itu adalah tanda untuk memeriksa ulang hitungan.</p>
 </div></div>
 </section>
 <section id="sec-gauss" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-gauss"><span class="header-section-number">3.3</span> Eliminasi Gauss</h2>
 <p>Contoh 3.6 selesai dengan satu operasi. Untuk SPL yang lebih besar, kita perlu tahu bentuk apa yang dituju dan kapan harus berhenti.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.5 (Pivot dan bentuk eselon baris)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.5 (Pivot dan bentuk eselon baris)</span></div><div class="kotak-isi">
 <p>Entri bukan nol pertama dari kiri pada sebuah baris disebut <strong>pivot</strong> (<em>pivot</em>) baris itu. Sebuah matriks berada dalam <strong>bentuk eselon baris</strong> (<em>row echelon form</em>) jika</p>
 <ol>
 <li>semua baris yang seluruh entrinya nol berada di bagian paling bawah;</li>
@@ -863,7 +863,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.8 (Mengenali bentuk eselon baris)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.8 (Mengenali bentuk eselon baris)</span></div><div class="kotak-isi">
 <p>Manakah yang sudah berada dalam bentuk eselon baris?</p>
 <p><span class="math display">\[P = \begin{bmatrix} 2 &amp; 1 &amp; 5 \\ 0 &amp; 3 &amp; -1 \\ 0 &amp; 0 &amp; 4 \end{bmatrix}, \quad Q = \begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 3 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}, \quad S = \begin{bmatrix} 1 &amp; 4 &amp; 2 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 5 &amp; 1 \end{bmatrix}, \quad T = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 0 &amp; 4 \\ 0 &amp; 5 &amp; 6 \end{bmatrix}.\]</span></p>
 <p><strong>Penyelesaian.</strong></p>
@@ -874,7 +874,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <li><span class="math inline">\(T\)</span> belum, karena pivot baris 3 ada di kolom 2, lebih ke kiri daripada pivot baris 2 di kolom 3. Cukup tukar kedua baris itu.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.6 (Eliminasi Gauss)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.6 (Eliminasi Gauss)</span></div><div class="kotak-isi">
 <p><strong>Eliminasi Gauss</strong> (<em>Gaussian elimination</em>) adalah cara menyelesaikan SPL dengan mengubah matriks diperbesarnya menjadi bentuk eselon baris memakai OBE, lalu menghitung nilai peubah mulai dari baris paling bawah ke atas. Penghitungan dari bawah ke atas itu disebut <strong>substitusi balik</strong> (<em>back substitution</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 2.1, hlm. 40–48)</span>.</p>
 </div></div>
@@ -887,7 +887,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <li>Setelah bentuk eselon baris tercapai, kerjakan substitusi balik.</li>
 <li>Masukkan hasilnya ke SPL semula untuk memeriksa.</li>
 </ol>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.9 (Tiga belanjaan, tiga harga)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.9 (Tiga belanjaan, tiga harga)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL pada Contoh 3.3.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -938,7 +938,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 </table>
 <p>Kopi berharga 5 ribu, roti 3 ribu, dan susu 2 ribu rupiah. Cek dengan ketiga belanjaan: <span class="math inline">\(5 + 3 + 2 = 10\)</span>, lalu <span class="math inline">\(2 \cdot 5 + 3 \cdot 3 + 2 = 21\)</span>, dan <span class="math inline">\(5 + 3 \cdot 3 + 4 \cdot 2 = 22\)</span>. Bandingkan hasil ini dengan tabel harga di Bab 2. Toko mana yang mereka datangi?</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.10 (Entri teratas nol)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.10 (Entri teratas nol)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL <span class="math inline">\(2y + z = 7\)</span>, <span class="math inline">\(x + y + z = 6\)</span>, dan <span class="math inline">\(2x - y + z = 3\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Persamaan pertama tidak memuat <span class="math inline">\(x\)</span>, jadi entri kiri atasnya nol dan tidak bisa menjadi pivot. Tukar dulu barisnya.</p>
 <table class="caption-top table">
@@ -985,7 +985,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 </table>
 <p>Substitusi balik memberi <span class="math inline">\(z = 3\)</span> dari baris 3, lalu <span class="math inline">\(2y + 3 = 7\)</span> sehingga <span class="math inline">\(y = 2\)</span>, lalu <span class="math inline">\(x + 2 + 3 = 6\)</span> sehingga <span class="math inline">\(x = 1\)</span>. Cek pada persamaan ketiga: <span class="math inline">\(2 \cdot 1 - 2 + 3 = 3\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.11 (Pengali pecahan dan cara menghindarinya)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.11 (Pengali pecahan dan cara menghindarinya)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL <span class="math inline">\(2x + 3y = 16\)</span> dan <span class="math inline">\(5x - 2y = 2\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Pivotnya 2, dan entri yang mau dinolkan adalah 5. Pengalinya <span class="math inline">\(\frac{5}{2}\)</span>, sehingga <span class="math inline">\(R_2 \leftarrow R_2 - \frac{5}{2}R_1\)</span> memberi</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 2 &amp; 3 &amp; 16 \\ 5 &amp; -2 &amp; 2 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 2 &amp; 3 &amp; 16 \\ 0 &amp; -\frac{19}{2} &amp; -38 \end{array}\right].\]</span></p>
@@ -995,7 +995,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <div class="oto oto-waspada maskot-veko"><span class="oto-ava"><img src="assets/img/veko-waspada.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Hasilmu berbeda dengan hasil temanmu? Jangan langsung mengulang dari awal. Bandingkan matriks kalian baris demi baris, lalu cari baris pertama yang berbeda. Biasanya penyebabnya cuma satu tanda minus yang kabur.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Animator OBE (sekitar 10 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Animator OBE (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Pilih soal <strong>Struk kantin</strong>, lalu tekan <strong>Langkah berikutnya</strong>. Perhatikan gambar kedua garisnya. Apa yang berubah, dan apa yang tetap?</li>
 <li>Pilih soal <strong>Tiga belanjaan</strong>. Sebelum menekan tombol, sebutkan dulu operasi yang akan dipakai dan pengalinya.</li>
@@ -1003,7 +1003,7 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 </ol>
 <div class="sim" data-sim="obe"></div>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Cara ini jauh lebih tua daripada Gauss. Kitab matematika Tiongkok kuno <em>Jiuzhang Suanshu</em> (Sembilan Bab tentang Seni Matematika) punya satu bab khusus tentang SPL. Soal pertamanya menanyakan hasil panen dari tiga mutu biji-bijian, yaitu tinggi, sedang, dan rendah. Angkanya disusun dalam kolom, lalu kelipatan satu kolom dikurangkan dari kolom lain <span class="citation" data-cites="yuan2012">(<a href="bab01.html#ref-yuan2012" role="doc-biblioref">Yuan 2012</a>)</span>. Nama Gauss baru melekat kemudian. Gauss sendiri menganggap eliminasi sebagai cara yang sudah umum dipakai orang <span class="citation" data-cites="grcar2011">(<a href="bab01.html#ref-grcar2011" role="doc-biblioref">Grcar 2011</a>)</span>. Soal kuno itu menunggumu di Latihan nomor 10.</p>
 </div></div>
 </section>
@@ -1020,7 +1020,7 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 3.2 (Banyaknya solusi SPL)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 3.2 (Banyaknya solusi SPL)</span></div><div class="kotak-isi">
 <p>Setiap SPL berada pada tepat satu dari tiga keadaan berikut: tidak punya solusi, punya tepat satu solusi, atau punya tak hingga banyaknya solusi.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10)</span>.</p>
 </div></div>
@@ -1055,7 +1055,7 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 <section id="membaca-jenis-solusi-dari-bentuk-eselon-baris" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="membaca-jenis-solusi-dari-bentuk-eselon-baris"><span class="header-section-number">3.4.1</span> Membaca jenis solusi dari bentuk eselon baris</h3>
 <p>Gambar hanya membantu untuk dua atau tiga peubah. Untuk SPL yang lebih besar, jenis solusinya dibaca dari hasil eliminasi.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 3.3 (Jenis solusi dan bentuk eselon baris)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 3.3 (Jenis solusi dan bentuk eselon baris)</span></div><div class="kotak-isi">
 <p>Misalkan matriks diperbesar <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span> sudah berada dalam bentuk eselon baris.</p>
 <ol>
 <li>Jika ada baris <span class="math inline">\((0, 0, \dots, 0 \mid c)\)</span> dengan <span class="math inline">\(c \neq 0\)</span>, SPL tidak punya solusi.</li>
@@ -1065,22 +1065,22 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
 <p>Butir 1 mudah dipahami kalau barisnya dibaca sebagai persamaan. Baris <span class="math inline">\((0, 0 \mid 5)\)</span> berarti <span class="math inline">\(0x + 0y = 5\)</span>, dan tidak ada nilai <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> yang bisa membuat 0 sama dengan 5. Pada butir 3, peubah yang kolomnya tidak punya pivot boleh diisi bilangan apa saja. Peubah seperti itu disebut <strong>variabel bebas</strong> (<em>free variable</em>).</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.12 (Dua struk yang bertentangan)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.12 (Dua struk yang bertentangan)</span></div><div class="kotak-isi">
 <p>Hari ini seseorang membayar 8 ribu rupiah untuk 1 es teh dan 2 gorengan. Orang lain membayar 30 ribu rupiah untuk 3 es teh dan 6 gorengan. Berapa harga satuannya?</p>
 <p><strong>Penyelesaian.</strong> SPL-nya <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(3x + 6y = 30\)</span>. Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span> memberi</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 3 &amp; 6 &amp; 30 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 0 &amp; 0 &amp; 6 \end{array}\right].\]</span></p>
 <p>Baris 2 berarti <span class="math inline">\(0 = 6\)</span>, jadi menurut Sifat 3.3 butir 1 SPL ini tidak punya solusi. Ceritanya masuk akal: belanjaan kedua tepat 3 kali belanjaan pertama, jadi seharusnya totalnya 24 ribu, bukan 30 ribu. Harga satuan kedua orang itu pasti tidak sama, atau ada struk yang salah catat. Pada gambar, kedua garisnya sejajar.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.13 (Dua struk yang mengatakan hal yang sama)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.13 (Dua struk yang mengatakan hal yang sama)</span></div><div class="kotak-isi">
 <p>Bagaimana kalau orang kedua membeli 2 es teh dan 4 gorengan seharga 16 ribu rupiah?</p>
 <p><strong>Penyelesaian.</strong> SPL-nya <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(2x + 4y = 16\)</span>. Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> memberi</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 2 &amp; 4 &amp; 16 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>Baris 2 berarti <span class="math inline">\(0 = 0\)</span>. Persamaan ini selalu benar, tetapi tidak memberi keterangan baru. Kolom <span class="math inline">\(y\)</span> tidak punya pivot, jadi <span class="math inline">\(y\)</span> adalah variabel bebas dan solusinya tak hingga banyaknya. Kalau <span class="math inline">\(y = 2\)</span>, maka <span class="math inline">\(x = 4\)</span>. Kalau <span class="math inline">\(y = 3\)</span>, maka <span class="math inline">\(x = 2\)</span>. Struk kedua hanya mengulang struk pertama, sehingga harga satuannya tidak bisa dipastikan. Pada gambar, kedua garisnya berimpit.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: 0 = 0 dibaca sebagai tidak ada solusi</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: 0 = 0 dibaca sebagai tidak ada solusi</span></div><div class="kotak-isi">
 <p>Baris <span class="math inline">\((0, 0 \mid 0)\)</span> dan baris <span class="math inline">\((0, 0 \mid 6)\)</span> terlihat mirip, tetapi artinya berlawanan. Baris pertama berkata <span class="math inline">\(0 = 0\)</span>, yang selalu benar. Baris kedua berkata <span class="math inline">\(0 = 6\)</span>, yang tidak mungkin benar. Hanya baris kedua yang membuat SPL tidak punya solusi.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Detektif SPL (sekitar 15 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Detektif SPL (sekitar 15 menit)</span></div><div class="kotak-isi">
 <p>Tiga mahasiswa maju sebagai saksi dan membacakan keterangan tentang kotak pensil dan pulpen di awal bab.</p>
 <ol>
 <li>Tulis SPL-nya di kertas, dengan <span class="math inline">\(x\)</span> banyaknya pensil dan <span class="math inline">\(y\)</span> banyaknya pulpen.</li>
@@ -1089,7 +1089,7 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 <li>Kerjakan eliminasi untuk ketiga persamaan sekaligus. Apakah hasilnya mendukung pilihan kelas?</li>
 </ol>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.14 (Tiga saksi)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.14 (Tiga saksi)</span></div><div class="kotak-isi">
 <p>Tunjukkan bahwa ketiga saksi tidak mungkin semuanya benar.</p>
 <p><strong>Penyelesaian.</strong> Keterangan ketiga saksi menjadi <span class="math inline">\(x + y = 10\)</span>, <span class="math inline">\(-x + y = 2\)</span>, dan <span class="math inline">\(2x + y = 17\)</span>. Eliminasi memberi</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 1 &amp; 10 \\ -1 &amp; 1 &amp; 2 \\ 2 &amp; 1 &amp; 17 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 1 &amp; 10 \\ 0 &amp; 2 &amp; 12 \\ 0 &amp; -1 &amp; -3 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 1 &amp; 10 \\ 0 &amp; 2 &amp; 12 \\ 0 &amp; 0 &amp; 3 \end{array}\right].\]</span></p>
@@ -1106,7 +1106,7 @@ Gambar&nbsp;3.5: Keterangan ketiga saksi sebagai tiga garis. Setiap dua garis be
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.15 (Mencari nilai yang membuat SPL tidak punya solusi)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.15 (Mencari nilai yang membuat SPL tidak punya solusi)</span></div><div class="kotak-isi">
 <p>Tentukan nilai <span class="math inline">\(k\)</span> yang membuat SPL <span class="math inline">\(x + 3y = 4\)</span> dan <span class="math inline">\(2x + ky = 10\)</span> tidak punya solusi.</p>
 <p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> memberi baris 2 yang baru, yaitu <span class="math inline">\((0, k - 6 \mid 2)\)</span>.</p>
 <ul>
@@ -1115,7 +1115,7 @@ Gambar&nbsp;3.5: Keterangan ketiga saksi sebagai tiga garis. Setiap dua garis be
 </ul>
 <p>Jadi jawabannya <span class="math inline">\(k = 6\)</span>. Tidak ada nilai <span class="math inline">\(k\)</span> yang membuat solusinya tak hingga, karena ruas kanan baris 2 selalu 2 dan tidak pernah 0.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Detektif Dua Garis (sekitar 8 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Detektif Dua Garis (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Ubah ruas kanan garis kedua. Apa yang terjadi pada arah garisnya, dan apa yang terjadi pada letaknya?</li>
 <li>Buat kedua garis sejajar tanpa memakai tombol yang tersedia. Hubungan apa yang harus dipenuhi oleh koefisiennya?</li>
@@ -1137,14 +1137,14 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.16 (Tiga bidang pada satu garis)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.16 (Tiga bidang pada satu garis)</span></div><div class="kotak-isi">
 <p>Tentukan jenis solusi SPL <span class="math inline">\(x + y + z = 6\)</span>, <span class="math inline">\(x - y + z = 2\)</span>, dan <span class="math inline">\(2x + 2z = 8\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 6 \\ 1 &amp; -1 &amp; 1 &amp; 2 \\ 2 &amp; 0 &amp; 2 &amp; 8 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 6 \\ 0 &amp; -2 &amp; 0 &amp; -4 \\ 0 &amp; -2 &amp; 0 &amp; -4 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 6 \\ 0 &amp; -2 &amp; 0 &amp; -4 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>Tahap pertama memakai <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - 2R_1\)</span>, dan tahap kedua memakai <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>. Kolom <span class="math inline">\(z\)</span> tidak punya pivot, jadi <span class="math inline">\(z\)</span> adalah variabel bebas dan solusinya tak hingga banyaknya. Baris 2 memberi <span class="math inline">\(y = 2\)</span>, dan baris 1 memberi <span class="math inline">\(x + z = 4\)</span>. Semua titik dengan <span class="math inline">\(y = 2\)</span> dan <span class="math inline">\(x + z = 4\)</span> terletak pada satu garis. Itulah gambar tengah pada <a href="#fig-tiga-bidang" class="quarto-xref">Gambar&nbsp;<span>3.6</span></a>.</p>
 <p>Kalau ruas kanan persamaan ketiga diganti 10, baris terakhirnya menjadi <span class="math inline">\((0, 0, 0 \mid 2)\)</span> dan SPL-nya tidak punya solusi. Itulah gambar kanannya.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Penampil 3D Tiga Bidang (sekitar 6 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Penampil 3D Tiga Bidang (sekitar 6 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Seret gambarnya untuk memutar sudut pandang. Pada pilihan <strong>Satu titik</strong>, cari sudut pandang yang membuat titik temunya terlihat jelas.</li>
 <li>Pada pilihan <strong>Satu garis</strong>, putar sampai ketiga bidang terlihat seperti tiga garis yang bertemu di satu titik.</li>
@@ -1210,7 +1210,7 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (M[<span class="dv">1</span>, <span class="dv">3</span>] <span class="op">-</span> M[<span class="dv">1</span>, <span class="dv">2</span>] <span class="op">*</span> z) <span class="op">/</span> M[<span class="dv">1</span>, <span class="dv">1</span>]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> (M[<span class="dv">0</span>, <span class="dv">3</span>] <span class="op">-</span> M[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">*</span> y <span class="op">-</span> M[<span class="dv">0</span>, <span class="dv">2</span>] <span class="op">*</span> z) <span class="op">/</span> M[<span class="dv">0</span>, <span class="dv">0</span>]</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, y, z)          <span class="co"># 5.0 3.0 2.0</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: matriks bertipe bilangan bulat</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: matriks bertipe bilangan bulat</span></div><div class="kotak-isi">
 <p>Kalau <code>dtype=float</code> lupa ditulis, NumPy menyimpan matriks sebagai bilangan bulat. Hasil hitungan yang berupa pecahan akan dipotong tanpa peringatan.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">16</span>], [<span class="dv">5</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>]])</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>N[<span class="dv">1</span>] <span class="op">=</span> N[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">5</span> <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> N[<span class="dv">0</span>]</span>
@@ -1253,7 +1253,7 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 <section id="langkah-5-hitungan-tangan-dicek-komputer" class="level3" data-number="3.5.5">
 <h3 data-number="3.5.5" class="anchored" data-anchor-id="langkah-5-hitungan-tangan-dicek-komputer"><span class="header-section-number">3.5.5</span> Langkah 5: hitungan tangan dicek komputer</h3>
 <p>Kerjakan Latihan nomor 7 di kertas sampai selesai, lalu foto kertasnya. Setelah itu, ulangi dengan fungsi <code>kurangi</code> dan periksa dengan <code>np.linalg.solve</code>. Kalau hasilnya berbeda, cari baris pertama yang tidak sama. Cara kerja ini persis yang diminta di Misi 1 bagian 2A.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tiket keluar (5 menit sebelum kelas usai)</span></div><div class="kotak-isi">
 <p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
 <ol>
 <li>Setelah eliminasi, baris terakhir sebuah matriks diperbesar menjadi <span class="math inline">\((0, 0 \mid -3)\)</span>. Apa kesimpulanmu, dan mengapa?</li>
@@ -1264,22 +1264,22 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 </section>
 <section id="sec-mandiri3" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="sec-mandiri3"><span class="header-section-number">3.6</span> Baca mandiri</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 60 menit)</span></div><div class="kotak-isi">
 <p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
 </div></div>
 <section id="spl-homogen" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="spl-homogen"><span class="header-section-number">3.6.1</span> SPL homogen</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.7 (SPL homogen)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.7 (SPL homogen)</span></div><div class="kotak-isi">
 <p>SPL disebut <strong>homogen</strong> (<em>homogeneous</em>) jika semua ruas kanannya nol, yaitu <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. Solusi <span class="math inline">\(\mathbf{x} = \mathbf{0}\)</span> disebut <strong>solusi trivial</strong> (<em>trivial solution</em>). Solusi lain, kalau ada, disebut solusi nontrivial.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
 <p>SPL homogen tidak pernah tidak punya solusi, karena mengisi semua peubah dengan nol selalu memenuhi semua persamaannya. Jadi pertanyaannya tinggal satu: apakah solusi trivial itu satu-satunya?</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 3.4 (SPL homogen dengan banyak peubah)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 3.4 (SPL homogen dengan banyak peubah)</span></div><div class="kotak-isi">
 <p>SPL homogen yang banyaknya peubah melebihi banyaknya persamaan punya tak hingga banyaknya solusi.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
 <p>Alasannya dapat dibaca dari pivot. Setiap baris punya paling banyak satu pivot. Kalau peubahnya lebih banyak daripada barisnya, pasti ada kolom peubah yang tidak kebagian pivot. Baris yang bertentangan juga tidak mungkin muncul, karena ruas kanannya selalu nol. Jadi Sifat 3.3 butir 3 berlaku.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.17 (SPL homogen dengan tiga peubah)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.17 (SPL homogen dengan tiga peubah)</span></div><div class="kotak-isi">
 <p>Tentukan semua solusi SPL <span class="math inline">\(x + 2y - z = 0\)</span> dan <span class="math inline">\(2x + 5y + z = 0\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> memberi</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 0 \\ 2 &amp; 5 &amp; 1 &amp; 0 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; 3 &amp; 0 \end{array}\right].\]</span></p>
@@ -1289,11 +1289,11 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 <section id="variabel-bebas-dan-solusi-parametrik" class="level3" data-number="3.6.2">
 <h3 data-number="3.6.2" class="anchored" data-anchor-id="variabel-bebas-dan-solusi-parametrik"><span class="header-section-number">3.6.2</span> Variabel bebas dan solusi parametrik</h3>
 <p>Pada Contoh 3.17, semua solusi ditulis sekaligus memakai satu bilangan <span class="math inline">\(t\)</span>. Cara menulis seperti ini punya nama.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 3.8 (Solusi parametrik)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.8 (Solusi parametrik)</span></div><div class="kotak-isi">
 <p>Misalkan matriks diperbesar sebuah SPL yang konsisten sudah berada dalam bentuk eselon baris. Peubah yang kolomnya punya pivot disebut <strong>variabel utama</strong> (<em>leading variable</em>), dan peubah lainnya disebut variabel bebas. <strong>Solusi parametrik</strong> (<em>parametric solution</em>) adalah cara menulis semua solusi dengan mengisi setiap variabel bebas dengan sebuah parameter, misalnya <span class="math inline">\(t\)</span>, lalu menyatakan variabel utama dalam parameter itu.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.18 (Menulis solusi parametrik)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.18 (Menulis solusi parametrik)</span></div><div class="kotak-isi">
 <p>Nyatakan semua solusi SPL <span class="math inline">\(x + 2y - z = 4\)</span> dan <span class="math inline">\(y + z = 3\)</span>, lalu tuliskan dua solusi yang berbeda.</p>
 <p><strong>Penyelesaian.</strong> Matriks diperbesarnya sudah berada dalam bentuk eselon baris, dengan pivot di kolom <span class="math inline">\(x\)</span> dan kolom <span class="math inline">\(y\)</span>. Jadi <span class="math inline">\(z\)</span> adalah variabel bebas.</p>
 <table class="caption-top table">
@@ -1345,13 +1345,13 @@ Gambar&nbsp;3.7: Satu SPL, dua gambar. Kiri: dua garis berpotongan di (2, 1). Ka
 <section id="spl-dalam-kehidupan" class="level3" data-number="3.6.4">
 <h3 data-number="3.6.4" class="anchored" data-anchor-id="spl-dalam-kehidupan"><span class="header-section-number">3.6.4</span> SPL dalam kehidupan</h3>
 <p>SPL muncul setiap kali beberapa besaran yang belum diketahui terikat oleh beberapa aturan yang harus dipenuhi sekaligus.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.19 (Mencampur larutan gula)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.19 (Mencampur larutan gula)</span></div><div class="kotak-isi">
 <p>Sebuah kedai punya sirup dengan kadar gula 20% dan sirup dengan kadar gula 50%. Kedai itu ingin membuat 6 liter sirup dengan kadar gula 30%. Berapa liter masing-masing yang dicampur?</p>
 <p><strong>Penyelesaian.</strong> Misalkan <span class="math inline">\(x\)</span> liter sirup 20% dan <span class="math inline">\(y\)</span> liter sirup 50%. Banyaknya campuran memberi <span class="math inline">\(x + y = 6\)</span>. Banyaknya gula memberi <span class="math inline">\(0{,}2x + 0{,}5y = 0{,}3 \cdot 6 = 1{,}8\)</span>. Kalikan persamaan kedua dengan 10 supaya desimalnya hilang, lalu eliminasi dengan <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>:</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 1 &amp; 6 \\ 2 &amp; 5 &amp; 18 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 1 &amp; 6 \\ 0 &amp; 3 &amp; 6 \end{array}\right].\]</span></p>
 <p>Jadi <span class="math inline">\(y = 2\)</span> dan <span class="math inline">\(x = 4\)</span>. Kedai itu mencampur 4 liter sirup 20% dan 2 liter sirup 50%. Cek gulanya: <span class="math inline">\(0{,}2 \cdot 4 + 0{,}5 \cdot 2 = 1{,}8\)</span> liter.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.20 (Arus pada rangkaian listrik)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.20 (Arus pada rangkaian listrik)</span></div><div class="kotak-isi">
 <p>Pada rangkaian di <a href="#fig-rangkaian" class="quarto-xref">Gambar&nbsp;<span>3.8</span></a>, sebuah baterai 14 volt mengalirkan arus <span class="math inline">\(I_1\)</span> melalui hambatan 2 ohm. Arus itu bercabang menjadi <span class="math inline">\(I_2\)</span> yang melalui hambatan 4 ohm dan <span class="math inline">\(I_3\)</span> yang melalui hambatan 8 ohm. Tentukan ketiga arusnya dalam ampere.</p>
 <p><strong>Penyelesaian.</strong> Ada tiga aturan. Di titik cabang, arus yang masuk sama dengan arus yang keluar, jadi <span class="math inline">\(I_1 = I_2 + I_3\)</span>. Tegangan pada sebuah hambatan adalah arus dikali hambatannya. Sepanjang lintasan baterai, hambatan 2 ohm, dan hambatan 4 ohm, tegangannya berjumlah 14, jadi <span class="math inline">\(2I_1 + 4I_2 = 14\)</span>. Kedua cabang menerima tegangan yang sama, jadi <span class="math inline">\(4I_2 = 8I_3\)</span>. Dengan urutan peubah <span class="math inline">\(I_1, I_2, I_3\)</span>,</p>
 <table class="caption-top table">
@@ -1401,7 +1401,7 @@ Gambar&nbsp;3.8: Rangkaian listrik dengan satu baterai dan tiga hambatan. Sumber
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 3.21 (Arus lalu lintas)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.21 (Arus lalu lintas)</span></div><div class="kotak-isi">
 <p>Pada <a href="#fig-jalan" class="quarto-xref">Gambar&nbsp;<span>3.9</span></a>, angka di setiap panah adalah banyaknya kendaraan per menit. Kendaraan yang masuk ke sebuah persimpangan sama banyak dengan yang keluar. Tentukan <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, dan <span class="math inline">\(x_3\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Persimpangan A memberi <span class="math inline">\(x_1 + x_2 = 40\)</span>. Persimpangan B memberi <span class="math inline">\(x_1 + 10 = x_3\)</span>, atau <span class="math inline">\(-x_1 + x_3 = 10\)</span>. Persimpangan C memberi <span class="math inline">\(x_2 + x_3 = 50\)</span>. Operasi <span class="math inline">\(R_2 \leftarrow R_2 + R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>, memberi</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ -1 &amp; 0 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; 1 &amp; 50 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ 0 &amp; 1 &amp; 1 &amp; 50 \\ 0 &amp; 1 &amp; 1 &amp; 50 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ 0 &amp; 1 &amp; 1 &amp; 50 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
@@ -1512,7 +1512,7 @@ Tabel&nbsp;3.3: Cara membaca lambang di Bab 3
 </figure>
 </div>
 <p>Istilah penting: peubah, persamaan linear, koefisien, sistem persamaan linear, solusi, konsisten, tidak konsisten, matriks koefisien, matriks diperbesar, operasi baris elementer, pivot, bentuk eselon baris, eliminasi Gauss, pengali, substitusi balik, variabel bebas, variabel utama, SPL homogen, solusi trivial, solusi parametrik.</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri3" class="quarto-xref"><span>3.6</span></a>.</label></li>
 <li><label><input type="checkbox">Kerjakan Kuis 1 di Edlink. Isinya materi Bab 1 sampai Bab 3.</label></li>
@@ -1533,7 +1533,7 @@ Tabel&nbsp;3.3: Cara membaca lambang di Bab 3
 <li>Hasil eliminasi dua SPL berakhir dengan baris <span class="math inline">\((0, 0 \mid 0)\)</span> dan baris <span class="math inline">\((0, 0 \mid 4)\)</span>. Apa arti masing-masing?</li>
 <li>Mengapa SPL homogen tidak pernah tidak konsisten?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
 <ol>
 <li>Matriks koefisien hanya memuat bilangan yang mengalikan peubah. Matriks diperbesar memuat itu semua ditambah satu kolom ruas kanan (Definisi 3.3).</li>
 <li>Baris yang dikalikan nol menjadi nol semua, sehingga satu persamaan hilang dan tidak bisa dikembalikan. Solusi baru yang sebenarnya salah bisa ikut masuk.</li>
@@ -1547,7 +1547,7 @@ Tabel&nbsp;3.3: Cara membaca lambang di Bab 3
 <section id="sec-latihan3" class="level2" data-number="3.9">
 <h2 data-number="3.9" class="anchored" data-anchor-id="sec-latihan3"><span class="header-section-number">3.9</span> Latihan</h2>
 <p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis setiap OBE yang dipakai seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 3</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 3</span></div><div class="kotak-isi">
 <p>Persamaan linear dan bentuk matriks</p>
 <ol>
 <li>Manakah yang linear: (i) <span class="math inline">\(2x - 3y = 0\)</span>, (ii) <span class="math inline">\(x^2 + y = 4\)</span>, (iii) <span class="math inline">\(x = 5 - 2y\)</span>, (iv) <span class="math inline">\(x + \dfrac{3}{y} = 1\)</span>?</li>
@@ -1579,7 +1579,7 @@ Tabel&nbsp;3.3: Cara membaca lambang di Bab 3
 <li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-jenis-solusi" class="quarto-xref"><span>3.4</span></a> dan tulis alasannya.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 3</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan Bab 3</span></summary><div class="kotak-isi">
 <ol>
 <li>Persamaan (i) dan (iii) linear. Persamaan (iii) dapat ditulis <span class="math inline">\(x + 2y = 5\)</span>. Pada (ii) ada pangkat dua, dan pada (iv) ada peubah di penyebut.</li>
 <li>Persamaan kedua ditulis ulang menjadi <span class="math inline">\(-x + y = 3\)</span>, jadi hasilnya <span class="math inline">\(\left[\begin{array}{ccc|c} 2 &amp; 0 &amp; -1 &amp; 5 \\ -1 &amp; 1 &amp; 0 &amp; 3 \\ 1 &amp; 1 &amp; 1 &amp; 0 \end{array}\right]\)</span>.</li>
@@ -1672,6 +1672,7 @@ Yuan, Y. 2012. <span>“Jiu Zhang Suan Shu and the <span>Gauss</span> Algorithm 
 <script src="assets/js/penggeserpca.js" defer=""></script>
 <script src="assets/js/kartumatriks.js" defer=""></script>
 <script src="assets/js/latihanbaru.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -578,7 +578,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 11 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 11 Map</span></div><div class="kotak-isi">
 <p>Goal: after studying this chapter, you can compute determinants by cofactor expansion and by row reduction, use them to decide whether an inverse exists, and solve a system of linear equations with Cramer’s rule (Sub-CPMK 63, level C3, applying).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-luas" class="quarto-xref"><span>11.1</span></a> to <a href="#sec-cramer" class="quarto-xref"><span>11.5</span></a>.</li>
@@ -640,19 +640,19 @@ Figure&nbsp;11.2: A parallelogram inside a rectangle. Its area is the area of th
 </tbody>
 </table>
 <p>The area of the parallelogram is <span class="math inline">\((a + b)(c + d) - ac - bd - 2bc\)</span>. After expanding, all that remains is <span class="math inline">\(ad - bc\)</span>. That is the determinant from Definition 4.2.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.1 (Counting squares)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.1 (Counting squares)</span></div><div class="kotak-isi">
 <p>The matrix <span class="math inline">\(A = \begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> turns the unit square into a parallelogram. Compute its area in two ways.</p>
 <p><strong>Solution.</strong> Its sides are <span class="math inline">\((3, 1)\)</span> and <span class="math inline">\((1, 2)\)</span>. The rectangle around it has size <span class="math inline">\(4 \times 3\)</span>, so its area is 12. The pieces are <span class="math inline">\(3 \cdot 1 = 3\)</span>, <span class="math inline">\(1 \cdot 2 = 2\)</span>, and <span class="math inline">\(2 \cdot 1 \cdot 1 = 2\)</span>. The area of the parallelogram is <span class="math inline">\(12 - 3 - 2 - 2 = 5\)</span>.</p>
 <p>With the determinant, <span class="math inline">\(\det A = 3 \cdot 2 - 1 \cdot 1 = 5\)</span>. The result is the same, and the second way needs no picture.</p>
 </div></div>
 <p>What about shapes other than a square? Imagine Dimas’s fish covered with very small squares. Each square becomes a small parallelogram, and all their areas change by the same factor. So the area of the whole fish changes by that factor too.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.1 (The determinant as an area factor)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.1 (The determinant as an area factor)</span></div><div class="kotak-isi">
 <p>The transformation <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span>, with <span class="math inline">\(A\)</span> a <span class="math inline">\(2 \times 2\)</span> matrix, changes the area of every region to</p>
 <p><span class="math display">\[\text{new area} = \lvert \det A \rvert \cdot \text{old area}.\]</span></p>
 <p>For a <span class="math inline">\(3 \times 3\)</span> matrix, it is the volume that changes by the factor <span class="math inline">\(\lvert \det A \rvert\)</span>.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.3</a>, pp.&nbsp;212–221)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.2 (The price of three stickers)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.2 (The price of three stickers)</span></div><div class="kotak-isi">
 <p>The matrices of Dimas’s three stickers are, in order, <span class="math inline">\(L = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math inline">\(H = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\(P = \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix}\)</span>. Compute the area and the price of each sticker.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -696,7 +696,7 @@ Figure&nbsp;11.2: A parallelogram inside a rectangle. Its area is the area of th
 <section id="what-the-sign-of-a-determinant-means" class="level3" data-number="11.1.1">
 <h3 data-number="11.1.1" class="anchored" data-anchor-id="what-the-sign-of-a-determinant-means"><span class="header-section-number">11.1.1</span> What the sign of a determinant means</h3>
 <p>An area is never negative, but a determinant can be. Its sign carries another piece of information: whether the picture is flipped.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 11.1 (Orientation)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.1 (Orientation)</span></div><div class="kotak-isi">
 <p>A <span class="math inline">\(2 \times 2\)</span> matrix <span class="math inline">\(A\)</span> <strong>preserves orientation</strong> if <span class="math inline">\(\det A &gt; 0\)</span>, and <strong>reverses orientation</strong> if <span class="math inline">\(\det A &lt; 0\)</span>.</p>
 <p>Source: adapted from <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.3</a>, pp.&nbsp;212–221)</span>.</p>
 </div></div>
@@ -711,7 +711,7 @@ Figure&nbsp;11.3: Left: the original fish. Middle: a positive determinant, where
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.3 (Flipped or not)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.3 (Flipped or not)</span></div><div class="kotak-isi">
 <p>Find the area factor and the orientation: (i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 0 &amp; -2 \\ 2 &amp; 0 \end{bmatrix}\)</span>, (iii) <span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <ul>
@@ -720,7 +720,7 @@ Figure&nbsp;11.3: Left: the original fish. Middle: a positive determinant, where
 <li>(iii) The determinant is 1. Area and orientation are both kept. Two mirrors used one after the other equal a rotation by 180°, and a sheet turned over twice is back where it started.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: The Area Ruler (about 10 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: The Area Ruler (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Drag the tips of the two arrows. Match the value of the determinant with the number of squares inside the parallelogram.</li>
 <li>Make the determinant exactly 0 without turning either arrow into zero. What happens to the fish?</li>
@@ -728,7 +728,7 @@ Figure&nbsp;11.3: Left: the original fish. Middle: a positive determinant, where
 </ol>
 <div class="sim" data-sim="penggaris"></div>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Stretched squared paper (about 15 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Stretched squared paper (about 15 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Every student gets one <span class="math inline">\(2 \times 2\)</span> matrix with integer entries and draws its parallelogram on squared paper.</li>
 <li>First guess the area by counting squares, then compute the determinant.</li>
@@ -740,14 +740,14 @@ Figure&nbsp;11.3: Left: the original fish. Middle: a positive determinant, where
 <section id="sec-kofaktor" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="sec-kofaktor"><span class="header-section-number">11.2</span> The determinant of a 3 × 3 matrix</h2>
 <p>For a <span class="math inline">\(3 \times 3\)</span> matrix, the determinant is the signed volume of the slanted box whose edges are the three columns of the matrix. Finding a volume by cutting up pictures is clearly a nuisance. Fortunately, it can be assembled from <span class="math inline">\(2 \times 2\)</span> determinants.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 11.2 (Minor and cofactor)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.2 (Minor and cofactor)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be a square matrix. The <strong>minor</strong> of the entry <span class="math inline">\(a_{ij}\)</span>, written <span class="math inline">\(M_{ij}\)</span>, is the determinant of the matrix that remains after row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> are deleted. The <strong>cofactor</strong> of the entry <span class="math inline">\(a_{ij}\)</span> is</p>
 <p><span class="math display">\[C_{ij} = (-1)^{i+j}M_{ij}.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.1</a>, pp.&nbsp;118–125)</span>.</p>
 </div></div>
 <p>The factor <span class="math inline">\((-1)^{i+j}\)</span> only sets the sign. The pattern is like a chessboard, starting with a plus in the top left corner:</p>
 <p><span class="math display">\[\begin{bmatrix} + &amp; - &amp; + \\ - &amp; + &amp; - \\ + &amp; - &amp; + \end{bmatrix}.\]</span></p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 11.3 (The determinant by cofactor expansion)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.3 (The determinant by cofactor expansion)</span></div><div class="kotak-isi">
 <p>The determinant of a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(n \times n\)</span> is</p>
 <p><span class="math display">\[\det A = a_{11}C_{11} + a_{12}C_{12} + \cdots + a_{1n}C_{1n}.\]</span></p>
 <p>This method is called <strong>cofactor expansion</strong> along the first row.</p>
@@ -764,7 +764,7 @@ Figure&nbsp;11.4: The three terms of the expansion along the first row. The dele
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.4 (Expanding along the first row)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.4 (Expanding along the first row)</span></div><div class="kotak-isi">
 <p>Compute the determinant of <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 &amp; 3 \\ 0 &amp; 4 &amp; 1 \\ 1 &amp; 2 &amp; 5 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> Compute the three minors first.</p>
 <table class="caption-top table">
@@ -811,19 +811,19 @@ Figure&nbsp;11.4: The three terms of the expansion along the first row. The dele
 <p>The sum is <span class="math inline">\(36 + 1 - 12 = 25\)</span>, so <span class="math inline">\(\det A = 25\)</span>.</p>
 </div></div>
 <p>Why the first row? It turns out that it does not have to be.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.2 (Any row or column will do)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.2 (Any row or column will do)</span></div><div class="kotak-isi">
 <p>The determinant of a matrix can be computed by cofactor expansion along any row or any column. The result is always the same.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.1</a>, pp.&nbsp;118–125)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.1</a>, Theorem 1, pp.&nbsp;196–202)</span>.</p>
 </div></div>
 <p>This way of computing is also known as <strong>Laplace expansion</strong>. Since you are free to choose, pick the row or column with the most zeros. A zero entry makes its term zero, so its minor does not need to be computed.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.5 (Finding the laziest column)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.5 (Finding the laziest column)</span></div><div class="kotak-isi">
 <p>Compute the determinant of <span class="math inline">\(B = \begin{bmatrix} 3 &amp; 0 &amp; 2 \\ 5 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> Column 2 has two zeros, so only the entry <span class="math inline">\(-1\)</span> in row 2, column 2 is left. Its sign is <span class="math inline">\((-1)^{2+2} = 1\)</span>. Delete row 2 and column 2:</p>
 <p><span class="math display">\[\det B = -1 \cdot (3 \cdot 6 - 2 \cdot 1) = -16.\]</span></p>
 <p>With the first row you would have to compute two minors, and the result would still be <span class="math inline">\(-16\)</span>.</p>
 </div></div>
 <p>For <span class="math inline">\(3 \times 3\)</span> matrices only, there is a shorter way to remember the computation.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.6 (The rule of Sarrus)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.6 (The rule of Sarrus)</span></div><div class="kotak-isi">
 <p>Compute the determinant in Example 11.4 again with the <strong>rule of Sarrus</strong>: write the first two columns again on the right, add the products along the three diagonals going down to the right, then subtract the products along the three diagonals going down to the left (<a href="#fig-sarrus" class="quarto-xref">Figure&nbsp;<span>11.5</span></a>).</p>
 <p><strong>Solution.</strong> The diagonals going down to the right give <span class="math inline">\(2 \cdot 4 \cdot 5 = 40\)</span>, <span class="math inline">\(1 \cdot 1 \cdot 1 = 1\)</span>, and <span class="math inline">\(3 \cdot 0 \cdot 2 = 0\)</span>. The diagonals going down to the left give <span class="math inline">\(3 \cdot 4 \cdot 1 = 12\)</span>, <span class="math inline">\(2 \cdot 1 \cdot 2 = 4\)</span>, and <span class="math inline">\(1 \cdot 0 \cdot 5 = 0\)</span>. So</p>
 <p><span class="math display">\[\det A = (40 + 1 + 0) - (12 + 4 + 0) = 25.\]</span></p>
@@ -838,16 +838,16 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: Sarrus for a 4 × 4 matrix</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: Sarrus for a 4 × 4 matrix</span></div><div class="kotak-isi">
 <p>The rule of Sarrus only works for <span class="math inline">\(3 \times 3\)</span> matrices. For a <span class="math inline">\(4 \times 4\)</span> matrix, diagonals of that kind give 8 terms, while the determinant has 24. Use cofactor expansion or row reduction.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.7 (The volume of a slanted box)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.7 (The volume of a slanted box)</span></div><div class="kotak-isi">
 <p>A slanted box has three edges from one corner: <span class="math inline">\((2, 0, 0)\)</span>, <span class="math inline">\((1, 3, 0)\)</span>, and <span class="math inline">\((1, 1, 4)\)</span>. What is its volume?</p>
 <p><strong>Solution.</strong> Arrange the three edges as columns:</p>
 <p><span class="math display">\[\det\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; 3 &amp; 1 \\ 0 &amp; 0 &amp; 4 \end{bmatrix} = 2 \cdot (3 \cdot 4 - 1 \cdot 0) = 24.\]</span></p>
 <p>The volume is 24 cubic units. Notice that 24 is the product of the main diagonal, <span class="math inline">\(2 \cdot 3 \cdot 4\)</span>. That is no coincidence.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Pick a Row (about 6 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Pick a Row (about 6 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Press any row or column. Compare the results of all six choices.</li>
 <li>Which row or column needs the fewest minors?</li>
@@ -859,12 +859,12 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 <section id="sec-det-obe" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="sec-det-obe"><span class="header-section-number">11.3</span> Determinants by row reduction</h2>
 <p>Cofactor expansion soon becomes heavy. A <span class="math inline">\(4 \times 4\)</span> matrix needs four <span class="math inline">\(3 \times 3\)</span> determinants, and a <span class="math inline">\(10 \times 10\)</span> matrix needs millions of multiplications. Row reduction is far cheaper, as long as we know what each elementary row operation does.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.3 (The determinant of a triangular matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.3 (The determinant of a triangular matrix)</span></div><div class="kotak-isi">
 <p>The determinant of a triangular matrix, upper or lower, is the product of all entries on its main diagonal.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.1</a>, pp.&nbsp;118–125)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.1</a>, Theorem 2, pp.&nbsp;196–202)</span>.</p>
 </div></div>
 <p>The reason already showed up in Example 11.7. The first column of an upper triangular matrix has only one nonzero entry, so its expansion has only one term. The same thing happens again in the matrix that remains.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.4 (How row operations change a determinant)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.4 (How row operations change a determinant)</span></div><div class="kotak-isi">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 53%">
@@ -895,7 +895,7 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 </div></div>
 <p>All three make sense when the determinant is read as an area. Swapping the two sides of a parallelogram turns the sheet over. Making one side <span class="math inline">\(k\)</span> times as long makes the area <span class="math inline">\(k\)</span> times as large. Adding a multiple of one side to the other only shears the parallelogram, like the stack of cards.</p>
 <p>Now the plan is clear: turn the matrix into a triangular one, keep track of what each row operation does, then multiply the diagonal.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.8 (Without swapping rows)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.8 (Without swapping rows)</span></div><div class="kotak-isi">
 <p>Compute the determinant of <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 8 \\ 3 &amp; 8 &amp; 15 \end{bmatrix}\)</span> by row reduction.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -930,7 +930,7 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 </table>
 <p>None of these operations changes the determinant, so the determinant is 2.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.9 (With a row swap)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.9 (With a row swap)</span></div><div class="kotak-isi">
 <p>Compute the determinant of <span class="math inline">\(\begin{bmatrix} 0 &amp; 2 &amp; 4 \\ 1 &amp; 3 &amp; 5 \\ 2 &amp; 8 &amp; 9 \end{bmatrix}\)</span> by row reduction.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -965,25 +965,25 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 </table>
 <p>There was one swap, so the original determinant is <span class="math inline">\(-(-10) = 10\)</span>. Check with expansion along the first row: <span class="math inline">\(0 - 2(9 - 10) + 4(8 - 6) = 2 + 8 = 10\)</span>.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: forgetting to record a row multiplication</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: forgetting to record a row multiplication</span></div><div class="kotak-isi">
 <p>If row 2 is multiplied by <span class="math inline">\(\frac{1}{3}\)</span> to make its pivot 1, the determinant of the new matrix is only one third of the original. The final result has to be multiplied by 3 again. The easiest way to avoid this is not to multiply rows at all. For a determinant, the pivots do not have to be 1.</p>
 </div></div>
 </section>
 <section id="sec-sifat-det" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="sec-sifat-det"><span class="header-section-number">11.4</span> Properties of determinants and the inverse</h2>
 <p>Now we can answer the question from the end of Chapter 10: is there one number that tells us whether a matrix has an inverse?</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.5 (Determinants and inverses)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.5 (Determinants and inverses)</span></div><div class="kotak-isi">
 <p>A square matrix <span class="math inline">\(A\)</span> has an inverse if and only if <span class="math inline">\(\det A \neq 0\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.3</a>, pp.&nbsp;133–145)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.2</a>, Theorem 4, pp.&nbsp;203–211)</span>.</p>
 </div></div>
 <p>The reason comes straight from row reduction. A row operation can flip the sign of a determinant or multiply it by a nonzero number, but it never turns zero into nonzero or the other way around. If <span class="math inline">\(A\)</span> has <span class="math inline">\(n\)</span> pivots, the diagonal of its row echelon form contains no zero, so the determinant is not zero. If a pivot is missing, the diagonal contains a zero, and the determinant is zero. With this, the list in Property 10.4 gains one more item: <span class="math inline">\(\det A \neq 0\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.10 (Two values that destroy the inverse)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.10 (Two values that destroy the inverse)</span></div><div class="kotak-isi">
 <p>For which values of <span class="math inline">\(k\)</span> does <span class="math inline">\(\begin{bmatrix} k &amp; 1 &amp; 0 \\ 1 &amp; k &amp; 0 \\ 2 &amp; 3 &amp; 1 \end{bmatrix}\)</span> have no inverse?</p>
 <p><strong>Solution.</strong> The third column has two zeros, so its expansion has only one term:</p>
 <p><span class="math display">\[1 \cdot (k \cdot k - 1 \cdot 1) = k^2 - 1.\]</span></p>
 <p>The determinant is zero if <span class="math inline">\(k^2 = 1\)</span>, that is, <span class="math inline">\(k = 1\)</span> or <span class="math inline">\(k = -1\)</span>. For every other value of <span class="math inline">\(k\)</span>, the inverse exists.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.6 (Properties of determinants)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.6 (Properties of determinants)</span></div><div class="kotak-isi">
 <p>For matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> of size <span class="math inline">\(n \times n\)</span>,</p>
 <ol>
 <li><span class="math inline">\(\det(AB) = \det A \cdot \det B\)</span>;</li>
@@ -994,11 +994,11 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.2</a>, pp.&nbsp;126–132, and Section 2.3, pp.&nbsp;133–145)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.2</a>, pp.&nbsp;203–211)</span>.</p>
 </div></div>
 <p>Item 1 is called the <strong>multiplicative property</strong>, and it is easy to remember through areas. If <span class="math inline">\(B\)</span> makes an area 3 times as large, and then <span class="math inline">\(A\)</span> makes it 2 times as large again, together they make it 6 times as large. Item 4 follows from item 1, because <span class="math inline">\(\det A \cdot \det(A^{-1}) = \det I = 1\)</span>. Undoing a transformation gives the area back.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.11 (Checking a product)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.11 (Checking a product)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 5 \end{bmatrix}\)</span>. Check item 1.</p>
 <p><strong>Solution.</strong> <span class="math inline">\(\det A = 4 - 6 = -2\)</span> and <span class="math inline">\(\det B = 10 - 0 = 10\)</span>, so the product is <span class="math inline">\(-20\)</span>. Now compute <span class="math inline">\(AB = \begin{bmatrix} 2 &amp; 11 \\ 6 &amp; 23 \end{bmatrix}\)</span>. Its determinant is <span class="math inline">\(46 - 66 = -20\)</span>. They agree.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.12 (Doubling the size)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.12 (Doubling the size)</span></div><div class="kotak-isi">
 <p>The matrix <span class="math inline">\(A\)</span> has size <span class="math inline">\(3 \times 3\)</span>, and <span class="math inline">\(\det A = 5\)</span>. Find <span class="math inline">\(\det(2A)\)</span>, <span class="math inline">\(\det(A^{-1})\)</span>, and <span class="math inline">\(\det(A^2)\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <ul>
@@ -1007,7 +1007,7 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 <li><span class="math inline">\(\det(A^2) = 5 \cdot 5 = 25\)</span>.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: the determinant of a sum</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the determinant of a sum</span></div><div class="kotak-isi">
 <p>There is no rule <span class="math inline">\(\det(A + B) = \det A + \det B\)</span>. The smallest example is <span class="math inline">\(A = B = I\)</span> of size <span class="math inline">\(2 \times 2\)</span>. The left-hand side is <span class="math inline">\(\det(2I) = 4\)</span>, while the right-hand side is <span class="math inline">\(1 + 1 = 2\)</span>.</p>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Quick Quiz: what happens to the area?">
@@ -1027,14 +1027,14 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 <section id="sec-cramer" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="sec-cramer"><span class="header-section-number">11.5</span> Cramer’s rule</h2>
 <p>Determinants can also give the solution of a system directly, without elimination and without an inverse.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.7 (Cramer’s rule)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.7 (Cramer’s rule)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(n \times n\)</span> matrix with <span class="math inline">\(\det A \neq 0\)</span>. The solution of the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is</p>
 <p><span class="math display">\[x_1 = \frac{\det A_1}{\det A}, \quad x_2 = \frac{\det A_2}{\det A}, \quad \dots, \quad x_n = \frac{\det A_n}{\det A},\]</span></p>
 <p>where <span class="math inline">\(A_j\)</span> is the matrix <span class="math inline">\(A\)</span> with column <span class="math inline">\(j\)</span> replaced by <span class="math inline">\(\mathbf{b}\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.3</a>, pp.&nbsp;133–145)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.3</a>, Theorem 7, pp.&nbsp;212–221)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(A_j\)</span> is read “A j”. The column that gets replaced is always the one that belongs to the unknown you are looking for.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.13 (The canteen receipts once more)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.13 (The canteen receipts once more)</span></div><div class="kotak-isi">
 <p>Solve the system from Example 3.6, <span class="math inline">\(x + 2y = 8\)</span> and <span class="math inline">\(3x + 4y = 20\)</span>, with Cramer’s rule.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1065,7 +1065,7 @@ Figure&nbsp;11.5: The rule of Sarrus. The green diagonals are added, and the red
 </table>
 <p>So <span class="math inline">\(x = \frac{-8}{-2} = 4\)</span> and <span class="math inline">\(y = \frac{-4}{-2} = 2\)</span>. An iced tea costs 4 thousand and a fritter 2 thousand rupiah, the same as with elimination.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.14 (Only one unknown needed)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.14 (Only one unknown needed)</span></div><div class="kotak-isi">
 <p>In the system from Example 9.3, <span class="math inline">\(2x + 4y - 2z = 6\)</span>, <span class="math inline">\(x + 3y + z = 8\)</span>, and <span class="math inline">\(3x + 5y - 4z = 6\)</span>, find only <span class="math inline">\(z\)</span>.</p>
 <p><strong>Solution.</strong> The third column is replaced by <span class="math inline">\((6, 8, 6)\)</span>. Both determinants are computed along the first row.</p>
 <p><span class="math display">\[\det A = 2(-12 - 5) - 4(-4 - 3) - 2(5 - 9) = -34 + 28 + 8 = 2\]</span></p>
@@ -1113,14 +1113,14 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.15 (When Cramer’s rule stops)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.15 (When Cramer’s rule stops)</span></div><div class="kotak-isi">
 <p>What happens if Cramer’s rule is used on <span class="math inline">\(x + 2y = 8\)</span> and <span class="math inline">\(3x + 6y = 30\)</span>?</p>
 <p><strong>Solution.</strong> <span class="math inline">\(\det A = 6 - 6 = 0\)</span>, so the formula asks us to divide by zero. Cramer’s rule only tells us that the solution is not unique. To find out whether there is no solution or infinitely many, go back to elimination. From Example 3.12 we know that this system has no solution.</p>
 </div></div>
 <div class="oto oto-waspada maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-waspada.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Cramer’s rule is tidy on paper. Please do not make me use it on a system with 100 unknowns.</p>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>Gabriel Cramer published this rule in 1750, in an appendix to a book about curves. He needed it to find a curve that passes through given points. A book by Colin Maclaurin, published two years earlier, already contained a similar formula for two and three unknowns, so some have argued that the rule carries the wrong name. That claim has been disputed, and the debate still makes good reading <span class="citation" data-cites="kosinski2001">(<a href="bab01.html#ref-kosinski2001" role="doc-biblioref">Kosinski 2001</a>)</span>.</p>
 </div></div>
 </section>
@@ -1152,7 +1152,7 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(det_reduksi(A), <span class="dv">10</span>))                <span class="co"># 25.0</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(np.linalg.det(A), <span class="dv">10</span>))              <span class="co"># 25.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In Misi 3, part 2A, you write a different function, <code>det_kofaktor</code>. That function calls itself to compute each minor. The two functions must give the same result.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: waiting for a determinant of exactly zero</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: waiting for a determinant of exactly zero</span></div><div class="kotak-isi">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.det([[<span class="fl">0.1</span>, <span class="fl">0.3</span>], [<span class="fl">0.3</span>, <span class="fl">0.9</span>]]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The second row of this matrix is exactly 3 times the first, so its determinant is 0. What gets printed is not 0 but a number around <span class="math inline">\(10^{-17}\)</span>. The cause is roundoff error, as in Chapter 9. To check whether a matrix has an inverse, look at its rank with <code>np.linalg.matrix_rank</code>. Do not compare its determinant with zero.</p>
 </div></div>
@@ -1177,7 +1177,7 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nama, <span class="bu">round</span>(luas(baru), <span class="dv">2</span>), <span class="bu">round</span>(np.linalg.det(M), <span class="dv">2</span>))</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    plt.fill(baru[:, <span class="dv">0</span>], baru[:, <span class="dv">1</span>], alpha<span class="op">=</span><span class="fl">0.4</span>, label<span class="op">=</span>nama)</span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">"equal"</span>)<span class="op">;</span> plt.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The area formula inside the function <code>luas</code> is explained in the reading section. Compare each area with 3.3 times its determinant. For the mirrored fish the printed area is negative, because its points now run clockwise. One square in the picture stands for <span class="math inline">\(10 \times 10\)</span> cm, so 3.3 squares equal 330 cm².</p>
+<p>The area formula inside the function <code>luas</code> is explained in the reading section. Compare each area with 3.3 times its determinant. For the mirrored fish the printed area is negative, because its points now run clockwise. One square in the picture stands for <span class="math inline">\(10 \times 10\)</span> cm, so 3.3 squares equal 330 cm<sup>2</sup>.</p>
 </section>
 <section id="step-3-one-unknown-with-cramers-rule" class="level3" data-number="11.6.3">
 <h3 data-number="11.6.3" class="anchored" data-anchor-id="step-3-one-unknown-with-cramers-rule"><span class="header-section-number">11.6.3</span> Step 3: one unknown with Cramer’s rule</h3>
@@ -1214,7 +1214,7 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    t2 <span class="op">=</span> waktu(<span class="kw">lambda</span>: np.linalg.solve(A, b))</span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(n, <span class="st">"Cramer"</span>, <span class="bu">round</span>(t1, <span class="dv">4</span>), <span class="st">"elimination"</span>, <span class="bu">round</span>(t2, <span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For <span class="math inline">\(n\)</span> unknowns, Cramer’s rule needs <span class="math inline">\(n + 1\)</span> determinants. Each determinant costs as much as one elimination, so the gap in time grows as <span class="math inline">\(n\)</span> grows. And here the determinants are already computed in the fastest way, not by cofactor expansion.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
 <ol>
 <li>A matrix has determinant <span class="math inline">\(-3\)</span>. What happens to the area and the orientation of a picture?</li>
@@ -1225,13 +1225,13 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 </section>
 <section id="sec-mandiri11" class="level2" data-number="11.7">
 <h2 data-number="11.7" class="anchored" data-anchor-id="sec-mandiri11"><span class="header-section-number">11.7</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 60 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
 </div></div>
 <section id="cofactors-for-larger-matrices" class="level3" data-number="11.7.1">
 <h3 data-number="11.7.1" class="anchored" data-anchor-id="cofactors-for-larger-matrices"><span class="header-section-number">11.7.1</span> Cofactors for larger matrices</h3>
 <p>Definition 11.3 holds for any size. A <span class="math inline">\(4 \times 4\)</span> determinant is assembled from <span class="math inline">\(3 \times 3\)</span> determinants, and so on. The key is the same: look for zeros.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.16 (A 4 × 4 matrix with many zeros)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.16 (A 4 × 4 matrix with many zeros)</span></div><div class="kotak-isi">
 <p>Compute the determinant of <span class="math inline">\(\begin{bmatrix} 2 &amp; 0 &amp; 0 &amp; 1 \\ 3 &amp; 1 &amp; 4 &amp; 2 \\ 0 &amp; 0 &amp; 5 &amp; 0 \\ 1 &amp; 0 &amp; 2 &amp; 3 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> Column 2 has only one nonzero entry, the 1 in row 2, with sign <span class="math inline">\((-1)^{2+2} = 1\)</span>. After deleting row 2 and column 2, a <span class="math inline">\(3 \times 3\)</span> matrix remains whose middle row is <span class="math inline">\((0, 5, 0)\)</span>. Expansion along that row also has only one term, with a plus sign:</p>
 <p><span class="math display">\[\det\begin{bmatrix} 2 &amp; 0 &amp; 1 \\ 0 &amp; 5 &amp; 0 \\ 1 &amp; 2 &amp; 3 \end{bmatrix} = 5 \cdot (2 \cdot 3 - 1 \cdot 1) = 25.\]</span></p>
@@ -1241,16 +1241,16 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 <section id="the-adjoint-and-a-formula-for-the-inverse" class="level3" data-number="11.7.2">
 <h3 data-number="11.7.2" class="anchored" data-anchor-id="the-adjoint-and-a-formula-for-the-inverse"><span class="header-section-number">11.7.2</span> The adjoint and a formula for the inverse</h3>
 <p>The <span class="math inline">\(2 \times 2\)</span> inverse formula from Chapter 4 has a relative for larger sizes.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 11.4 (Adjoint)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.4 (Adjoint)</span></div><div class="kotak-isi">
 <p>The <strong>adjoint</strong> of a matrix <span class="math inline">\(A\)</span>, written <span class="math inline">\(\operatorname{adj}(A)\)</span>, is the transpose of the matrix whose entries are the cofactors of <span class="math inline">\(A\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.3</a>, pp.&nbsp;133–145)</span>.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.8 (The inverse by the adjoint)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.8 (The inverse by the adjoint)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(\det A \neq 0\)</span>, then <span class="math inline">\(A^{-1} = \dfrac{1}{\det A}\operatorname{adj}(A)\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 2.3</a>, pp.&nbsp;133–145)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 3.3</a>, Theorem 8, pp.&nbsp;212–221)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(\operatorname{adj}(A)\)</span> is read “the adjoint of A”. For a <span class="math inline">\(2 \times 2\)</span> matrix the adjoint is <span class="math inline">\(\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}\)</span>, exactly as in Property 4.2.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.17 (An inverse from nine cofactors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.17 (An inverse from nine cofactors)</span></div><div class="kotak-isi">
 <p>Find the inverse of <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix}\)</span> with the adjoint.</p>
 <p><strong>Solution.</strong> Compute all nine cofactors, then swap rows and columns.</p>
 <p><span class="math display">\[\text{cofactors: } \begin{bmatrix} 1 &amp; 1 &amp; -1 \\ -2 &amp; 1 &amp; 2 \\ 2 &amp; -1 &amp; 1 \end{bmatrix}, \qquad \operatorname{adj}(A) = \begin{bmatrix} 1 &amp; -2 &amp; 2 \\ 1 &amp; 1 &amp; -1 \\ -1 &amp; 2 &amp; 1 \end{bmatrix}.\]</span></p>
@@ -1261,13 +1261,13 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 <section id="land-area-from-coordinates" class="level3" data-number="11.7.3">
 <h3 data-number="11.7.3" class="anchored" data-anchor-id="land-area-from-coordinates"><span class="header-section-number">11.7.3</span> Land area from coordinates</h3>
 <p>A map app computes the area of a piece of land from the coordinates of its corners. The formula is just a sum of <span class="math inline">\(2 \times 2\)</span> determinants.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 11.9 (The area of a polygon from coordinates)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.9 (The area of a polygon from coordinates)</span></div><div class="kotak-isi">
 <p>Suppose the sides of a polygon do not cross each other, and its corners, in counterclockwise order, are <span class="math inline">\((x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\)</span>. Its area is</p>
 <p><span class="math display">\[\frac{1}{2}\left(\det\begin{bmatrix} x_1 &amp; x_2 \\ y_1 &amp; y_2 \end{bmatrix} + \det\begin{bmatrix} x_2 &amp; x_3 \\ y_2 &amp; y_3 \end{bmatrix} + \cdots + \det\begin{bmatrix} x_n &amp; x_1 \\ y_n &amp; y_1 \end{bmatrix}\right).\]</span></p>
 <p>Source: derived from Property 11.1.</p>
 </div></div>
 <p>The reason is that each determinant is the area of a parallelogram with two sides from the origin, and half of it is the area of a triangle. When all those triangles are added with their signs, the parts outside the shape cancel, and only the inside remains.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.18 (A piece of land)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.18 (A piece of land)</span></div><div class="kotak-isi">
 <p>The corners of a piece of land are at <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((6, 2)\)</span>, <span class="math inline">\((7, 5)\)</span>, and <span class="math inline">\((3, 6)\)</span>, in tens of meters. What is its area?</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1301,14 +1301,14 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 </section>
 <section id="the-cross-product" class="level3" data-number="11.7.4">
 <h3 data-number="11.7.4" class="anchored" data-anchor-id="the-cross-product"><span class="header-section-number">11.7.4</span> The cross product</h3>
-<p>For two vectors in R³ there is one more operation whose result is a vector.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 11.5 (Cross product)</div><div class="kotak-isi">
+<p>For two vectors in R<sup>3</sup> there is one more operation whose result is a vector.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.5 (Cross product)</span></div><div class="kotak-isi">
 <p>The <strong>cross product</strong> of <span class="math inline">\(\mathbf{u} = (u_1, u_2, u_3)\)</span> and <span class="math inline">\(\mathbf{v} = (v_1, v_2, v_3)\)</span> is</p>
 <p><span class="math display">\[\mathbf{u} \times \mathbf{v} = (u_2v_3 - u_3v_2,\ u_3v_1 - u_1v_3,\ u_1v_2 - u_2v_1).\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.5</a>, pp.&nbsp;190–201)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(\mathbf{u} \times \mathbf{v}\)</span> is read “u cross v”. There is no need to memorize the formula. Its three components are the first-row cofactors of a matrix whose second and third rows are <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span>. The result is perpendicular to <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span>, and its length equals the area of the parallelogram they form. In 3D graphics this vector is used to find out which way a surface faces.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.19 (Which way a surface faces)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.19 (Which way a surface faces)</span></div><div class="kotak-isi">
 <p>A triangle in a game world has the two sides <span class="math inline">\(\mathbf{u} = (1, 2, 0)\)</span> and <span class="math inline">\(\mathbf{v} = (3, 1, 2)\)</span>. Find a vector perpendicular to its surface and the area of the triangle.</p>
 <p><strong>Solution.</strong> Write the two vectors as rows, then compute the cofactors:</p>
 <p><span class="math display">\[\mathbf{u} \times \mathbf{v} = (2 \cdot 2 - 0 \cdot 1,\ 0 \cdot 3 - 1 \cdot 2,\ 1 \cdot 1 - 2 \cdot 3) = (4, -2, -5).\]</span></p>
@@ -1318,7 +1318,7 @@ Figure&nbsp;11.6: The two parallelograms on the right have the same base and the
 <section id="why-cramers-rule-is-slow" class="level3" data-number="11.7.5">
 <h3 data-number="11.7.5" class="anchored" data-anchor-id="why-cramers-rule-is-slow"><span class="header-section-number">11.7.5</span> Why Cramer’s rule is slow</h3>
 <p>Cofactor expansion of an <span class="math inline">\(n \times n\)</span> matrix needs <span class="math inline">\(n\)</span> determinants of size <span class="math inline">\(n - 1\)</span>, each of them needs <span class="math inline">\(n - 1\)</span> determinants of size <span class="math inline">\(n - 2\)</span>, and so on. The number of terms becomes <span class="math inline">\(n \cdot (n - 1) \cdots 2 \cdot 1\)</span>. This number is written <span class="math inline">\(n!\)</span> and read “n factorial”.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 11.20 (Only twenty unknowns)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.20 (Only twenty unknowns)</span></div><div class="kotak-isi">
 <p>A computer that does one trillion multiplications per second computes a <span class="math inline">\(20 \times 20\)</span> determinant by cofactor expansion. Assume that each term needs only one multiplication. How long does it take, and what about <span class="math inline">\(25 \times 25\)</span>?</p>
 <p><strong>Solution.</strong> <span class="math inline">\(20! \approx 2.4 \cdot 10^{18}\)</span>. Divided by <span class="math inline">\(10^{12}\)</span> per second, that is about 2.4 million seconds, or 28 days. For <span class="math inline">\(25!\)</span>, which is about <span class="math inline">\(1.55 \cdot 10^{25}\)</span>, it takes about 490 thousand years.</p>
 <p>By row reduction, a <span class="math inline">\(25 \times 25\)</span> determinant needs only about <span class="math inline">\(\frac{2}{3} \cdot 25^3\)</span>, or roughly 10,400 operations. It is done before you lift your finger off the keyboard.</p>
@@ -1403,7 +1403,7 @@ Table&nbsp;11.1: How to read the symbols in Chapter 11
 </figure>
 </div>
 <p>Key terms, with the Indonesian terms used in class, quizzes, and exams: determinant (determinan), orientation (orientasi), minor (minor), cofactor (kofaktor), cofactor expansion (ekspansi kofaktor), Laplace expansion (ekspansi Laplace), rule of Sarrus (aturan Sarrus), row reduction (reduksi baris), multiplicative property (sifat multiplikatif), Cramer’s rule (aturan Cramer), adjoint (adjoin), cross product (hasil kali silang).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Mission this week</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Compute the determinant of the matrix from your NIM in two ways, and record the effect of each row operation (Misi 3, part 2A).</label></li>
 <li><label><input type="checkbox">Write <code>det_kofaktor</code> and <code>cramer</code>, then compare them with <code>gauss_jordan</code> (Misi 3, parts 2A and 2B).</label></li>
@@ -1424,7 +1424,7 @@ Table&nbsp;11.1: How to read the symbols in Chapter 11
 <li>Given <span class="math inline">\(\det(AB) = 12\)</span> and <span class="math inline">\(\det A = 3\)</span>, what is <span class="math inline">\(\det B\)</span>?</li>
 <li>Cramer’s rule gives <span class="math inline">\(\frac{0}{5}\)</span> for one of the unknowns. Is that a problem? What about <span class="math inline">\(\frac{5}{0}\)</span>?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>The area becomes one quarter of what it was, and the orientation is kept.</li>
 <li>The two sides of the parallelogram are the same, so the parallelogram is flat and its area is zero.</li>
@@ -1438,7 +1438,7 @@ Table&nbsp;11.1: How to read the symbols in Chapter 11
 <section id="sec-latihan11" class="level2" data-number="11.10">
 <h2 data-number="11.10" class="anchored" data-anchor-id="sec-latihan11"><span class="header-section-number">11.10</span> Exercises</h2>
 <p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 11 Exercises</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 11 Exercises</span></div><div class="kotak-isi">
 <p>Area and orientation</p>
 <ol>
 <li>Find the area factor and the orientation of each matrix: (i) <span class="math inline">\(\begin{bmatrix} 4 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 5 \\ 1 &amp; 2 \end{bmatrix}\)</span>, (iii) <span class="math inline">\(\begin{bmatrix} 6 &amp; 3 \\ 4 &amp; 2 \end{bmatrix}\)</span>.</li>
@@ -1480,7 +1480,7 @@ Table&nbsp;11.1: How to read the symbols in Chapter 11
 <li>Do all six questions of the Quick Quiz in Section <a href="#sec-sifat-det" class="quarto-xref"><span>11.4</span></a> and write down your reasons.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 11 Exercises</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Chapter 11 Exercises</span></summary><div class="kotak-isi">
 <ol>
 <li>(i) <span class="math inline">\(4 - 1 = 3\)</span>: the area is 3 times as large and the orientation is kept. (ii) <span class="math inline">\(2 - 5 = -3\)</span>: the area is 3 times as large and the picture is flipped. (iii) <span class="math inline">\(12 - 12 = 0\)</span>: the picture becomes flat.</li>
 <li><span class="math inline">\(\det\begin{bmatrix} 6 &amp; 2 \\ 1 &amp; 4 \end{bmatrix} = 24 - 2 = 22\)</span>. The area of the triangle is half of that, 11.</li>
@@ -1571,6 +1571,7 @@ Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Video Series]</em>. 3Blue
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

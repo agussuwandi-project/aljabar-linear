@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -579,7 +579,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 12 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 12 Map</span></div><div class="kotak-isi">
 <p>Goal: after studying this chapter, you can apply geometric and color transformation matrices to a picture and determine their effect, including the effect of their order (Sub-CPMK 64, level C3, applying).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-afin" class="quarto-xref"><span>12.1</span></a> to <a href="#sec-warna12" class="quarto-xref"><span>12.4</span></a>.</li>
@@ -650,7 +650,7 @@ Table&nbsp;12.1: Transformations of the plane in homogeneous coordinates <span c
 </figure>
 </div>
 <p>The benefit shows up when several movements are combined. They are all matrix products now, so an entire chain of movements can be condensed into one matrix.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.1 (Enlarge then shift, or the other way around)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.1 (Enlarge then shift, or the other way around)</span></div><div class="kotak-isi">
 <p>Dimas’s fish is enlarged 2 times and shifted by <span class="math inline">\((4, 1)\)</span>. Where does its nose end up, starting from <span class="math inline">\((3, 1)\)</span>? Compare the two orders.</p>
 <p><strong>Solution.</strong> The matrix that acts first is written on the right (Property 7.4).</p>
 <table class="caption-top table">
@@ -682,7 +682,7 @@ Table&nbsp;12.1: Transformations of the plane in homogeneous coordinates <span c
 <p>The upper left parts are the same. Only the last columns differ, because in the second order the shift gets enlarged too.</p>
 </div></div>
 <p>The pattern in that example holds in general.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 12.1 (Combining and undoing affine transformations)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.1 (Combining and undoing affine transformations)</span></div><div class="kotak-isi">
 <ol>
 <li>If <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> is followed by <span class="math inline">\(G(\mathbf{x}) = C\mathbf{x} + \mathbf{d}\)</span>, the result is <span class="math inline">\(CA\mathbf{x} + (C\mathbf{b} + \mathbf{d})\)</span>.</li>
 <li>If <span class="math inline">\(A\)</span> has an inverse, the transformation that undoes <span class="math inline">\(F\)</span> is <span class="math inline">\(F^{-1}(\mathbf{x}) = A^{-1}\mathbf{x} - A^{-1}\mathbf{b}\)</span>.</li>
@@ -690,7 +690,7 @@ Table&nbsp;12.1: Transformations of the plane in homogeneous coordinates <span c
 <p>Source: derived from Definition 7.6; see also <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.7</a>, pp.&nbsp;171–178)</span>.</p>
 </div></div>
 <p>Item 1 comes from substituting <span class="math inline">\(A\mathbf{x} + \mathbf{b}\)</span> into <span class="math inline">\(G\)</span>. Item 2 comes from solving <span class="math inline">\(\mathbf{y} = A\mathbf{x} + \mathbf{b}\)</span>: first subtract <span class="math inline">\(\mathbf{b}\)</span>, then multiply by <span class="math inline">\(A^{-1}\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.2 (Bringing the fish back)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.2 (Bringing the fish back)</span></div><div class="kotak-isi">
 <p>Find the transformation that undoes the first one in Example 12.1, then check it with the fish’s nose.</p>
 <p><strong>Solution.</strong> The linear part is <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{b} = (4, 1)\)</span>. Its inverse is <span class="math inline">\(A^{-1} = \begin{bmatrix} \frac{1}{2} &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix}\)</span>, and <span class="math inline">\(-A^{-1}\mathbf{b} = \left(-2, -\frac{1}{2}\right)\)</span>. So the matrix that undoes it is</p>
 <p><span class="math display">\[\begin{bmatrix} \frac{1}{2} &amp; 0 &amp; -2 \\ 0 &amp; \frac{1}{2} &amp; -\frac{1}{2} \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
@@ -699,19 +699,19 @@ Table&nbsp;12.1: Transformations of the plane in homogeneous coordinates <span c
 <section id="choosing-the-point-that-stays-put" class="level3" data-number="12.1.1">
 <h3 data-number="12.1.1" class="anchored" data-anchor-id="choosing-the-point-that-stays-put"><span class="header-section-number">12.1.1</span> Choosing the point that stays put</h3>
 <p>Scalings and rotations always leave the origin in place. A photo app leaves the center of the photo in place. Example 7.23 did this in three steps: shift that point to the origin, apply the transformation, then shift back.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 12.2 (A transformation with a chosen center)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.2 (A transformation with a chosen center)</span></div><div class="kotak-isi">
 <p>A linear transformation <span class="math inline">\(A\)</span> applied with center <span class="math inline">\(\mathbf{p}\)</span> is</p>
 <p><span class="math display">\[F(\mathbf{x}) = A(\mathbf{x} - \mathbf{p}) + \mathbf{p} = A\mathbf{x} + (\mathbf{p} - A\mathbf{p}).\]</span></p>
 <p>The point <span class="math inline">\(\mathbf{p}\)</span> does not move.</p>
 <p>Source: adapted from <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.7</a>, pp.&nbsp;171–178)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.3 (Enlarging from the middle of the screen)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.3 (Enlarging from the middle of the screen)</span></div><div class="kotak-isi">
 <p>The screen of Dimas’s game is centered at <span class="math inline">\((5, 2)\)</span>. Find the <span class="math inline">\(3 \times 3\)</span> matrix that enlarges 3 times with that center.</p>
 <p><strong>Solution.</strong> <span class="math inline">\(A = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{p} - A\mathbf{p} = (5, 2) - (15, 6) = (-10, -4)\)</span>. The matrix is</p>
 <p><span class="math display">\[\begin{bmatrix} 3 &amp; 0 &amp; -10 \\ 0 &amp; 3 &amp; -4 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Check: <span class="math inline">\((5, 2)\)</span> is sent to <span class="math inline">\((15 - 10,\ 6 - 4) = (5, 2)\)</span>, so the center does stay put. The point <span class="math inline">\((6, 2)\)</span>, at distance 1 from the center, is sent to <span class="math inline">\((8, 2)\)</span>, at distance 3.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: writing the matrices in storytelling order</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: writing the matrices in storytelling order</span></div><div class="kotak-isi">
 <p>The phrase “rotate, then shift” makes many people write the rotation matrix on the left. It is the other way around, because the matrix closest to the vector acts first. When in doubt, test with an easy point, such as the origin.</p>
 </div></div>
 </section>
@@ -719,7 +719,7 @@ Table&nbsp;12.1: Transformations of the plane in homogeneous coordinates <span c
 <section id="sec-urutan12" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="sec-urutan12"><span class="header-section-number">12.2</span> What changes and what does not</h2>
 <p>A different order gives a different result. Is everything different? The next example shows that something stays the same.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.4 (A mirror and a shear)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.4 (A mirror and a shear)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(C = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(K = \begin{bmatrix} 1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Compare the two orders on the fish’s nose <span class="math inline">\((3, 1)\)</span>, then compare the determinants.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -765,12 +765,12 @@ Figure&nbsp;12.2: Left: shear then mirror. Right: mirror then shear. The dashed 
 </figure>
 </div>
 <p>The determinants do not agree by accident. By Property 11.6, <span class="math inline">\(\det(CK) = \det C \cdot \det K\)</span>, and the product of two numbers can be swapped. What about a translation? A translation moves every point by the same amount, so area and orientation are not affected.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 12.3 (Area under an affine transformation)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.3 (Area under an affine transformation)</span></div><div class="kotak-isi">
 <p>The transformation <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> multiplies areas by <span class="math inline">\(\lvert \det A \rvert\)</span> and flips the picture exactly when <span class="math inline">\(\det A &lt; 0\)</span>. For a chain of transformations, the determinant is the product of all the determinants, and the order does not matter.</p>
 <p>Source: derived from Property 11.1 and Property 11.6.</p>
 </div></div>
 <p>This property is useful for checking results. If two people use different orders and the areas of their pictures also differ, one of them must have made a mistake.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.5 (Three steps for one scene)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.5 (Three steps for one scene)</span></div><div class="kotak-isi">
 <p>In one scene the fish is shrunk to half its size, rotated 90° counterclockwise, then shifted by <span class="math inline">\((6, 1)\)</span>. Find one matrix for all three steps, the position of the nose, and the area of the fish.</p>
 <p><strong>Solution.</strong> Combine the first two steps:</p>
 <p><span class="math display">\[A = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} \frac{1}{2} &amp; 0 \\ 0 &amp; \frac{1}{2} \end{bmatrix} = \begin{bmatrix} 0 &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; 0 \end{bmatrix}.\]</span></p>
@@ -789,7 +789,7 @@ Figure&nbsp;12.3: Five pictures from an animation. Every fish comes from the sam
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Fish Director (about 10 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Fish Director (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Press the three steps in an order of your choice, then watch the animation. Write down the final matrix.</li>
 <li>Repeat with another order. Which numbers change, and which are always the same?</li>
@@ -814,7 +814,7 @@ Figure&nbsp;12.3: Five pictures from an animation. Every fish comes from the sam
 <section id="sec-balik" class="level2" data-number="12.3">
 <h2 data-number="12.3" class="anchored" data-anchor-id="sec-balik"><span class="header-section-number">12.3</span> Rani’s question</h2>
 <p>Dimas’s fish has only nine corners, and its inside is filled in afterwards. A photo is different. A photo is a grid of pixels, and every pixel has its own color. The position of a pixel is written <span class="math inline">\((x, y)\)</span>, where <span class="math inline">\(x\)</span> is the column number and <span class="math inline">\(y\)</span> is the row number, both counted from 0.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 12.1 (Forward mapping and inverse mapping)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.1 (Forward mapping and inverse mapping)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(M\)</span> be the matrix of a transformation of a photo.</p>
 <ul>
 <li><strong>Forward mapping</strong>: every original pixel at <span class="math inline">\(\mathbf{p}\)</span> is placed at <span class="math inline">\(M\mathbf{p}\)</span>.</li>
@@ -834,11 +834,11 @@ Figure&nbsp;12.4: Left: the original photo. Right: the result. Every result pixe
 </figure>
 </div>
 <p>One problem remains. The position <span class="math inline">\(M^{-1}\mathbf{q}\)</span> is usually not a pair of integers, while a photo only has colors at integer positions.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 12.2 (Nearest neighbor)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.2 (Nearest neighbor)</span></div><div class="kotak-isi">
 <p><strong>Nearest neighbor interpolation</strong> gives a position the color of the closest pixel, that is, it rounds both coordinates. Positions outside the photo get a background color, such as black.</p>
 <p>Source: <span class="citation" data-cites="gonzalez2018">Gonzalez and Woods (<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">2018, sec. 2.4</a>)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.6 (Six pixels from four pixels)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.6 (Six pixels from four pixels)</span></div><div class="kotak-isi">
 <p>One row of a photo has four pixels with brightness 10, 40, 70, and 90. The row is stretched <span class="math inline">\(\frac{5}{3}\)</span> times to six pixels. Compare forward mapping and inverse mapping.</p>
 <p><strong>Solution.</strong> With forward mapping, columns 0, 1, 2, 3 go to <span class="math inline">\(0\)</span>, <span class="math inline">\(\frac{5}{3}\)</span>, <span class="math inline">\(\frac{10}{3}\)</span>, and <span class="math inline">\(5\)</span>. After rounding these are 0, 2, 3, and 5. Columns 1 and 4 get nothing.</p>
 <p>With inverse mapping, every result column <span class="math inline">\(q\)</span> takes its color from column <span class="math inline">\(\frac{3}{5}q\)</span>.</p>
@@ -895,22 +895,22 @@ Figure&nbsp;12.4: Left: the original photo. Right: the result. Every result pixe
 </table>
 <p>Every column is filled. Columns 1 and 2 have the same color because both of them ask the same pixel.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.7 (A three by three photo)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.7 (A three by three photo)</span></div><div class="kotak-isi">
 <p>The photo <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{bmatrix}\)</span> is transformed by <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> with its center pixel <span class="math inline">\((1, 1)\)</span> as the center. Find the result with inverse mapping.</p>
 <p><strong>Solution.</strong> By Property 12.2, <span class="math inline">\(\mathbf{p} - A\mathbf{p} = (1, 1) - (-1, 1) = (2, 0)\)</span>. So <span class="math inline">\((x, y)\)</span> is sent to <span class="math inline">\((-y + 2,\ x)\)</span>. The inverse sends <span class="math inline">\((u, v)\)</span> to <span class="math inline">\((v,\ 2 - u)\)</span>.</p>
 <p>Row 0 of the result contains the pixels <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, and <span class="math inline">\((2, 0)\)</span>. Their origins are <span class="math inline">\((0, 2)\)</span>, <span class="math inline">\((0, 1)\)</span>, and <span class="math inline">\((0, 0)\)</span>, which is column 0 in rows 2, 1, and 0. The colors there are 7, 4, and 1. The other rows work the same way, and the result is</p>
 <p><span class="math display">\[\begin{bmatrix} 7 &amp; 4 &amp; 1 \\ 8 &amp; 5 &amp; 2 \\ 9 &amp; 6 &amp; 3 \end{bmatrix}.\]</span></p>
 <p>All origins are integers, so nothing needs to be rounded.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: the photo turns the other way</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the photo turns the other way</span></div><div class="kotak-isi">
 <p>The matrix in Example 12.7 rotates the plane counterclockwise, but the photo turns clockwise. The reason is that row numbers increase downward, while the <span class="math inline">\(y\)</span>-axis of the coordinate plane points upward. For photos, use <span class="math inline">\(-\theta\)</span> if you want a counterclockwise rotation.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.8 (The black corner)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.8 (The black corner)</span></div><div class="kotak-isi">
 <p>A photo that is 200 pixels wide and 150 pixels high is rotated with the matrix of Example 12.7, but centered at <span class="math inline">\((100, 75)\)</span>. Where does the result pixel <span class="math inline">\((10, 20)\)</span> get its color from?</p>
 <p><strong>Solution.</strong> Subtract the center: <span class="math inline">\((10 - 100,\ 20 - 75) = (-90, -55)\)</span>. The inverse of the matrix is <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}\)</span>, so <span class="math inline">\((-90, -55)\)</span> becomes <span class="math inline">\((-55, 90)\)</span>. Add the center back: <span class="math inline">\((45, 165)\)</span>.</p>
 <p>The last row of the photo has number 149, so row 165 does not exist. The pixel is colored black. This is why a rotated photo usually has black corners.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: The Photo Desk (about 12 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: The Photo Desk (about 12 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Rotate the photo by 10° with forward mapping, then switch to inverse mapping.</li>
 <li>Go back to forward mapping, then enlarge 2 times. What part of the picture is empty? Compare it with the determinant.</li>
@@ -918,7 +918,7 @@ Figure&nbsp;12.4: Left: the original photo. Right: the result. Every result pixe
 </ol>
 <div class="sim" data-sim="mejafoto"></div>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The human photo (about 15 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: The human photo (about 15 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Twelve students stand in a grid of 3 rows and 4 columns. Each holds a colored sheet and a position number.</li>
 <li>The lecturer names a matrix. In the first round, every student computes their new place and moves there. Record the places that are empty or crowded.</li>
@@ -928,8 +928,8 @@ Figure&nbsp;12.4: Left: the original photo. Right: the result. Every result pixe
 </section>
 <section id="sec-warna12" class="level2" data-number="12.4">
 <h2 data-number="12.4" class="anchored" data-anchor-id="sec-warna12"><span class="header-section-number">12.4</span> A color is a vector too</h2>
-<p>The transformations so far change where pixels are. A filter changes their color. Since a color is a vector <span class="math inline">\((r, g, b)\)</span> in R³, a linear filter is a <span class="math inline">\(3 \times 3\)</span> matrix. In Chapter 10 you already used the sunset filter and the black-and-white filter. Another famous one is <strong>sepia</strong>, the brownish color of old photographs.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.9 (One pixel turned sepia)</div><div class="kotak-isi">
+<p>The transformations so far change where pixels are. A filter changes their color. Since a color is a vector <span class="math inline">\((r, g, b)\)</span> in R<sup>3</sup>, a linear filter is a <span class="math inline">\(3 \times 3\)</span> matrix. In Chapter 10 you already used the sunset filter and the black-and-white filter. Another famous one is <strong>sepia</strong>, the brownish color of old photographs.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.9 (One pixel turned sepia)</span></div><div class="kotak-isi">
 <p>The standard for web browsers uses the following sepia matrix <span class="citation" data-cites="w3cfilter">(<a href="bab01.html#ref-w3cfilter" role="doc-biblioref">World Wide Web Consortium 2018</a>)</span>:</p>
 <p><span class="math display">\[S = \begin{bmatrix} 0.393 &amp; 0.769 &amp; 0.189 \\ 0.349 &amp; 0.686 &amp; 0.168 \\ 0.272 &amp; 0.534 &amp; 0.131 \end{bmatrix}.\]</span></p>
 <p>Compute the result for the sky blue <span class="math inline">\((100, 150, 200)\)</span> and for white <span class="math inline">\((255, 255, 255)\)</span>.</p>
@@ -939,7 +939,7 @@ Figure&nbsp;12.4: Left: the original photo. Right: the result. Every result pixe
 <section id="fragile-filters" class="level3" data-number="12.4.1">
 <h3 data-number="12.4.1" class="anchored" data-anchor-id="fragile-filters"><span class="header-section-number">12.4.1</span> Fragile filters</h3>
 <p>Chapter 11 gave us one tool for judging a filter. If its determinant is zero, the filter cannot be undone. What if the determinant is not zero, but almost?</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.10 (Undoable in theory)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.10 (Undoable in theory)</span></div><div class="kotak-isi">
 <p>The dull filter pulls all three colors almost to their average:</p>
 <p><span class="math display">\[K = \begin{bmatrix} 0.34 &amp; 0.33 &amp; 0.33 \\ 0.33 &amp; 0.34 &amp; 0.33 \\ 0.33 &amp; 0.33 &amp; 0.34 \end{bmatrix}, \qquad K^{-1} = \begin{bmatrix} 67 &amp; -33 &amp; -33 \\ -33 &amp; 67 &amp; -33 \\ -33 &amp; -33 &amp; 67 \end{bmatrix}.\]</span></p>
 <p>Apply this filter to the brick red <span class="math inline">\((200, 60, 40)\)</span>, store the result as integers, then undo it.</p>
@@ -1014,7 +1014,7 @@ Figure&nbsp;12.5: From the left: the original photo, the dull filter, and the un
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>The first digital image was made in 1957 by Russell Kirsch and his colleagues in the United States. It shows Walden, his three-month-old son. The photo measured 5 by 5 centimeters <span class="citation" data-cites="nist2007">(<a href="bab01.html#ref-nist2007" role="doc-biblioref">National Institute of Standards and Technology 2007</a>)</span>. Even a photo that small is already a table of numbers, so every transformation in this chapter can be applied to it.</p>
 </div></div>
 <div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-senang.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
@@ -1124,7 +1124,7 @@ Figure&nbsp;12.5: From the left: the original photo, the dull filter, and the un
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>gambar[<span class="dv">0</span>].save(<span class="st">"ikan.gif"</span>, save_all<span class="op">=</span><span class="va">True</span>, append_images<span class="op">=</span>gambar[<span class="dv">1</span>:],</span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>               duration<span class="op">=</span><span class="dv">60</span>, loop<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The line with the three matrices is the whole scene. The minus sign in <code>skala(25, -25)</code> flips the fish so that its fin stays on top, because the rows of a photo increase downward. Try swapping <code>geser</code> and <code>putar</code>, then explain why the fish now swings much more widely.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
 <ol>
 <li>Why does inverse mapping never leave holes inside the picture?</li>
@@ -1135,18 +1135,18 @@ Figure&nbsp;12.5: From the left: the original photo, the dull filter, and the un
 </section>
 <section id="sec-mandiri12" class="level2" data-number="12.6">
 <h2 data-number="12.6" class="anchored" data-anchor-id="sec-mandiri12"><span class="header-section-number">12.6</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 60 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
 </div></div>
 <section id="where-the-holes-come-from" class="level3" data-number="12.6.1">
 <h3 data-number="12.6.1" class="anchored" data-anchor-id="where-the-holes-come-from"><span class="header-section-number">12.6.1</span> Where the holes come from</h3>
 <p>Forward mapping can leave holes for two reasons. The first is quantity. When the picture grows, there are more places to fill than there are pixels available.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.11 (Three quarters empty)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.11 (Three quarters empty)</span></div><div class="kotak-isi">
 <p>A photo of 100 by 80 pixels is enlarged 2 times in every direction with forward mapping. What part of the result is empty?</p>
 <p><strong>Solution.</strong> The original photo has <span class="math inline">\(100 \cdot 80 = 8{,}000\)</span> pixels. The result measures 200 by 160, so there are <span class="math inline">\(32{,}000\)</span> places, which is <span class="math inline">\(\det A = 4\)</span> times as many. Each pixel fills only one place, so <span class="math inline">\(24{,}000\)</span> places are empty. That is 75 percent of the result.</p>
 </div></div>
 <p>The second reason is rounding. For a rotation the determinant is 1, so there are enough pixels. But after rounding, two pixels can compete for the same place, and another place is left empty.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.12 (Two pixels compete for one place)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.12 (Two pixels compete for one place)</span></div><div class="kotak-isi">
 <p>A photo is rotated by 45° around the origin. Where do the pixels <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((2, 0)\)</span> go?</p>
 <p><strong>Solution.</strong> With <span class="math inline">\(\cos 45° = \sin 45° \approx 0.71\)</span>, the pixel <span class="math inline">\((1, 0)\)</span> goes to <span class="math inline">\((0.71,\ 0.71)\)</span> and the pixel <span class="math inline">\((2, 0)\)</span> goes to <span class="math inline">\((1.41,\ 1.41)\)</span>. Both are rounded to <span class="math inline">\((1, 1)\)</span>. One color overwrites the other. Since the number of pixels is fixed, some place inside the picture must have no visitor at all.</p>
 </div></div>
@@ -1155,14 +1155,14 @@ Figure&nbsp;12.5: From the left: the original photo, the dull filter, and the un
 <section id="rotations-in-space" class="level3" data-number="12.6.2">
 <h3 data-number="12.6.2" class="anchored" data-anchor-id="rotations-in-space"><span class="header-section-number">12.6.2</span> Rotations in space</h3>
 <p>A three-dimensional object rotates around an axis. A rotation around the <span class="math inline">\(z\)</span>-axis rotates <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> as usual and leaves <span class="math inline">\(z\)</span> unchanged.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 12.4 (Rotations around the coordinate axes)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.4 (Rotations around the coordinate axes)</span></div><div class="kotak-isi">
 <p>The matrices for a rotation by <span class="math inline">\(\theta\)</span> around the <span class="math inline">\(x\)</span>-axis, the <span class="math inline">\(y\)</span>-axis, and the <span class="math inline">\(z\)</span>-axis are, in order,</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\theta &amp; -\sin\theta \\ 0 &amp; \sin\theta &amp; \cos\theta \end{bmatrix}, \quad \begin{bmatrix} \cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 1 &amp; 0 \\ -\sin\theta &amp; 0 &amp; \cos\theta \end{bmatrix}, \quad \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>All three have determinant 1.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.6</a>, pp.&nbsp;493–508)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.7</a>, pp.&nbsp;171–178)</span>.</p>
 </div></div>
 <p>We write them as <span class="math inline">\(R_x\)</span>, <span class="math inline">\(R_y\)</span>, and <span class="math inline">\(R_z\)</span>. In the plane, two rotations with the same center can be swapped. In space they cannot.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.13 (The order of rotations in space)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.13 (The order of rotations in space)</span></div><div class="kotak-isi">
 <p>The vector <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span> is rotated by 90° around the <span class="math inline">\(x\)</span>-axis and by 90° around the <span class="math inline">\(z\)</span>-axis. Compare the two orders.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1197,12 +1197,12 @@ Figure&nbsp;12.5: From the left: the original photo, the dull filter, and the un
 <section id="drawing-3d-objects-on-a-screen" class="level3" data-number="12.6.3">
 <h3 data-number="12.6.3" class="anchored" data-anchor-id="drawing-3d-objects-on-a-screen"><span class="header-section-number">12.6.3</span> Drawing 3D objects on a screen</h3>
 <p>A screen has only two coordinates. The simplest approach is to drop one of the coordinates.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 12.3 (Orthographic projection)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.3 (Orthographic projection)</span></div><div class="kotak-isi">
 <p>The <strong>orthographic projection</strong> onto the <span class="math inline">\(xy\)</span>-plane sends <span class="math inline">\((x, y, z)\)</span> to <span class="math inline">\((x, y)\)</span>. Its matrix is <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\)</span>.</p>
 <p>Source: adapted from <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.7</a>, pp.&nbsp;171–178)</span>.</p>
 </div></div>
 <p>To see an object from another angle, rotate the object first, then project it (<a href="#fig-kubus12" class="quarto-xref">Figure&nbsp;<span>12.6</span></a>).</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 12.14 (Seen from the side)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.14 (Seen from the side)</span></div><div class="kotak-isi">
 <p>The point <span class="math inline">\((1, 2, 3)\)</span> is rotated by 90° around the <span class="math inline">\(y\)</span>-axis, then projected onto the <span class="math inline">\(xy\)</span>-plane. Where is it on the screen? Which other points appear in the same place?</p>
 <p><strong>Solution.</strong> With <span class="math inline">\(\cos 90° = 0\)</span> and <span class="math inline">\(\sin 90° = 1\)</span>, the point goes to <span class="math inline">\((3, 2, -1)\)</span>. After the third coordinate is dropped, its position on the screen is <span class="math inline">\((3, 2)\)</span>.</p>
 <p>Another point appears in the same place if the difference lies in the kernel (Property 7.5). The kernel of the projection is the <span class="math inline">\(z\)</span>-axis, and before the rotation that direction was the <span class="math inline">\(x\)</span>-axis. So all points <span class="math inline">\((t, 2, 3)\)</span> appear at <span class="math inline">\((3, 2)\)</span>.</p>
@@ -1280,7 +1280,7 @@ Table&nbsp;12.2: How to read the symbols in Chapter 12
 </figure>
 </div>
 <p>Key terms, with the Indonesian terms used in class, quizzes, and exams: homogeneous coordinates (koordinat homogen), affine transformation (transformasi afin), center of a transformation (pusat transformasi), composition (komposisi), forward mapping (pemetaan maju), inverse mapping (pemetaan balik), nearest neighbor (tetangga terdekat), color filter (filter warna), sepia (sepia), orthographic projection (proyeksi ortografis).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Mission this week</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Test <code>transformasi_citra</code> with the identity matrix, then rotate your photo with both kinds of mapping (Misi 4, part 1A).</label></li>
 <li><label><input type="checkbox">Apply a rotation, an enlargement, and a shear with the numbers from your NIM, then connect each determinant with the area (Misi 4, part 1A).</label></li>
@@ -1301,7 +1301,7 @@ Table&nbsp;12.2: How to read the symbols in Chapter 12
 <li>A filter has determinant <span class="math inline">\(0.00002\)</span> and entries between 0 and 1. What is the risk of undoing it?</li>
 <li>You enlarge a photo 2 times with the origin as the center, and the photo leaves the screen. What has to change?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>Multiplying by a <span class="math inline">\(2 \times 2\)</span> matrix always leaves the origin in place, while a translation moves it. The third component, with value 1, brings in the shift.</li>
 <li>The linear part has determinant <span class="math inline">\(0 - 1 = -1\)</span>. The area stays the same, and the picture is flipped.</li>
@@ -1315,7 +1315,7 @@ Table&nbsp;12.2: How to read the symbols in Chapter 12
 <section id="sec-latihan12" class="level2" data-number="12.9">
 <h2 data-number="12.9" class="anchored" data-anchor-id="sec-latihan12"><span class="header-section-number">12.9</span> Exercises</h2>
 <p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 12 Exercises</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 12 Exercises</span></div><div class="kotak-isi">
 <p>3 × 3 matrices</p>
 <ol>
 <li>Write the <span class="math inline">\(3 \times 3\)</span> matrix for: (i) a shift by <span class="math inline">\((-6, 3)\)</span>, (ii) a reflection across the <span class="math inline">\(x\)</span>-axis, (iii) a reflection across the <span class="math inline">\(x\)</span>-axis followed by a shift by <span class="math inline">\((0, 8)\)</span>.</li>
@@ -1352,7 +1352,7 @@ Table&nbsp;12.2: How to read the symbols in Chapter 12
 <li>Do all six questions of the Quick Quiz in Section <a href="#sec-urutan12" class="quarto-xref"><span>12.2</span></a> and write down your reasons.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 12 Exercises</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Chapter 12 Exercises</span></summary><div class="kotak-isi">
 <ol>
 <li>(i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; -6 \\ 0 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 8 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>.</li>
 <li>The rotation gives <span class="math inline">\((-5, 2)\)</span>, then the shift gives <span class="math inline">\((-2, 1)\)</span>. In the other order, the shift gives <span class="math inline">\((5, 4)\)</span>, then the rotation gives <span class="math inline">\((-4, 5)\)</span>.</li>
@@ -1447,6 +1447,7 @@ World Wide Web Consortium. 2018. <em>Filter Effects Module Level 1</em>. W3C Wor
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

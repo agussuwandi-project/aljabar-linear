@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -607,7 +607,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 2</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 2</span></div><div class="kotak-isi">
 <p>Tujuan: setelah mempelajari bab ini, kamu mampu menjelaskan apa itu matriks, jenis dan operasinya, syarat perkalian matriks dan alasan urutannya tidak boleh ditukar, serta peran matriks sebagai pengubah vektor dan sebagai foto (Sub-CPMK 61, tingkat C2, memahami).</p>
 <ul>
 <li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-notasi-matriks" class="quarto-xref"><span>2.1</span></a> sampai <a href="#sec-pengubah" class="quarto-xref"><span>2.5</span></a>.</li>
@@ -631,7 +631,7 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 <p>Ada satu pertanyaan yang akan kita jawab di tengah bab. Memakai kaus kaki lalu sepatu jelas berbeda dengan memakai sepatu lalu kaus kaki. Sebaliknya, memakai topi lalu jam tangan sama saja dengan urutan terbaliknya. Menurutmu, perkalian dua matriks lebih mirip kaus kaki dan sepatu, atau lebih mirip topi dan jam tangan? Tulis dulu dugaanmu. Jawabannya ada di Subbab <a href="#sec-kali" class="quarto-xref"><span>2.4</span></a>.</p>
 <section id="sec-notasi-matriks" class="level2 page-columns page-full" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-notasi-matriks"><span class="header-section-number">2.1</span> Matriks dan notasinya</h2>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.1 (Matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.1 (Matriks)</span></div><div class="kotak-isi">
 <p><strong>Matriks</strong> (<em>matrix</em>) adalah susunan bilangan berbentuk persegi panjang yang terdiri atas baris dan kolom, ditulis</p>
 <p><span class="math display">\[A = \begin{bmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{bmatrix}.\]</span></p>
 <p>Setiap bilangan di dalamnya disebut <strong>entri</strong> (<em>entry</em>). Entri <span class="math inline">\(a_{ij}\)</span> terletak di baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span>. Matriks dengan <span class="math inline">\(m\)</span> baris dan <span class="math inline">\(n\)</span> kolom berukuran <span class="math inline">\(m \times n\)</span>. Dua matriks sama jika dan hanya jika ukurannya sama dan semua entri yang seletak sama.</p>
@@ -643,13 +643,13 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 <p>Entri <span class="math inline">\(a_{ij}\)</span> dibaca “a i j”. Angka pertama menunjuk baris, dan angka kedua menunjuk kolom. Jadi <span class="math inline">\(a_{12}\)</span> dibaca “a satu dua”, bukan “a dua belas”.</p>
 <p>Titik-titik <span class="math inline">\(\cdots\)</span> dan <span class="math inline">\(\vdots\)</span> dibaca “dan seterusnya”, ke kanan atau ke bawah.</p>
 </div></div><p>Baris (<em>row</em>) berjalan mendatar, sedangkan kolom (<em>column</em>) berjalan tegak. Matriks diberi nama dengan huruf besar, misalnya <span class="math inline">\(A\)</span>, dan entrinya memakai huruf kecil yang sama, misalnya <span class="math inline">\(a_{12}\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.1 (Ukuran dan entri)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.1 (Ukuran dan entri)</span></div><div class="kotak-isi">
 <p>Foto huruf F pada <a href="#fig-foto-matriks" class="quarto-xref">Gambar&nbsp;<span>2.1</span></a> disimpan sebagai matriks</p>
 <p><span class="math display">\[F = \begin{bmatrix} 30 &amp; 50 &amp; 70 &amp; 200 \\ 40 &amp; 190 &amp; 195 &amp; 205 \\ 50 &amp; 60 &amp; 200 &amp; 210 \\ 60 &amp; 195 &amp; 205 &amp; 215 \\ 70 &amp; 200 &amp; 210 &amp; 220 \end{bmatrix}.\]</span></p>
 <p>Tentukan ukuran <span class="math inline">\(F\)</span>, lalu tentukan <span class="math inline">\(f_{14}\)</span> dan <span class="math inline">\(f_{41}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Matriks <span class="math inline">\(F\)</span> punya 5 baris dan 4 kolom, jadi ukurannya <span class="math inline">\(5 \times 4\)</span> dan banyaknya entri <span class="math inline">\(5 \cdot 4 = 20\)</span>. Entri <span class="math inline">\(f_{14}\)</span> ada di baris 1 kolom 4, yaitu 200. Entri <span class="math inline">\(f_{41}\)</span> ada di baris 4 kolom 1, yaitu 60. Kedua entri itu berbeda karena urutan indeks menentukan letak: baris dahulu, baru kolom.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.2 (Kesamaan dua matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.2 (Kesamaan dua matriks)</span></div><div class="kotak-isi">
 <p>Tentukan <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> agar</p>
 <p><span class="math display">\[\begin{bmatrix} x + 1 &amp; 3 \\ 4 &amp; 2y \end{bmatrix} = \begin{bmatrix} 5 &amp; 3 \\ 4 &amp; 10 \end{bmatrix}.\]</span></p>
 <p><strong>Penyelesaian.</strong> Menurut Definisi 2.1, entri yang seletak harus sama. Entri baris 1 kolom 1 memberi <span class="math inline">\(x + 1 = 5\)</span>, jadi <span class="math inline">\(x = 4\)</span>. Entri baris 2 kolom 2 memberi <span class="math inline">\(2y = 10\)</span>, jadi <span class="math inline">\(y = 5\)</span>. Dua entri lainnya, 3 dan 4, memang sudah sama di kedua ruas.</p>
@@ -668,10 +668,10 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 <li>Nilai kuis 32 mahasiswa untuk 4 kuis adalah matriks <span class="math inline">\(32 \times 4\)</span>.</li>
 <li>Foto hitam-putih berukuran 400 × 300 piksel adalah matriks dengan 120.000 entri. Entrinya disebut nilai kecerahan, dari 0 (hitam) sampai 255 (putih).</li>
 </ul>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Kata <em>matrix</em> dipakai dalam matematika oleh James Joseph Sylvester pada tahun 1850. Sebelum itu, kata ini sudah lama berarti tempat asal sesuatu. Yang “lahir” dari matriks menurut Sylvester adalah determinan, yang akan kita pelajari di Bab 11. Tidak semua orang setuju dengan nama itu. Lewis Carroll, penulis <em>Alice in Wonderland</em> yang juga matematikawan, lebih suka menyebutnya <em>block</em> <span class="citation" data-cites="miller-matrix">(<a href="bab01.html#ref-miller-matrix" role="doc-biblioref">Miller, t.t.</a>)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Foto Manusia (sekitar 15 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Foto Manusia (sekitar 15 menit)</span></div><div class="kotak-isi">
 <p>Dua belas mahasiswa berdiri membentuk 3 baris dan 4 kolom. Setiap orang memegang satu kertas, gelap atau terang, sehingga dari depan terlihat sebuah gambar.</p>
 <ol>
 <li>Dosen menyebut letak, misalnya “baris 2, kolom 3”. Orang yang berdiri di sana mengangkat kertasnya.</li>
@@ -685,7 +685,7 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 <section id="sec-jenis" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="sec-jenis"><span class="header-section-number">2.2</span> Jenis matriks dan transpose</h2>
 <p>Beberapa bentuk matriks begitu sering muncul sehingga diberi nama. Entri <span class="math inline">\(a_{11}, a_{22}, a_{33}\)</span>, dan seterusnya, yang nomor baris dan nomor kolomnya sama, membentuk <strong>diagonal utama</strong> (<em>main diagonal</em>). Letaknya miring dari kiri atas ke kanan bawah.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.2 (Jenis-jenis matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.2 (Jenis-jenis matriks)</span></div><div class="kotak-isi">
 <ol>
 <li><strong>Matriks nol</strong> (<em>zero matrix</em>) adalah matriks yang semua entrinya 0, ditulis <span class="math inline">\(0\)</span> atau <span class="math inline">\(0_{m \times n}\)</span>.</li>
 <li><strong>Matriks persegi</strong> (<em>square matrix</em>) adalah matriks yang banyaknya baris sama dengan banyaknya kolom.</li>
@@ -735,20 +735,20 @@ Tabel&nbsp;2.1: Contoh jenis matriks berukuran 2 × 2
 <p>Nama-nama ini bukan hafalan semata. Matriks identitas berperan seperti bilangan 1 pada perkalian (Subbab <a href="#sec-pengubah" class="quarto-xref"><span>2.5</span></a>), dan matriks segitiga atas adalah bentuk yang kita kejar saat menyelesaikan sistem persamaan linear di Bab 3.</p>
 <section id="transpose" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="transpose"><span class="header-section-number">2.2.1</span> Transpose</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.3 (Transpose dan matriks simetris)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.3 (Transpose dan matriks simetris)</span></div><div class="kotak-isi">
 <p><strong>Transpose</strong> matriks <span class="math inline">\(A\)</span> yang berukuran <span class="math inline">\(m \times n\)</span> adalah matriks <span class="math inline">\(A^T\)</span> berukuran <span class="math inline">\(n \times m\)</span> yang diperoleh dengan menjadikan setiap baris <span class="math inline">\(A\)</span> sebagai kolom:</p>
 <p><span class="math display">\[(A^T)_{ij} = a_{ji}.\]</span></p>
 <p>Matriks persegi yang memenuhi <span class="math inline">\(A^T = A\)</span> disebut <strong>matriks simetris</strong> (<em>symmetric matrix</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.3, hlm. 25–39, dan Subbab 1.7, hlm. 69–75)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.3, hlm. 115–117)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\(A^T\)</span> dibaca “A transpose”. Huruf <span class="math inline">\(T\)</span> di sini bukan pangkat. Lambang <span class="math inline">\((A^T)_{ij}\)</span> dibaca “entri baris i kolom j dari A transpose”. Rumusnya berkata bahwa entri itu diambil dari baris <span class="math inline">\(j\)</span> kolom <span class="math inline">\(i\)</span> matriks <span class="math inline">\(A\)</span>, jadi nomor baris dan nomor kolomnya bertukar.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.3 (Menentukan transpose)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.3 (Menentukan transpose)</span></div><div class="kotak-isi">
 <p>Tentukan transpose dari <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Baris 1, yaitu 1, 2, 3, dijadikan kolom 1. Baris 2, yaitu 4, 5, 6, dijadikan kolom 2:</p>
 <p><span class="math display">\[A^T = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}.\]</span></p>
 <p>Ukurannya berubah dari <span class="math inline">\(2 \times 3\)</span> menjadi <span class="math inline">\(3 \times 2\)</span>. Cek satu entri dengan Definisi 2.3: <span class="math inline">\((A^T)_{31} = a_{13} = 3\)</span>, dan entri baris 3 kolom 1 pada <span class="math inline">\(A^T\)</span> memang 3.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.4 (Mengenali jenis matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.4 (Mengenali jenis matriks)</span></div><div class="kotak-isi">
 <p>Sebutkan jenis setiap matriks berikut.</p>
 <p><span class="math display">\[P = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}, \quad Q = \begin{bmatrix} 1 &amp; 4 \\ 0 &amp; 2 \end{bmatrix}, \quad R = \begin{bmatrix} 2 &amp; 7 \\ 7 &amp; 1 \end{bmatrix}, \quad S = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 3 &amp; 1 &amp; 0 \end{bmatrix}.\]</span></p>
 <p><strong>Penyelesaian.</strong></p>
@@ -759,7 +759,7 @@ Tabel&nbsp;2.1: Contoh jenis matriks berukuran 2 × 2
 <li><span class="math inline">\(S\)</span> bukan matriks persegi, karena punya 2 baris dan 3 kolom. Jadi <span class="math inline">\(S\)</span> tidak termasuk diagonal, segitiga, atau simetris.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.5 (Mencari entri agar simetris)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.5 (Mencari entri agar simetris)</span></div><div class="kotak-isi">
 <p>Tentukan <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, dan <span class="math inline">\(c\)</span> agar <span class="math inline">\(\begin{bmatrix} 1 &amp; a + 2 &amp; 5 \\ 4 &amp; 0 &amp; b \\ c &amp; -1 &amp; 3 \end{bmatrix}\)</span> simetris.</p>
 <p><strong>Penyelesaian.</strong> Matriks simetris memenuhi <span class="math inline">\(a_{ij} = a_{ji}\)</span>, jadi entri yang letaknya bercermin terhadap diagonal utama harus sama. Pasangan baris 1 kolom 2 dan baris 2 kolom 1 memberi <span class="math inline">\(a + 2 = 4\)</span>, jadi <span class="math inline">\(a = 2\)</span>. Pasangan baris 1 kolom 3 dan baris 3 kolom 1 memberi <span class="math inline">\(c = 5\)</span>. Pasangan baris 2 kolom 3 dan baris 3 kolom 2 memberi <span class="math inline">\(b = -1\)</span>.</p>
 </div></div>
@@ -778,14 +778,14 @@ Gambar&nbsp;2.2: Foto huruf F dan tiga cara menyusun ulang entrinya. Angkanya ti
 </section>
 <section id="sec-jumlah-matriks" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="sec-jumlah-matriks"><span class="header-section-number">2.3</span> Penjumlahan dan perkalian skalar</h2>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.4 (Penjumlahan dan perkalian skalar matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.4 (Penjumlahan dan perkalian skalar matriks)</span></div><div class="kotak-isi">
 <p>Untuk matriks <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> yang ukurannya sama serta skalar <span class="math inline">\(k\)</span>,</p>
 <p><span class="math display">\[(A + B)_{ij} = a_{ij} + b_{ij}, \qquad (kA)_{ij} = k\,a_{ij}.\]</span></p>
 <p>Selisihnya didefinisikan sebagai <span class="math inline">\(A - B = A + (-1)B\)</span>. Matriks yang ukurannya berbeda tidak dapat dijumlahkan.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.3, hlm. 25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.3, hlm. 115–117)</span>.</p>
 </div></div>
 <p>Aturannya sama persis dengan vektor pada Definisi 1.2. Bedanya hanya letak angkanya, yang sekarang tersusun dalam baris dan kolom.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.6 (Menghitung operasi matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.6 (Menghitung operasi matriks)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 4 &amp; -1 \\ 2 &amp; 5 \end{bmatrix}\)</span>, hitung <span class="math inline">\(A + B\)</span> dan <span class="math inline">\(2A - 3B\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Penjumlahan dihitung entri demi entri:</p>
 <p><span class="math display">\[A + B = \begin{bmatrix} 1 + 4 &amp; 2 + (-1) \\ 3 + 2 &amp; 0 + 5 \end{bmatrix} = \begin{bmatrix} 5 &amp; 1 \\ 5 &amp; 5 \end{bmatrix}.\]</span></p>
@@ -811,13 +811,13 @@ Gambar&nbsp;2.3: Tiga edit pada foto huruf F. Bingkai merah menandai entri yang 
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.7 (Mengedit foto 2 × 2)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.7 (Mengedit foto 2 × 2)</span></div><div class="kotak-isi">
 <p>Sebuah foto kecil disimpan sebagai <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span>. Hitung foto yang kecerahannya ditambah 50, foto dengan kontras 1,5 kali, dan foto negatifnya.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[G + 50J = \begin{bmatrix} 150 &amp; 250 \\ 110 &amp; 230 \end{bmatrix}, \quad 1{,}5\,G = \begin{bmatrix} 150 &amp; 300 \\ 90 &amp; 270 \end{bmatrix}, \quad 255J - G = \begin{bmatrix} 155 &amp; 55 \\ 195 &amp; 75 \end{bmatrix}.\]</span></p>
 <p>Pada foto kedua, entri 300 dan 270 melewati 255. Layar memotong keduanya menjadi 255, sehingga dua piksel yang tadinya berbeda (200 dan 180) sekarang terlihat sama-sama putih. Inilah sebabnya foto yang kontrasnya terlalu tinggi kehilangan rincian di bagian yang terang.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Editor Foto Mini (sekitar 8 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Editor Foto Mini (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Atur kecerahan sampai entri pertama melewati 255. Berapa nilai <span class="math inline">\(t\)</span> saat itu, dan entri mana yang terpotong lebih dahulu?</li>
 <li>Kembalikan <span class="math inline">\(t\)</span> ke 0, lalu cari nilai <span class="math inline">\(k\)</span> terbesar yang belum memotong satu entri pun.</li>
@@ -825,7 +825,7 @@ Gambar&nbsp;2.3: Tiga edit pada foto huruf F. Bingkai merah menandai entri yang 
 </ol>
 <div class="sim" data-sim="foto"></div>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: menjumlahkan matriks yang ukurannya berbeda</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menjumlahkan matriks yang ukurannya berbeda</span></div><div class="kotak-isi">
 <p>Matriks <span class="math inline">\(2 \times 3\)</span> dan <span class="math inline">\(3 \times 2\)</span> sama-sama punya enam entri, tetapi keduanya tidak dapat dijumlahkan. Entri baris 1 kolom 3 pada matriks pertama tidak punya pasangan pada matriks kedua. Yang harus sama adalah banyaknya baris dan banyaknya kolom, bukan banyaknya entri.</p>
 </div></div>
 </section>
@@ -916,7 +916,7 @@ Gambar&nbsp;2.4: Entri baris 1 kolom 2 dari <span class="math inline">\(AB\)</sp
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.5 (Perkalian matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.5 (Perkalian matriks)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m \times r\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(r \times n\)</span>, maka <strong>hasil kali matriks</strong> (<em>matrix product</em>) <span class="math inline">\(AB\)</span> adalah matriks berukuran <span class="math inline">\(m \times n\)</span> dengan entri</p>
 <p><span class="math display">\[(AB)_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ir}b_{rj},\]</span></p>
 <p>yaitu hasil kali titik baris ke-<span class="math inline">\(i\)</span> dari <span class="math inline">\(A\)</span> dan kolom ke-<span class="math inline">\(j\)</span> dari <span class="math inline">\(B\)</span>. Jika banyaknya kolom <span class="math inline">\(A\)</span> tidak sama dengan banyaknya baris <span class="math inline">\(B\)</span>, maka <span class="math inline">\(AB\)</span> tidak terdefinisi.</p>
@@ -934,7 +934,7 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </figure>
 </div>
 <p>Mengapa angka di tengah harus sama? Setiap entri <span class="math inline">\(AB\)</span> adalah hasil kali titik antara satu baris <span class="math inline">\(A\)</span> dan satu kolom <span class="math inline">\(B\)</span>. Hasil kali titik membutuhkan dua vektor yang banyak komponennya sama. Panjang satu baris <span class="math inline">\(A\)</span> adalah banyaknya kolom <span class="math inline">\(A\)</span>, sedangkan panjang satu kolom <span class="math inline">\(B\)</span> adalah banyaknya baris <span class="math inline">\(B\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.8 (Belanja di dua toko)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.8 (Belanja di dua toko)</span></div><div class="kotak-isi">
 <p>Tulis <a href="#tbl-belanja" class="quarto-xref">Tabel&nbsp;<span>2.2</span></a> sebagai matriks <span class="math inline">\(A\)</span> dan <a href="#tbl-harga" class="quarto-xref">Tabel&nbsp;<span>2.3</span></a> sebagai matriks <span class="math inline">\(B\)</span>, lalu hitung <span class="math inline">\(AB\)</span>. Siapa yang sebaiknya belanja di toko mana?</p>
 <p><strong>Penyelesaian.</strong> Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 3\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(3 \times 2\)</span>. Angka di tengah sama-sama 3, jadi <span class="math inline">\(AB\)</span> terdefinisi dan berukuran <span class="math inline">\(2 \times 2\)</span>.</p>
 <table class="caption-top table">
@@ -971,7 +971,7 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 <p><span class="math display">\[AB = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 3 \end{bmatrix} \begin{bmatrix} 5 &amp; 4 \\ 3 &amp; 4 \\ 2 &amp; 3 \end{bmatrix} = \begin{bmatrix} 13 &amp; 12 \\ 17 &amp; 21 \end{bmatrix}.\]</span></p>
 <p>Baris hasilnya tetap berarti orang, dan kolomnya tetap berarti toko. Andi lebih hemat di Toko Q (12 ribu rupiah), sedangkan Dewi lebih hemat di Toko P (17 ribu rupiah).</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.9 (Perkalian dua matriks 2 × 2)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.9 (Perkalian dua matriks 2 × 2)</span></div><div class="kotak-isi">
 <p>Hitung <span class="math inline">\(AB\)</span> untuk <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Letakkan jari kiri pada baris <span class="math inline">\(A\)</span> dan jari kanan pada kolom <span class="math inline">\(B\)</span>. Jari kiri bergerak ke kanan, dan jari kanan bergerak ke bawah. Setiap pasangan yang ditunjuk dikalikan, lalu dijumlahkan:</p>
 <p><span class="math display">\[AB = \begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 &amp; 1 \cdot 6 + 2 \cdot 8 \\ 3 \cdot 5 + 4 \cdot 7 &amp; 3 \cdot 6 + 4 \cdot 8 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 6 + 16 \\ 15 + 28 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}.\]</span></p>
@@ -980,10 +980,10 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 <div class="oto oto-mikir maskot-veko"><span class="oto-ava"><img src="assets/img/veko-mikir.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Kalau bingung harus mulai dari mana, tanyakan dulu: entri ini ada di baris berapa dan kolom berapa? Nomor barisnya memberi tahu baris mana dari matriks kiri yang dipakai, dan nomor kolomnya memberi tahu kolom mana dari matriks kanan yang dipakai.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: mengalikan entri yang seletak</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: mengalikan entri yang seletak</span></div><div class="kotak-isi">
 <p>Perkalian matriks bukan perkalian entri demi entri. Untuk matriks pada Contoh 2.9, mengalikan entri yang seletak memberi <span class="math inline">\(\begin{bmatrix} 5 &amp; 12 \\ 21 &amp; 32 \end{bmatrix}\)</span>, padahal yang benar <span class="math inline">\(\begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. Kalau setiap entri hasilmu hanya berasal dari satu perkalian tanpa penjumlahan, ulangi hitungannya.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.10 (Memeriksa syarat ukuran)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.10 (Memeriksa syarat ukuran)</span></div><div class="kotak-isi">
 <p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(3 \times 4\)</span>, dan <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(2 \times 2\)</span>. Manakah dari <span class="math inline">\(AB\)</span>, <span class="math inline">\(BA\)</span>, <span class="math inline">\(CA\)</span>, dan <span class="math inline">\(AC\)</span> yang terdefinisi? Berapa ukurannya?</p>
 <p><strong>Penyelesaian.</strong> Tulis ukurannya berdampingan, lalu bandingkan dua angka di tengah.</p>
 <table class="caption-top table">
@@ -1040,13 +1040,13 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 <section id="urutan-perkalian-tidak-boleh-ditukar" class="level3" data-number="2.4.2">
 <h3 data-number="2.4.2" class="anchored" data-anchor-id="urutan-perkalian-tidak-boleh-ditukar"><span class="header-section-number">2.4.2</span> Urutan perkalian tidak boleh ditukar</h3>
 <p>Sekarang kita jawab pertanyaan di awal bab. Untuk bilangan biasa, <span class="math inline">\(3 \cdot 5\)</span> sama dengan <span class="math inline">\(5 \cdot 3\)</span>. Apakah matriks juga begitu?</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.11 (Menukar urutan)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.11 (Menukar urutan)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> pada Contoh 2.9, hitung <span class="math inline">\(BA\)</span> dan bandingkan dengan <span class="math inline">\(AB\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Sekarang barisnya diambil dari <span class="math inline">\(B\)</span> dan kolomnya diambil dari <span class="math inline">\(A\)</span>:</p>
 <p><span class="math display">\[BA = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 18 &amp; 10 + 24 \\ 7 + 24 &amp; 14 + 32 \end{bmatrix} = \begin{bmatrix} 23 &amp; 34 \\ 31 &amp; 46 \end{bmatrix}.\]</span></p>
 <p>Pada Contoh 2.9 diperoleh <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. Tidak ada satu entri pun yang sama, padahal matriks yang dikalikan sama.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 2.1 (Perkalian matriks tidak komutatif)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 2.1 (Perkalian matriks tidak komutatif)</span></div><div class="kotak-isi">
 <p>Pada umumnya <span class="math inline">\(AB \neq BA\)</span>. Ada tiga kemungkinan penyebabnya:</p>
 <ol>
 <li>salah satu dari <span class="math inline">\(AB\)</span> dan <span class="math inline">\(BA\)</span> tidak terdefinisi;</li>
@@ -1057,12 +1057,12 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </div></div>
 <p>Kata komutatif berarti “urutannya boleh ditukar tanpa mengubah hasil”. Contoh 2.10 memperlihatkan kemungkinan pertama: <span class="math inline">\(AB\)</span> terdefinisi, sedangkan <span class="math inline">\(BA\)</span> tidak. Contoh 2.8 memperlihatkan kemungkinan kedua: <span class="math inline">\(AB\)</span> berukuran <span class="math inline">\(2 \times 2\)</span>, sedangkan <span class="math inline">\(BA\)</span> berukuran <span class="math inline">\(3 \times 3\)</span>. Contoh 2.11 memperlihatkan kemungkinan ketiga.</p>
 <p>Jadi perkalian matriks mirip kaus kaki dan sepatu. Ada juga pasangan yang mirip topi dan jam tangan, tetapi itu pengecualian. Contohnya dua matriks diagonal:</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.12 (Pasangan yang boleh ditukar)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.12 (Pasangan yang boleh ditukar)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span> dan <span class="math inline">\(E = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}\)</span>, bandingkan <span class="math inline">\(DE\)</span> dan <span class="math inline">\(ED\)</span>.</p>
 <p><strong>Penyelesaian.</strong> <span class="math display">\[DE = \begin{bmatrix} 2 \cdot 4 &amp; 0 \\ 0 &amp; 3 \cdot 5 \end{bmatrix} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 15 \end{bmatrix}, \qquad ED = \begin{bmatrix} 4 \cdot 2 &amp; 0 \\ 0 &amp; 5 \cdot 3 \end{bmatrix} = \begin{bmatrix} 8 &amp; 0 \\ 0 &amp; 15 \end{bmatrix}.\]</span></p>
 <p>Keduanya sama. Pada matriks diagonal, setiap entri diagonal hanya bertemu pasangannya sendiri, sehingga hitungannya kembali menjadi perkalian bilangan biasa. Satu contoh yang sama tidak membuat aturan umum: kita tetap tidak boleh menukar urutan tanpa memeriksanya.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.13 (Mencari entri yang belum diketahui)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.13 (Mencari entri yang belum diketahui)</span></div><div class="kotak-isi">
 <p>Tentukan <span class="math inline">\(x\)</span> agar <span class="math inline">\(\begin{bmatrix} 1 &amp; x \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 7 \\ 0 &amp; 1 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Nilai <span class="math inline">\(x\)</span> hanya memengaruhi entri baris 1 kolom 2. Entri itu adalah hasil kali titik baris <span class="math inline">\((1, x)\)</span> dan kolom <span class="math inline">\((3, 1)\)</span>, yaitu <span class="math inline">\(1 \cdot 3 + x \cdot 1 = 3 + x\)</span>. Supaya sama dengan 7, nilai <span class="math inline">\(x\)</span> harus 4. Tiga entri lainnya sudah cocok: <span class="math inline">\(1 \cdot 1 + x \cdot 0 = 1\)</span>, <span class="math inline">\(0 \cdot 1 + 1 \cdot 0 = 0\)</span>, dan <span class="math inline">\(0 \cdot 3 + 1 \cdot 1 = 1\)</span>.</p>
 </div></div>
@@ -1070,7 +1070,7 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 <section id="mencerminkan-foto-dengan-perkalian-matriks" class="level3" data-number="2.4.3">
 <h3 data-number="2.4.3" class="anchored" data-anchor-id="mencerminkan-foto-dengan-perkalian-matriks"><span class="header-section-number">2.4.3</span> Mencerminkan foto dengan perkalian matriks</h3>
 <p>Matriks <span class="math inline">\(C = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\)</span> punya tugas khusus: menukar. Yang ditukar tergantung dari sisi mana <span class="math inline">\(C\)</span> dikalikan.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.14 (Mencerminkan foto 2 × 2)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.14 (Mencerminkan foto 2 × 2)</span></div><div class="kotak-isi">
 <p>Untuk foto <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span> dari Contoh 2.7, hitung <span class="math inline">\(GC\)</span> dan <span class="math inline">\(CG\)</span>, lalu jelaskan efeknya.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -1105,7 +1105,7 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </table>
 <p>Matriks yang sama menghasilkan dua efek yang berbeda. Dikalikan dari kanan, <span class="math inline">\(C\)</span> mengubah kolom. Dikalikan dari kiri, <span class="math inline">\(C\)</span> mengubah baris. Ini contoh nyata dari Sifat 2.1: <span class="math inline">\(GC \neq CG\)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Perkalian Matriks Langkah demi Langkah (sekitar 8 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Perkalian Matriks Langkah demi Langkah (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Klik keempat entri hasil satu per satu. Sebelum membaca hitungannya, sebutkan dulu baris dan kolom mana yang akan menyala.</li>
 <li>Tekan <strong>Tukar urutan</strong>. Berapa entri yang berubah?</li>
@@ -1120,8 +1120,8 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 <p>Sejauh ini matriks dipandang sebagai tabel. Cara pandang kedua jauh lebih penting: matriks adalah mesin yang menerima sebuah vektor dan mengeluarkan vektor baru.</p>
 <p>Kalau <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 2\)</span> dan <span class="math inline">\(\mathbf{x}\)</span> adalah vektor kolom <span class="math inline">\(2 \times 1\)</span>, maka <span class="math inline">\(A\mathbf{x}\)</span> berukuran <span class="math inline">\(2 \times 1\)</span>, jadi hasilnya vektor lagi:</p>
 <p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{bmatrix}.\]</span></p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.6 (Transformasi matriks)</div><div class="kotak-isi">
-<p>Jika <span class="math inline">\(A\)</span> adalah matriks berukuran <span class="math inline">\(m \times n\)</span>, maka aturan yang memetakan setiap vektor <span class="math inline">\(\mathbf{x}\)</span> di Rⁿ ke vektor <span class="math inline">\(A\mathbf{x}\)</span> di Rᵐ disebut <strong>transformasi matriks</strong> (<em>matrix transformation</em>). Vektor <span class="math inline">\(A\mathbf{x}\)</span> disebut <strong>bayangan</strong> (<em>image</em>) dari <span class="math inline">\(\mathbf{x}\)</span>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.6 (Transformasi matriks)</span></div><div class="kotak-isi">
+<p>Jika <span class="math inline">\(A\)</span> adalah matriks berukuran <span class="math inline">\(m \times n\)</span>, maka aturan yang memetakan setiap vektor <span class="math inline">\(\mathbf{x}\)</span> di R<sup>n</sup> ke vektor <span class="math inline">\(A\mathbf{x}\)</span> di R<sup>m</sup> disebut <strong>transformasi matriks</strong> (<em>matrix transformation</em>). Vektor <span class="math inline">\(A\mathbf{x}\)</span> disebut <strong>bayangan</strong> (<em>image</em>) dari <span class="math inline">\(\mathbf{x}\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.4, hlm. 118–121)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\(A\mathbf{x}\)</span> dibaca “A kali vektor x” atau “A x”. Memetakan berarti mengirim setiap masukan ke tepat satu keluaran.</p>
@@ -1135,16 +1135,16 @@ Gambar&nbsp;2.6: Huruf F diubah oleh empat matriks. Garis titik-titik adalah ben
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.15 (Tiga matriks, satu vektor)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.15 (Tiga matriks, satu vektor)</span></div><div class="kotak-isi">
 <p>Tentukan bayangan <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}\)</span> oleh tiga matriks pada <a href="#fig-pengubah" class="quarto-xref">Gambar&nbsp;<span>2.6</span></a>, yaitu <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math inline">\(B = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, dan <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} 2 \cdot 2 + 0 \cdot 3 \\ 0 \cdot 2 + 1 \cdot 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}, \quad B\mathbf{x} = \begin{bmatrix} -2 \\ 3 \end{bmatrix}, \quad R\mathbf{x} = \begin{bmatrix} 0 \cdot 2 + (-1) \cdot 3 \\ 1 \cdot 2 + 0 \cdot 3 \end{bmatrix} = \begin{bmatrix} -3 \\ 2 \end{bmatrix}.\]</span></p>
 <p>Matriks <span class="math inline">\(A\)</span> menggandakan komponen mendatar dan membiarkan komponen tegak, sehingga bentuknya melebar. Matriks <span class="math inline">\(B\)</span> hanya membalik tanda komponen mendatar, sehingga bentuknya tercermin terhadap sumbu <span class="math inline">\(y\)</span>. Matriks <span class="math inline">\(R\)</span> memutar vektor 90° berlawanan arah jarum jam. Putaran itu bisa diperiksa dengan hasil kali titik dari Bab 1: <span class="math inline">\((2, 3) \cdot (-3, 2) = -6 + 6 = 0\)</span>, jadi vektor lama dan vektor baru memang tegak lurus. Normanya juga tetap, yaitu <span class="math inline">\(\sqrt{13}\)</span>.</p>
 </div></div>
-<p>Matriks identitas adalah mesin yang tidak melakukan apa-apa. Untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di R²,</p>
+<p>Matriks identitas adalah mesin yang tidak melakukan apa-apa. Untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di R<sup>2</sup>,</p>
 <p><span class="math display">\[I\mathbf{x} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 1 \cdot x_1 + 0 \cdot x_2 \\ 0 \cdot x_1 + 1 \cdot x_2 \end{bmatrix} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \mathbf{x}.\]</span></p>
 <p>Dengan alasan yang sama, <span class="math inline">\(AI = A\)</span> dan <span class="math inline">\(IA = A\)</span> untuk setiap matriks <span class="math inline">\(A\)</span> yang ukurannya sesuai. Peran ini sama dengan peran bilangan 1 pada perkalian biasa. Sebaliknya, matriks nol mengirim semua vektor ke <span class="math inline">\(\mathbf{0}\)</span>, sehingga bentuk aslinya hilang sama sekali.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Matriks Pengubah Bentuk (sekitar 8 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Matriks Pengubah Bentuk (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Tekan <strong>Miring</strong>, lalu lihat titik (2, 3). Ke mana titik itu pindah? Periksa dengan hitungan tangan.</li>
 <li>Mulai dari <strong>Identitas</strong>, geser entri baris 1 kolom 1 dari 1 menuju −1. Apa yang terjadi saat nilainya tepat 0?</li>
@@ -1156,7 +1156,7 @@ Gambar&nbsp;2.6: Huruf F diubah oleh empat matriks. Garis titik-titik adalah ben
 <h3 data-number="2.5.1" class="anchored" data-anchor-id="dua-mesin-dijalankan-berurutan"><span class="header-section-number">2.5.1</span> Dua mesin dijalankan berurutan</h3>
 <p>Misalkan sebuah vektor diolah oleh matriks <span class="math inline">\(R\)</span> dahulu, lalu hasilnya diolah oleh matriks <span class="math inline">\(C\)</span>. Hasil akhirnya <span class="math inline">\(C(R\mathbf{x})\)</span>. Perkalian matriks punya sifat <span class="math inline">\(C(R\mathbf{x}) = (CR)\mathbf{x}\)</span> (Sifat 2.2 butir 3 di Subbab <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>). Artinya, dua mesin bisa digabung menjadi satu mesin, yaitu <span class="math inline">\(CR\)</span>.</p>
 <p>Perhatikan urutannya. Matriks yang bekerja lebih dahulu, yaitu <span class="math inline">\(R\)</span>, ditulis di sebelah kanan, karena <span class="math inline">\(R\)</span> harus berada tepat di samping <span class="math inline">\(\mathbf{x}\)</span>. Kita membaca hasil kali matriks dari kanan ke kiri.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.16 (Diputar lalu dicerminkan, atau sebaliknya)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.16 (Diputar lalu dicerminkan, atau sebaliknya)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> memutar 90° berlawanan arah jarum jam dan <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span> mencerminkan terhadap sumbu <span class="math inline">\(x\)</span>. Bandingkan kedua urutan untuk <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -1205,14 +1205,14 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <section id="satu-lapisan-jaringan-saraf" class="level3" data-number="2.5.2">
 <h3 data-number="2.5.2" class="anchored" data-anchor-id="satu-lapisan-jaringan-saraf"><span class="header-section-number">2.5.2</span> Satu lapisan jaringan saraf</h3>
 <p>Matriks sebagai pengubah vektor juga bekerja di dalam program yang mengenali foto. Program seperti itu dibuat dengan <strong>pembelajaran mesin</strong> (<em>machine learning</em>), yaitu cara membuat program yang mencari aturannya sendiri dari contoh data. Salah satu modelnya, <strong>jaringan saraf</strong> (<em>neural network</em>), tersusun dari beberapa lapisan. Setiap lapisan menerima sebuah vektor, mengalikannya dengan matriks, lalu menambahkan satu vektor lain.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.7 (Satu lapisan jaringan saraf)</div><div class="kotak-isi">
-<p>Satu <strong>lapisan</strong> (<em>layer</em>) jaringan saraf dengan masukan <span class="math inline">\(\mathbf{x}\)</span> di Rⁿ menghitung keluaran <span class="math inline">\(\mathbf{y}\)</span> di Rᵐ dengan rumus</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.7 (Satu lapisan jaringan saraf)</span></div><div class="kotak-isi">
+<p>Satu <strong>lapisan</strong> (<em>layer</em>) jaringan saraf dengan masukan <span class="math inline">\(\mathbf{x}\)</span> di R<sup>n</sup> menghitung keluaran <span class="math inline">\(\mathbf{y}\)</span> di R<sup>m</sup> dengan rumus</p>
 <p><span class="math display">\[\mathbf{y} = W\mathbf{x} + \mathbf{b}.\]</span></p>
-<p>Matriks <span class="math inline">\(W\)</span> berukuran <span class="math inline">\(m \times n\)</span> disebut <strong>bobot</strong> (<em>weights</em>), dan vektor <span class="math inline">\(\mathbf{b}\)</span> di Rᵐ disebut <strong>bias</strong> (<em>bias</em>).</p>
+<p>Matriks <span class="math inline">\(W\)</span> berukuran <span class="math inline">\(m \times n\)</span> disebut <strong>bobot</strong> (<em>weights</em>), dan vektor <span class="math inline">\(\mathbf{b}\)</span> di R<sup>m</sup> disebut <strong>bias</strong> (<em>bias</em>).</p>
 <p>Sumber: <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 8.1, hlm. 147–149)</span> untuk aturan berbentuk matriks kali vektor ditambah vektor; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 10.1, hlm. 372–380)</span> untuk pemakaiannya pada jaringan saraf.</p>
 </div></div>
 <p>Rumus itu dibaca “y sama dengan W kali vektor x ditambah vektor b”. Setiap baris <span class="math inline">\(W\)</span> menghasilkan satu angka keluaran, yaitu hasil kali titik baris itu dengan <span class="math inline">\(\mathbf{x}\)</span>. Bias menaikkan atau menurunkan angka itu.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.17 (Pantai atau malam hari?)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.17 (Pantai atau malam hari?)</span></div><div class="kotak-isi">
 <p>Aplikasi foto Sinta menebak jenis sebuah foto dari dua angka, yaitu tingkat kecerahan dan tingkat warna biru, masing-masing 0 sampai 10. Lapisannya memakai <span class="math inline">\(W = \begin{bmatrix} 1 &amp; 2 \\ -2 &amp; 1 \end{bmatrix}\)</span> dan <span class="math inline">\(\mathbf{b} = \begin{bmatrix} -10 \\ 8 \end{bmatrix}\)</span>. Angka pertama pada keluaran adalah nilai untuk “pantai”, dan angka kedua adalah nilai untuk “malam hari”. Aplikasi memilih jenis yang nilainya lebih besar. Apa tebakannya untuk foto dengan <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 8 \\ 6 \end{bmatrix}\)</span>?</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -1265,7 +1265,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)      <span class="co"># [[19 22] [43 50]]</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">@</span> A)      <span class="co"># [[23 34] [31 46]]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Indeks NumPy dimulai dari 0, jadi entri <span class="math inline">\(a_{12}\)</span> ditulis <code>A[0, 1]</code>. Cocokkan <code>A @ B</code> dengan Contoh 2.9 dan <code>B @ A</code> dengan Contoh 2.11.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: A * B dianggap perkalian matriks</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: A * B dianggap perkalian matriks</span></div><div class="kotak-isi">
 <p>Sama seperti pada vektor, tanda <code>*</code> mengalikan entri yang seletak. Perkalian matriks memakai tanda <code>@</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">*</span> B)    <span class="co"># [[ 5 12] [21 32]], bukan perkalian matriks</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)    <span class="co"># [[19 22] [43 50]], perkalian matriks</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1308,7 +1308,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>       judul<span class="op">=</span>[<span class="st">"asli"</span>, <span class="st">"kecerahan + 60"</span>, <span class="st">"kontras 1,5 kali"</span>, <span class="st">"negatif"</span>])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Di NumPy, <code>F + 60</code> sudah berarti setiap entri ditambah 60, jadi matriks <span class="math inline">\(J\)</span> tidak perlu dibuat. Hitung juga berapa piksel yang terpotong pada foto <code>kontras</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((kontras <span class="op">&gt;</span> <span class="dv">255</span>).<span class="bu">sum</span>(), <span class="st">"piksel dari"</span>, kontras.size)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: foto dicerahkan tetapi muncul bercak gelap</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: foto dicerahkan tetapi muncul bercak gelap</span></div><div class="kotak-isi">
 <p>Foto dimuat dengan tipe <code>uint8</code>, yaitu bilangan bulat yang hanya bisa menyimpan 0 sampai 255. Kalau hasilnya melewati 255, hitungannya berputar kembali dari 0.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>contoh <span class="op">=</span> np.array([<span class="dv">200</span>, <span class="dv">100</span>], dtype<span class="op">=</span>np.uint8)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contoh <span class="op">+</span> <span class="dv">100</span>)                  <span class="co"># [ 44 200]</span></span>
@@ -1348,7 +1348,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </section>
 <section id="pasar-kasus-sekitar-20-menit" class="level3" data-number="2.6.7">
 <h3 data-number="2.6.7" class="anchored" data-anchor-id="pasar-kasus-sekitar-20-menit"><span class="header-section-number">2.6.7</span> Pasar Kasus (sekitar 20 menit)</h3>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Pasar Kasus</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Pasar Kasus</span></div><div class="kotak-isi">
 <p>Hari ini kamu memilih tema Kasus Pilihan yang akan dikerjakan sampai akhir semester.</p>
 <ol>
 <li>Baca <a href="../katalog/index.html">katalog tema di Rencana Tugas Mahasiswa</a>. Pilih dua tema yang paling menarik bagimu.</li>
@@ -1357,7 +1357,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <li>Tulis satu kalimat: bagian mana dari temamu yang bisa ditulis sebagai matriks, dan apa arti baris serta kolomnya.</li>
 </ol>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tiket keluar (5 menit sebelum kelas usai)</span></div><div class="kotak-isi">
 <p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
 <ol>
 <li>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3 \times 2\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(2 \times 4\)</span>. Berapa ukuran <span class="math inline">\(AB\)</span>? Apakah <span class="math inline">\(BA\)</span> terdefinisi?</li>
@@ -1368,12 +1368,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </section>
 <section id="sec-mandiri2" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="sec-mandiri2"><span class="header-section-number">2.7</span> Baca mandiri</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 60 menit)</span></div><div class="kotak-isi">
 <p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
 </div></div>
 <section id="sifat-operasi-matriks" class="level3" data-number="2.7.1">
 <h3 data-number="2.7.1" class="anchored" data-anchor-id="sifat-operasi-matriks"><span class="header-section-number">2.7.1</span> Sifat operasi matriks</h3>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 2.2 (Sifat aljabar matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 2.2 (Sifat aljabar matriks)</span></div><div class="kotak-isi">
 <p>Untuk matriks <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> yang ukurannya sesuai dan skalar <span class="math inline">\(k\)</span>:</p>
 <ol>
 <li>Komutatif pada penjumlahan: <span class="math inline">\(A + B = B + A\)</span></li>
@@ -1419,7 +1419,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 2.3 (Sifat transpose)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 2.3 (Sifat transpose)</span></div><div class="kotak-isi">
 <p>Untuk matriks <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> yang ukurannya sesuai:</p>
 <ol>
 <li><span class="math inline">\((A^T)^T = A\)</span></li>
@@ -1429,7 +1429,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.4, hlm. 40–52)</span>.</p>
 </div></div>
 <p>Butir 3 membalik urutan. Alasannya bisa dilihat dari ukurannya. Kalau <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 3\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(3 \times 4\)</span>, maka <span class="math inline">\((AB)^T\)</span> berukuran <span class="math inline">\(4 \times 2\)</span>. Hasil kali <span class="math inline">\(B^T A^T\)</span> juga berukuran <span class="math inline">\(4 \times 2\)</span>, sedangkan <span class="math inline">\(A^T B^T\)</span> bahkan tidak terdefinisi, karena <span class="math inline">\(A^T\)</span> berukuran <span class="math inline">\(3 \times 2\)</span> dan <span class="math inline">\(B^T\)</span> berukuran <span class="math inline">\(4 \times 3\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.18 (Transpose sebuah hasil kali)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.18 (Transpose sebuah hasil kali)</span></div><div class="kotak-isi">
 <p>Periksa Sifat 2.3 butir 3 untuk <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Dari Contoh 2.9, <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>, jadi <span class="math inline">\((AB)^T = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}\)</span>. Ruas kanannya</p>
 <p><span class="math display">\[B^T A^T = \begin{bmatrix} 5 &amp; 7 \\ 6 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 15 + 28 \\ 6 + 16 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}.\]</span></p>
@@ -1439,7 +1439,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <section id="hasil-kali-ax-sebagai-kombinasi-linear-kolom" class="level3" data-number="2.7.2">
 <h3 data-number="2.7.2" class="anchored" data-anchor-id="hasil-kali-ax-sebagai-kombinasi-linear-kolom"><span class="header-section-number">2.7.2</span> Hasil kali Ax sebagai kombinasi linear kolom</h3>
 <p>Ada cara kedua untuk membaca <span class="math inline">\(A\mathbf{x}\)</span>. Cara ini akan menjadi kunci di Bab 5 dan Bab 6.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 2.4 (Ax adalah kombinasi linear kolom A)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 2.4 (Ax adalah kombinasi linear kolom A)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_n\)</span> adalah kolom-kolom matriks <span class="math inline">\(A\)</span>, maka</p>
 <p><span class="math display">\[A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n.\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.3, hlm. 25–39)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 1.3, hlm. 18–26)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.4, hlm. 118–121)</span>.</p>
@@ -1471,7 +1471,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.19 (Dua cara menghitung Ax)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.19 (Dua cara menghitung Ax)</span></div><div class="kotak-isi">
 <p>Hitung <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} 2 \\ 1 \end{bmatrix}\)</span> dengan dua cara.</p>
 <p><strong>Penyelesaian.</strong> Cara baris kali kolom memberi <span class="math inline">\((1 \cdot 2 + 3 \cdot 1,\ 2 \cdot 2 + 1 \cdot 1) = (5, 5)\)</span>. Cara kombinasi linear kolom memberi</p>
 <p><span class="math display">\[2 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + 1 \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 + 3 \\ 4 + 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 5 \end{bmatrix}.\]</span></p>
@@ -1480,13 +1480,13 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </section>
 <section id="pangkat-matriks" class="level3" data-number="2.7.3">
 <h3 data-number="2.7.3" class="anchored" data-anchor-id="pangkat-matriks"><span class="header-section-number">2.7.3</span> Pangkat matriks</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 2.8 (Pangkat matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.8 (Pangkat matriks)</span></div><div class="kotak-isi">
 <p>Untuk matriks persegi <span class="math inline">\(A\)</span> dan bilangan bulat positif <span class="math inline">\(n\)</span>, <strong>pangkat matriks</strong> <span class="math inline">\(A^n\)</span> adalah hasil kali <span class="math inline">\(A\)</span> dengan dirinya sendiri sebanyak <span class="math inline">\(n\)</span> faktor:</p>
 <p><span class="math display">\[A^n = \underbrace{A\,A \cdots A}_{n \text{ faktor}}, \qquad A^0 = I.\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.4, hlm. 40–52)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 10.3, hlm. 186–188)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\(A^2\)</span> dibaca “A kuadrat” dan <span class="math inline">\(A^n\)</span> dibaca “A pangkat n”. Matriksnya harus persegi supaya ukurannya cocok saat dikalikan dengan dirinya sendiri. Sebagai mesin, <span class="math inline">\(A^3\mathbf{x}\)</span> berarti <span class="math inline">\(\mathbf{x}\)</span> dimasukkan ke mesin yang sama tiga kali.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.20 (Pola pada pangkat matriks)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.20 (Pola pada pangkat matriks)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span>, hitung <span class="math inline">\(M^2\)</span> dan <span class="math inline">\(M^3\)</span>, lalu tebak <span class="math inline">\(M^{10}\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[M^2 = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}, \qquad M^3 = M^2 M = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
@@ -1499,7 +1499,7 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <p>Foto berwarna diubah menjadi hitam-putih dengan menggabungkan ketiga matriks itu:</p>
 <p><span class="math display">\[Y = 0{,}299\,R + 0{,}587\,G + 0{,}114\,B.\]</span></p>
 <p>Rumus ini memakai Definisi 2.4 saja, yaitu perkalian skalar dan penjumlahan. Bentuknya mirip kombinasi linear dari Bab 1, tetapi yang digabung adalah matriks. Bobotnya berasal dari standar televisi digital <span class="citation" data-cites="itu601">(<a href="bab01.html#ref-itu601" role="doc-biblioref">International Telecommunication Union 2011</a>)</span> dan dipakai juga oleh perintah <code>convert("L")</code> pada Langkah 2. Hijau mendapat bobot terbesar karena mata manusia paling peka terhadap cahaya hijau. Jumlah ketiga bobot itu 1, sehingga putih <span class="math inline">\((255, 255, 255)\)</span> tetap menjadi 255.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 2.21 (Dari warna ke hitam-putih)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.21 (Dari warna ke hitam-putih)</span></div><div class="kotak-isi">
 <p>Hitung nilai kecerahan oranye <span class="math inline">\((255, 140, 0)\)</span> dan biru <span class="math inline">\((40, 90, 220)\)</span> dari Contoh 1.4.</p>
 <p><strong>Penyelesaian.</strong> Untuk oranye, <span class="math inline">\(Y = 0{,}299 \cdot 255 + 0{,}587 \cdot 140 + 0{,}114 \cdot 0 = 76{,}245 + 82{,}18 + 0 = 158{,}425\)</span>, dibulatkan menjadi 158. Untuk biru, <span class="math inline">\(Y = 0{,}299 \cdot 40 + 0{,}587 \cdot 90 + 0{,}114 \cdot 220 = 11{,}96 + 52{,}83 + 25{,}08 = 89{,}87\)</span>, dibulatkan menjadi 90. Oranye tampil lebih terang daripada biru di foto hitam-putih, sesuai dengan yang kita rasakan saat melihat kedua warna itu.</p>
 </div></div>
@@ -1613,7 +1613,7 @@ Tabel&nbsp;2.4: Cara membaca lambang di Bab 2
 </figure>
 </div>
 <p>Istilah penting: matriks, entri, ukuran, vektor kolom, vektor baris, diagonal utama, matriks nol, matriks persegi, matriks diagonal, matriks identitas, matriks segitiga, transpose, matriks simetris, hasil kali matriks, komutatif, transformasi matriks, bayangan, pembelajaran mesin, jaringan saraf, lapisan, bobot, bias, pangkat matriks.</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>.</label></li>
 <li><label><input type="checkbox">Mulai Misi 1C, yaitu editor foto versi pertama. Petunjuk lengkapnya ada di Rencana Tugas Mahasiswa Misi 1 di Edlink. Seluruh Misi 1 dikumpulkan pada akhir minggu ke-4.</label></li>
@@ -1634,7 +1634,7 @@ Tabel&nbsp;2.4: Cara membaca lambang di Bab 2
 <li>Pada <span class="math inline">\(CR\mathbf{x}\)</span>, matriks mana yang bekerja lebih dahulu? Bagaimana kamu mengetahuinya?</li>
 <li>Mengapa matriks identitas disebut mesin yang tidak melakukan apa-apa?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
 <ol>
 <li>Tidak bisa dijumlahkan, karena ukurannya berbeda (Definisi 2.4). Bisa dikalikan: <span class="math inline">\(3 \times 2\)</span> dikali <span class="math inline">\(2 \times 3\)</span> menghasilkan matriks <span class="math inline">\(3 \times 3\)</span>, dan dalam urutan sebaliknya menghasilkan matriks <span class="math inline">\(2 \times 2\)</span>.</li>
 <li>Setiap entri hasil kali adalah hasil kali titik satu baris dan satu kolom, jadi harus ada penjumlahan (Definisi 2.5).</li>
@@ -1648,7 +1648,7 @@ Tabel&nbsp;2.4: Cara membaca lambang di Bab 2
 <section id="sec-latihan2" class="level2" data-number="2.10">
 <h2 data-number="2.10" class="anchored" data-anchor-id="sec-latihan2"><span class="header-section-number">2.10</span> Latihan</h2>
 <p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis langkah dan alasannya seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 2</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 2</span></div><div class="kotak-isi">
 <p>Matriks, jenis, dan transpose</p>
 <ol>
 <li>Diketahui <span class="math inline">\(K = \begin{bmatrix} 4 &amp; -1 &amp; 0 \\ 2 &amp; 7 &amp; 5 \end{bmatrix}\)</span>. Tentukan ukurannya, <span class="math inline">\(k_{12}\)</span>, <span class="math inline">\(k_{21}\)</span>, dan <span class="math inline">\(K^T\)</span>.</li>
@@ -1683,7 +1683,7 @@ Tabel&nbsp;2.4: Cara membaca lambang di Bab 2
 <li>Satu lapisan jaringan saraf memakai <span class="math inline">\(W = \begin{bmatrix} 2 &amp; -1 \\ 0 &amp; 3 \\ 1 &amp; 1 \end{bmatrix}\)</span> dan <span class="math inline">\(\mathbf{b} = \begin{bmatrix} 1 \\ -4 \\ 0 \end{bmatrix}\)</span>. Berapa banyaknya angka pada masukan dan pada keluarannya? Hitung keluarannya untuk <span class="math inline">\(\mathbf{x} = (3, 2)\)</span>.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 2</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan Bab 2</span></summary><div class="kotak-isi">
 <ol>
 <li>Ukurannya <span class="math inline">\(2 \times 3\)</span>, <span class="math inline">\(k_{12} = -1\)</span>, <span class="math inline">\(k_{21} = 2\)</span>, dan <span class="math inline">\(K^T = \begin{bmatrix} 4 &amp; 2 \\ -1 &amp; 7 \\ 0 &amp; 5 \end{bmatrix}\)</span>.</li>
 <li><span class="math inline">\(p = 6\)</span>, lalu <span class="math inline">\(6 + q = 10\)</span> memberi <span class="math inline">\(q = 4\)</span>.</li>
@@ -1776,6 +1776,7 @@ Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6 ed. Wellesley-
 <script src="assets/js/penggeserpca.js" defer=""></script>
 <script src="assets/js/kartumatriks.js" defer=""></script>
 <script src="assets/js/latihanbaru.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -589,7 +589,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 11</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 11</span></div><div class="kotak-isi">
 <p>Tujuan: setelah mempelajari bab ini, kamu mampu menghitung determinan dengan ekspansi kofaktor dan reduksi baris, memakainya untuk menentukan ada tidaknya invers, dan menyelesaikan SPL dengan aturan Cramer (Sub-CPMK 63, tingkat C3, menerapkan).</p>
 <ul>
 <li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-luas" class="quarto-xref"><span>11.1</span></a> sampai <a href="#sec-cramer" class="quarto-xref"><span>11.5</span></a>.</li>
@@ -651,19 +651,19 @@ Gambar&nbsp;11.2: Jajargenjang di dalam persegi panjang. Luasnya adalah luas per
 </tbody>
 </table>
 <p>Luas jajargenjangnya <span class="math inline">\((a + b)(c + d) - ac - bd - 2bc\)</span>. Setelah dijabarkan, yang tersisa hanya <span class="math inline">\(ad - bc\)</span>. Itulah determinan dari Definisi 4.2.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.1 (Menghitung petak)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.1 (Menghitung petak)</span></div><div class="kotak-isi">
 <p>Matriks <span class="math inline">\(A = \begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> mengubah persegi satuan menjadi jajargenjang. Hitung luasnya dengan dua cara.</p>
 <p><strong>Penyelesaian.</strong> Sisi-sisinya <span class="math inline">\((3, 1)\)</span> dan <span class="math inline">\((1, 2)\)</span>. Persegi panjang pembungkusnya berukuran <span class="math inline">\(4 \times 3\)</span>, jadi luasnya 12. Potongannya <span class="math inline">\(3 \cdot 1 = 3\)</span>, <span class="math inline">\(1 \cdot 2 = 2\)</span>, dan <span class="math inline">\(2 \cdot 1 \cdot 1 = 2\)</span>. Luas jajargenjangnya <span class="math inline">\(12 - 3 - 2 - 2 = 5\)</span>.</p>
 <p>Dengan determinan, <span class="math inline">\(\det A = 3 \cdot 2 - 1 \cdot 1 = 5\)</span>. Hasilnya sama, dan cara kedua tidak memerlukan gambar.</p>
 </div></div>
 <p>Bagaimana dengan bentuk selain persegi? Bayangkan ikan Dimas ditutup dengan petak-petak yang sangat kecil. Setiap petak berubah menjadi jajargenjang kecil, dan luas semuanya berubah dengan kelipatan yang sama. Jadi luas seluruh ikan juga berubah dengan kelipatan itu.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.1 (Determinan sebagai faktor luas)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.1 (Determinan sebagai faktor luas)</span></div><div class="kotak-isi">
 <p>Transformasi <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> dengan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(2 \times 2\)</span> mengubah luas setiap daerah menjadi</p>
 <p><span class="math display">\[\text{luas baru} = \lvert \det A \rvert \cdot \text{luas lama}.\]</span></p>
 <p>Untuk matriks <span class="math inline">\(3 \times 3\)</span>, yang berubah dengan faktor <span class="math inline">\(\lvert \det A \rvert\)</span> adalah volumenya.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.3, hlm. 212–221)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.2 (Harga tiga stiker)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.2 (Harga tiga stiker)</span></div><div class="kotak-isi">
 <p>Matriks ketiga versi stiker Dimas berturut-turut <span class="math inline">\(L = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math inline">\(H = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>, dan <span class="math inline">\(P = \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{1}{2} \end{bmatrix}\)</span>. Hitung luas dan harga setiap stiker.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -707,7 +707,7 @@ Gambar&nbsp;11.2: Jajargenjang di dalam persegi panjang. Luasnya adalah luas per
 <section id="arti-tanda-determinan" class="level3" data-number="11.1.1">
 <h3 data-number="11.1.1" class="anchored" data-anchor-id="arti-tanda-determinan"><span class="header-section-number">11.1.1</span> Arti tanda determinan</h3>
 <p>Luas tidak pernah negatif, tetapi determinan bisa. Tandanya membawa keterangan lain, yaitu apakah gambarnya terbalik.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 11.1 (Orientasi)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 11.1 (Orientasi)</span></div><div class="kotak-isi">
 <p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 2\)</span> <strong>mempertahankan orientasi</strong> (<em>orientation</em>) jika <span class="math inline">\(\det A &gt; 0\)</span>, dan <strong>membalik orientasi</strong> jika <span class="math inline">\(\det A &lt; 0\)</span>.</p>
 <p>Sumber: disesuaikan dari <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.3, hlm. 212–221)</span>.</p>
 </div></div>
@@ -722,7 +722,7 @@ Gambar&nbsp;11.3: Kiri: ikan asli. Tengah: determinan positif, ikannya diputar d
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.3 (Terbalik atau tidak)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.3 (Terbalik atau tidak)</span></div><div class="kotak-isi">
 <p>Tentukan faktor luas dan arah hadapnya: (i) <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 0 &amp; -2 \\ 2 &amp; 0 \end{bmatrix}\)</span>, (iii) <span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <ul>
@@ -731,7 +731,7 @@ Gambar&nbsp;11.3: Kiri: ikan asli. Tengah: determinan positif, ikannya diputar d
 <li>(iii) Determinannya 1. Luas dan arah hadapnya tetap. Dua cermin yang dikerjakan berurutan sama dengan putaran 180°, dan plastik yang dibalik dua kali kembali seperti semula.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Penggaris Luas (sekitar 10 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Penggaris Luas (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Seret ujung kedua panah. Samakan angka determinannya dengan banyaknya petak di dalam jajargenjang.</li>
 <li>Buat determinannya tepat 0 tanpa menjadikan salah satu panah nol. Apa yang terjadi pada ikannya?</li>
@@ -739,7 +739,7 @@ Gambar&nbsp;11.3: Kiri: ikan asli. Tengah: determinan positif, ikannya diputar d
 </ol>
 <div class="sim" data-sim="penggaris"></div>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Kertas petak yang diregangkan (sekitar 15 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Kertas petak yang diregangkan (sekitar 15 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Setiap mahasiswa mendapat satu matriks <span class="math inline">\(2 \times 2\)</span> dengan entri bulat, lalu menggambar jajargenjangnya di kertas berpetak.</li>
 <li>Tebak dahulu luasnya dengan menghitung petak, baru hitung determinannya.</li>
@@ -751,14 +751,14 @@ Gambar&nbsp;11.3: Kiri: ikan asli. Tengah: determinan positif, ikannya diputar d
 <section id="sec-kofaktor" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="sec-kofaktor"><span class="header-section-number">11.2</span> Determinan matriks 3 × 3</h2>
 <p>Untuk matriks <span class="math inline">\(3 \times 3\)</span>, determinannya adalah volume bertanda dari kotak miring yang rusuk-rusuknya ketiga kolom matriks. Menghitung volume dengan memotong-motong gambar jelas merepotkan. Untungnya ada cara menyusunnya dari determinan <span class="math inline">\(2 \times 2\)</span>.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 11.2 (Minor dan kofaktor)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 11.2 (Minor dan kofaktor)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. <strong>Minor</strong> (<em>minor</em>) entri <span class="math inline">\(a_{ij}\)</span>, ditulis <span class="math inline">\(M_{ij}\)</span>, adalah determinan matriks yang tersisa setelah baris ke-<span class="math inline">\(i\)</span> dan kolom ke-<span class="math inline">\(j\)</span> dihapus. <strong>Kofaktor</strong> (<em>cofactor</em>) entri <span class="math inline">\(a_{ij}\)</span> adalah</p>
 <p><span class="math display">\[C_{ij} = (-1)^{i+j}M_{ij}.\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.1, hlm. 118–125)</span>.</p>
 </div></div>
 <p>Faktor <span class="math inline">\((-1)^{i+j}\)</span> hanya mengatur tanda. Polanya seperti papan catur, dimulai dengan plus di kiri atas:</p>
 <p><span class="math display">\[\begin{bmatrix} + &amp; - &amp; + \\ - &amp; + &amp; - \\ + &amp; - &amp; + \end{bmatrix}.\]</span></p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 11.3 (Determinan dengan ekspansi kofaktor)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 11.3 (Determinan dengan ekspansi kofaktor)</span></div><div class="kotak-isi">
 <p>Determinan matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n \times n\)</span> adalah</p>
 <p><span class="math display">\[\det A = a_{11}C_{11} + a_{12}C_{12} + \cdots + a_{1n}C_{1n}.\]</span></p>
 <p>Cara ini disebut <strong>ekspansi kofaktor</strong> (<em>cofactor expansion</em>) sepanjang baris pertama.</p>
@@ -775,7 +775,7 @@ Gambar&nbsp;11.4: Tiga suku pada ekspansi sepanjang baris pertama. Baris dan kol
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.4 (Ekspansi sepanjang baris pertama)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.4 (Ekspansi sepanjang baris pertama)</span></div><div class="kotak-isi">
 <p>Hitung determinan <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 &amp; 3 \\ 0 &amp; 4 &amp; 1 \\ 1 &amp; 2 &amp; 5 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Hitung ketiga minornya lebih dahulu.</p>
 <table class="caption-top table">
@@ -822,19 +822,19 @@ Gambar&nbsp;11.4: Tiga suku pada ekspansi sepanjang baris pertama. Baris dan kol
 <p>Jumlahnya <span class="math inline">\(36 + 1 - 12 = 25\)</span>, jadi <span class="math inline">\(\det A = 25\)</span>.</p>
 </div></div>
 <p>Mengapa harus baris pertama? Ternyata tidak harus.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.2 (Bebas memilih baris atau kolom)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.2 (Bebas memilih baris atau kolom)</span></div><div class="kotak-isi">
 <p>Determinan sebuah matriks bisa dihitung dengan ekspansi kofaktor sepanjang baris mana pun atau kolom mana pun. Hasilnya selalu sama.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.1, hlm. 118–125)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.1, Teorema 1, hlm. 196–202)</span>.</p>
 </div></div>
 <p>Cara menghitung ini juga dikenal dengan nama <strong>ekspansi Laplace</strong> (<em>Laplace expansion</em>). Karena bebas, pilihlah baris atau kolom yang paling banyak nolnya. Entri nol membuat sukunya nol, jadi minornya tidak perlu dihitung.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.5 (Mencari kolom yang paling malas)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.5 (Mencari kolom yang paling malas)</span></div><div class="kotak-isi">
 <p>Hitung determinan <span class="math inline">\(B = \begin{bmatrix} 3 &amp; 0 &amp; 2 \\ 5 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kolom 2 punya dua nol, jadi yang tersisa hanya entri <span class="math inline">\(-1\)</span> di baris 2 kolom 2. Tandanya <span class="math inline">\((-1)^{2+2} = 1\)</span>. Hapus baris 2 dan kolom 2:</p>
 <p><span class="math display">\[\det B = -1 \cdot (3 \cdot 6 - 2 \cdot 1) = -16.\]</span></p>
 <p>Kalau memakai baris pertama, kamu harus menghitung dua minor, dan hasilnya tetap <span class="math inline">\(-16\)</span>.</p>
 </div></div>
 <p>Khusus untuk matriks <span class="math inline">\(3 \times 3\)</span>, ada cara menghafal yang lebih singkat.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.6 (Aturan Sarrus)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.6 (Aturan Sarrus)</span></div><div class="kotak-isi">
 <p>Hitung ulang determinan pada Contoh 11.4 dengan <strong>aturan Sarrus</strong> (<em>rule of Sarrus</em>): tulis ulang dua kolom pertama di sebelah kanan, jumlahkan hasil kali tiga diagonal yang turun ke kanan, lalu kurangi dengan hasil kali tiga diagonal yang turun ke kiri (<a href="#fig-sarrus" class="quarto-xref">Gambar&nbsp;<span>11.5</span></a>).</p>
 <p><strong>Penyelesaian.</strong> Diagonal yang turun ke kanan memberi <span class="math inline">\(2 \cdot 4 \cdot 5 = 40\)</span>, <span class="math inline">\(1 \cdot 1 \cdot 1 = 1\)</span>, dan <span class="math inline">\(3 \cdot 0 \cdot 2 = 0\)</span>. Diagonal yang turun ke kiri memberi <span class="math inline">\(3 \cdot 4 \cdot 1 = 12\)</span>, <span class="math inline">\(2 \cdot 1 \cdot 2 = 4\)</span>, dan <span class="math inline">\(1 \cdot 0 \cdot 5 = 0\)</span>. Jadi</p>
 <p><span class="math display">\[\det A = (40 + 1 + 0) - (12 + 4 + 0) = 25.\]</span></p>
@@ -849,16 +849,16 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: Sarrus untuk matriks 4 × 4</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: Sarrus untuk matriks 4 × 4</span></div><div class="kotak-isi">
 <p>Aturan Sarrus hanya berlaku untuk matriks <span class="math inline">\(3 \times 3\)</span>. Untuk matriks <span class="math inline">\(4 \times 4\)</span>, cara diagonal seperti itu memberi 8 suku, padahal determinannya punya 24 suku. Pakailah ekspansi kofaktor atau reduksi baris.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.7 (Volume kotak miring)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.7 (Volume kotak miring)</span></div><div class="kotak-isi">
 <p>Sebuah kotak miring punya tiga rusuk dari satu titik sudut, yaitu <span class="math inline">\((2, 0, 0)\)</span>, <span class="math inline">\((1, 3, 0)\)</span>, dan <span class="math inline">\((1, 1, 4)\)</span>. Berapa volumenya?</p>
 <p><strong>Penyelesaian.</strong> Susun ketiga rusuknya sebagai kolom:</p>
 <p><span class="math display">\[\det\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; 3 &amp; 1 \\ 0 &amp; 0 &amp; 4 \end{bmatrix} = 2 \cdot (3 \cdot 4 - 1 \cdot 0) = 24.\]</span></p>
 <p>Volumenya 24 satuan volume. Perhatikan bahwa 24 adalah hasil kali diagonal utamanya, yaitu <span class="math inline">\(2 \cdot 3 \cdot 4\)</span>. Itu bukan kebetulan.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Pilih Barisnya (sekitar 6 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Pilih Barisnya (sekitar 6 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Tekan baris atau kolom mana pun. Bandingkan hasilnya untuk keenam pilihan.</li>
 <li>Baris atau kolom mana yang memerlukan minor paling sedikit?</li>
@@ -870,12 +870,12 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 <section id="sec-det-obe" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="sec-det-obe"><span class="header-section-number">11.3</span> Determinan lewat reduksi baris</h2>
 <p>Ekspansi kofaktor cepat menjadi berat. Matriks <span class="math inline">\(4 \times 4\)</span> memerlukan empat determinan <span class="math inline">\(3 \times 3\)</span>, dan matriks <span class="math inline">\(10 \times 10\)</span> memerlukan jutaan perkalian. Reduksi baris jauh lebih hemat, asalkan kita tahu apa akibat setiap OBE.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.3 (Determinan matriks segitiga)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.3 (Determinan matriks segitiga)</span></div><div class="kotak-isi">
 <p>Determinan matriks segitiga, baik atas maupun bawah, adalah hasil kali semua entri diagonal utamanya.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.1, hlm. 118–125)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.1, Teorema 2, hlm. 196–202)</span>.</p>
 </div></div>
 <p>Alasannya sudah terlihat pada Contoh 11.7. Kolom pertama matriks segitiga atas hanya punya satu entri yang bukan nol, jadi ekspansinya hanya punya satu suku. Hal yang sama berulang pada matriks yang tersisa.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.4 (Akibat OBE pada determinan)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.4 (Akibat OBE pada determinan)</span></div><div class="kotak-isi">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 53%">
@@ -906,7 +906,7 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 </div></div>
 <p>Ketiganya masuk akal kalau determinan dibaca sebagai luas. Menukar kedua sisi jajargenjang membalik plastiknya. Memanjangkan satu sisi <span class="math inline">\(k\)</span> kali membuat luasnya <span class="math inline">\(k\)</span> kali lipat. Menambahkan kelipatan satu sisi ke sisi lain hanya menggeser miring jajargenjangnya, seperti tumpukan kartu.</p>
 <p>Rencananya sekarang jelas: ubah matriks menjadi segitiga, catat akibat setiap OBE, lalu kalikan diagonalnya.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.8 (Tanpa menukar baris)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.8 (Tanpa menukar baris)</span></div><div class="kotak-isi">
 <p>Hitung determinan <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 8 \\ 3 &amp; 8 &amp; 15 \end{bmatrix}\)</span> lewat reduksi baris.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -941,7 +941,7 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 </table>
 <p>Semua OBE-nya tidak mengubah determinan, jadi determinannya 2.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.9 (Dengan menukar baris)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.9 (Dengan menukar baris)</span></div><div class="kotak-isi">
 <p>Hitung determinan <span class="math inline">\(\begin{bmatrix} 0 &amp; 2 &amp; 4 \\ 1 &amp; 3 &amp; 5 \\ 2 &amp; 8 &amp; 9 \end{bmatrix}\)</span> lewat reduksi baris.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -976,25 +976,25 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 </table>
 <p>Ada satu penukaran, jadi determinan semula adalah <span class="math inline">\(-(-10) = 10\)</span>. Cek dengan ekspansi baris pertama: <span class="math inline">\(0 - 2(9 - 10) + 4(8 - 6) = 2 + 8 = 10\)</span>.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: lupa mencatat perkalian baris</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: lupa mencatat perkalian baris</span></div><div class="kotak-isi">
 <p>Kalau baris 2 dikalikan <span class="math inline">\(\frac{1}{3}\)</span> supaya pivotnya 1, determinan matriks yang baru hanya sepertiga determinan semula. Hasil akhirnya harus dikalikan 3 lagi. Cara termudah menghindarinya adalah tidak mengalikan baris sama sekali. Untuk determinan, pivotnya tidak perlu 1.</p>
 </div></div>
 </section>
 <section id="sec-sifat-det" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="sec-sifat-det"><span class="header-section-number">11.4</span> Sifat determinan dan invers</h2>
 <p>Sekarang kita bisa menjawab pertanyaan dari akhir Bab 10: adakah satu angka yang memberi tahu apakah sebuah matriks punya invers?</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.5 (Determinan dan invers)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.5 (Determinan dan invers)</span></div><div class="kotak-isi">
 <p>Matriks persegi <span class="math inline">\(A\)</span> punya invers jika dan hanya jika <span class="math inline">\(\det A \neq 0\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.3, hlm. 133–145)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.2, Teorema 4, hlm. 203–211)</span>.</p>
 </div></div>
 <p>Alasannya langsung dari reduksi baris. OBE bisa membalik tanda determinan atau mengalikannya dengan bilangan bukan nol, tetapi tidak pernah mengubah nol menjadi bukan nol atau sebaliknya. Kalau <span class="math inline">\(A\)</span> punya <span class="math inline">\(n\)</span> pivot, diagonal bentuk eselon barisnya tidak memuat nol, jadi determinannya bukan nol. Kalau ada pivot yang hilang, diagonalnya memuat nol, dan determinannya nol. Dengan ini, daftar pada Sifat 10.4 bertambah satu butir: <span class="math inline">\(\det A \neq 0\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.10 (Dua nilai yang merusak invers)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.10 (Dua nilai yang merusak invers)</span></div><div class="kotak-isi">
 <p>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(\begin{bmatrix} k &amp; 1 &amp; 0 \\ 1 &amp; k &amp; 0 \\ 2 &amp; 3 &amp; 1 \end{bmatrix}\)</span> tidak punya invers?</p>
 <p><strong>Penyelesaian.</strong> Kolom ketiga punya dua nol, jadi ekspansinya hanya satu suku:</p>
 <p><span class="math display">\[1 \cdot (k \cdot k - 1 \cdot 1) = k^2 - 1.\]</span></p>
 <p>Determinannya nol kalau <span class="math inline">\(k^2 = 1\)</span>, yaitu <span class="math inline">\(k = 1\)</span> atau <span class="math inline">\(k = -1\)</span>. Untuk nilai <span class="math inline">\(k\)</span> yang lain, inversnya ada.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.6 (Sifat-sifat determinan)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.6 (Sifat-sifat determinan)</span></div><div class="kotak-isi">
 <p>Untuk matriks <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(n \times n\)</span>,</p>
 <ol>
 <li><span class="math inline">\(\det(AB) = \det A \cdot \det B\)</span>;</li>
@@ -1005,11 +1005,11 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.2, hlm. 126–132, dan Subbab 2.3, hlm. 133–145)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.2, hlm. 203–211)</span>.</p>
 </div></div>
 <p>Butir 1 disebut <strong>sifat multiplikatif</strong> (<em>multiplicative property</em>), dan mudah diingat lewat luas. Kalau <span class="math inline">\(B\)</span> membuat luasnya 3 kali lipat, lalu <span class="math inline">\(A\)</span> membuatnya 2 kali lipat lagi, keduanya bersama-sama membuatnya 6 kali lipat. Butir 4 mengikuti butir 1, karena <span class="math inline">\(\det A \cdot \det(A^{-1}) = \det I = 1\)</span>. Pembatalan mengembalikan luasnya seperti semula.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.11 (Memeriksa hasil kali)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.11 (Memeriksa hasil kali)</span></div><div class="kotak-isi">
 <p>Diketahui <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 5 \end{bmatrix}\)</span>. Periksa butir 1.</p>
 <p><strong>Penyelesaian.</strong> <span class="math inline">\(\det A = 4 - 6 = -2\)</span> dan <span class="math inline">\(\det B = 10 - 0 = 10\)</span>, jadi hasil kalinya <span class="math inline">\(-20\)</span>. Sekarang hitung <span class="math inline">\(AB = \begin{bmatrix} 2 &amp; 11 \\ 6 &amp; 23 \end{bmatrix}\)</span>. Determinannya <span class="math inline">\(46 - 66 = -20\)</span>. Cocok.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.12 (Memperbesar dua kali)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.12 (Memperbesar dua kali)</span></div><div class="kotak-isi">
 <p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3 \times 3\)</span> dan <span class="math inline">\(\det A = 5\)</span>. Tentukan <span class="math inline">\(\det(2A)\)</span>, <span class="math inline">\(\det(A^{-1})\)</span>, dan <span class="math inline">\(\det(A^2)\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <ul>
@@ -1018,7 +1018,7 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 <li><span class="math inline">\(\det(A^2) = 5 \cdot 5 = 25\)</span>.</li>
 </ul>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: determinan sebuah jumlah</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: determinan sebuah jumlah</span></div><div class="kotak-isi">
 <p>Tidak ada aturan <span class="math inline">\(\det(A + B) = \det A + \det B\)</span>. Contoh terkecilnya <span class="math inline">\(A = B = I\)</span> berukuran <span class="math inline">\(2 \times 2\)</span>. Ruas kirinya <span class="math inline">\(\det(2I) = 4\)</span>, sedangkan ruas kanannya <span class="math inline">\(1 + 1 = 2\)</span>.</p>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Kuis Kilat: apa yang terjadi pada luasnya?">
@@ -1038,14 +1038,14 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 <section id="sec-cramer" class="level2" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="sec-cramer"><span class="header-section-number">11.5</span> Aturan Cramer</h2>
 <p>Determinan juga bisa memberi solusi SPL secara langsung, tanpa eliminasi dan tanpa invers.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.7 (Aturan Cramer)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.7 (Aturan Cramer)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n \times n\)</span> dengan <span class="math inline">\(\det A \neq 0\)</span>. Solusi SPL <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> adalah</p>
 <p><span class="math display">\[x_1 = \frac{\det A_1}{\det A}, \quad x_2 = \frac{\det A_2}{\det A}, \quad \dots, \quad x_n = \frac{\det A_n}{\det A},\]</span></p>
 <p>dengan <span class="math inline">\(A_j\)</span> matriks <span class="math inline">\(A\)</span> yang kolom ke-<span class="math inline">\(j\)</span>-nya diganti dengan <span class="math inline">\(\mathbf{b}\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.3, hlm. 133–145)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.3, Teorema 7, hlm. 212–221)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\(A_j\)</span> dibaca “A j”. Yang diganti selalu kolom milik peubah yang sedang dicari.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.13 (Struk kantin sekali lagi)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.13 (Struk kantin sekali lagi)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL dari Contoh 3.6, yaitu <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(3x + 4y = 20\)</span>, dengan aturan Cramer.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -1076,7 +1076,7 @@ Gambar&nbsp;11.5: Aturan Sarrus. Diagonal hijau dijumlahkan, dan diagonal merah 
 </table>
 <p>Jadi <span class="math inline">\(x = \frac{-8}{-2} = 4\)</span> dan <span class="math inline">\(y = \frac{-4}{-2} = 2\)</span>. Harga es teh 4 ribu dan gorengan 2 ribu rupiah, sama dengan hasil eliminasi.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.14 (Hanya perlu satu peubah)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.14 (Hanya perlu satu peubah)</span></div><div class="kotak-isi">
 <p>Pada SPL dari Contoh 9.3, yaitu <span class="math inline">\(2x + 4y - 2z = 6\)</span>, <span class="math inline">\(x + 3y + z = 8\)</span>, dan <span class="math inline">\(3x + 5y - 4z = 6\)</span>, tentukan <span class="math inline">\(z\)</span> saja.</p>
 <p><strong>Penyelesaian.</strong> Kolom ketiga diganti dengan <span class="math inline">\((6, 8, 6)\)</span>. Kedua determinannya dihitung sepanjang baris pertama.</p>
 <p><span class="math display">\[\det A = 2(-12 - 5) - 4(-4 - 3) - 2(5 - 9) = -34 + 28 + 8 = 2\]</span></p>
@@ -1124,14 +1124,14 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.15 (Saat aturan Cramer berhenti)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.15 (Saat aturan Cramer berhenti)</span></div><div class="kotak-isi">
 <p>Apa yang terjadi kalau aturan Cramer dipakai pada <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(3x + 6y = 30\)</span>?</p>
 <p><strong>Penyelesaian.</strong> <span class="math inline">\(\det A = 6 - 6 = 0\)</span>, jadi rumusnya meminta pembagian dengan nol. Aturan Cramer hanya memberi tahu bahwa solusinya tidak tunggal. Untuk mengetahui apakah solusinya tidak ada atau tak hingga banyaknya, kembalilah ke eliminasi. Dari Contoh 3.12 kita tahu bahwa SPL ini tidak punya solusi.</p>
 </div></div>
 <div class="oto oto-waspada maskot-veko"><span class="oto-ava"><img src="assets/img/veko-waspada.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Aturan Cramer rapi di kertas. Tolong jangan menyuruhku memakainya untuk SPL dengan 100 peubah.</p>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Gabriel Cramer menerbitkan aturan ini pada tahun 1750, dalam lampiran sebuah buku tentang kurva. Ia memerlukannya untuk mencari kurva yang melewati beberapa titik. Buku Colin Maclaurin yang terbit dua tahun sebelumnya sudah memuat rumus serupa untuk dua dan tiga peubah, sehingga ada yang berpendapat bahwa nama aturannya keliru. Pendapat itu dibantah, dan perdebatannya masih menarik untuk dibaca <span class="citation" data-cites="kosinski2001">(<a href="bab01.html#ref-kosinski2001" role="doc-biblioref">Kosinski 2001</a>)</span>.</p>
 </div></div>
 </section>
@@ -1163,7 +1163,7 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(det_reduksi(A), <span class="dv">10</span>))                <span class="co"># 25.0</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(np.linalg.det(A), <span class="dv">10</span>))              <span class="co"># 25.0</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Di Misi 3 bagian 2A, kamu menulis fungsi yang lain, yaitu <code>det_kofaktor</code>. Fungsi itu memanggil dirinya sendiri untuk menghitung setiap minor. Kedua fungsi harus memberi hasil yang sama.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: menunggu determinan yang tepat nol</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menunggu determinan yang tepat nol</span></div><div class="kotak-isi">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.det([[<span class="fl">0.1</span>, <span class="fl">0.3</span>], [<span class="fl">0.3</span>, <span class="fl">0.9</span>]]))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Baris kedua matriks ini tepat 3 kali baris pertama, jadi determinannya 0. Yang tercetak bukan 0, melainkan angka sekitar <span class="math inline">\(10^{-17}\)</span>. Penyebabnya galat pembulatan, seperti di Bab 9. Untuk memeriksa apakah sebuah matriks punya invers, lihat rank-nya dengan <code>np.linalg.matrix_rank</code>. Jangan membandingkan determinannya dengan nol.</p>
 </div></div>
@@ -1188,7 +1188,7 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(nama, <span class="bu">round</span>(luas(baru), <span class="dv">2</span>), <span class="bu">round</span>(np.linalg.det(M), <span class="dv">2</span>))</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    plt.fill(baru[:, <span class="dv">0</span>], baru[:, <span class="dv">1</span>], alpha<span class="op">=</span><span class="fl">0.4</span>, label<span class="op">=</span>nama)</span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">"equal"</span>)<span class="op">;</span> plt.legend()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Rumus luas di dalam fungsi <code>luas</code> dijelaskan di bagian baca mandiri. Bandingkan setiap luas dengan 3,3 kali determinannya. Untuk ikan yang dicerminkan, luasnya tercetak negatif, karena titik-titiknya sekarang berurutan searah jarum jam. Satu petak pada gambar mewakili <span class="math inline">\(10 \times 10\)</span> cm, jadi 3,3 petak sama dengan 330 cm².</p>
+<p>Rumus luas di dalam fungsi <code>luas</code> dijelaskan di bagian baca mandiri. Bandingkan setiap luas dengan 3,3 kali determinannya. Untuk ikan yang dicerminkan, luasnya tercetak negatif, karena titik-titiknya sekarang berurutan searah jarum jam. Satu petak pada gambar mewakili <span class="math inline">\(10 \times 10\)</span> cm, jadi 3,3 petak sama dengan 330 cm<sup>2</sup>.</p>
 </section>
 <section id="langkah-3-satu-peubah-dengan-aturan-cramer" class="level3" data-number="11.6.3">
 <h3 data-number="11.6.3" class="anchored" data-anchor-id="langkah-3-satu-peubah-dengan-aturan-cramer"><span class="header-section-number">11.6.3</span> Langkah 3: satu peubah dengan aturan Cramer</h3>
@@ -1225,7 +1225,7 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    t2 <span class="op">=</span> waktu(<span class="kw">lambda</span>: np.linalg.solve(A, b))</span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(n, <span class="st">"Cramer"</span>, <span class="bu">round</span>(t1, <span class="dv">4</span>), <span class="st">"eliminasi"</span>, <span class="bu">round</span>(t2, <span class="dv">4</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Untuk <span class="math inline">\(n\)</span> peubah, aturan Cramer memerlukan <span class="math inline">\(n + 1\)</span> determinan. Setiap determinan seberat satu eliminasi, jadi selisih waktunya makin besar kalau <span class="math inline">\(n\)</span> makin besar. Padahal di sini determinannya sudah dihitung dengan cara tercepat, bukan dengan ekspansi kofaktor.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tiket keluar (5 menit sebelum kelas usai)</span></div><div class="kotak-isi">
 <p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
 <ol>
 <li>Sebuah matriks punya determinan <span class="math inline">\(-3\)</span>. Apa yang terjadi pada luas dan arah hadap sebuah gambar?</li>
@@ -1236,13 +1236,13 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 </section>
 <section id="sec-mandiri11" class="level2" data-number="11.7">
 <h2 data-number="11.7" class="anchored" data-anchor-id="sec-mandiri11"><span class="header-section-number">11.7</span> Baca mandiri</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 60 menit)</span></div><div class="kotak-isi">
 <p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
 </div></div>
 <section id="kofaktor-untuk-matriks-yang-lebih-besar" class="level3" data-number="11.7.1">
 <h3 data-number="11.7.1" class="anchored" data-anchor-id="kofaktor-untuk-matriks-yang-lebih-besar"><span class="header-section-number">11.7.1</span> Kofaktor untuk matriks yang lebih besar</h3>
 <p>Definisi 11.3 berlaku untuk ukuran berapa pun. Determinan <span class="math inline">\(4 \times 4\)</span> disusun dari determinan <span class="math inline">\(3 \times 3\)</span>, dan seterusnya. Kuncinya sama, yaitu mencari nol.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.16 (Matriks 4 × 4 dengan banyak nol)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.16 (Matriks 4 × 4 dengan banyak nol)</span></div><div class="kotak-isi">
 <p>Hitung determinan <span class="math inline">\(\begin{bmatrix} 2 &amp; 0 &amp; 0 &amp; 1 \\ 3 &amp; 1 &amp; 4 &amp; 2 \\ 0 &amp; 0 &amp; 5 &amp; 0 \\ 1 &amp; 0 &amp; 2 &amp; 3 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kolom 2 hanya punya satu entri bukan nol, yaitu 1 di baris 2, dengan tanda <span class="math inline">\((-1)^{2+2} = 1\)</span>. Setelah baris 2 dan kolom 2 dihapus, tersisa matriks <span class="math inline">\(3 \times 3\)</span> yang baris tengahnya <span class="math inline">\((0, 5, 0)\)</span>. Ekspansi sepanjang baris itu juga hanya satu suku, dengan tanda plus:</p>
 <p><span class="math display">\[\det\begin{bmatrix} 2 &amp; 0 &amp; 1 \\ 0 &amp; 5 &amp; 0 \\ 1 &amp; 2 &amp; 3 \end{bmatrix} = 5 \cdot (2 \cdot 3 - 1 \cdot 1) = 25.\]</span></p>
@@ -1252,16 +1252,16 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 <section id="adjoin-dan-rumus-invers" class="level3" data-number="11.7.2">
 <h3 data-number="11.7.2" class="anchored" data-anchor-id="adjoin-dan-rumus-invers"><span class="header-section-number">11.7.2</span> Adjoin dan rumus invers</h3>
 <p>Rumus invers <span class="math inline">\(2 \times 2\)</span> di Bab 4 punya saudara untuk ukuran yang lebih besar.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 11.4 (Adjoin)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 11.4 (Adjoin)</span></div><div class="kotak-isi">
 <p><strong>Adjoin</strong> (<em>adjoint</em>) matriks <span class="math inline">\(A\)</span>, ditulis <span class="math inline">\(\operatorname{adj}(A)\)</span>, adalah transpose dari matriks yang entrinya kofaktor-kofaktor <span class="math inline">\(A\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.3, hlm. 133–145)</span>.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.8 (Invers dengan adjoin)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.8 (Invers dengan adjoin)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(\det A \neq 0\)</span>, maka <span class="math inline">\(A^{-1} = \dfrac{1}{\det A}\operatorname{adj}(A)\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 2.3, hlm. 133–145)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 3.3, Teorema 8, hlm. 212–221)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\(\operatorname{adj}(A)\)</span> dibaca “adjoin A”. Untuk matriks <span class="math inline">\(2 \times 2\)</span>, adjoinnya <span class="math inline">\(\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}\)</span>, persis seperti Sifat 4.2.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.17 (Invers dari sembilan kofaktor)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.17 (Invers dari sembilan kofaktor)</span></div><div class="kotak-isi">
 <p>Tentukan invers dari <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix}\)</span> dengan adjoin.</p>
 <p><strong>Penyelesaian.</strong> Hitung kesembilan kofaktornya, lalu tukar baris dengan kolom.</p>
 <p><span class="math display">\[\text{kofaktor: } \begin{bmatrix} 1 &amp; 1 &amp; -1 \\ -2 &amp; 1 &amp; 2 \\ 2 &amp; -1 &amp; 1 \end{bmatrix}, \qquad \operatorname{adj}(A) = \begin{bmatrix} 1 &amp; -2 &amp; 2 \\ 1 &amp; 1 &amp; -1 \\ -1 &amp; 2 &amp; 1 \end{bmatrix}.\]</span></p>
@@ -1272,13 +1272,13 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 <section id="luas-tanah-dari-koordinat" class="level3" data-number="11.7.3">
 <h3 data-number="11.7.3" class="anchored" data-anchor-id="luas-tanah-dari-koordinat"><span class="header-section-number">11.7.3</span> Luas tanah dari koordinat</h3>
 <p>Aplikasi peta menghitung luas sebidang tanah dari koordinat titik sudutnya. Rumusnya hanya determinan <span class="math inline">\(2 \times 2\)</span> yang dijumlahkan.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 11.9 (Luas segi banyak dari koordinat)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 11.9 (Luas segi banyak dari koordinat)</span></div><div class="kotak-isi">
 <p>Misalkan sisi-sisi sebuah segi banyak tidak saling memotong, dan titik sudutnya, berurutan berlawanan arah jarum jam, adalah <span class="math inline">\((x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\)</span>. Luasnya</p>
 <p><span class="math display">\[\frac{1}{2}\left(\det\begin{bmatrix} x_1 &amp; x_2 \\ y_1 &amp; y_2 \end{bmatrix} + \det\begin{bmatrix} x_2 &amp; x_3 \\ y_2 &amp; y_3 \end{bmatrix} + \cdots + \det\begin{bmatrix} x_n &amp; x_1 \\ y_n &amp; y_1 \end{bmatrix}\right).\]</span></p>
 <p>Sumber: diturunkan dari Sifat 11.1.</p>
 </div></div>
 <p>Alasannya, setiap determinan adalah luas jajargenjang dengan dua sisi dari titik asal, dan setengahnya adalah luas segitiga. Kalau semua segitiga itu dijumlahkan dengan tandanya, bagian di luar bangun saling menghapus, dan yang tersisa hanya bagian dalamnya.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.18 (Sebidang tanah)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.18 (Sebidang tanah)</span></div><div class="kotak-isi">
 <p>Sudut-sudut sebidang tanah berada di <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((6, 2)\)</span>, <span class="math inline">\((7, 5)\)</span>, dan <span class="math inline">\((3, 6)\)</span>, dalam puluhan meter. Berapa luasnya?</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -1312,14 +1312,14 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 </section>
 <section id="hasil-kali-silang" class="level3" data-number="11.7.4">
 <h3 data-number="11.7.4" class="anchored" data-anchor-id="hasil-kali-silang"><span class="header-section-number">11.7.4</span> Hasil kali silang</h3>
-<p>Untuk dua vektor di R³, ada satu operasi lagi yang hasilnya vektor.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 11.5 (Hasil kali silang)</div><div class="kotak-isi">
+<p>Untuk dua vektor di R<sup>3</sup>, ada satu operasi lagi yang hasilnya vektor.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 11.5 (Hasil kali silang)</span></div><div class="kotak-isi">
 <p><strong>Hasil kali silang</strong> (<em>cross product</em>) dari <span class="math inline">\(\mathbf{u} = (u_1, u_2, u_3)\)</span> dan <span class="math inline">\(\mathbf{v} = (v_1, v_2, v_3)\)</span> adalah</p>
 <p><span class="math display">\[\mathbf{u} \times \mathbf{v} = (u_2v_3 - u_3v_2,\ u_3v_1 - u_1v_3,\ u_1v_2 - u_2v_1).\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 3.5, hlm. 190–201)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\(\mathbf{u} \times \mathbf{v}\)</span> dibaca “u silang v”. Rumusnya tidak perlu dihafal. Ketiga komponennya adalah kofaktor baris pertama matriks yang baris kedua dan ketiganya <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>. Hasilnya tegak lurus dengan <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>, dan panjangnya sama dengan luas jajargenjang yang dibentuk keduanya. Dalam grafika 3D, vektor ini dipakai untuk mengetahui ke arah mana sebuah permukaan menghadap.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.19 (Arah hadap sebuah permukaan)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.19 (Arah hadap sebuah permukaan)</span></div><div class="kotak-isi">
 <p>Sebuah segitiga di dunia gim punya dua sisi <span class="math inline">\(\mathbf{u} = (1, 2, 0)\)</span> dan <span class="math inline">\(\mathbf{v} = (3, 1, 2)\)</span>. Tentukan vektor yang tegak lurus permukaannya dan luas segitiganya.</p>
 <p><strong>Penyelesaian.</strong> Tulis kedua vektor sebagai baris, lalu hitung kofaktornya:</p>
 <p><span class="math display">\[\mathbf{u} \times \mathbf{v} = (2 \cdot 2 - 0 \cdot 1,\ 0 \cdot 3 - 1 \cdot 2,\ 1 \cdot 1 - 2 \cdot 3) = (4, -2, -5).\]</span></p>
@@ -1329,7 +1329,7 @@ Gambar&nbsp;11.6: Kedua jajargenjang di kanan punya alas dan tinggi yang sama, j
 <section id="mengapa-aturan-cramer-lambat" class="level3" data-number="11.7.5">
 <h3 data-number="11.7.5" class="anchored" data-anchor-id="mengapa-aturan-cramer-lambat"><span class="header-section-number">11.7.5</span> Mengapa aturan Cramer lambat</h3>
 <p>Ekspansi kofaktor untuk matriks <span class="math inline">\(n \times n\)</span> memerlukan <span class="math inline">\(n\)</span> determinan berukuran <span class="math inline">\(n - 1\)</span>, masing-masing memerlukan <span class="math inline">\(n - 1\)</span> determinan berukuran <span class="math inline">\(n - 2\)</span>, dan seterusnya. Banyaknya suku menjadi <span class="math inline">\(n \cdot (n - 1) \cdots 2 \cdot 1\)</span>. Bilangan itu ditulis <span class="math inline">\(n!\)</span> dan dibaca “n faktorial”.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 11.20 (Dua puluh peubah saja)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 11.20 (Dua puluh peubah saja)</span></div><div class="kotak-isi">
 <p>Komputer yang mengerjakan satu triliun perkalian per detik menghitung determinan <span class="math inline">\(20 \times 20\)</span> dengan ekspansi kofaktor. Anggap setiap suku hanya memerlukan satu perkalian. Berapa lama, dan bagaimana dengan <span class="math inline">\(25 \times 25\)</span>?</p>
 <p><strong>Penyelesaian.</strong> <span class="math inline">\(20! \approx 2{,}4 \cdot 10^{18}\)</span>. Dibagi <span class="math inline">\(10^{12}\)</span> per detik, hasilnya sekitar 2,4 juta detik, atau 28 hari. Untuk <span class="math inline">\(25!\)</span>, yaitu sekitar <span class="math inline">\(1{,}55 \cdot 10^{25}\)</span>, waktunya sekitar 490 ribu tahun.</p>
 <p>Dengan reduksi baris, determinan <span class="math inline">\(25 \times 25\)</span> hanya memerlukan sekitar <span class="math inline">\(\frac{2}{3} \cdot 25^3\)</span>, yaitu sekitar 10.400 operasi. Selesai sebelum kamu mengangkat jari dari papan ketik.</p>
@@ -1414,7 +1414,7 @@ Tabel&nbsp;11.1: Cara membaca lambang di Bab 11
 </figure>
 </div>
 <p>Istilah penting: determinan, orientasi, minor, kofaktor, ekspansi kofaktor, ekspansi Laplace, aturan Sarrus, reduksi baris, sifat multiplikatif, aturan Cramer, adjoin, hasil kali silang.</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Hitung determinan matriks dari NIM-mu dengan dua cara, dan catat akibat setiap OBE (Misi 3 bagian 2A).</label></li>
 <li><label><input type="checkbox">Tulis <code>det_kofaktor</code> dan <code>cramer</code>, lalu cocokkan dengan <code>gauss_jordan</code> (Misi 3 bagian 2A dan 2B).</label></li>
@@ -1435,7 +1435,7 @@ Tabel&nbsp;11.1: Cara membaca lambang di Bab 11
 <li>Diketahui <span class="math inline">\(\det(AB) = 12\)</span> dan <span class="math inline">\(\det A = 3\)</span>. Berapa <span class="math inline">\(\det B\)</span>?</li>
 <li>Aturan Cramer memberi <span class="math inline">\(\frac{0}{5}\)</span> untuk sebuah peubah. Apakah itu masalah? Bagaimana dengan <span class="math inline">\(\frac{5}{0}\)</span>?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
 <ol>
 <li>Luasnya menjadi seperempatnya, dan arah hadapnya tetap.</li>
 <li>Kedua sisi jajargenjangnya sama, jadi jajargenjangnya gepeng dan luasnya nol.</li>
@@ -1449,7 +1449,7 @@ Tabel&nbsp;11.1: Cara membaca lambang di Bab 11
 <section id="sec-latihan11" class="level2" data-number="11.10">
 <h2 data-number="11.10" class="anchored" data-anchor-id="sec-latihan11"><span class="header-section-number">11.10</span> Latihan</h2>
 <p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 11</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 11</span></div><div class="kotak-isi">
 <p>Luas dan arah hadap</p>
 <ol>
 <li>Tentukan faktor luas dan arah hadap setiap matriks: (i) <span class="math inline">\(\begin{bmatrix} 4 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 5 \\ 1 &amp; 2 \end{bmatrix}\)</span>, (iii) <span class="math inline">\(\begin{bmatrix} 6 &amp; 3 \\ 4 &amp; 2 \end{bmatrix}\)</span>.</li>
@@ -1491,7 +1491,7 @@ Tabel&nbsp;11.1: Cara membaca lambang di Bab 11
 <li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-sifat-det" class="quarto-xref"><span>11.4</span></a> dan tulis alasannya.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 11</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan Bab 11</span></summary><div class="kotak-isi">
 <ol>
 <li>(i) <span class="math inline">\(4 - 1 = 3\)</span>: luasnya 3 kali lipat dan arah hadapnya tetap. (ii) <span class="math inline">\(2 - 5 = -3\)</span>: luasnya 3 kali lipat dan gambarnya terbalik. (iii) <span class="math inline">\(12 - 12 = 0\)</span>: gambarnya menjadi gepeng.</li>
 <li><span class="math inline">\(\det\begin{bmatrix} 6 &amp; 2 \\ 1 &amp; 4 \end{bmatrix} = 24 - 2 = 22\)</span>. Luas segitiganya setengahnya, yaitu 11.</li>
@@ -1582,6 +1582,7 @@ Sanderson, Grant. 2016. <em>Essence of Linear Algebra [Seri video]</em>. 3Blue1B
 <script src="assets/js/penggeserpca.js" defer=""></script>
 <script src="assets/js/kartumatriks.js" defer=""></script>
 <script src="assets/js/latihanbaru.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

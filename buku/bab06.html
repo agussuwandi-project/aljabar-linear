@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -595,7 +595,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Peta Bab 6</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 6</span></div><div class="kotak-isi">
 <p>Tujuan: setelah mempelajari bab ini, kamu mampu menguraikan arti bebas linear, basis, dimensi, dan rank, serta menguraikan hubungan rank, ruang null, dan teorema rank–nulitas pada data (Sub-CPMK 62, tingkat C2, memahami).</p>
 <ul>
 <li>Teori di kelas (sekitar 100 menit): Subbab <a href="#sec-bebas" class="quarto-xref"><span>6.1</span></a> sampai <a href="#sec-rank" class="quarto-xref"><span>6.4</span></a>.</li>
@@ -666,22 +666,22 @@ Tabel&nbsp;6.1: Lembar kerja tim futsal Dimas. Kolom Latihan berisi banyaknya la
 <p>Siapa yang benar? Keduanya melihat tabel yang sama, tetapi menghitung hal yang berbeda. Dimas menghitung kolom yang tampak di layar. Rani menghitung kolom yang membawa keterangan baru. Di akhir Bab 5 kita tahu bahwa vektor yang sudah ada di dalam span tidak menambah apa-apa. Bab ini memberi cara untuk menemukan vektor seperti itu, membuangnya, dan menghitung berapa yang tersisa.</p>
 <section id="sec-bebas" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="sec-bebas"><span class="header-section-number">6.1</span> Bebas dan bergantung linear</h2>
-<p>Setiap kolom pada <a href="#tbl-futsal" class="quarto-xref">Tabel&nbsp;<span>6.1</span></a> adalah vektor di R⁴, satu komponen untuk setiap pemain. Sebut kelima kolom itu <span class="math inline">\(\mathbf{g}\)</span> (Gol), <span class="math inline">\(\mathbf{a}\)</span> (Assist), <span class="math inline">\(\mathbf{p}\)</span> (Poin), <span class="math inline">\(\mathbf{l}\)</span> (Latihan), dan <span class="math inline">\(\mathbf{s}\)</span> (Skor). Sekarang perhatikan kolom Poin. Angkanya <span class="math inline">\(3 = 1 + 2\)</span>, lalu <span class="math inline">\(7 = 2 + 5\)</span>, lalu <span class="math inline">\(1 = 0 + 1\)</span>, dan <span class="math inline">\(7 = 3 + 4\)</span>. Di semua baris, Poin adalah Gol ditambah Assist:</p>
+<p>Setiap kolom pada <a href="#tbl-futsal" class="quarto-xref">Tabel&nbsp;<span>6.1</span></a> adalah vektor di R<sup>4</sup>, satu komponen untuk setiap pemain. Sebut kelima kolom itu <span class="math inline">\(\mathbf{g}\)</span> (Gol), <span class="math inline">\(\mathbf{a}\)</span> (Assist), <span class="math inline">\(\mathbf{p}\)</span> (Poin), <span class="math inline">\(\mathbf{l}\)</span> (Latihan), dan <span class="math inline">\(\mathbf{s}\)</span> (Skor). Sekarang perhatikan kolom Poin. Angkanya <span class="math inline">\(3 = 1 + 2\)</span>, lalu <span class="math inline">\(7 = 2 + 5\)</span>, lalu <span class="math inline">\(1 = 0 + 1\)</span>, dan <span class="math inline">\(7 = 3 + 4\)</span>. Di semua baris, Poin adalah Gol ditambah Assist:</p>
 <p><span class="math display">\[\mathbf{p} = \mathbf{g} + \mathbf{a}, \qquad \text{atau} \qquad \mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}.\]</span></p>
 <p>Bentuk sebelah kiri menunjuk satu kolom sebagai penumpang. Bentuk sebelah kanan lebih adil: ketiga kolom itu terikat oleh satu hubungan, dan yang mana pun bisa dihitung dari dua lainnya. Bentuk yang kanan inilah yang dipakai sebagai definisi.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.1 (Bebas linear dan bergantung linear)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 6.1 (Bebas linear dan bergantung linear)</span></div><div class="kotak-isi">
 <p>Himpunan vektor <span class="math inline">\(\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\}\)</span> disebut <strong>bebas linear</strong> (<em>linearly independent</em>) jika persamaan</p>
 <p><span class="math display">\[k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r = \mathbf{0}\]</span></p>
 <p>hanya terpenuhi oleh <span class="math inline">\(k_1 = k_2 = \cdots = k_r = 0\)</span>. Kalau persamaan itu juga terpenuhi oleh koefisien yang tidak semuanya nol, himpunan itu disebut <strong>bergantung linear</strong> (<em>linearly dependent</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 5.1, hlm. 89–90)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.3, hlm. 246–254)</span>.</p>
 </div></div>
 <p>Mengisi semua koefisien dengan nol selalu menghasilkan vektor nol. Cara itu tidak memberi tahu apa-apa, dan kita sudah mengenalnya sebagai solusi trivial (Definisi 3.7). Jadi pertanyaan sebenarnya adalah: apakah ada cara lain? Kalau ada, vektor-vektornya terikat oleh sebuah hubungan. Kalau tidak ada, setiap vektor berdiri sendiri.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.1 (Dua lampu Dimas)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.1 (Dua lampu Dimas)</span></div><div class="kotak-isi">
 <p>Periksa apakah lampu oranye <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> dan lampu biru langit <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span> dari Bab 5 bebas linear.</p>
 <p><strong>Penyelesaian.</strong> Kombinasi linearnya <span class="math inline">\(k_1\mathbf{a} + k_2\mathbf{b} = (2k_1,\ k_1 + k_2,\ 2k_2)\)</span>. Supaya hasilnya <span class="math inline">\((0, 0, 0)\)</span>, komponen pertama meminta <span class="math inline">\(k_1 = 0\)</span> dan komponen ketiga meminta <span class="math inline">\(k_2 = 0\)</span>. Tidak ada cara lain, jadi kedua lampu bebas linear. Artinya, tidak ada lampu yang bisa digantikan oleh lampu yang satunya.</p>
 </div></div>
 <p>Untuk vektor yang lebih banyak, hubungannya jarang terlihat sekilas. Tetapi persamaan pada Definisi 6.1 adalah SPL homogen, dan eliminasi bisa menyelesaikannya.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.2 (Tiga vektor yang bergantung linear)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.2 (Tiga vektor yang bergantung linear)</span></div><div class="kotak-isi">
 <p>Periksa apakah <span class="math inline">\(\mathbf{v}_1 = (1, 2, 1)\)</span>, <span class="math inline">\(\mathbf{v}_2 = (2, 5, 3)\)</span>, dan <span class="math inline">\(\mathbf{v}_3 = (1, 1, 0)\)</span> bebas linear.</p>
 <p><strong>Penyelesaian.</strong> Vektornya menjadi kolom matriks. Ruas kanannya selalu nol, jadi tidak perlu ditulis.</p>
 <table class="caption-top table">
@@ -714,14 +714,14 @@ Tabel&nbsp;6.1: Lembar kerja tim futsal Dimas. Kolom Latihan berisi banyaknya la
 <p><span class="math display">\[-3\mathbf{v}_1 + \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}, \qquad \text{sehingga} \qquad \mathbf{v}_3 = 3\mathbf{v}_1 - \mathbf{v}_2.\]</span></p>
 <p>Ketiganya bergantung linear. Cek: <span class="math inline">\(3(1, 2, 1) - (2, 5, 3) = (1, 1, 0)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.3 (Satu komponen diubah)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.3 (Satu komponen diubah)</span></div><div class="kotak-isi">
 <p>Ganti <span class="math inline">\(\mathbf{v}_3\)</span> pada Contoh 6.2 dengan <span class="math inline">\((1, 1, 1)\)</span>. Apakah ketiganya masih bergantung linear?</p>
 <p><strong>Penyelesaian.</strong> Operasinya sama:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 1 \\ 1 &amp; 3 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Sekarang setiap kolom punya pivot. Baris 3 meminta <span class="math inline">\(k_3 = 0\)</span>, lalu baris 2 meminta <span class="math inline">\(k_2 = 0\)</span>, dan baris 1 meminta <span class="math inline">\(k_1 = 0\)</span>. Hanya solusi trivial yang ada, jadi ketiganya bebas linear. Satu angka yang berubah sudah cukup untuk memutus hubungannya.</p>
 </div></div>
 <p>Kedua contoh itu memperlihatkan ujinya. Kita tidak perlu mencari koefisiennya, cukup melihat apakah ada kolom tanpa pivot.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.1 (Uji bebas linear dengan pivot)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.1 (Uji bebas linear dengan pivot)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks yang kolom-kolomnya <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. Ketiga pernyataan berikut sama artinya.</p>
 <ol>
 <li>Vektor <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> bebas linear.</li>
@@ -734,7 +734,7 @@ Tabel&nbsp;6.1: Lembar kerja tim futsal Dimas. Kolom Latihan berisi banyaknya la
 <section id="siapa-yang-menumpang" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="siapa-yang-menumpang"><span class="header-section-number">6.1.1</span> Siapa yang menumpang</h3>
 <p>Definisi 6.1 tidak menyebut kata “menumpang” atau “mubazir”. Sifat berikut menghubungkan keduanya.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.2 (Ciri himpunan bergantung linear)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.2 (Ciri himpunan bergantung linear)</span></div><div class="kotak-isi">
 <p>Himpunan yang berisi dua vektor atau lebih bergantung linear jika dan hanya jika paling sedikit satu vektornya adalah kombinasi linear dari vektor lainnya.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.3, hlm. 246–254)</span>.</p>
 </div></div>
@@ -775,21 +775,21 @@ Tabel&nbsp;6.1: Lembar kerja tim futsal Dimas. Kolom Latihan berisi banyaknya la
 <img src="assets/img/fig-bebas.svg" class="img-fluid figure-img" alt="Tiga panel. Kiri: u = (3, 1) dan v = (1, 2) menunjuk arah berbeda. Tengah: u = (2, 1) dan v = (−4, −2) terletak pada satu garis. Kanan: u, v, dan w = (4, 3); jalan u lalu v lalu mundur sepanjang w kembali ke titik asal.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bebas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua vektor yang searah bergantung linear. Kanan: tiga vektor di R² selalu bergantung linear, dan ketiganya bisa disusun menjadi jalan yang kembali ke titik awal. Sumber: dibuat penulis.
+Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua vektor yang searah bergantung linear. Kanan: tiga vektor di R<sup>2</sup> selalu bergantung linear, dan ketiganya bisa disusun menjadi jalan yang kembali ke titik awal. Sumber: dibuat penulis.
 </figcaption>
 </figure>
 </div>
 <p>Untuk vektor yang sedikit, sering kali jawabannya bisa diketahui tanpa eliminasi.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.3 (Tiga jalan pintas)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.3 (Tiga jalan pintas)</span></div><div class="kotak-isi">
 <ol>
 <li>Himpunan yang memuat vektor nol pasti bergantung linear.</li>
 <li>Dua vektor bergantung linear jika dan hanya jika salah satunya kelipatan yang lain.</li>
-<li>Di Rⁿ, himpunan yang berisi lebih dari <span class="math inline">\(n\)</span> vektor pasti bergantung linear.</li>
+<li>Di R<sup>n</sup>, himpunan yang berisi lebih dari <span class="math inline">\(n\)</span> vektor pasti bergantung linear.</li>
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.4, hlm. 228–237)</span>.</p>
 </div></div>
 <p>Alasannya pendek. Untuk butir 1, beri koefisien 1 pada vektor nol dan 0 pada yang lain. Hasilnya vektor nol, padahal ada koefisien yang tidak nol. Butir 2 adalah Sifat 6.2 untuk dua vektor. Untuk butir 3, SPL homogennya punya lebih banyak peubah daripada persamaan, dan menurut Sifat 3.4 SPL seperti itu selalu punya solusi selain nol.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.4 (Memutuskan tanpa eliminasi)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.4 (Memutuskan tanpa eliminasi)</span></div><div class="kotak-isi">
 <p>Tentukan apakah himpunan berikut bebas linear: (i) <span class="math inline">\(\{(3, -1), (-6, 2)\}\)</span>, (ii) <span class="math inline">\(\{(1, 4, 0), (0, 0, 0), (2, 1, 5)\}\)</span>, (iii) <span class="math inline">\(\{(1, 0), (2, 3), (5, -1)\}\)</span>, dan (iv) <span class="math inline">\(\{(1, 2, 0), (2, 1, 0)\}\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -819,7 +819,7 @@ Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua ve
 <tr class="odd">
 <td style="text-align: center;">(iii)</td>
 <td style="text-align: left;">bergantung linear</td>
-<td style="text-align: left;">tiga vektor di R²</td>
+<td style="text-align: left;">tiga vektor di R<sup>2</sup></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">(iv)</td>
@@ -829,17 +829,17 @@ Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua ve
 </tbody>
 </table>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: memeriksa sepasang demi sepasang</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: memeriksa sepasang demi sepasang</span></div><div class="kotak-isi">
 <p>Vektor <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, dan <span class="math inline">\((1, 1)\)</span> tidak ada yang searah. Setiap pasangnya bebas linear. Walaupun begitu, ketiganya bersama-sama bergantung linear, karena <span class="math inline">\((1, 1) = (1, 0) + (0, 1)\)</span>. Jalan pintas “salah satunya kelipatan yang lain” hanya berlaku untuk dua vektor. Untuk tiga vektor atau lebih, periksa semuanya sekaligus.</p>
 </div></div>
 <p>Uji ini juga berlaku di ruang vektor yang lain. Untuk polinom, syaratnya diperiksa pada koefisien setiap pangkat, seperti di Bab 5.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.5 (Bebas linear di ruang polinom)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.5 (Bebas linear di ruang polinom)</span></div><div class="kotak-isi">
 <p>Periksa apakah <span class="math inline">\(1 + x\)</span>, <span class="math inline">\(1 - x\)</span>, dan <span class="math inline">\(1 + x^2\)</span> bebas linear di <span class="math inline">\(P_2\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kombinasi linearnya</p>
 <p><span class="math display">\[k_1(1 + x) + k_2(1 - x) + k_3(1 + x^2) = (k_1 + k_2 + k_3) + (k_1 - k_2)x + k_3x^2.\]</span></p>
 <p>Supaya hasilnya polinom nol, ketiga koefisiennya harus nol. Koefisien <span class="math inline">\(x^2\)</span> memberi <span class="math inline">\(k_3 = 0\)</span>. Koefisien <span class="math inline">\(x\)</span> memberi <span class="math inline">\(k_1 = k_2\)</span>. Bilangan tetapnya memberi <span class="math inline">\(k_1 + k_2 = 0\)</span>, jadi <span class="math inline">\(2k_1 = 0\)</span> dan <span class="math inline">\(k_1 = k_2 = 0\)</span>. Ketiga polinom itu bebas linear.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kegiatan kelas: Tim Peniru (sekitar 10 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Tim Peniru (sekitar 10 menit)</span></div><div class="kotak-isi">
 <p>Empat mahasiswa maju. Masing-masing memegang kartu besar bertuliskan satu vektor: <span class="math inline">\((1, 0, 3)\)</span>, <span class="math inline">\((0, 2, 1)\)</span>, <span class="math inline">\((1, 2, 4)\)</span>, dan <span class="math inline">\((2, -2, 5)\)</span>.</p>
 <ol>
 <li>Kelas mencari satu orang yang kartunya bisa ditiru dengan menggabungkan kartu yang lain. Sebutkan rumusnya, lalu orang itu boleh duduk.</li>
@@ -865,7 +865,7 @@ Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua ve
 <section id="sec-basis" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="sec-basis"><span class="header-section-number">6.2</span> Basis dan dimensi</h2>
 <p>Di akhir permainan Tim Peniru, orang yang masih berdiri punya dua keistimewaan. Tidak ada lagi yang mubazir di antara mereka. Span mereka juga masih sama dengan span keempat kartu di awal, karena yang duduk hanya orang yang bisa ditiru. Kumpulan seperti ini punya nama.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.2 (Basis)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 6.2 (Basis)</span></div><div class="kotak-isi">
 <p>Himpunan vektor <span class="math inline">\(B\)</span> di ruang vektor <span class="math inline">\(V\)</span> disebut <strong>basis</strong> (<em>basis</em>) untuk <span class="math inline">\(V\)</span> jika kedua syarat berikut terpenuhi.</p>
 <ol>
 <li><span class="math inline">\(B\)</span> bebas linear.</li>
@@ -874,32 +874,32 @@ Gambar&nbsp;6.1: Kiri: dua vektor yang tidak searah bebas linear. Tengah: dua ve
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.5, hlm. 238–247)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 5.2, hlm. 91–94)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.3, hlm. 246–254)</span>.</p>
 </div></div>
 <p>Syarat 1 berarti tidak kelebihan, dan syarat 2 berarti tidak kekurangan. Basis adalah kumpulan yang pas.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.6 (Basis standar)</div><div class="kotak-isi">
-<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span>, <span class="math inline">\(\mathbf{e}_2 = (0, 1, 0)\)</span>, dan <span class="math inline">\(\mathbf{e}_3 = (0, 0, 1)\)</span> adalah basis untuk R³.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.6 (Basis standar)</span></div><div class="kotak-isi">
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span>, <span class="math inline">\(\mathbf{e}_2 = (0, 1, 0)\)</span>, dan <span class="math inline">\(\mathbf{e}_3 = (0, 0, 1)\)</span> adalah basis untuk R<sup>3</sup>.</p>
 <p><strong>Penyelesaian.</strong> Kombinasi linearnya <span class="math inline">\(k_1\mathbf{e}_1 + k_2\mathbf{e}_2 + k_3\mathbf{e}_3 = (k_1, k_2, k_3)\)</span>. Hasilnya vektor nol hanya kalau ketiga koefisiennya nol, jadi ketiganya bebas linear. Setiap <span class="math inline">\((x, y, z)\)</span> juga bisa dibuat, yaitu dengan koefisien <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, dan <span class="math inline">\(z\)</span>. Kedua syarat terpenuhi.</p>
 </div></div>
-<p>Lambang <span class="math inline">\(\mathbf{e}_1\)</span> dibaca “e satu”. Vektor <span class="math inline">\(\mathbf{e}_1, \dots, \mathbf{e}_n\)</span> di Rⁿ disebut <strong>basis standar</strong> (<em>standard basis</em>). Vektor ini adalah kolom-kolom matriks identitas. Basis standar yang paling sering dipakai, tetapi bukan satu-satunya.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.7 (Basis lain untuk R²)</div><div class="kotak-isi">
-<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> dan <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> adalah basis untuk R².</p>
-<p><strong>Penyelesaian.</strong> Menurut Contoh 5.5, kedua vektor ini merentang seluruh R². Tidak satu pun kelipatan yang lain, jadi keduanya bebas linear (Sifat 6.3 butir 2). Kedua syarat terpenuhi. Inilah dua lompatan kuda yang pilih-pilih di Bab 5.</p>
+<p>Lambang <span class="math inline">\(\mathbf{e}_1\)</span> dibaca “e satu”. Vektor <span class="math inline">\(\mathbf{e}_1, \dots, \mathbf{e}_n\)</span> di R<sup>n</sup> disebut <strong>basis standar</strong> (<em>standard basis</em>). Vektor ini adalah kolom-kolom matriks identitas. Basis standar yang paling sering dipakai, tetapi bukan satu-satunya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.7 (Basis lain untuk R<sup>2</sup>)</span></div><div class="kotak-isi">
+<p>Tunjukkan bahwa <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> dan <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> adalah basis untuk R<sup>2</sup>.</p>
+<p><strong>Penyelesaian.</strong> Menurut Contoh 5.5, kedua vektor ini merentang seluruh R<sup>2</sup>. Tidak satu pun kelipatan yang lain, jadi keduanya bebas linear (Sifat 6.3 butir 2). Kedua syarat terpenuhi. Inilah dua lompatan kuda yang pilih-pilih di Bab 5.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.8 (Kurang satu dan lebih satu)</div><div class="kotak-isi">
-<p>Jelaskan mengapa (i) <span class="math inline">\(\{(1, 0, 0), (0, 1, 0)\}\)</span> bukan basis untuk R³ dan (ii) <span class="math inline">\(\{(1, 0), (0, 1), (1, 1)\}\)</span> bukan basis untuk R².</p>
-<p><strong>Penyelesaian.</strong> Himpunan (i) bebas linear, tetapi tidak merentang R³. Komponen ketiganya selalu 0, jadi <span class="math inline">\((0, 0, 1)\)</span> tidak bisa dibuat. Himpunan (ii) merentang R², tetapi bergantung linear, karena vektor ketiganya jumlah dua vektor pertama. Yang pertama kekurangan, dan yang kedua kelebihan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.8 (Kurang satu dan lebih satu)</span></div><div class="kotak-isi">
+<p>Jelaskan mengapa (i) <span class="math inline">\(\{(1, 0, 0), (0, 1, 0)\}\)</span> bukan basis untuk R<sup>3</sup> dan (ii) <span class="math inline">\(\{(1, 0), (0, 1), (1, 1)\}\)</span> bukan basis untuk R<sup>2</sup>.</p>
+<p><strong>Penyelesaian.</strong> Himpunan (i) bebas linear, tetapi tidak merentang R<sup>3</sup>. Komponen ketiganya selalu 0, jadi <span class="math inline">\((0, 0, 1)\)</span> tidak bisa dibuat. Himpunan (ii) merentang R<sup>2</sup>, tetapi bergantung linear, karena vektor ketiganya jumlah dua vektor pertama. Yang pertama kekurangan, dan yang kedua kelebihan.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.9 (Basis sebuah subruang)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.9 (Basis sebuah subruang)</span></div><div class="kotak-isi">
 <p>Tentukan basis untuk himpunan semua <span class="math inline">\((x, y, z)\)</span> dengan <span class="math inline">\(x + y - 2z = 0\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Pada Contoh 5.19 himpunan ini ditulis sebagai <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>, jadi syarat merentang sudah terpenuhi. Kedua vektornya bukan kelipatan satu sama lain, jadi bebas linear. Maka <span class="math inline">\(\{(-1, 1, 0), (2, 0, 1)\}\)</span> adalah basisnya.</p>
 </div></div>
 <section id="dimensi-bilangan-yang-tidak-pernah-berubah" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="dimensi-bilangan-yang-tidak-pernah-berubah"><span class="header-section-number">6.2.1</span> Dimensi: bilangan yang tidak pernah berubah</h3>
 <p>Satu ruang bisa punya banyak basis. Pada permainan Tim Peniru, orang yang tersisa bisa berbeda-beda, tergantung siapa yang duduk lebih dahulu. Tetapi banyaknya selalu dua. Ini bukan kebetulan.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.4 (Semua basis sama banyak)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.4 (Semua basis sama banyak)</span></div><div class="kotak-isi">
 <p>Jika ruang vektor <span class="math inline">\(V\)</span> punya basis yang terdiri dari <span class="math inline">\(n\)</span> vektor, setiap basis <span class="math inline">\(V\)</span> yang lain juga terdiri dari <span class="math inline">\(n\)</span> vektor.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
 <p>Buktinya ada di Subbab <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>. Karena banyaknya selalu sama, bilangan itu layak diberi nama.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.3 (Dimensi)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 6.3 (Dimensi)</span></div><div class="kotak-isi">
 <p><strong>Dimensi</strong> (<em>dimension</em>) ruang vektor <span class="math inline">\(V\)</span> adalah banyaknya vektor dalam sebuah basis <span class="math inline">\(V\)</span>, dan ditulis <span class="math inline">\(\dim V\)</span>. Ruang yang hanya berisi vektor nol berdimensi 0.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
@@ -925,7 +925,7 @@ Tabel&nbsp;6.2: Dimensi beberapa ruang vektor
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Rⁿ</td>
+<td style="text-align: left;">R<sup>n</sup></td>
 <td style="text-align: left;"><span class="math inline">\(\mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_n\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(n\)</span></td>
 </tr>
@@ -955,26 +955,26 @@ Tabel&nbsp;6.2: Dimensi beberapa ruang vektor
 </figure>
 </div>
 <p>Dimensi <span class="math inline">\(P_2\)</span> adalah 3, bukan 2, karena bilangan tetap ikut dihitung. Dimensi <span class="math inline">\(M_{23}\)</span> adalah 6, sebanyak entrinya.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.10 (Dimensi ruang matriks simetris)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.10 (Dimensi ruang matriks simetris)</span></div><div class="kotak-isi">
 <p>Tentukan dimensi ruang semua matriks simetris <span class="math inline">\(2 \times 2\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Pada Contoh 5.20 ruang ini ditulis sebagai span dari tiga matriks:</p>
 <p><span class="math display">\[\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} = a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Hasilnya matriks nol hanya kalau <span class="math inline">\(a = b = c = 0\)</span>, jadi ketiga matriks itu bebas linear. Basisnya terdiri dari tiga matriks, dan dimensinya 3. Matriks <span class="math inline">\(2 \times 2\)</span> biasa punya dimensi 4. Syarat simetris mengurangi satu.</p>
 </div></div>
 <p>Kalau dimensinya sudah diketahui, memeriksa basis menjadi lebih ringan.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.5 (Cukup satu syarat)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.5 (Cukup satu syarat)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(\dim V = n\)</span>. Himpunan yang terdiri dari tepat <span class="math inline">\(n\)</span> vektor di <span class="math inline">\(V\)</span> bebas linear jika dan hanya jika himpunan itu merentang <span class="math inline">\(V\)</span>. Jadi untuk <span class="math inline">\(n\)</span> vektor, satu syarat saja sudah cukup untuk memastikan basis.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.11 (Memeriksa basis R³)</div><div class="kotak-isi">
-<p>Apakah <span class="math inline">\((1, 2, 1)\)</span>, <span class="math inline">\((2, 5, 3)\)</span>, dan <span class="math inline">\((1, 1, 1)\)</span> basis untuk R³?</p>
-<p><strong>Penyelesaian.</strong> Ya. Contoh 6.3 menunjukkan bahwa ketiganya bebas linear. Banyaknya tiga, sama dengan dimensi R³. Menurut Sifat 6.5 ketiganya otomatis merentang R³.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.11 (Memeriksa basis R<sup>3</sup>)</span></div><div class="kotak-isi">
+<p>Apakah <span class="math inline">\((1, 2, 1)\)</span>, <span class="math inline">\((2, 5, 3)\)</span>, dan <span class="math inline">\((1, 1, 1)\)</span> basis untuk R<sup>3</sup>?</p>
+<p><strong>Penyelesaian.</strong> Ya. Contoh 6.3 menunjukkan bahwa ketiganya bebas linear. Banyaknya tiga, sama dengan dimensi R<sup>3</sup>. Menurut Sifat 6.5 ketiganya otomatis merentang R<sup>3</sup>.</p>
 </div></div>
 </section>
 <section id="koordinat-alamat-menurut-sebuah-basis" class="level3" data-number="6.2.2">
 <h3 data-number="6.2.2" class="anchored" data-anchor-id="koordinat-alamat-menurut-sebuah-basis"><span class="header-section-number">6.2.2</span> Koordinat: alamat menurut sebuah basis</h3>
-<p>Mengapa basis harus bebas linear? Kalau tujuannya hanya merentang, kelebihan satu vektor tampaknya tidak merugikan. Contoh 5.10 memperlihatkan kerugiannya: dengan tiga vektor di R², satu titik bisa ditulis dengan tak hingga banyaknya cara. Dengan basis, caranya hanya satu.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.6 (Penulisan yang tunggal)</div><div class="kotak-isi">
+<p>Mengapa basis harus bebas linear? Kalau tujuannya hanya merentang, kelebihan satu vektor tampaknya tidak merugikan. Contoh 5.10 memperlihatkan kerugiannya: dengan tiga vektor di R<sup>2</sup>, satu titik bisa ditulis dengan tak hingga banyaknya cara. Dengan basis, caranya hanya satu.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.6 (Penulisan yang tunggal)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \mathbf{b}_2, \dots, \mathbf{b}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span>. Setiap vektor <span class="math inline">\(\mathbf{v}\)</span> di <span class="math inline">\(V\)</span> bisa ditulis sebagai kombinasi linear <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span> dengan tepat satu cara.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.5, hlm. 238–247)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.4, hlm. 255–264)</span>.</p>
 </div></div>
@@ -1009,13 +1009,13 @@ Tabel&nbsp;6.2: Dimensi beberapa ruang vektor
 </tbody>
 </table>
 <p>Karena koefisiennya hanya satu susunan, koefisien itu bisa dipakai sebagai alamat.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.4 (Koordinat)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 6.4 (Koordinat)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> basis untuk <span class="math inline">\(V\)</span> dengan urutan yang tetap, dan <span class="math inline">\(\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_n\mathbf{b}_n\)</span>. Bilangan <span class="math inline">\(c_1, \dots, c_n\)</span> disebut <strong>koordinat</strong> (<em>coordinates</em>) <span class="math inline">\(\mathbf{v}\)</span> terhadap basis <span class="math inline">\(B\)</span>, dan ditulis</p>
 <p><span class="math display">\[[\mathbf{v}]_B = (c_1, c_2, \dots, c_n).\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.5, hlm. 238–247)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.4, hlm. 255–264)</span>.</p>
 </div></div>
 <p>Lambang <span class="math inline">\([\mathbf{v}]_B\)</span> dibaca “koordinat v terhadap basis B”. Komponen yang kita pakai sejak Bab 1 adalah koordinat terhadap basis standar.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.12 (Satu titik, dua alamat)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.12 (Satu titik, dua alamat)</span></div><div class="kotak-isi">
 <p>Tentukan koordinat <span class="math inline">\(\mathbf{p} = (4, 3)\)</span> terhadap basis <span class="math inline">\(B = \{(1, 2), (2, -1)\}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kita mencari <span class="math inline">\(c_1\)</span> dan <span class="math inline">\(c_2\)</span> dengan <span class="math inline">\(c_1(1, 2) + c_2(2, -1) = (4, 3)\)</span>. Contoh 5.5 sudah menjawabnya, yaitu <span class="math inline">\(c_1 = 2\)</span> dan <span class="math inline">\(c_2 = 1\)</span>. Jadi <span class="math inline">\([\mathbf{p}]_B = (2, 1)\)</span>. Titiknya tidak pindah. Yang berubah hanya petanya: dari titik asal, melangkahlah dua kali sepanjang <span class="math inline">\((1, 2)\)</span> dan satu kali sepanjang <span class="math inline">\((2, -1)\)</span> (<a href="#fig-koordinat" class="quarto-xref">Gambar&nbsp;<span>6.2</span></a>).</p>
 </div></div>
@@ -1029,12 +1029,12 @@ Gambar&nbsp;6.2: Titik yang sama di dua peta. Di peta biasa alamatnya <span clas
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.13 (Koordinat sebuah polinom)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.13 (Koordinat sebuah polinom)</span></div><div class="kotak-isi">
 <p>Tentukan koordinat <span class="math inline">\(p = 4 + 3x + x^2\)</span> terhadap basis <span class="math inline">\(B = \{1,\ 1 + x,\ 1 + x + x^2\}\)</span> di <span class="math inline">\(P_2\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Tulis <span class="math inline">\(c_1 + c_2(1 + x) + c_3(1 + x + x^2) = 4 + 3x + x^2\)</span>. Hanya suku ketiga yang memuat <span class="math inline">\(x^2\)</span>, jadi <span class="math inline">\(c_3 = 1\)</span>. Koefisien <span class="math inline">\(x\)</span> memberi <span class="math inline">\(c_2 + c_3 = 3\)</span>, jadi <span class="math inline">\(c_2 = 2\)</span>. Bilangan tetapnya memberi <span class="math inline">\(c_1 + c_2 + c_3 = 4\)</span>, jadi <span class="math inline">\(c_1 = 1\)</span>. Maka <span class="math inline">\([p]_B = (1, 2, 1)\)</span>.</p>
 </div></div>
 <p>Urutan basis ikut menentukan. Kalau urutan vektornya ditukar, urutan koordinatnya ikut tertukar.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Dua Alamat (sekitar 8 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Dua Alamat (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Seret titik P ke beberapa tempat dan bandingkan kedua alamatnya. Di mana kedua alamat itu sama?</li>
 <li>Ganti basisnya dengan menyeret u dan v. Cari basis yang membuat alamat <span class="math inline">\((4, 3)\)</span> menjadi <span class="math inline">\((1, 1)\)</span>.</li>
@@ -1052,12 +1052,12 @@ Gambar&nbsp;6.2: Titik yang sama di dua peta. Di peta biasa alamatnya <span clas
 <p>Sekarang kita kembali ke lembar kerja Dimas. Tuliskan sebagai matriks, dengan baris untuk pemain dan kolom untuk Gol, Assist, Poin, Latihan, dan Skor:</p>
 <p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 2 &amp; 5 &amp; 7 &amp; 2 &amp; 11 \\ 0 &amp; 1 &amp; 1 &amp; 1 &amp; 2 \\ 3 &amp; 4 &amp; 7 &amp; 2 &amp; 12 \end{bmatrix}.\]</span></p>
 <p>Di dalam satu matriks seperti ini tersembunyi tiga ruang vektor.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.5 (Ruang kolom, ruang baris, dan ruang null)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 6.5 (Ruang kolom, ruang baris, dan ruang null)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(m \times n\)</span>.</p>
 <ol>
-<li><strong>Ruang kolom</strong> (<em>column space</em>) <span class="math inline">\(A\)</span> adalah span dari kolom-kolom <span class="math inline">\(A\)</span>. Ruang ini subruang Rᵐ.</li>
-<li><strong>Ruang baris</strong> (<em>row space</em>) <span class="math inline">\(A\)</span> adalah span dari baris-baris <span class="math inline">\(A\)</span>. Ruang ini subruang Rⁿ.</li>
-<li><strong>Ruang null</strong> (<em>null space</em>) <span class="math inline">\(A\)</span> adalah himpunan semua solusi SPL homogen <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. Ruang ini subruang Rⁿ.</li>
+<li><strong>Ruang kolom</strong> (<em>column space</em>) <span class="math inline">\(A\)</span> adalah span dari kolom-kolom <span class="math inline">\(A\)</span>. Ruang ini subruang R<sup>m</sup>.</li>
+<li><strong>Ruang baris</strong> (<em>row space</em>) <span class="math inline">\(A\)</span> adalah span dari baris-baris <span class="math inline">\(A\)</span>. Ruang ini subruang R<sup>n</sup>.</li>
+<li><strong>Ruang null</strong> (<em>null space</em>) <span class="math inline">\(A\)</span> adalah himpunan semua solusi SPL homogen <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. Ruang ini subruang R<sup>n</sup>.</li>
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.8, hlm. 263–275)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2, hlm. 235–245)</span>.</p>
 </div></div>
@@ -1098,7 +1098,7 @@ Tabel&nbsp;6.3: Arti ketiga ruang pada tabel data
 </figure>
 </div>
 <p>Ruang null adalah yang paling menarik bagi kita. Rumus <span class="math inline">\(\mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}\)</span> berarti <span class="math inline">\(A\)</span> dikali <span class="math inline">\((1, 1, -1, 0, 0)\)</span> menghasilkan vektor nol. Jadi setiap hubungan antarkolom adalah satu anggota ruang null. Mencari kolom yang menumpang sama dengan menyelesaikan <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.14 (Eliminasi lembar kerja Dimas)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.14 (Eliminasi lembar kerja Dimas)</span></div><div class="kotak-isi">
 <p>Kerjakan eliminasi pada matriks <span class="math inline">\(A\)</span> di atas, lalu tentukan kolom mana yang punya pivot.</p>
 <p><strong>Penyelesaian.</strong></p>
 <table class="caption-top table">
@@ -1130,7 +1130,7 @@ Tabel&nbsp;6.3: Arti ketiga ruang pada tabel data
 <p>Pivotnya berada di kolom 1, 2, dan 4, yaitu Gol, Assist, dan Latihan. Kolom Poin dan Skor tidak punya pivot.</p>
 </div></div>
 <p>Pivotnya ada tiga. Rani menang. Bentuk eselon baris ini ternyata memberi lebih dari sekadar jumlah, karena basis ketiga ruang bisa langsung dibaca darinya.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.7 (Membaca basis dari bentuk eselon baris)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.7 (Membaca basis dari bentuk eselon baris)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(R\)</span> bentuk eselon baris dari matriks <span class="math inline">\(A\)</span>.</p>
 <ol>
 <li>Baris-baris <span class="math inline">\(R\)</span> yang tidak nol membentuk basis ruang baris <span class="math inline">\(A\)</span>.</li>
@@ -1140,7 +1140,7 @@ Tabel&nbsp;6.3: Arti ketiga ruang pada tabel data
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.8, hlm. 263–275)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.4, hlm. 115–128)</span>.</p>
 </div></div>
 <p>Mengapa butir 1 memakai baris <span class="math inline">\(R\)</span>, sedangkan butir 2 harus kembali ke kolom <span class="math inline">\(A\)</span>? Setiap OBE mengganti baris dengan kombinasi linear baris-baris yang lama, dan setiap OBE bisa dibatalkan. Karena itu span barisnya tidak berubah. Kolomnya lain cerita. OBE mengubah isi kolom, tetapi tidak mengubah solusi <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> (Sifat 3.1). Jadi yang bertahan bukan kolomnya, melainkan hubungan antarkolomnya. Kalau di <span class="math inline">\(R\)</span> kolom kelima adalah gabungan kolom 1, 2, dan 4, di <span class="math inline">\(A\)</span> pun begitu, dengan koefisien yang sama.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.15 (Basis ketiga ruang)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.15 (Basis ketiga ruang)</span></div><div class="kotak-isi">
 <p>Tentukan basis ruang kolom, ruang baris, dan ruang null untuk lembar kerja Dimas.</p>
 <p><strong>Penyelesaian.</strong> Kolom pivotnya 1, 2, dan 4. Basis ruang kolom adalah kolom asal di <span class="math inline">\(A\)</span>:</p>
 <p><span class="math display">\[(1, 2, 0, 3), \quad (2, 5, 1, 4), \quad (1, 2, 1, 2).\]</span></p>
@@ -1193,7 +1193,7 @@ Gambar&nbsp;6.3: Tiga kolom membawa keterangan, dan dua kolom hanya turunannya. 
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kesalahan umum: mengambil kolom dari bentuk eselon</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: mengambil kolom dari bentuk eselon</span></div><div class="kotak-isi">
 <p>Basis ruang kolom diambil dari <span class="math inline">\(A\)</span>, bukan dari <span class="math inline">\(R\)</span>. Pada Contoh 6.14, kolom pivot bentuk eselonnya adalah <span class="math inline">\((1, 0, 0, 0)\)</span>, <span class="math inline">\((2, 1, 0, 0)\)</span>, dan <span class="math inline">\((1, 0, 1, 0)\)</span>. Komponen keempat ketiganya 0, jadi kombinasi linearnya selalu berakhir dengan 0. Kolom Gol yang asli berakhir dengan 3. Ketiga vektor itu jelas tidak bisa menghasilkannya. Pakai <span class="math inline">\(R\)</span> untuk mengetahui letaknya, lalu ambil kolomnya dari <span class="math inline">\(A\)</span> (<a href="#fig-pivot" class="quarto-xref">Gambar&nbsp;<span>6.4</span></a>).</p>
 </div></div>
 <div id="fig-pivot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kanan: bentuk eselon baris dengan pivot dilingkari di kolom 1, 2, dan 4. Kiri: matriks asal dengan kolom 1, 2, dan 4 diberi warna. Tiga panah menghubungkan kolom yang letaknya sama.">
@@ -1206,7 +1206,7 @@ Gambar&nbsp;6.4: Bentuk eselon baris menunjukkan letak pivot. Kolom untuk basisn
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.16 (Latihan lengkap pada matriks kecil)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.16 (Latihan lengkap pada matriks kecil)</span></div><div class="kotak-isi">
 <p>Tentukan basis ketiga ruang untuk <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 2 &amp; 4 &amp; 1 &amp; 4 \\ 3 &amp; 6 &amp; 2 &amp; 7 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - 3R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, memberi</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 2 &amp; 4 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}.\]</span></p>
@@ -1222,22 +1222,22 @@ Gambar&nbsp;6.4: Bentuk eselon baris menunjukkan letak pivot. Kolom untuk basisn
 <section id="sec-rank" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="sec-rank"><span class="header-section-number">6.4</span> Rank dan teorema rank–nulitas</h2>
 <p>Pada kedua contoh tadi, banyaknya vektor basis ruang kolom sama dengan banyaknya vektor basis ruang baris. Pada lembar kerja Dimas keduanya 3, dan pada matriks <span class="math inline">\(C\)</span> keduanya 2. Ini selalu terjadi, karena keduanya sama-sama menghitung pivot. Setiap pivot menempati satu baris dan satu kolom.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.8 (Ruang baris dan ruang kolom sama dimensinya)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.8 (Ruang baris dan ruang kolom sama dimensinya)</span></div><div class="kotak-isi">
 <p>Untuk setiap matriks <span class="math inline">\(A\)</span>, dimensi ruang baris <span class="math inline">\(A\)</span> sama dengan dimensi ruang kolom <span class="math inline">\(A\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.5, hlm. 129–142)</span>.</p>
 </div></div>
 <p>Padahal kedua ruang itu tinggal di dunia yang berbeda. Kolom <span class="math inline">\(A\)</span> punya empat komponen dan barisnya punya lima. Yang sama hanya dimensinya, dan bilangan yang sama itu adalah ukuran terpenting dari sebuah matriks.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definisi 6.6 (Rank dan nulitas)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 6.6 (Rank dan nulitas)</span></div><div class="kotak-isi">
 <p><strong>Rank</strong> (<em>rank</em>) matriks <span class="math inline">\(A\)</span> adalah dimensi ruang kolomnya, yang sama dengan dimensi ruang barisnya. <strong>Nulitas</strong> (<em>nullity</em>) <span class="math inline">\(A\)</span> adalah dimensi ruang null-nya. Keduanya ditulis <span class="math inline">\(\operatorname{rank}(A)\)</span> dan <span class="math inline">\(\operatorname{nulitas}(A)\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
 <p>Dalam praktik, rank adalah banyaknya pivot, dan nulitas adalah banyaknya kolom tanpa pivot. Setiap kolom pasti termasuk salah satunya. Dari situ langsung diperoleh sifat yang paling terkenal di bab ini.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.9 (Teorema rank–nulitas)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.9 (Teorema rank–nulitas)</span></div><div class="kotak-isi">
 <p>Untuk setiap matriks <span class="math inline">\(A\)</span> dengan <span class="math inline">\(n\)</span> kolom berlaku</p>
 <p><span class="math display">\[\operatorname{rank}(A) + \operatorname{nulitas}(A) = n.\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.17 (Jawaban untuk Dimas dan Rani)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.17 (Jawaban untuk Dimas dan Rani)</span></div><div class="kotak-isi">
 <p>Tentukan rank dan nulitas lembar kerja Dimas, lalu jelaskan artinya.</p>
 <p><strong>Penyelesaian.</strong> Pivotnya tiga, jadi rank-nya 3 dan nulitasnya <span class="math inline">\(5 - 3 = 2\)</span>. Rank menjawab pertanyaan Rani: ada tiga kolom yang membawa keterangan baru. Nulitas menjawab sisanya: ada dua rumus antarkolom, yaitu rumus Poin dan rumus Skor. Dimas juga tidak salah, karena <span class="math inline">\(3 + 2 = 5\)</span> kolom memang tampak di layarnya.</p>
 </div></div>
@@ -1281,24 +1281,24 @@ Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
 </div>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.18 (Menjawab tanpa melihat isinya)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.18 (Menjawab tanpa melihat isinya)</span></div><div class="kotak-isi">
 <p>Matriks berukuran <span class="math inline">\(3 \times 7\)</span> punya rank 3. Berapa nulitasnya? Lalu, berapa rank terbesar yang mungkin untuk matriks <span class="math inline">\(4 \times 6\)</span>, dan berapa nulitas terkecilnya?</p>
 <p><strong>Penyelesaian.</strong> Nulitas matriks pertama <span class="math inline">\(7 - 3 = 4\)</span>. Untuk matriks kedua, setiap pivot memerlukan satu baris dan satu kolom. Barisnya hanya 4, jadi rank terbesarnya 4 dan nulitas terkecilnya <span class="math inline">\(6 - 4 = 2\)</span>. Tabel dengan 4 baris dan 6 kolom pasti punya paling sedikit dua kolom yang mubazir, apa pun isinya.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.19 (Rank yang bergantung pada satu entri)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.19 (Rank yang bergantung pada satu entri)</span></div><div class="kotak-isi">
 <p>Tentukan rank matriks <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 7 \\ 1 &amp; 3 &amp; k \end{bmatrix}\)</span> untuk setiap nilai <span class="math inline">\(k\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> dan <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>, memberi</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; k - 3 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; k - 4 \end{bmatrix}.\]</span></p>
 <p>Kalau <span class="math inline">\(k = 4\)</span>, pivotnya dua dan rank-nya 2. Pada nilai itu kolom ketiga adalah jumlah dua kolom pertama. Untuk nilai <span class="math inline">\(k\)</span> yang lain, rank-nya 3.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.20 (Satu salah ketik)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.20 (Satu salah ketik)</span></div><div class="kotak-isi">
 <p>Dimas salah mengetik Poin milik Bima. Angka 7 menjadi 8. Apa yang terjadi pada rank lembar kerjanya?</p>
 <p><strong>Penyelesaian.</strong> Baris 4 sekarang <span class="math inline">\((3, 4, 8, 2, 12)\)</span>. Operasi yang sama seperti pada Contoh 6.14 memberi baris 4 menjadi <span class="math inline">\((0, 0, 1, -1, -1)\)</span>, sedangkan baris 3 tetap <span class="math inline">\((0, 0, 0, 1, 1)\)</span>. Tukar kedua baris itu:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Pivotnya menjadi empat. Rank naik dari 3 menjadi 4, dan nulitas turun dari 2 menjadi 1. Rumus Poin tidak lagi berlaku di semua baris, jadi rumus itu hilang dari ruang null. Rumus Skor masih bertahan.</p>
 </div></div>
 <p>Contoh terakhir ini berguna di dunia nyata. Kalau kamu tahu sebuah kolom seharusnya turunan kolom lain, tetapi rank-nya lebih besar dari perkiraan, ada angka yang salah di suatu tempat.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Coba Sendiri: Detektif Kolom (sekitar 8 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Detektif Kolom (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Matikan kolom Poin dan Skor. Berapa rank-nya sekarang? Lalu coba matikan kolom Gol saja, dan jelaskan mengapa rank-nya tidak turun.</li>
 <li>Cari tiga kolom selain Gol, Assist, dan Latihan yang rank-nya tetap 3.</li>
@@ -1309,22 +1309,22 @@ Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
 <section id="kaitan-dengan-invers" class="level3" data-number="6.4.1">
 <h3 data-number="6.4.1" class="anchored" data-anchor-id="kaitan-dengan-invers"><span class="header-section-number">6.4.1</span> Kaitan dengan invers</h3>
 <p>Untuk matriks persegi, rank memberi satu cara lagi untuk mengenali matriks yang punya invers.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.10 (Matriks persegi yang punya invers)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.10 (Matriks persegi yang punya invers)</span></div><div class="kotak-isi">
 <p>Untuk matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(n \times n\)</span>, pernyataan berikut sama artinya.</p>
 <ol>
 <li><span class="math inline">\(A\)</span> punya invers.</li>
 <li><span class="math inline">\(\operatorname{rank}(A) = n\)</span>.</li>
 <li><span class="math inline">\(\operatorname{nulitas}(A) = 0\)</span>.</li>
 <li>Kolom-kolom <span class="math inline">\(A\)</span> bebas linear.</li>
-<li>Kolom-kolom <span class="math inline">\(A\)</span> membentuk basis untuk Rⁿ.</li>
+<li>Kolom-kolom <span class="math inline">\(A\)</span> membentuk basis untuk R<sup>n</sup>.</li>
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.21 (Matriks yang menggepengkan bidang)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.21 (Matriks yang menggepengkan bidang)</span></div><div class="kotak-isi">
 <p>Tentukan rank, nulitas, dan basis ruang null untuk <span class="math inline">\(Q = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span> dari Bab 4.</p>
 <p><strong>Penyelesaian.</strong> Operasi <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> memberi <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\)</span>. Pivotnya satu, jadi rank-nya 1 dan nulitasnya 1. Dari <span class="math inline">\(x + y = 0\)</span> diperoleh <span class="math inline">\(x = -y\)</span>, jadi basis ruang null-nya <span class="math inline">\((-1, 1)\)</span>. Rank 1 menjelaskan mengapa seluruh bidang ditekan menjadi satu garis. Ruang null menjelaskan arah yang hilang: dua titik yang selisihnya kelipatan <span class="math inline">\((-1, 1)\)</span>, seperti <span class="math inline">\((2, 0)\)</span> dan <span class="math inline">\((1, 1)\)</span>, dikirim ke tempat yang sama.</p>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tahukah Kamu?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Kata <em>rank</em> berasal dari kata Jerman <em>Rang</em>, yang diperkenalkan oleh matematikawan Georg Frobenius dalam tulisannya tahun 1879 tentang persamaan diferensial. Dalam buku berbahasa Inggris, istilah itu baru dipakai pada awal abad ke-20 <span class="citation" data-cites="miller-rank">(<a href="bab01.html#ref-miller-rank" role="doc-biblioref">Miller, t.t.</a>)</span>.</p>
 </div></div>
 <div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
@@ -1425,7 +1425,7 @@ Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S))                    <span class="co"># 3</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S, tol<span class="op">=</span><span class="fl">0.5</span>))           <span class="co"># 2</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Kolom <code>rata</code> jelas turunan dua kolom lainnya, tetapi rank-nya terbaca 3. Penyebabnya pembulatan: selisih 0,05 sudah cukup untuk memutus hubungan yang tepat. Argumen <code>tol</code> memberi batas toleransi, yaitu seberapa kecil sebuah arah boleh dianggap nol. Pada data hasil pengukuran, rank selalu memerlukan pertimbangan seperti ini.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Tiket keluar (5 menit sebelum kelas usai)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tiket keluar (5 menit sebelum kelas usai)</span></div><div class="kotak-isi">
 <p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
 <ol>
 <li>Sebuah tabel punya 6 kolom dan rank-nya 4. Berapa nulitasnya, dan apa artinya pada tabel itu?</li>
@@ -1436,13 +1436,13 @@ Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
 </section>
 <section id="sec-mandiri6" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="sec-mandiri6"><span class="header-section-number">6.6</span> Baca mandiri</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Baca mandiri (sekitar 60 menit)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 60 menit)</span></div><div class="kotak-isi">
 <p>Subbab ini tidak dibahas panjang di kelas, tetapi isinya tetap bisa muncul di kuis dan Misi. Baca pelan-pelan dan kerjakan setiap contohnya.</p>
 </div></div>
 <section id="mengapa-semua-basis-sama-banyak" class="level3" data-number="6.6.1">
 <h3 data-number="6.6.1" class="anchored" data-anchor-id="mengapa-semua-basis-sama-banyak"><span class="header-section-number">6.6.1</span> Mengapa semua basis sama banyak</h3>
 <p>Sifat 6.4 dipakai di mana-mana, jadi ada baiknya kita melihat dari mana datangnya. Kuncinya adalah sifat berikut.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Sifat 6.11 (Lebih banyak dari basis berarti bergantung linear)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 6.11 (Lebih banyak dari basis berarti bergantung linear)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(V\)</span> punya basis yang terdiri dari <span class="math inline">\(n\)</span> vektor, setiap himpunan di <span class="math inline">\(V\)</span> yang berisi lebih dari <span class="math inline">\(n\)</span> vektor bergantung linear.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.6, hlm. 248–255)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.5, hlm. 265–272)</span>.</p>
 </div></div>
@@ -1482,16 +1482,16 @@ Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
 <section id="perubahan-basis-pengantar" class="level3" data-number="6.6.2">
 <h3 data-number="6.6.2" class="anchored" data-anchor-id="perubahan-basis-pengantar"><span class="header-section-number">6.6.2</span> Perubahan basis (pengantar)</h3>
 <p>Pada Contoh 6.12 kita mencari alamat baru dengan menyelesaikan SPL. Kalau titiknya banyak, SPL yang sama akan diselesaikan berulang-ulang. Matriks bisa merangkum pekerjaan itu.</p>
-<p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> basis untuk Rⁿ, dan <span class="math inline">\(P\)</span> matriks yang kolom-kolomnya <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span>. Menurut Sifat 2.4,</p>
+<p>Misalkan <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> basis untuk R<sup>n</sup>, dan <span class="math inline">\(P\)</span> matriks yang kolom-kolomnya <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span>. Menurut Sifat 2.4,</p>
 <p><span class="math display">\[\mathbf{v} = P[\mathbf{v}]_B, \qquad \text{sehingga} \qquad [\mathbf{v}]_B = P^{-1}\mathbf{v}.\]</span></p>
 <p>Matriks <span class="math inline">\(P\)</span> mengubah alamat menurut <span class="math inline">\(B\)</span> menjadi alamat biasa, dan <span class="math inline">\(P^{-1}\)</span> mengerjakan sebaliknya. Inversnya pasti ada, karena kolom-kolom <span class="math inline">\(P\)</span> adalah basis (Sifat 6.10). Proses ini disebut <strong>perubahan basis</strong> (<em>change of basis</em>) <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 4.7, hlm. 256–262)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.22 (Alamat baru lewat invers)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.22 (Alamat baru lewat invers)</span></div><div class="kotak-isi">
 <p>Hitung ulang <span class="math inline">\([\mathbf{p}]_B\)</span> pada Contoh 6.12 dengan matriks <span class="math inline">\(P\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kolom <span class="math inline">\(P\)</span> adalah vektor basisnya, dan <span class="math inline">\(\det P = 1 \cdot (-1) - 2 \cdot 2 = -5\)</span>. Rumus invers di Bab 4 memberi</p>
 <p><span class="math display">\[P = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; -1 \end{bmatrix}, \qquad P^{-1} = \frac{1}{-5}\begin{bmatrix} -1 &amp; -2 \\ -2 &amp; 1 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; -1 \end{bmatrix}.\]</span></p>
 <p>Jadi <span class="math inline">\([\mathbf{p}]_B = \frac{1}{5}(1 \cdot 4 + 2 \cdot 3,\ 2 \cdot 4 - 1 \cdot 3) = \frac{1}{5}(10, 5) = (2, 1)\)</span>, sama seperti sebelumnya.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.23 (Dari alamat baru ke alamat biasa)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.23 (Dari alamat baru ke alamat biasa)</span></div><div class="kotak-isi">
 <p>Titik <span class="math inline">\(\mathbf{q}\)</span> punya koordinat <span class="math inline">\([\mathbf{q}]_B = (3, -1)\)</span> terhadap basis yang sama. Di mana letaknya?</p>
 <p><strong>Penyelesaian.</strong> <span class="math inline">\(\mathbf{q} = P[\mathbf{q}]_B = 3(1, 2) - (2, -1) = (1, 7)\)</span>. Arah ini tidak memerlukan invers.</p>
 </div></div>
@@ -1500,7 +1500,7 @@ Tabel&nbsp;6.4: Arti rank dan nulitas pada tabel data
 <h3 data-number="6.6.3" class="anchored" data-anchor-id="rank-pada-data-fitur-mubazir"><span class="header-section-number">6.6.3</span> Rank pada data: fitur mubazir</h3>
 <p>Dalam pembelajaran mesin, kolom tabel disebut <strong>fitur</strong> (<em>feature</em>). Fitur yang bisa dihitung dari fitur lain tidak menambah keterangan. Pada beberapa model, fitur seperti itu bahkan menimbulkan masalah. Koefisien modelnya tidak tunggal, dengan alasan yang sama seperti pada Contoh 5.10. Karena itu, memeriksa rank tabel sering menjadi langkah awal sebelum membuat model.</p>
 <p>Ada satu jebakan yang sering terlewat.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Contoh 6.24 (Celsius dan Fahrenheit)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 6.24 (Celsius dan Fahrenheit)</span></div><div class="kotak-isi">
 <p>Sebuah tabel mencatat suhu dalam Celsius, <span class="math inline">\(\mathbf{c} = (20, 25, 30)\)</span>, dan suhu yang sama dalam Fahrenheit, <span class="math inline">\(\mathbf{f} = (68, 77, 86)\)</span>. Kita tahu bahwa Fahrenheit dihitung dari Celsius. Apakah kedua kolom itu bergantung linear?</p>
 <p><strong>Penyelesaian.</strong> Tidak. Kelipatannya tidak sama: <span class="math inline">\(68 = 3{,}4 \cdot 20\)</span>, tetapi <span class="math inline">\(77 = 3{,}08 \cdot 25\)</span>. Jadi rank kedua kolom itu 2. Rumusnya adalah <span class="math inline">\(F = 1{,}8\,C + 32\)</span>, dan angka 32 itulah penyebabnya. Penjumlahan dengan bilangan tetap bukan kombinasi linear dari <span class="math inline">\(\mathbf{c}\)</span> saja. Sekarang tambahkan satu kolom yang semua isinya 1, yaitu <span class="math inline">\(\mathbf{j} = (1, 1, 1)\)</span>. Maka <span class="math inline">\(\mathbf{f} = 32\mathbf{j} + 1{,}8\mathbf{c}\)</span>. Tabel dengan tiga kolom itu tetap punya rank 2, jadi satu kolomnya mubazir.</p>
 </div></div>
@@ -1580,7 +1580,7 @@ Tabel&nbsp;6.5: Cara membaca lambang di Bab 6
 </figure>
 </div>
 <p>Istilah penting: bebas linear, bergantung linear, basis, basis standar, dimensi, koordinat, ruang kolom, ruang baris, ruang null, rank, nulitas, teorema rank–nulitas, perubahan basis, fitur.</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Misi minggu ini</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Selesaikan bacaan mandiri di Subbab <a href="#sec-mandiri6" class="quarto-xref"><span>6.6</span></a>.</label></li>
 <li><label><input type="checkbox">Kerjakan Misi 2 bagian 1C. Tabelnya dibuat dari NIM-mu.</label></li>
@@ -1596,16 +1596,16 @@ Tabel&nbsp;6.5: Cara membaca lambang di Bab 6
 <p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
 <ol>
 <li>Mengapa himpunan yang memuat vektor nol tidak pernah bebas linear?</li>
-<li>Dua himpunan sama-sama merentang R², yang satu berisi dua vektor dan yang lain tiga vektor. Mana yang basis?</li>
+<li>Dua himpunan sama-sama merentang R<sup>2</sup>, yang satu berisi dua vektor dan yang lain tiga vektor. Mana yang basis?</li>
 <li>Sebuah ruang vektor punya basis dengan empat vektor. Bisakah ruang itu punya basis lain dengan lima vektor?</li>
 <li>Apa arti sebuah vektor di ruang null bagi sebuah tabel data?</li>
 <li>Matriks <span class="math inline">\(5 \times 3\)</span> punya rank 3. Berapa nulitasnya, dan apa artinya bagi kolom-kolomnya?</li>
 <li>Mengapa rank sebuah matriks tidak pernah melebihi banyaknya baris?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Cek Paham</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
 <ol>
 <li>Vektor nol boleh diberi koefisien 1 dan vektor lainnya koefisien 0. Hasilnya vektor nol, padahal tidak semua koefisiennya nol.</li>
-<li>Yang berisi dua vektor. Dimensi R² adalah 2, jadi tiga vektor pasti bergantung linear (Sifat 6.3 butir 3), sedangkan dua vektor yang merentang R² otomatis bebas linear (Sifat 6.5).</li>
+<li>Yang berisi dua vektor. Dimensi R<sup>2</sup> adalah 2, jadi tiga vektor pasti bergantung linear (Sifat 6.3 butir 3), sedangkan dua vektor yang merentang R<sup>2</sup> otomatis bebas linear (Sifat 6.5).</li>
 <li>Tidak bisa. Semua basis sebuah ruang sama banyak isinya (Sifat 6.4).</li>
 <li>Satu rumus antarkolom yang hasilnya nol di setiap baris.</li>
 <li>Nulitasnya <span class="math inline">\(3 - 3 = 0\)</span>. Kolom-kolomnya bebas linear, jadi tidak ada yang mubazir.</li>
@@ -1616,18 +1616,18 @@ Tabel&nbsp;6.5: Cara membaca lambang di Bab 6
 <section id="sec-latihan6" class="level2" data-number="6.9">
 <h2 data-number="6.9" class="anchored" data-anchor-id="sec-latihan6"><span class="header-section-number">6.9</span> Latihan</h2>
 <p>Latihan ini tidak dinilai. Kerjakan dengan tangan, tulis alasan setiap langkah seperti pada contoh, lalu periksa jawabanmu dengan NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Latihan Bab 6</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 6</span></div><div class="kotak-isi">
 <p>Bebas linear</p>
 <ol>
 <li>Periksa dengan eliminasi apakah himpunan berikut bebas linear: (i) <span class="math inline">\((1, 1, 2)\)</span>, <span class="math inline">\((2, 3, 1)\)</span>, <span class="math inline">\((1, 2, -1)\)</span> dan (ii) <span class="math inline">\((1, 2, 0)\)</span>, <span class="math inline">\((0, 1, 3)\)</span>, <span class="math inline">\((1, 0, 1)\)</span>.</li>
-<li>Tentukan tanpa eliminasi: (i) <span class="math inline">\((2, -4)\)</span> dan <span class="math inline">\((-3, 6)\)</span>, (ii) <span class="math inline">\((5, 1)\)</span> dan <span class="math inline">\((1, 5)\)</span>, (iii) <span class="math inline">\((1, 2, 3)\)</span> dan <span class="math inline">\((0, 0, 0)\)</span>, (iv) empat vektor di R³.</li>
+<li>Tentukan tanpa eliminasi: (i) <span class="math inline">\((2, -4)\)</span> dan <span class="math inline">\((-3, 6)\)</span>, (ii) <span class="math inline">\((5, 1)\)</span> dan <span class="math inline">\((1, 5)\)</span>, (iii) <span class="math inline">\((1, 2, 3)\)</span> dan <span class="math inline">\((0, 0, 0)\)</span>, (iv) empat vektor di R<sup>3</sup>.</li>
 <li>Untuk himpunan pada nomor 1 (i), tulis satu vektornya sebagai kombinasi linear dari dua vektor lainnya.</li>
 <li>Tentukan <span class="math inline">\(k\)</span> supaya <span class="math inline">\((1, 3)\)</span> dan <span class="math inline">\((2, k)\)</span> bergantung linear.</li>
 <li>Periksa apakah himpunan berikut bebas linear di <span class="math inline">\(P_2\)</span>: (i) <span class="math inline">\(1 + x^2\)</span>, <span class="math inline">\(1 - x^2\)</span>, <span class="math inline">\(x\)</span> dan (ii) <span class="math inline">\(1 + x\)</span>, <span class="math inline">\(x + x^2\)</span>, <span class="math inline">\(1 - x^2\)</span>.</li>
 </ol>
 <p>Basis, dimensi, dan koordinat</p>
 <ol start="6">
-<li>Manakah yang basis untuk R²: (i) <span class="math inline">\(\{(2, 1)\}\)</span>, (ii) <span class="math inline">\(\{(2, 1), (4, 2)\}\)</span>, (iii) <span class="math inline">\(\{(2, 1), (1, 3)\}\)</span>, (iv) <span class="math inline">\(\{(1, 0), (1, 1), (0, 2)\}\)</span>? Beri alasannya.</li>
+<li>Manakah yang basis untuk R<sup>2</sup>: (i) <span class="math inline">\(\{(2, 1)\}\)</span>, (ii) <span class="math inline">\(\{(2, 1), (4, 2)\}\)</span>, (iii) <span class="math inline">\(\{(2, 1), (1, 3)\}\)</span>, (iv) <span class="math inline">\(\{(1, 0), (1, 1), (0, 2)\}\)</span>? Beri alasannya.</li>
 <li>Tentukan basis dan dimensi himpunan semua <span class="math inline">\((x, y, z)\)</span> dengan <span class="math inline">\(x = 2y - z\)</span>.</li>
 <li>Tentukan dimensi (i) ruang matriks diagonal <span class="math inline">\(2 \times 2\)</span>, (ii) <span class="math inline">\(M_{23}\)</span>, (iii) <span class="math inline">\(P_3\)</span>, dan (iv) garis <span class="math inline">\(y = 5x\)</span>.</li>
 <li>Tentukan koordinat <span class="math inline">\((9, -1)\)</span> terhadap basis <span class="math inline">\(\{(3, 1), (1, -1)\}\)</span>.</li>
@@ -1650,7 +1650,7 @@ Tabel&nbsp;6.5: Cara membaca lambang di Bab 6
 <li>Kerjakan keenam soal Kuis Kilat di Subbab <a href="#sec-bebas" class="quarto-xref"><span>6.1</span></a> dan tulis alasannya.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Kunci Latihan Bab 6</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan Bab 6</span></summary><div class="kotak-isi">
 <ol>
 <li>(i) Bergantung linear. Setelah eliminasi, baris ketiganya nol dan kolom ketiga tidak punya pivot. (ii) Bebas linear. Baris terakhirnya <span class="math inline">\((0, 0, 7)\)</span>, jadi ketiga kolom punya pivot.</li>
 <li>(i) Bergantung linear, karena <span class="math inline">\((-3, 6) = -\frac{3}{2}(2, -4)\)</span>. (ii) Bebas linear. (iii) Bergantung linear, karena memuat vektor nol. (iv) Bergantung linear.</li>
@@ -1663,7 +1663,7 @@ Tabel&nbsp;6.5: Cara membaca lambang di Bab 6
 <li><span class="math inline">\((2, 3)\)</span>, karena <span class="math inline">\(2(3, 1) + 3(1, -1) = (9, -1)\)</span>.</li>
 <li><span class="math inline">\((-3, 2, 3)\)</span>, dari <span class="math inline">\(c_3 = 3\)</span>, lalu <span class="math inline">\(c_2 = 5 - 3 = 2\)</span>, lalu <span class="math inline">\(c_1 = 2 - 2 - 3 = -3\)</span>.</li>
 <li>Bentuk eselonnya punya baris <span class="math inline">\((1, 3, 1)\)</span>, <span class="math inline">\((0, 0, 1)\)</span>, dan <span class="math inline">\((0, 0, 0)\)</span>, dengan pivot di kolom 1 dan 3. Basis ruang kolom: <span class="math inline">\((1, 2, 1)\)</span> dan <span class="math inline">\((1, 3, 2)\)</span>. Basis ruang baris: <span class="math inline">\((1, 3, 1)\)</span> dan <span class="math inline">\((0, 0, 1)\)</span>. Basis ruang null: <span class="math inline">\((-3, 1, 0)\)</span>. Rank-nya 2 dan nulitasnya 1.</li>
-<li>Nulitasnya <span class="math inline">\(8 - 5 = 3\)</span>. Ruang kolomnya berdimensi 5 di dalam R⁵, jadi ruang kolomnya adalah seluruh R⁵. Karena itu setiap <span class="math inline">\(\mathbf{b}\)</span> berada di span kolom-kolom <span class="math inline">\(A\)</span> (Sifat 5.1).</li>
+<li>Nulitasnya <span class="math inline">\(8 - 5 = 3\)</span>. Ruang kolomnya berdimensi 5 di dalam R<sup>5</sup>, jadi ruang kolomnya adalah seluruh R<sup>5</sup>. Karena itu setiap <span class="math inline">\(\mathbf{b}\)</span> berada di span kolom-kolom <span class="math inline">\(A\)</span> (Sifat 5.1).</li>
 <li>Satu, yaitu solusi trivial, karena nulitasnya <span class="math inline">\(4 - 4 = 0\)</span>.</li>
 <li><span class="math inline">\(k = 2\)</span>. Pada nilai itu baris kedua tepat dua kali baris pertama.</li>
 <li>Rank-nya 2. Vektor <span class="math inline">\((1, -1, -1)\)</span> berada di ruang null, dan artinya masuk dikurangi keluar dikurangi selisih selalu nol. Jadi kolom Selisih bisa dihitung ulang.</li>
@@ -1745,6 +1745,7 @@ Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6 ed. Wellesley-
 <script src="assets/js/penggeserpca.js" defer=""></script>
 <script src="assets/js/kartumatriks.js" defer=""></script>
 <script src="assets/js/latihanbaru.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

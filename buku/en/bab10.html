@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -577,7 +577,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 10 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 10 Map</span></div><div class="kotak-isi">
 <p>Goal: after this chapter, you can compute a matrix inverse with Gauss–Jordan elimination, decide when there is no inverse, solve a linear system with an inverse, and find a regression line with the normal equations (Sub-CPMK 63, level C3, applying).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-invers-gj" class="quarto-xref"><span>10.1</span></a> to <a href="#sec-kuadrat-terkecil" class="quarto-xref"><span>10.4</span></a>.</li>
@@ -607,7 +607,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>Finding the inverse of <span class="math inline">\(A\)</span> means finding a matrix <span class="math inline">\(X\)</span> with <span class="math inline">\(AX = I\)</span>. Read that equation column by column. For a <span class="math inline">\(3 \times 3\)</span> matrix, the columns of <span class="math inline">\(X\)</span> are three unknown vectors, and each of them satisfies one linear system:</p>
 <p><span class="math display">\[A\mathbf{x}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \qquad A\mathbf{x}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}, \qquad A\mathbf{x}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}.\]</span></p>
 <p>The three systems have the same coefficient matrix. So their elimination steps are the same too, and you may work on all three right sides at once. Put them side by side to the right of <span class="math inline">\(A\)</span>. The result is <span class="math inline">\(\left[A \mid I\right]\)</span>, read “A augmented with I”.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 10.1 (The inverse by Gauss–Jordan)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.1 (The inverse by Gauss–Jordan)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be a square matrix. Do Gauss–Jordan elimination on <span class="math inline">\(\left[A \mid I\right]\)</span>.</p>
 <ol>
 <li>If the left part becomes <span class="math inline">\(I\)</span>, the right part is <span class="math inline">\(A^{-1}\)</span>.</li>
@@ -616,7 +616,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.5</a>, pp.&nbsp;53–61)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.2</a>, pp.&nbsp;135–144)</span>.</p>
 </div></div>
 <p>In short, <span class="math inline">\(\left[A \mid I\right]\)</span> becomes <span class="math inline">\(\left[I \mid A^{-1}\right]\)</span>. Example 4.12 already did this. The only difference is that there the results for <span class="math inline">\(A\)</span> and for <span class="math inline">\(I\)</span> were written in two separate columns of a table.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.1 (Compared with the formula)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.1 (Compared with the formula)</span></div><div class="kotak-isi">
 <p>Find the inverse of <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}\)</span> with Gauss–Jordan, then compare it with the <span class="math inline">\(2 \times 2\)</span> formula.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -664,7 +664,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>So <span class="math inline">\(A^{-1} = \begin{bmatrix} 2 &amp; -3 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. By Property 4.2, the determinant is <span class="math inline">\(2 \cdot 4 - 6 \cdot 1 = 2\)</span> and the inverse is <span class="math inline">\(\frac{1}{2}\begin{bmatrix} 4 &amp; -6 \\ -1 &amp; 2 \end{bmatrix}\)</span>. The results agree.</p>
 </div></div>
 <p>For <span class="math inline">\(2 \times 2\)</span> matrices, the formula is faster. For <span class="math inline">\(3 \times 3\)</span> matrices and larger, we use Gauss–Jordan.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.2 (Undoing the sunset filter)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.2 (Undoing the sunset filter)</span></div><div class="kotak-isi">
 <p>Sinta’s filter changes the color <span class="math inline">\((m, h, b)\)</span> of a pixel, with m for red (merah), h for green (hijau), and b for blue (biru), into <span class="math inline">\((2m + h,\ m + h,\ h + b)\)</span>. Find the matrix of the filter and the matrix that undoes it.</p>
 <p><strong>Solution.</strong> The matrix of the filter is <span class="math inline">\(F = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\)</span>. We use whole numbers on purpose to keep the work simple.</p>
 <table class="caption-top table">
@@ -708,14 +708,14 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>The matrix that undoes the filter is <span class="math inline">\(F^{-1} = \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}\)</span>.</p>
 </div></div>
 <p>It is easy to slip in a calculation this long. Luckily, checking it is cheap: multiply <span class="math inline">\(A\)</span> by your result and see whether you get <span class="math inline">\(I\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.3 (Checking the result)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.3 (Checking the result)</span></div><div class="kotak-isi">
 <p>Check the inverse in Example 10.2, then try it on one pixel.</p>
 <p><strong>Solution.</strong> Multiply <span class="math inline">\(F\)</span> by the result:</p>
 <p><span class="math display">\[\begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Now take the pixel <span class="math inline">\((4, 2, 3)\)</span>. The filter gives <span class="math inline">\((2 \cdot 4 + 2,\ 4 + 2,\ 2 + 3) = (10, 6, 5)\)</span>. The inverse gives <span class="math inline">\((10 - 6,\ -10 + 12,\ 10 - 12 + 5) = (4, 2, 3)\)</span>. The color is back.</p>
 </div></div>
 <p>Definition 4.1 asks for <span class="math inline">\(AB = I\)</span> and <span class="math inline">\(BA = I\)</span>. For square matrices it is enough to check one of them, because the other one then holds as well <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 1.6</a>, pp.&nbsp;62–68)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.4 (A zero in the top left entry)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.4 (A zero in the top left entry)</span></div><div class="kotak-isi">
 <p>Find the inverse of <span class="math inline">\(A = \begin{bmatrix} 0 &amp; 1 &amp; 2 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 4 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -762,10 +762,10 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 </table>
 <p>So <span class="math inline">\(A^{-1} = \begin{bmatrix} -2 &amp; 0 &amp; 1 \\ 3 &amp; 2 &amp; -2 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}\)</span>. Check row 1 of <span class="math inline">\(AA^{-1}\)</span>: <span class="math inline">\(0 \cdot (-2, 0, 1) + 1 \cdot (3, 2, -2) + 2 \cdot (-1, -1, 1) = (1, 0, 0)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: leaving the right part behind</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: leaving the right part behind</span></div><div class="kotak-isi">
 <p>Every row operation applies to the whole row, which means six numbers for a <span class="math inline">\(3 \times 3\)</span> matrix. The steps people forget most often are swapping the right part when the left part is swapped, and dividing the right part when the pivot is made 1. The check <span class="math inline">\(AA^{-1} = I\)</span> catches both.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Inverse Machine (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Inverse Machine (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Choose <strong>Sunset filter</strong>, then press <strong>Next step</strong> again and again. Watch how <span class="math inline">\(I\)</span> moves from the right to the left.</li>
 <li>Choose <strong>Needs a swap</strong>. Guess the right part before you press the button.</li>
@@ -778,7 +778,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <h2 data-number="10.2" class="anchored" data-anchor-id="sec-syarat-invers"><span class="header-section-number">10.2</span> A filter that cannot be undone</h2>
 <p>A week later Sinta sends a black-and-white photo. “This one can be restored too, right? I still have the numbers.”</p>
 <p>This time Rani gives up.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.5 (A row that vanishes)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.5 (A row that vanishes)</span></div><div class="kotak-isi">
 <p>Try to find the inverse of <span class="math inline">\(B = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 7 \\ 3 &amp; 7 &amp; 10 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -818,7 +818,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>The left part can never become <span class="math inline">\(I\)</span> now, so <span class="math inline">\(B\)</span> has no inverse. The right part of row 3 even tells you why. The numbers <span class="math inline">\((-1, -1, 1)\)</span> mean that <span class="math inline">\(-1\)</span> times row 1, plus <span class="math inline">\(-1\)</span> times row 2, plus row 3 equals zero. In other words, row 3 is the sum of rows 1 and 2.</p>
 </div></div>
 <p>The same thing happens to a black-and-white photo. The three color numbers are replaced by a single brightness number, and two different colors can get the same number.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.6 (Why a black-and-white photo cannot be restored)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.6 (Why a black-and-white photo cannot be restored)</span></div><div class="kotak-isi">
 <p>A black-and-white filter computes <span class="math inline">\(y = 0.3m + 0.6h + 0.1b\)</span> and uses <span class="math inline">\(y\)</span> for all three colors. Show that this filter cannot be undone.</p>
 <p><strong>Solution.</strong> The matrix of the filter is</p>
 <p><span class="math display">\[G = \begin{bmatrix} 0.3 &amp; 0.6 &amp; 0.1 \\ 0.3 &amp; 0.6 &amp; 0.1 \\ 0.3 &amp; 0.6 &amp; 0.1 \end{bmatrix}.\]</span></p>
@@ -829,7 +829,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>Don’t ask me about the color of the shirt. All I received was the number 65.</p>
 </div></div>
 <p>The difference of the two colors, <span class="math inline">\((80, -45, 30)\)</span>, is sent to zero by <span class="math inline">\(G\)</span>. In Chapter 7 we called it a member of the kernel. As long as the kernel contains a vector other than zero, there are different inputs with the same output, and undoing is impossible.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 10.2 (When a matrix has an inverse)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.2 (When a matrix has an inverse)</span></div><div class="kotak-isi">
 <p>For a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(n \times n\)</span>, the following statements are either all true or all false:</p>
 <ol>
 <li><span class="math inline">\(A\)</span> has an inverse;</li>
@@ -840,7 +840,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.3</a>, pp.&nbsp;145–149)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.5</a>, pp.&nbsp;53–61, and Section 4.9, pp.&nbsp;276–290)</span>.</p>
 </div></div>
 <p>So you may check whichever condition is easiest. If one of them fails, they all fail. The complete form of this property is in the part you read on your own.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.7 (A value that destroys the inverse)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.7 (A value that destroys the inverse)</span></div><div class="kotak-isi">
 <p>For which value of <span class="math inline">\(k\)</span> does <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 3 &amp; k \end{bmatrix}\)</span> have no inverse?</p>
 <p><strong>Solution.</strong> To find the condition, you do not need the right part. The operations <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, give</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 3 &amp; k \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; k - 2 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; k - 4 \end{bmatrix}.\]</span></p>
@@ -863,13 +863,13 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <section id="sec-pakai-invers" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="sec-pakai-invers"><span class="header-section-number">10.3</span> When an inverse is useful</h2>
 <p>Property 4.3 says that the solution of <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is <span class="math inline">\(\mathbf{x} = A^{-1}\mathbf{b}\)</span>. With a single right side, computing the inverse first is a detour. The inverse pays off when there are many right sides, or when you want to know the effect of every piece of data.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.8 (Three pixels at once)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.8 (Three pixels at once)</span></div><div class="kotak-isi">
 <p>Three pixels of Sinta’s photo have the colors <span class="math inline">\((10, 6, 5)\)</span>, <span class="math inline">\((7, 5, 4)\)</span>, and <span class="math inline">\((3, 2, 6)\)</span> after the sunset filter. Find the original colors.</p>
 <p><strong>Solution.</strong> Put the three pixels into the columns of a matrix, then multiply once by <span class="math inline">\(F^{-1}\)</span> from Example 10.2:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}\begin{bmatrix} 10 &amp; 7 &amp; 3 \\ 6 &amp; 5 &amp; 2 \\ 5 &amp; 4 &amp; 6 \end{bmatrix} = \begin{bmatrix} 4 &amp; 2 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 3 &amp; 1 &amp; 5 \end{bmatrix}.\]</span></p>
 <p>The original colors are <span class="math inline">\((4, 2, 3)\)</span>, <span class="math inline">\((2, 3, 1)\)</span>, and <span class="math inline">\((1, 1, 5)\)</span>. A photo with a million pixels is handled in the same way. The matrix only gets wider, and the inverse is still computed just once.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.9 (If one receipt is wrong)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.9 (If one receipt is wrong)</span></div><div class="kotak-isi">
 <p>The coefficient matrix in Example 3.9 has the inverse</p>
 <p><span class="math display">\[A^{-1} = \frac{1}{5}\begin{bmatrix} 9 &amp; -1 &amp; -2 \\ -7 &amp; 3 &amp; 1 \\ 3 &amp; -2 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>The total of the second purchase turns out to be 22 thousand rupiah, not 21 thousand. Find the new prices without repeating the elimination.</p>
@@ -878,7 +878,7 @@ Figure&nbsp;10.1: The original photo, the photo after the sunset filter, and the
 <p>The first term is the old prices, <span class="math inline">\((5, 3, 2)\)</span>. The second term is the second column of <span class="math inline">\(A^{-1}\)</span>, which is <span class="math inline">\(\left(-\frac{1}{5}, \frac{3}{5}, -\frac{2}{5}\right)\)</span>. So coffee drops by 200 rupiah to 4,800, bread rises by 600 rupiah to 3,600, and milk drops by 400 rupiah to 1,600.</p>
 </div></div>
 <p>This example gives a meaning to every column of <span class="math inline">\(A^{-1}\)</span>: column <span class="math inline">\(j\)</span> is the change in the solution when data item <span class="math inline">\(j\)</span> goes up by one unit. A column with large numbers marks the data you have to record most carefully. Kasus Pilihan part 2 asks this kind of question too.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: The Undo Button (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: The Undo Button (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Use the filter <strong>Sunset</strong>, then press <strong>Undo</strong>. How large is the largest difference?</li>
 <li>Change the storage to <strong>whole numbers 0 to 255</strong>, then repeat. Which part of the photo is damaged, and why?</li>
@@ -920,21 +920,21 @@ Table&nbsp;10.1: Rani’s four rides. Source: fictional data
 </div>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.10 (Four equations, two unknowns)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.10 (Four equations, two unknowns)</span></div><div class="kotak-isi">
 <p>Show that no line <span class="math inline">\(y = c_0 + c_1x\)</span> passes through all four points in <a href="#tbl-ojek" class="quarto-xref">Table&nbsp;<span>10.1</span></a>.</p>
 <p><strong>Solution.</strong> Every ride gives one equation: <span class="math inline">\(c_0 + c_1 = 8\)</span>, <span class="math inline">\(c_0 + 2c_1 = 9\)</span>, <span class="math inline">\(c_0 + 3c_1 = 12\)</span>, and <span class="math inline">\(c_0 + 4c_1 = 17\)</span>. In matrix form,</p>
 <p><span class="math display">\[\underbrace{\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}}_{A}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \underbrace{\begin{bmatrix} 8 \\ 9 \\ 12 \\ 17 \end{bmatrix}}_{\mathbf{b}}.\]</span></p>
 <p>The first two equations give <span class="math inline">\(c_1 = 1\)</span> and <span class="math inline">\(c_0 = 7\)</span>. Put them into the third equation: <span class="math inline">\(7 + 3 = 10\)</span>, but it should be 12. The system is inconsistent.</p>
 </div></div>
 <p>The system has no solution, but Rani’s question still makes sense: which line fits best? To answer it, we need a measure of “fits best”.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 10.1 (Residual and least squares)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.1 (Residual and least squares)</span></div><div class="kotak-isi">
 <p>For a system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> and a guess <span class="math inline">\(\mathbf{x}\)</span>, the vector</p>
 <p><span class="math display">\[\mathbf{e} = \mathbf{b} - A\mathbf{x}\]</span></p>
 <p>is called the <strong>residual</strong> (<em>selisih</em>). A <strong>least squares solution</strong> (<em>solusi kuadrat terkecil</em>) is the <span class="math inline">\(\mathbf{x}\)</span> that makes <span class="math inline">\(\lVert \mathbf{e} \rVert^2 = e_1^2 + e_2^2 + \cdots + e_m^2\)</span> as small as possible.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 6.4</a>, pp.&nbsp;376–384)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 12.1</a>, pp.&nbsp;225–226)</span>.</p>
 </div></div>
 <p>The components of <span class="math inline">\(\mathbf{e}\)</span> are the data values minus the values on the line, one for each point. We square them so that positive and negative residuals do not cancel, and so that one large error costs more than several small ones.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.11 (Comparing two guesses)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.11 (Comparing two guesses)</span></div><div class="kotak-isi">
 <p>Dimas guesses the line <span class="math inline">\(y = 7 + x\)</span>, and Sinta guesses <span class="math inline">\(y = 5 + 3x\)</span>. Whose line fits Rani’s data better?</p>
 <p><strong>Solution.</strong> Compute the residual at every point, then add up the squares.</p>
 <table class="caption-top table">
@@ -1008,7 +1008,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 10.3 (The normal equations)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.3 (The normal equations)</span></div><div class="kotak-isi">
 <p>A least squares solution of <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is a solution of the system</p>
 <p><span class="math display">\[A^TA\mathbf{x} = A^T\mathbf{b},\]</span></p>
 <p>called the <strong>normal equations</strong> (<em>persamaan normal</em>). If the columns of <span class="math inline">\(A\)</span> are linearly independent, <span class="math inline">\(A^TA\)</span> has an inverse and the solution is unique.</p>
@@ -1046,7 +1046,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 </tbody>
 </table>
 <p>The symbol <span class="math inline">\(A^TA\)</span> is read “A transpose A”. It is small: with two unknowns, <span class="math inline">\(A^TA\)</span> is always <span class="math inline">\(2 \times 2\)</span>, no matter how much data you have.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.12 (The best line for the fares)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.12 (The best line for the fares)</span></div><div class="kotak-isi">
 <p>Find the least squares line for Rani’s data.</p>
 <p><strong>Solution.</strong> First compute the two products:</p>
 <p><span class="math display">\[A^TA = \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; 4 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \\ 1 &amp; 4 \end{bmatrix} = \begin{bmatrix} 4 &amp; 10 \\ 10 &amp; 30 \end{bmatrix},\]</span></p>
@@ -1084,7 +1084,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 </table>
 <p>The line is <span class="math inline">\(y = 4 + 3x\)</span>. This means that the base fare is about 4 thousand rupiah and every kilometer adds 3 thousand rupiah.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.13 (Checking and predicting)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.13 (Checking and predicting)</span></div><div class="kotak-isi">
 <p>Check the line of Example 10.12, then predict the fare for 6 km.</p>
 <p><strong>Solution.</strong> The values on the line at the four distances are 7, 10, 13, and 16. The residual is <span class="math inline">\(\mathbf{e} = (8 - 7,\ 9 - 10,\ 12 - 13,\ 17 - 16) = (1, -1, -1, 1)\)</span>.</p>
 <ul>
@@ -1095,7 +1095,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <p>The residual is perpendicular to both columns, so the calculation is right. For 6 km, the prediction is <span class="math inline">\(4 + 3 \cdot 6 = 22\)</span> thousand rupiah.</p>
 </div></div>
 <p>A line found in this way is called a <strong>regression line</strong> (<em>garis regresi</em>). Look at what just happened: from four example rides we determined two numbers, and then we used them to predict a ride that has never taken place. That is the simplest form of machine learning (<em>pembelajaran mesin</em>). Larger models have more numbers to determine, but the question is the same: which numbers make the residual smallest <span class="citation" data-cites="lay2021">(<a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay et al. 2021, sec. 6.6</a>, pp.&nbsp;414–422)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.14 (A draining battery)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.14 (A draining battery)</span></div><div class="kotak-isi">
 <p>Dimas writes down the battery level of his phone: 94% at the start, 82% after 2 hours, 66% after 4 hours, and 46% after 6 hours. Find the regression line. When should the battery be empty?</p>
 <p><strong>Solution.</strong> With <span class="math inline">\(x\)</span> in hours and <span class="math inline">\(y\)</span> in percent, the second column of <span class="math inline">\(A\)</span> holds 0, 2, 4, 6. There are 4 data points, the sum of <span class="math inline">\(x\)</span> is 12, and the sum of <span class="math inline">\(x^2\)</span> is <span class="math inline">\(0 + 4 + 16 + 36 = 56\)</span>. The sum of <span class="math inline">\(y\)</span> is 288, and the sum of <span class="math inline">\(xy\)</span> is <span class="math inline">\(0 + 164 + 264 + 276 = 704\)</span>. The normal equations are</p>
 <p><span class="math display">\[\begin{bmatrix} 4 &amp; 12 \\ 12 &amp; 56 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \begin{bmatrix} 288 \\ 704 \end{bmatrix}.\]</span></p>
@@ -1104,15 +1104,15 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 </div></div>
 <p>In both examples, the entries of <span class="math inline">\(A^TA\)</span> and <span class="math inline">\(A^T\mathbf{b}\)</span> follow the same pattern. For <span class="math inline">\(m\)</span> points,</p>
 <p><span class="math display">\[A^TA = \begin{bmatrix} m &amp; \text{sum of } x \\ \text{sum of } x &amp; \text{sum of } x^2 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} \text{sum of } y \\ \text{sum of } xy \end{bmatrix}.\]</span></p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.15 (The average is least squares too)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.15 (The average is least squares too)</span></div><div class="kotak-isi">
 <p>The length of a table is measured three times, with the results 119, 121, and 123 cm. Which single number <span class="math inline">\(c\)</span> fits best in the sense of least squares?</p>
 <p><strong>Solution.</strong> The system is <span class="math inline">\(c = 119\)</span>, <span class="math inline">\(c = 121\)</span>, and <span class="math inline">\(c = 123\)</span>. The matrix <span class="math inline">\(A\)</span> has only one column, with the entries 1, 1, 1. So <span class="math inline">\(A^TA = 3\)</span> and <span class="math inline">\(A^T\mathbf{b} = 119 + 121 + 123 = 363\)</span>. The normal equation is <span class="math inline">\(3c = 363\)</span>, and <span class="math inline">\(c = 121\)</span>.</p>
 <p>That is the average. Every time you compute an average, you are actually doing least squares.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: forgetting the column of ones</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: forgetting the column of ones</span></div><div class="kotak-isi">
 <p>The line <span class="math inline">\(y = c_0 + c_1x\)</span> has two unknowns, so <span class="math inline">\(A\)</span> must have two columns. The first column is all ones, for <span class="math inline">\(c_0\)</span>. If you forget that column, you are looking for the line <span class="math inline">\(y = c_1x\)</span>, a line that is forced through the origin. For the taxi fares, this would mean that there is no base fare.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: The Best Line (about 10 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: The Best Line (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Move <span class="math inline">\(c_0\)</span> and <span class="math inline">\(c_1\)</span> until the total area of the squares is as small as possible. What is your best result?</li>
 <li>Press <strong>Best line</strong>. How close was your guess?</li>
@@ -1120,10 +1120,10 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 </ol>
 <div class="sim" data-sim="garisterbaik"></div>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>Who discovered least squares? Legendre was the first to publish it, in 1805. Gauss did not publish it until 1809, but he said that he had been using it since 1795. Their quarrel has been called the most famous priority dispute in the history of statistics <span class="citation" data-cites="stigler1981">(<a href="bab01.html#ref-stigler1981" role="doc-biblioref">Stigler 1981</a>)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The Trend Line (about 15 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: The Trend Line (about 15 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Five students write their full names on the board. The people next to them record the number of letters and the writing time in seconds.</li>
 <li>The class plots the five points. Every row of seats then guesses a line and computes the sum of its squared residuals.</li>
@@ -1156,7 +1156,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.allclose(invers(F), np.linalg.inv(F)))     <span class="co"># True</span></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers([[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">7</span>], [<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">10</span>]]))   <span class="co"># None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The function <code>np.column_stack</code> puts <span class="math inline">\(A\)</span> and <span class="math inline">\(I\)</span> side by side. The last line uses the matrix of Example 10.5. Try <code>np.linalg.inv</code> on that matrix as well, then compare the message.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: comparing decimal numbers with zero</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: comparing decimal numbers with zero</span></div><div class="kotak-isi">
 <p>The following matrix is singular, because its second row is three times the first. Our function does not notice, and <code>np.linalg.inv</code> is fooled as well.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers([[<span class="fl">0.1</span>, <span class="fl">0.3</span>], [<span class="fl">0.3</span>, <span class="fl">0.9</span>]]))     <span class="co"># the numbers are huge</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Because of rounding, an entry that should be 0 becomes about <span class="math inline">\(10^{-16}\)</span> and is then taken for a pivot. The cure: inside <code>gauss_jordan</code>, replace the condition <code>M[i, k] != 0</code> with <code>abs(M[i, k]) &gt; 1e-12</code>. After that, the result is <code>None</code>.</p>
@@ -1222,7 +1222,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"jarak (km)"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"ongkos (ribu rupiah)"</span>)</span>
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The function <code>np.linalg.lstsq</code> finds a least squares solution without setting up the normal equations. The result of <code>A.T @ e</code> should be zero. If you see numbers like <code>1e-14</code>, that is roundoff error.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
 <ol>
 <li>After elimination, the left part of <span class="math inline">\(\left[A \mid I\right]\)</span> has a zero row. What do you conclude about <span class="math inline">\(A\)</span>?</li>
@@ -1233,13 +1233,13 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 </section>
 <section id="sec-mandiri10" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="sec-mandiri10"><span class="header-section-number">10.6</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 60 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
 </div></div>
 <section id="the-invertible-matrix-theorem" class="level3" data-number="10.6.1">
 <h3 data-number="10.6.1" class="anchored" data-anchor-id="the-invertible-matrix-theorem"><span class="header-section-number">10.6.1</span> The invertible matrix theorem</h3>
 <p>Property 10.2 lists four statements. In the course of this book we have actually collected more.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 10.4 (The invertible matrix theorem)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.4 (The invertible matrix theorem)</span></div><div class="kotak-isi">
 <p>For a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(n \times n\)</span>, the following statements are either all true or all false:</p>
 <ol>
 <li><span class="math inline">\(A\)</span> has an inverse;</li>
@@ -1248,14 +1248,14 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <li>the system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> has only the trivial solution;</li>
 <li>the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> has exactly one solution for every <span class="math inline">\(\mathbf{b}\)</span>;</li>
 <li>the columns of <span class="math inline">\(A\)</span> are linearly independent;</li>
-<li>the columns of <span class="math inline">\(A\)</span> span Rⁿ;</li>
+<li>the columns of <span class="math inline">\(A\)</span> span R<sup>n</sup>;</li>
 <li>the rank of <span class="math inline">\(A\)</span> is <span class="math inline">\(n\)</span> and its nullity is 0;</li>
 <li>the kernel of the transformation <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> contains only <span class="math inline">\(\mathbf{0}\)</span>.</li>
 </ol>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.3</a>, pp.&nbsp;145–149)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.9</a>, pp.&nbsp;276–290)</span>.</p>
 </div></div>
 <p>All these items are about the same thing: whether every column has a pivot. In Chapter 11 the list gets one more item, about the determinant.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.16 (Using the theorem without computing an inverse)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.16 (Using the theorem without computing an inverse)</span></div><div class="kotak-isi">
 <p>The matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(3 \times 3\)</span> satisfies <span class="math inline">\(A\begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix} = \mathbf{0}\)</span>. What do you know right away?</p>
 <p><strong>Solution.</strong> The system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> has a solution other than zero, so item 4 is false. Then all the other items are false as well. <span class="math inline">\(A\)</span> is singular, its rank is at most 2, its columns are linearly dependent, and there is a <span class="math inline">\(\mathbf{b}\)</span> for which <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> has no solution. You can even read off the relation between the columns: 2 times the first column equals the third column.</p>
 </div></div>
@@ -1294,7 +1294,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <section id="gaussjordan-for-the-hill-cipher" class="level3" data-number="10.6.3">
 <h3 data-number="10.6.3" class="anchored" data-anchor-id="gaussjordan-for-the-hill-cipher"><span class="header-section-number">10.6.3</span> Gauss–Jordan for the Hill cipher</h3>
 <p>In Chapter 4, the key that opens a Hill cipher was computed with the <span class="math inline">\(2 \times 2\)</span> formula. Gauss–Jordan works too, as long as all calculations use remainders after division by 26. Dividing by a pivot is replaced by multiplying by its inverse modulo 26 (Definition 4.6). The pivot row must have a pivot with an inverse modulo 26, which means an odd number that is not a multiple of 13.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.17 (The opening key by elimination)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.17 (The opening key by elimination)</span></div><div class="kotak-isi">
 <p>Find the opening key for <span class="math inline">\(K = \begin{bmatrix} 5 &amp; 8 \\ 1 &amp; 3 \end{bmatrix}\)</span> modulo 26.</p>
 <p><strong>Solution.</strong> After every operation, replace every entry by its remainder after division by 26.</p>
 <table class="caption-top table">
@@ -1335,7 +1335,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <h3 data-number="10.6.4" class="anchored" data-anchor-id="why-elimination-is-preferred-over-the-inverse"><span class="header-section-number">10.6.4</span> Why elimination is preferred over the inverse</h3>
 <p>To solve a single linear system, <code>np.linalg.solve(A, b)</code> is better than <code>np.linalg.inv(A) @ b</code>. There are two reasons.</p>
 <p>The first is cost. For large <span class="math inline">\(n\)</span>, elimination takes about <span class="math inline">\(\frac{2}{3}n^3\)</span> operations, while finding <span class="math inline">\(A^{-1}\)</span> through <span class="math inline">\(\left[A \mid I\right]\)</span> takes about <span class="math inline">\(2n^3\)</span> operations <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 9.3</a>, pp.&nbsp;528–531)</span>. So the inverse takes about three times as much work. The second is accuracy: every operation carries roundoff error, and a longer road collects more of it.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.18 (When does an inverse still make sense?)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.18 (When does an inverse still make sense?)</span></div><div class="kotak-isi">
 <p>In each of these situations, choose elimination or the inverse: (i) one system with 5,000 unknowns, (ii) a <span class="math inline">\(3 \times 3\)</span> filter matrix that is used on two million pixels, (iii) you want to know the effect of every data item on the answer.</p>
 <p><strong>Solution.</strong></p>
 <ul>
@@ -1348,7 +1348,7 @@ Figure&nbsp;10.3: The column space of <span class="math inline">\(A\)</span> dra
 <section id="regression-with-more-than-one-variable-enrichment" class="level3" data-number="10.6.5">
 <h3 data-number="10.6.5" class="anchored" data-anchor-id="regression-with-more-than-one-variable-enrichment"><span class="header-section-number">10.6.5</span> Regression with more than one variable (enrichment)</h3>
 <p>Rani suspects that rain affects the fare as well. She adds one column to her matrix, with 1 if it rained and 0 if it did not. The model becomes <span class="math inline">\(y = c_0 + c_1x + c_2h\)</span>. The normal equations keep their form, only their size becomes <span class="math inline">\(3 \times 3\)</span> <span class="citation" data-cites="boyd2018">(<a href="bab01.html#ref-boyd2018" role="doc-biblioref">Boyd and Vandenberghe 2018, sec. 13.1</a>, pp.&nbsp;245–259)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 10.19 (Distance and rain)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.19 (Distance and rain)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(c_0\)</span>, <span class="math inline">\(c_1\)</span>, and <span class="math inline">\(c_2\)</span> from these five rides.</p>
 <table class="caption-top table">
 <thead>
@@ -1460,7 +1460,7 @@ Table&nbsp;10.2: How to read the symbols in Chapter 10
 </figure>
 </div>
 <p>Key terms, with the Indonesian terms used in class, quizzes, and exams: inverse (invers), singular matrix (matriks singular), full rank (rank penuh), residual (selisih), least squares (kuadrat terkecil), normal equations (persamaan normal), regression line (garis regresi), machine learning (pembelajaran mesin), invertible matrix theorem (teorema matriks invertibel).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Mission this week</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Write the function <code>invers</code> and check it with <span class="math inline">\(AA^{-1} = I\)</span> (Misi 3 part 1C).</label></li>
 <li><label><input type="checkbox">Apply a filter to a photo of your own, then undo it. Store the filtered photo as <code>float</code> (Misi 3 part 1C).</label></li>
@@ -1481,7 +1481,7 @@ Table&nbsp;10.2: How to read the symbols in Chapter 10
 <li>The residuals of a line add up to 5. Can it be the regression line?</li>
 <li>Why is <span class="math inline">\(A^TA\)</span> for a regression line always <span class="math inline">\(2 \times 2\)</span>, even with a thousand data points?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>They have the same coefficient matrix, so they need the same row operations. Only the right sides differ.</li>
 <li>The proportions of the three colors. Only the brightness is left, so colors of equal brightness can no longer be told apart.</li>
@@ -1495,7 +1495,7 @@ Table&nbsp;10.2: How to read the symbols in Chapter 10
 <section id="sec-latihan10" class="level2" data-number="10.9">
 <h2 data-number="10.9" class="anchored" data-anchor-id="sec-latihan10"><span class="header-section-number">10.9</span> Exercises</h2>
 <p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 10 Exercises</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 10 Exercises</span></div><div class="kotak-isi">
 <p>Inverses by Gauss–Jordan</p>
 <ol>
 <li>Find the inverses of <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 1 &amp; 5 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} 2 &amp; 4 \\ 3 &amp; 5 \end{bmatrix}\)</span> with Gauss–Jordan.</li>
@@ -1532,7 +1532,7 @@ Table&nbsp;10.2: How to read the symbols in Chapter 10
 <li>Do the six Quick Quiz questions in Section <a href="#sec-syarat-invers" class="quarto-xref"><span>10.2</span></a> and write down the reasons.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 10 Exercises</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Chapter 10 Exercises</span></summary><div class="kotak-isi">
 <ol>
 <li><span class="math inline">\(\begin{bmatrix} 5 &amp; -4 \\ -1 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} -\frac{5}{2} &amp; 2 \\ \frac{3}{2} &amp; -1 \end{bmatrix}\)</span>.</li>
 <li><span class="math inline">\(\begin{bmatrix} 6 &amp; -3 &amp; 1 \\ -3 &amp; 2 &amp; -1 \\ 1 &amp; -1 &amp; 1 \end{bmatrix}\)</span>. After column 1 is cleared, row 2 is <span class="math inline">\((0, 1, 1 \mid -2, 1, 0)\)</span> and row 3 is <span class="math inline">\((0, 1, 2 \mid -1, 0, 1)\)</span>.</li>
@@ -1621,6 +1621,7 @@ Stigler, Stephen M. 1981. <span>“Gauss and the Invention of Least Squares.”<
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

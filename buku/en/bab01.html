@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -524,7 +524,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-apa-vektor" id="toc-sec-apa-vektor" class="nav-link active" data-scroll-target="#sec-apa-vektor"><span class="header-section-number">1.1</span> Vectors and the space Rⁿ</a>
+  <li><a href="#sec-apa-vektor" id="toc-sec-apa-vektor" class="nav-link active" data-scroll-target="#sec-apa-vektor"><span class="header-section-number">1.1</span> Vectors and the space R<sup>n</sup></a>
   <ul class="collapse">
   <li><a href="#a-vector-as-an-arrow" id="toc-a-vector-as-an-arrow" class="nav-link" data-scroll-target="#a-vector-as-an-arrow"><span class="header-section-number">1.1.1</span> A vector as an arrow</a></li>
   <li><a href="#a-vector-as-a-list-of-numbers" id="toc-a-vector-as-a-list-of-numbers" class="nav-link" data-scroll-target="#a-vector-as-a-list-of-numbers"><span class="header-section-number">1.1.2</span> A vector as a list of numbers</a></li>
@@ -595,7 +595,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 1 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 1 Map</span></div><div class="kotak-isi">
 <p>Goal: after this chapter, you can explain what a vector is, its basic operations, the norm, and the dot product together with their geometric meaning, as well as what the angle between vectors and the cosine similarity say about data (Sub-CPMK 61, level C2, understanding).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-apa-vektor" class="quarto-xref"><span>1.1</span></a> to <a href="#sec-kosinus" class="quarto-xref"><span>1.5</span></a>.</li>
@@ -604,6 +604,33 @@ window.Quarto = {
 <li>This week’s outcome: you start Misi 1 (Mission 1), parts 1A (colors) and 1B (music taste). The whole of Misi 1 is due at the end of week 4.</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain a vector as an arrow and as a list of numbers</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An arrow from the origin to (3, 1), with guide lines 3 to the right and 1 up"><img src="assets/img/il01-panah.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Add vectors, multiply them by a scalar, and draw the result</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A parallelogram built from u and v with u + v as its diagonal"><img src="assets/img/il01-jumlah.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Compute norms, unit vectors, and dot products, and explain their geometric meaning</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The vector u and its unit vector inside a circle of radius 1"><img src="assets/img/il01-satuan-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain what angles and cosine similarity mean for data</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four rating arrows on the K-pop and Jazz plane for You, Rani, Sinta, and Dimas"><img src="assets/img/il01-selera.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
 <p>Let’s start with a question: which of your friends has the music taste closest to yours? Suppose you and three friends rate five music genres from 1 to 5. A 5 means you love it, and a 1 means you don’t like it at all.</p>
 <div id="tbl-rating" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -660,13 +687,28 @@ Table&nbsp;1.1: Ratings of five music genres. Source: made-up data for illustrat
 </div>
 </figure>
 </div>
+<div class="visual visual-bawah visual-4">
+<div class="visual-teks">
 <p>Dimas is clearly not your music match, because he loves exactly what you avoid. Sinta’s numbers are the closest to yours, but Rani gives Pop and Rock her highest ratings, just like you. Write your guess in the corner of a sheet of paper. The answer is in Section <a href="#sec-kosinus" class="quarto-xref"><span>1.5</span></a>, and to get there we need the right measuring tool: vectors.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bar charts of the ratings for five genres by You, Rani, Sinta, and Dimas"><img src="assets/img/il01-profil-kamu.svg" alt="" width="302" height="194"><img src="assets/img/il01-profil-rani.svg" alt="" width="302" height="194"><img src="assets/img/il01-profil-sinta.svg" alt="" width="302" height="194"><img src="assets/img/il01-profil-dimas.svg" alt="" width="302" height="194"></div>
+</div>
 <section id="sec-apa-vektor" class="level2 page-columns page-full" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="sec-apa-vektor"><span class="header-section-number">1.1</span> Vectors and the space Rⁿ</h2>
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-apa-vektor"><span class="header-section-number">1.1</span> Vectors and the space R<sup>n</sup></h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A vector can be seen in two ways: as an arrow and as a list of numbers. Physicists usually take the first view, and programmers usually take the second. Linear algebra is powerful because we can switch from one view to the other at any time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An arrow on a plane, linked to the list of numbers (3, 1)"><img src="assets/img/il01-duacara.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="a-vector-as-an-arrow" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="a-vector-as-an-arrow"><span class="header-section-number">1.1.1</span> A vector as an arrow</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Directions such as “from the door, walk three steps to the right, then one step forward” contain two things at once: how far and which way. Drawn on paper, they become an arrow, and that arrow is a vector.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A tiled floor seen from above. Footprints from the door go three tiles to the right and then one tile forward, and an arrow joins the start and the end"><img src="assets/img/il01-pintu.svg" alt="" width="346" height="259"></div>
+</div>
 <p>An arrow has a tail (its starting point) and a tip (the point the arrowhead points to). A vector is determined only by its length and direction; its position does not matter. The four arrows on the right of <a href="#fig-panah" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> are in different places, but they have the same length and direction, so all four are the same vector. A vector whose tail is at the origin <span class="math inline">\((0, 0)\)</span> is called a <strong>position vector</strong>, because its tip points exactly at one point.</p>
 <div id="fig-panah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two coordinate planes. The left one shows an arrow from the origin to the point (3, 1) with guide lines 3 to the right and 1 up. The right one shows four parallel arrows of the same length in different positions.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -681,16 +723,21 @@ Figure&nbsp;1.1: Left: the vector <span class="math inline">\(\mathbf{u} = (3, 1
 </section>
 <section id="a-vector-as-a-list-of-numbers" class="level3 page-columns page-full" data-number="1.1.2">
 <h3 data-number="1.1.2" class="anchored" data-anchor-id="a-vector-as-a-list-of-numbers"><span class="header-section-number">1.1.2</span> A vector as a list of numbers</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>If the tail is at the origin, it is enough to record the coordinates of the tip, namely <span class="math inline">\(\mathbf{u} = (3, 1)\)</span>. The numbers 3 and 1 are called the <strong>components</strong> of the vector <span class="math inline">\(\mathbf{u}\)</span>. The first component records the horizontal shift, and the second component records the vertical shift.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.1 (Vector in Rⁿ)</div><div class="kotak-isi">
-<p>A <strong>vector</strong> in Rⁿ is an ordered list of <span class="math inline">\(n\)</span> real numbers, written</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow u with a horizontal shift of 3 in green and a vertical shift of 1 in red, matching the colors of the numbers 3 and 1 in the list"><img src="assets/img/il01-komponen.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.1 (Vector in R<sup>n</sup>)</span></div><div class="kotak-isi">
+<p>A <strong>vector</strong> in R<sup>n</sup> is an ordered list of <span class="math inline">\(n\)</span> real numbers, written</p>
 <p><span class="math display">\[\mathbf{u} = (u_1, u_2, \dots, u_n).\]</span></p>
-<p>The number <span class="math inline">\(u_i\)</span> is called component <span class="math inline">\(i\)</span>. The set of all vectors with <span class="math inline">\(n\)</span> real components is called <strong>Rⁿ</strong>. Two vectors are equal if and only if all components in the same position are equal. The vector whose components are all zero is called the <strong>zero vector</strong> and is written <span class="math inline">\(\mathbf{0}\)</span>.</p>
+<p>The number <span class="math inline">\(u_i\)</span> is called component <span class="math inline">\(i\)</span>. The set of all vectors with <span class="math inline">\(n\)</span> real components is called <strong>R<sup>n</sup></strong>. Two vectors are equal if and only if all components in the same position are equal. The vector whose components are all zero is called the <strong>zero vector</strong> and is written <span class="math inline">\(\mathbf{0}\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.1</a>, pp.&nbsp;146–157)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 1.1</a>, pp.&nbsp;3–10)</span>.</p>
 </div></div>
 
 <div class="no-row-height column-margin column-container"><div class="samping">
-<p>Rⁿ is read “R n”, so R² is read “R two” and R³ is read “R three”. The letter R refers to the real numbers, and the number above it tells how many components there are.</p>
+<p>R<sup>n</sup> is read “R n”, so R<sup>2</sup> is read “R two” and R<sup>3</sup> is read “R three”. The letter R refers to the real numbers, and the number above it tells how many components there are.</p>
 <p>The small number below a letter is called a subscript. The symbol <span class="math inline">\(u_1\)</span> is read “u one”, and <span class="math inline">\(u_i\)</span> is read “u i”, which means component number <span class="math inline">\(i\)</span>.</p>
 <p>The sign <span class="math inline">\(\dots\)</span> is read “and so on up to”. So <span class="math inline">\((u_1, u_2, \dots, u_n)\)</span> is read “u one, u two, and so on up to u n”.</p>
 </div></div><p>A few writing habits are worth knowing:</p>
@@ -700,8 +747,13 @@ Figure&nbsp;1.1: Left: the vector <span class="math inline">\(\mathbf{u} = (3, 1
 <li>The order of the components carries meaning. The vector <span class="math inline">\((3, 1)\)</span> means three to the right and one up, while <span class="math inline">\((1, 3)\)</span> means one to the right and three up.</li>
 <li>Components are separated by commas, and decimals use a point, for example <span class="math inline">\((29.5,\ 78,\ 410)\)</span>. In Indonesian documents, including your exams, the decimal sign is a comma and such components are separated by semicolons.</li>
 </ul>
-<p>R² is a flat plane, and R³ is the three-dimensional space we live in. An arrow in R⁵ or R¹⁰⁰⁰ cannot be drawn, but every formula in this chapter still works there. We draw in R² to get a picture in our heads, and then compute in Rⁿ with the same formulas.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.1 (Equality of two vectors)</div><div class="kotak-isi">
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
+<p>R<sup>2</sup> is a flat plane, and R<sup>3</sup> is the three-dimensional space we live in. An arrow in R<sup>5</sup> or R<sup>1000</sup> cannot be drawn, but every formula in this chapter still works there. We draw in R<sup>2</sup> to get a picture in our heads, and then compute in R<sup>n</sup> with the same formulas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An arrow in the plane R², an arrow inside a cube in R³, and a list of five numbers for R⁵, which cannot be drawn"><img src="assets/img/il01-r2.svg" alt="" width="230" height="194"><img src="assets/img/il01-r3.svg" alt="" width="230" height="194"><img src="assets/img/il01-r5.svg" alt="" width="230" height="194"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.1 (Equality of two vectors)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> so that <span class="math inline">\((a + 1, 4) = (3, 2b)\)</span>.</p>
 <p><strong>Solution.</strong> Two vectors are equal if the components in the same position are equal (Definition 1.1). So this equality gives two equations, <span class="math inline">\(a + 1 = 3\)</span> and <span class="math inline">\(4 = 2b\)</span>. The first equation gives <span class="math inline">\(a = 2\)</span> after subtracting 1 from both sides, and the second gives <span class="math inline">\(b = 2\)</span> after dividing both sides by 2.</p>
 <p>Check: <span class="math inline">\((2 + 1, 4) = (3, 4)\)</span> and <span class="math inline">\((3, 2 \cdot 2) = (3, 4)\)</span>.</p>
@@ -710,16 +762,39 @@ Figure&nbsp;1.1: Left: the vector <span class="math inline">\(\mathbf{u} = (3, 1
 <section id="data-as-vectors" class="level3" data-number="1.1.3">
 <h3 data-number="1.1.3" class="anchored" data-anchor-id="data-as-vectors"><span class="header-section-number">1.1.3</span> Data as vectors</h3>
 <p>A lot of data is by nature an ordered list of numbers, which means the data is a vector.</p>
-<ul>
-<li>Colors on a screen. Every pixel stores three numbers from 0 to 255 for red, green, and blue. Bright orange, for example, is the vector <span class="math inline">\((255, 140, 0)\)</span> in R³.</li>
-<li>Music taste. The “You” row in <a href="#tbl-rating" class="quarto-xref">Table&nbsp;<span>1.1</span></a> is the vector <span class="math inline">\((5, 1, 4, 2, 5)\)</span> in R⁵.</li>
-<li>Sensor readings. A mini weather station that records a temperature of 29.5 °C, a humidity of 78%, and a light level of 410 lux produces the vector <span class="math inline">\((29.5,\ 78,\ 410)\)</span>.</li>
-<li>Photos. A black-and-white photo of 100 × 100 pixels contains 10,000 brightness values. Placed in one long row, the photo becomes a single vector in R¹⁰⁰⁰⁰.</li>
-</ul>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kartu kartu-atas" data-judul="Data as vectors">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Colors on a screen. Every pixel stores three numbers from 0 to 255 for red, green, and blue. Bright orange, for example, is the vector <span class="math inline">\((255, 140, 0)\)</span> in R<sup>3</sup>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An orange square with three bars for red 255, green 140, and blue 0"><img src="assets/img/il01-data-warna.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Music taste. The “You” row in <a href="#tbl-rating" class="quarto-xref">Table&nbsp;<span>1.1</span></a> is the vector <span class="math inline">\((5, 1, 4, 2, 5)\)</span> in R<sup>5</sup>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five bars with heights 5, 1, 4, 2, and 5"><img src="assets/img/il01-data-musik.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sensor readings. A mini weather station that records a temperature of 29.5 °C, a humidity of 78%, and a light level of 410 lux produces the vector <span class="math inline">\((29.5,\ 78,\ 410)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thermometer at 29.5 °C, a water drop at 78 percent, and a sun at 410 lux"><img src="assets/img/il01-data-sensor.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Photos. A black-and-white photo of 100 × 100 pixels contains 10,000 brightness values. Placed in one long row, the photo becomes a single vector in R<sup>10000</sup>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small photo made of gray tiles, lined up into a single column of numbers"><img src="assets/img/il01-data-foto.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>The word vector comes from the Latin <em>vehere</em>, “to carry”, which is also the origin of the word <em>vehicle</em>. It was first used by astronomers in the term <em>radius vector</em>. In the 1840s, William Rowan Hamilton gave it a new meaning in algebra <span class="citation" data-cites="miller-vector">(<a href="bab01.html#ref-miller-vector" role="doc-biblioref">Miller, n.d.</a>)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: Human Vectors (about 15 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Human Vectors (about 15 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="A tiled classroom floor seen from above. Footprints go three tiles to the right and then two tiles down, and a gold arrow points to (3, −2)"><img src="assets/img/il01-lantai.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>The tiled classroom floor becomes a coordinate plane. One tile equals one unit, and one point in the middle of the room is marked with tape as the origin.</p>
 <ol>
 <li>The lecturer calls out a vector, for example <span class="math inline">\((3, -2)\)</span>. A volunteer walks from the origin along that vector, and the others check the tile where the volunteer stops.</li>
@@ -727,23 +802,30 @@ Figure&nbsp;1.1: Left: the vector <span class="math inline">\(\mathbf{u} = (3, 1
 <li>A volunteer walks “two times <span class="math inline">\(\mathbf{u}\)</span>”, then “minus one times <span class="math inline">\(\mathbf{u}\)</span>”. Note what changes and what stays the same.</li>
 </ol>
 <p>Keep your observations. The next section explains them with formulas.</p>
+</div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-operasi" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="sec-operasi"><span class="header-section-number">1.2</span> Addition, scalar multiplication, and linear combinations</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The two most basic operations on vectors are addition and scalar multiplication. Almost everything in linear algebra is built from these two. In linear algebra, an ordinary real number such as 2, −1, or 0.5 is called a <strong>scalar</strong>, because it changes the scale of a vector.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.2 (Addition and scalar multiplication)</div><div class="kotak-isi">
-<p>For <span class="math inline">\(\mathbf{u} = (u_1, \dots, u_n)\)</span> and <span class="math inline">\(\mathbf{v} = (v_1, \dots, v_n)\)</span> in Rⁿ and a scalar <span class="math inline">\(k\)</span>,</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow u, 2u twice as long, 0.5u half as long, and −1u reversed"><img src="assets/img/il01-skala.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.2 (Addition and scalar multiplication)</span></div><div class="kotak-isi">
+<p>For <span class="math inline">\(\mathbf{u} = (u_1, \dots, u_n)\)</span> and <span class="math inline">\(\mathbf{v} = (v_1, \dots, v_n)\)</span> in R<sup>n</sup> and a scalar <span class="math inline">\(k\)</span>,</p>
 <p><span class="math display">\[\mathbf{u} + \mathbf{v} = (u_1 + v_1, \dots, u_n + v_n), \qquad k\mathbf{u} = (ku_1, \dots, ku_n).\]</span></p>
 <p>The difference is defined as <span class="math inline">\(\mathbf{u} - \mathbf{v} = \mathbf{u} + (-1)\mathbf{v}\)</span>. Addition only works for vectors with the same number of components.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.1</a>, pp.&nbsp;146–157)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 1.2</a>, pp.&nbsp;11–14, and Section 1.3, pp.&nbsp;15–18)</span>.</p>
 </div></div>
 <p>Geometrically, addition means walking one path after another, exactly like the Human Vectors activity. We walk along <span class="math inline">\(\mathbf{u}\)</span>, and then from the tip of <span class="math inline">\(\mathbf{u}\)</span> we walk along <span class="math inline">\(\mathbf{v}\)</span>. The arrow from the origin to the stopping point is <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span>. This is called the triangle rule. If we reverse the order, we arrive at the same point, and the two routes form a parallelogram with <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> as its diagonal (<a href="#fig-jumlah" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>).</p>
-<div id="fig-jumlah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. Left: arrow u from the origin, a dashed arrow v from the tip of u, and a gold arrow u + v from the origin to (4, 3). Right: the parallelogram formed by u, v, and their copies, with u + v as its diagonal.">
+<div id="fig-jumlah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. Left: arrow u from the origin, an arrow v from the tip of u, and a gold arrow u + v from the origin to (4, 3). Right: the parallelogram formed by u, v, and their copies, with u + v as its diagonal.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-jumlah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="assets/img/fig-jumlah.svg" class="img-fluid figure-img" alt="Two panels. Left: arrow u from the origin, a dashed arrow v from the tip of u, and a gold arrow u + v from the origin to (4, 3). Right: the parallelogram formed by u, v, and their copies, with u + v as its diagonal.">
+<img src="assets/img/fig-jumlah.svg" class="img-fluid figure-img" alt="Two panels. Left: arrow u from the origin, an arrow v from the tip of u, and a gold arrow u + v from the origin to (4, 3). Right: the parallelogram formed by u, v, and their copies, with u + v as its diagonal.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jumlah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1.2: Adding <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> and <span class="math inline">\(\mathbf{v} = (1, 2)\)</span>. Left: the triangle rule. Right: the parallelogram rule; both routes arrive at <span class="math inline">\((4, 3)\)</span>. Source: made by the author.
@@ -761,8 +843,13 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The difference <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> also has a geometric meaning. That arrow goes from the tip of <span class="math inline">\(\mathbf{v}\)</span> to the tip of <span class="math inline">\(\mathbf{u}\)</span>, so the difference answers the question “starting from <span class="math inline">\(\mathbf{v}\)</span>, how do I have to walk to reach <span class="math inline">\(\mathbf{u}\)</span>?”</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.2 (Computing vector operations)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="A gold arrow u − v from the tip of v to the tip of u, with footprints along it"><img src="assets/img/il01-selisih.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.2 (Computing vector operations)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(\mathbf{u} = (1, 3)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -2)\)</span>, compute <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span>, <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span>, and <span class="math inline">\(3\mathbf{u} - 2\mathbf{v}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -796,8 +883,8 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </tbody>
 </table>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.1 (Algebraic properties of vectors)</div><div class="kotak-isi">
-<p>For all vectors <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in Rⁿ and all scalars <span class="math inline">\(a, b\)</span>:</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 1.1 (Algebraic properties of vectors)</span></div><div class="kotak-isi">
+<p>For all vectors <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in R<sup>n</sup> and all scalars <span class="math inline">\(a, b\)</span>:</p>
 <ol>
 <li><strong>Commutative</strong>: <span class="math inline">\(\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}\)</span></li>
 <li><strong>Associative</strong>: <span class="math inline">\((\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})\)</span></li>
@@ -810,7 +897,12 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.1</a>, pp.&nbsp;146–157)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 1.2</a>, pp.&nbsp;11–14, and Section 1.3, pp.&nbsp;15–18)</span>.</p>
 </div></div>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>These names are the same as the names of the laws for numbers. Commutative means that the order can be swapped. Associative means that the grouping can be changed. Distributive means that the multiplier can be shared out to every term inside the parentheses. An identity is the member that changes nothing, namely the vector <span class="math inline">\(\mathbf{0}\)</span> for addition and the number 1 for scalar multiplication. The same names are used again for matrices in Chapter 2 and for vector spaces in Chapter 5.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three arrow diagrams: commutative with two routes to the same point, associative with three arrows joined, and distributive with a triangle doubled in size"><img src="assets/img/il01-komutatif.svg" alt="" width="230" height="194"><img src="assets/img/il01-asosiatif.svg" alt="" width="230" height="194"><img src="assets/img/il01-distributif.svg" alt="" width="230" height="194"></div>
+</div>
 <p>You do not need to memorize these properties, because all of them come from the properties of real numbers. Item 1, for example, is derived like this.</p>
 <table class="caption-top table">
 <colgroup>
@@ -841,14 +933,24 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 <p>The other seven properties are proved with the same pattern: write out the components, use a property of real numbers, and go back to vector form. In week 5, these eight properties are used to define a vector space.</p>
 <section id="linear-combinations" class="level3" data-number="1.2.1">
 <h3 data-number="1.2.1" class="anchored" data-anchor-id="linear-combinations"><span class="header-section-number">1.2.1</span> Linear combinations</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Combining addition and scalar multiplication gives expressions such as <span class="math inline">\(2\mathbf{u} + 3\mathbf{v}\)</span>.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.3 (Linear combination)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="Two u arrows and then three v arrows joined, with a gold arrow 2u + 3v to the end"><img src="assets/img/il01-kombinasi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.3 (Linear combination)</span></div><div class="kotak-isi">
 <p>A vector <span class="math inline">\(\mathbf{w}\)</span> is called a <strong>linear combination</strong> of <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> if there are scalars <span class="math inline">\(k_1, k_2, \dots, k_r\)</span> such that</p>
 <p><span class="math display">\[\mathbf{w} = k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.1</a>, p.&nbsp;155)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.1</a>, pp.&nbsp;2–8)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Notice the bold type in this definition. The bold symbol <span class="math inline">\(\mathbf{v}_1\)</span> is read “vector v one” and refers to the first vector in the list. The symbol <span class="math inline">\(v_1\)</span>, which is not bold, refers to the first component of the vector <span class="math inline">\(\mathbf{v}\)</span>. The expression <span class="math inline">\(k_1\mathbf{v}_1\)</span> is read “k one times vector v one”.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.3 (Finding the coefficients of a linear combination)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="Left: a list of three arrows with v₁ as the first arrow. Right: one vector v with v₁ as its first number"><img src="assets/img/il01-lambang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.3 (Finding the coefficients of a linear combination)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> so that <span class="math inline">\(a(1, 2) + b(3, 1) = (5, 5)\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -885,9 +987,14 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Check: <span class="math inline">\(2(1, 2) + 1(3, 1) = (2 + 3,\ 4 + 1) = (5, 5)\)</span>. Problems like this are treated more generally in week 3 as systems of linear equations.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two arrows (1, 2) followed by one arrow (3, 1) arrive at (5, 5)"><img src="assets/img/il01-contoh3.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: 2D Plane (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: 2D Plane (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>In the <strong>Sum u + v</strong> tab, drag the tip of <span class="math inline">\(\mathbf{u}\)</span> to (2, 3) and the tip of <span class="math inline">\(\mathbf{v}\)</span> to (−1, 1). Compute <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> in your head first, then look at the answer below the plane.</li>
 <li>Find a position of <span class="math inline">\(\mathbf{v}\)</span> that makes <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> the zero vector. How is <span class="math inline">\(\mathbf{v}\)</span> related to <span class="math inline">\(\mathbf{u}\)</span>?</li>
@@ -898,8 +1005,13 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </section>
 <section id="application-mixing-colors" class="level3" data-number="1.2.2">
 <h3 data-number="1.2.2" class="anchored" data-anchor-id="application-mixing-colors"><span class="header-section-number">1.2.2</span> Application: mixing colors</h3>
-<p>Colors are vectors in R³, so colors can be added, averaged, and multiplied by scalars.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.4 (Mixing colors)</div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Colors are vectors in R<sup>3</sup>, so colors can be added, averaged, and multiplied by scalars.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three overlapping lights in red, green, and blue that produce yellow, magenta, cyan, and white"><img src="assets/img/il01-cahaya.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.4 (Mixing colors)</span></div><div class="kotak-isi">
 <p>For orange <span class="math inline">\(\mathbf{u} = (255, 140, 0)\)</span> and blue <span class="math inline">\(\mathbf{v} = (40, 90, 220)\)</span>, compute <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span>, their average, and <span class="math inline">\(1.5\,\mathbf{u}\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -930,8 +1042,13 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </table>
 <p>The red components 295 and 382.5 exceed 255, the largest value a screen knows.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>What happens to a color when its components exceed 255, and what does a large norm mean for a color? You answer these two questions yourself in Misi 1A, using two colors of your choice.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: RGB Color Mixer</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="The red bar of 295 crosses the limit line at 255, while green 230 and blue 220 stay inside"><img src="assets/img/il01-batas255.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: RGB Color Mixer</span></div><div class="kotak-isi">
 <p>Move the R, G, and B sliders to make your two favorite colors, then watch their sum, average, and multiples. A red mark appears when a component falls outside 0 to 255.</p>
 <div class="sim" data-sim="warna" data-u="255,140,0" data-v="40,90,220"></div>
 </div></div>
@@ -939,18 +1056,28 @@ Figure&nbsp;1.3: The vector <span class="math inline">\(\mathbf{u} = (2, 1)\)</s
 </section>
 <section id="sec-norma" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-norma"><span class="header-section-number">1.3</span> The norm: the length of a vector</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A drone takes off from the campus yard. It flies 3 m east, 4 m north, and then climbs 12 m. What is the straight-line distance from the drone to its take-off point? This section answers the question with one formula, and we derive that formula before using it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A drone flies 3 m east, 4 m north, then climbs 12 m. The dashed line from the starting point to the drone is marked with a question mark"><img src="assets/img/il01-drone.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="from-pythagoras-to-the-norm" class="level3" data-number="1.3.1">
 <h3 data-number="1.3.1" class="anchored" data-anchor-id="from-pythagoras-to-the-norm"><span class="header-section-number">1.3.1</span> From Pythagoras to the norm</h3>
-<p>In R², the vector <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> is the hypotenuse of a right triangle with a horizontal side of 3 and a vertical side of 1 (<a href="#fig-panah" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>). The Pythagorean theorem immediately gives its length: <span class="math inline">\(\sqrt{3^2 + 1^2} = \sqrt{10} \approx 3.16\)</span>.</p>
-<p>In R³, Pythagoras is used twice. <a href="#fig-r3" class="quarto-xref">Figure&nbsp;<span>1.4</span></a> shows how this works for <span class="math inline">\(\mathbf{a} = (1, 2, 2)\)</span>. The derivation below holds for any vector <span class="math inline">\(\mathbf{a} = (a_1, a_2, a_3)\)</span>. The length of the vector <span class="math inline">\(\mathbf{a}\)</span> is written <span class="math inline">\(\lVert \mathbf{a} \rVert\)</span> and is read “the norm of a”. The double bars are deliberately different from the single bars in <span class="math inline">\(|k|\)</span>, which is read “the absolute value of k”.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In R<sup>2</sup>, the vector <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> is the hypotenuse of a right triangle with a horizontal side of 3 and a vertical side of 1 (<a href="#fig-panah" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>). The Pythagorean theorem immediately gives its length: <span class="math inline">\(\sqrt{3^2 + 1^2} = \sqrt{10} \approx 3.16\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A right triangle with a square on each side. The areas are 9, 1, and 10"><img src="assets/img/il01-pythagoras.svg" alt="" width="346" height="259"></div>
+</div>
+<p>In R<sup>3</sup>, Pythagoras is used twice. <a href="#fig-r3" class="quarto-xref">Figure&nbsp;<span>1.4</span></a> shows how this works for <span class="math inline">\(\mathbf{a} = (1, 2, 2)\)</span>. The derivation below holds for any vector <span class="math inline">\(\mathbf{a} = (a_1, a_2, a_3)\)</span>. The length of the vector <span class="math inline">\(\mathbf{a}\)</span> is written <span class="math inline">\(\lVert \mathbf{a} \rVert\)</span> and is read “the norm of a”. The double bars are deliberately different from the single bars in <span class="math inline">\(|k|\)</span>, which is read “the absolute value of k”.</p>
 <div id="fig-r3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A three-dimensional arrow from the origin to (1, 2, 2). Dotted guide lines show its shadow on the floor, of length square root of five, and a vertical line of height two.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-r3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="assets/img/fig-r3.svg" class="img-fluid figure-img" style="width:50.0%" alt="A three-dimensional arrow from the origin to (1, 2, 2). Dotted guide lines show its shadow on the floor, of length square root of five, and a vertical line of height two.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-r3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: once on the floor, once in the upright triangle. Source: made by the author.
+Figure&nbsp;1.4: The length of a vector in R<sup>3</sup> is found with Pythagoras twice: once on the floor, once in the upright triangle. Source: made by the author.
 </figcaption>
 </figure>
 </div>
@@ -980,29 +1107,40 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </tr>
 </tbody>
 </table>
-<p>Now the pattern is visible. Square every component, add all the squares, and take the square root. From R⁴ on, the space can no longer be drawn, but we keep using the same pattern, this time as a definition.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now the pattern is visible. Square every component, add all the squares, and take the square root. From R<sup>4</sup> on, the space can no longer be drawn, but we keep using the same pattern, this time as a definition.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three steps in order: square, add, take the square root"><img src="assets/img/il01-pola.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="oto oto-kedip maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kedip.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
-<p>R¹⁰⁰⁰⁰ really can’t be drawn, and I can’t draw it either. The good news is that the recipe stays the same: square each component, add them up, then take the square root.</p>
+<p>R<sup>10000</sup> really can’t be drawn, and I can’t draw it either. The good news is that the recipe stays the same: square each component, add them up, then take the square root.</p>
 </div></div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.4 (Norm)</div><div class="kotak-isi">
-<p>The <strong>norm</strong> of a vector <span class="math inline">\(\mathbf{u} = (u_1, u_2, \dots, u_n)\)</span> in Rⁿ is the number</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.4 (Norm)</span></div><div class="kotak-isi">
+<p>The <strong>norm</strong> of a vector <span class="math inline">\(\mathbf{u} = (u_1, u_2, \dots, u_n)\)</span> in R<sup>n</sup> is the number</p>
 <p><span class="math display">\[\lVert \mathbf{u} \rVert = \sqrt{u_1^2 + u_2^2 + \cdots + u_n^2}.\]</span></p>
 <p>The norm is also called the length of the vector.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, pp.&nbsp;158–159)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 3.1</a>, pp.&nbsp;45–47)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.5 (Negative components)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.5 (Negative components)</span></div><div class="kotak-isi">
 <p>Compute the norm of <span class="math inline">\(\mathbf{u} = (-6, 8)\)</span>.</p>
 <p><strong>Solution.</strong> By Definition 1.4, square every component, add all the squares, and take the square root of the sum: <span class="math display">\[\lVert \mathbf{u} \rVert = \sqrt{(-6)^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10.\]</span> The square of a negative number is always positive, so a minus sign in a component never reduces the length. The result 10 also makes sense, because the 6, 8, 10 triangle is the 3, 4, 5 triangle enlarged by a factor of two.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.6 (A norm in R⁴)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.6 (A norm in R<sup>4</sup>)</span></div><div class="kotak-isi">
 <p>Compute the norm of <span class="math inline">\(\mathbf{v} = (1, -2, 2, 4)\)</span>.</p>
-<p><strong>Solution.</strong> A vector in R⁴ cannot be drawn, but the norm formula in Definition 1.4 still applies: <span class="math display">\[\lVert \mathbf{v} \rVert = \sqrt{1^2 + (-2)^2 + 2^2 + 4^2} = \sqrt{1 + 4 + 4 + 16} = \sqrt{25} = 5.\]</span> Check with NumPy: <code>np.linalg.norm([1, -2, 2, 4])</code> returns <code>5.0</code>.</p>
+<p><strong>Solution.</strong> A vector in R<sup>4</sup> cannot be drawn, but the norm formula in Definition 1.4 still applies: <span class="math display">\[\lVert \mathbf{v} \rVert = \sqrt{1^2 + (-2)^2 + 2^2 + 4^2} = \sqrt{1 + 4 + 4 + 16} = \sqrt{25} = 5.\]</span> Check with NumPy: <code>np.linalg.norm([1, -2, 2, 4])</code> returns <code>5.0</code>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.7 (Distance of a drone)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.7 (Distance of a drone)</span></div><div class="kotak-isi">
 <p>The displacement of the drone from its take-off point is the vector <span class="math inline">\(\mathbf{p} = (3, 4, 12)\)</span> in meters. What is <span class="math inline">\(\lVert \mathbf{p} \rVert\)</span>?</p>
-<p><strong>Solution.</strong> The distance from the drone to its take-off point equals the length of its displacement vector. By Definition 1.4, <span class="math display">\[\lVert \mathbf{p} \rVert = \sqrt{3^2 + 4^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13.\]</span> So the drone is 13 m from its take-off point. Another way gives the same result: the drone’s shadow on the ground is at distance <span class="math inline">\(\sqrt{3^2 + 4^2} = 5\)</span> m, and the second Pythagoras gives <span class="math inline">\(\sqrt{5^2 + 12^2} = 13\)</span> m.</p>
+<p><strong>Solution.</strong> The distance from the drone to its take-off point equals the length of its displacement vector. By Definition 1.4, <span class="math display">\[\lVert \mathbf{p} \rVert = \sqrt{3^2 + 4^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>So the drone is 13 m from its take-off point. Another way gives the same result: the drone’s shadow on the ground is at distance <span class="math inline">\(\sqrt{3^2 + 4^2} = 5\)</span> m, and the second Pythagoras gives <span class="math inline">\(\sqrt{5^2 + 12^2} = 13\)</span> m.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The drone's shadow on the ground is 5 m away and its straight distance is 13 m"><img src="assets/img/il01-drone13.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.8 (Finding an unknown component)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.8 (Finding an unknown component)</span></div><div class="kotak-isi">
 <p>Find all values of <span class="math inline">\(a\)</span> such that <span class="math inline">\(\lVert (a, 3) \rVert = 5\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1035,10 +1173,15 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Both answers make sense geometrically. The arrows <span class="math inline">\((4, 3)\)</span> and <span class="math inline">\((-4, 3)\)</span> mirror each other across the <span class="math inline">\(y\)</span>-axis, so they have the same length. Check: <span class="math inline">\(\sqrt{(\pm 4)^2 + 3^2} = \sqrt{25} = 5\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrows (4, 3) and (−4, 3), each of length 5, are mirror images across the y-axis"><img src="assets/img/il01-contoh8.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.2 (Properties of the norm)</div><div class="kotak-isi">
-<p>For all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ and every scalar <span class="math inline">\(k\)</span>:</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 1.2 (Properties of the norm)</span></div><div class="kotak-isi">
+<p>For all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup> and every scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
 <li>Never negative (nonnegativity): <span class="math inline">\(\lVert \mathbf{u} \rVert \geq 0\)</span>, and <span class="math inline">\(\lVert \mathbf{u} \rVert = 0\)</span> only if <span class="math inline">\(\mathbf{u}\)</span> is the zero vector.</li>
 <li><strong>Homogeneity</strong>: <span class="math inline">\(\lVert k\mathbf{u} \rVert = |k|\,\lVert \mathbf{u} \rVert\)</span>.</li>
@@ -1077,8 +1220,13 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The last row explains why a minus sign only reverses the direction of a vector and never makes its length negative.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.9 (Using the properties of the norm)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrows u and −u point in opposite directions and have the same length"><img src="assets/img/il01-homogen.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.9 (Using the properties of the norm)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(\mathbf{a} = (1, 2, 2)\)</span>, compute <span class="math inline">\(\lVert -3\mathbf{a} \rVert\)</span> in two ways.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1109,19 +1257,29 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </table>
 <p>Both ways give 9. The second way is faster if the norm of the original vector is already known.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: treating the length of a sum as the sum of the lengths</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: treating the length of a sum as the sum of the lengths</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>For <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> and <span class="math inline">\(\mathbf{v} = (1, 2)\)</span>, the left side is <span class="math inline">\(\lVert \mathbf{u} + \mathbf{v} \rVert = \lVert (4, 3) \rVert = 5\)</span>, while the right side is <span class="math inline">\(\lVert \mathbf{u} \rVert + \lVert \mathbf{v} \rVert = \sqrt{10} + \sqrt{5} \approx 5.40\)</span>. They are not equal. What does hold is Property 1.2 item 3: a shortcut is never longer than the detour (see <a href="#fig-jumlah" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A shortcut of length 5 compared with a detour of length 3.16 + 2.24 = 5.40"><img src="assets/img/il01-pintas.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="unit-vectors" class="level3" data-number="1.3.2">
 <h3 data-number="1.3.2" class="anchored" data-anchor-id="unit-vectors"><span class="header-section-number">1.3.2</span> Unit vectors</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.5 (Unit vector)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.5 (Unit vector)</span></div><div class="kotak-isi">
 <p>A <strong>unit vector</strong> is a vector whose norm is 1. For <span class="math inline">\(\mathbf{u} \neq \mathbf{0}\)</span>, the unit vector in the same direction as <span class="math inline">\(\mathbf{u}\)</span> is</p>
 <p><span class="math display">\[\hat{\mathbf{u}} = \frac{\mathbf{u}}{\lVert \mathbf{u} \rVert}.\]</span></p>
 <p>This process is called <strong>normalization</strong>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, pp.&nbsp;159–160)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbol <span class="math inline">\(\hat{\mathbf{u}}\)</span> is read “u hat”. A hat above a letter marks a unit vector.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The vector u and its unit vector in the same direction, reaching exactly to the edge of a circle of radius 1"><img src="assets/img/il01-satuan.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Why does normalization always give a vector with norm 1? Property 1.2 is enough to answer this.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1149,7 +1307,7 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.10 (Normalization)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.10 (Normalization)</span></div><div class="kotak-isi">
 <p>Find the unit vector in the same direction as <span class="math inline">\(\mathbf{u} = (4, -3)\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1178,17 +1336,25 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </tr>
 </tbody>
 </table>
+<div class="visual visual-bawah visual-1">
+<div class="visual-gambar" role="img" aria-label="The vector u = (4, −3) and its unit vector (4/5, −3/5) on a circle of radius 1"><img src="assets/img/il01-contoh10.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="the-distance-between-two-vectors" class="level3" data-number="1.3.3">
 <h3 data-number="1.3.3" class="anchored" data-anchor-id="the-distance-between-two-vectors"><span class="header-section-number">1.3.3</span> The distance between two vectors</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The difference <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> is the arrow from the tip of <span class="math inline">\(\mathbf{v}\)</span> to the tip of <span class="math inline">\(\mathbf{u}\)</span> (Section <a href="#sec-operasi" class="quarto-xref"><span>1.2</span></a>). The length of that arrow is the distance between the two tips.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.6 (Distance)</div><div class="kotak-isi">
-<p>The <strong>distance</strong> between the vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ is <span class="math inline">\(d(\mathbf{u}, \mathbf{v}) = \lVert \mathbf{u} - \mathbf{v} \rVert\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The distance d(u, v) as the segment between the tip of u and the tip of v"><img src="assets/img/il01-jarak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.6 (Distance)</span></div><div class="kotak-isi">
+<p>The <strong>distance</strong> between the vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup> is <span class="math inline">\(d(\mathbf{u}, \mathbf{v}) = \lVert \mathbf{u} - \mathbf{v} \rVert\)</span>.</p>
 <p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 3.2</a>, pp.&nbsp;48–51)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, p.&nbsp;161)</span>.</p>
 </div></div>
 <p>The letter <span class="math inline">\(d\)</span> comes from the word <em>distance</em>, and <span class="math inline">\(d(\mathbf{u}, \mathbf{v})\)</span> is read “the distance between u and v”.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.11 (Distance between two points)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.11 (Distance between two points)</span></div><div class="kotak-isi">
 <p>Compute the distance between the points <span class="math inline">\(P(1, 2, 3)\)</span> and <span class="math inline">\(Q(4, 6, 3)\)</span>.</p>
 <p><strong>Solution.</strong> Write both points as vectors, then subtract component by component: <span class="math display">\[Q - P = (4 - 1,\ 6 - 2,\ 3 - 3) = (3, 4, 0).\]</span> The distance between the points is the norm of that difference (Definition 1.6 and Definition 1.4), namely <span class="math inline">\(d(P, Q) = \sqrt{3^2 + 4^2 + 0^2} = \sqrt{25} = 5\)</span>. The third component is zero because both points are at the same height, so this is really the 3, 4, 5 triangle in a flat plane.</p>
 </div></div>
@@ -1196,20 +1362,30 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </section>
 <section id="sec-titik" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="sec-titik"><span class="header-section-number">1.4</span> The dot product</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>We can already add vectors and multiply them by scalars. There are several kinds of products of two vectors, and the one used most often is the dot product.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.7 (Dot product)</div><div class="kotak-isi">
-<p>The <strong>dot product</strong> of two vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ is the number</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The vectors u and v enter a dot product machine, and one number comes out"><img src="assets/img/il01-mesin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.7 (Dot product)</span></div><div class="kotak-isi">
+<p>The <strong>dot product</strong> of two vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup> is the number</p>
 <p><span class="math display">\[\mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, pp.&nbsp;158–172)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 1.4</a>, pp.&nbsp;19–21)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.2</a>, pp.&nbsp;9–17)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(\mathbf{u} \cdot \mathbf{v}\)</span> is read “u dot v”. A dot between two vectors means the dot product, while a dot between two numbers, as in <span class="math inline">\(3 \cdot 1\)</span>, still means ordinary multiplication.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The computation is simple. Multiply the first component by the first component, the second by the second, and so on, then add all the results. The dot product is a number (a scalar), not a vector. Two vectors go in, one number comes out.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.12 (Computing a dot product)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="The vectors (2, 3, 1) and (4, 1, 2) multiplied pair by pair into 8, 3, and 2, then added to 13"><img src="assets/img/il01-pasangan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.12 (Computing a dot product)</span></div><div class="kotak-isi">
 <p>Compute <span class="math inline">\((3, 1) \cdot (1, 2)\)</span> and <span class="math inline">\((1, 2, 3) \cdot (3, 0, -1)\)</span>.</p>
-<p><strong>Solution.</strong> By Definition 1.7, multiply the paired components, then add all the results: <span class="math display">\[(3, 1) \cdot (1, 2) = 3 \cdot 1 + 1 \cdot 2 = 3 + 2 = 5.\]</span> The same formula works in R³: <span class="math display">\[(1, 2, 3) \cdot (3, 0, -1) = 1 \cdot 3 + 2 \cdot 0 + 3 \cdot (-1) = 3 + 0 - 3 = 0.\]</span> This zero will get a special meaning in Section <a href="#sec-kosinus" class="quarto-xref"><span>1.5</span></a>.</p>
+<p><strong>Solution.</strong> By Definition 1.7, multiply the paired components, then add all the results: <span class="math display">\[(3, 1) \cdot (1, 2) = 3 \cdot 1 + 1 \cdot 2 = 3 + 2 = 5.\]</span> The same formula works in R<sup>3</sup>: <span class="math display">\[(1, 2, 3) \cdot (3, 0, -1) = 1 \cdot 3 + 2 \cdot 0 + 3 \cdot (-1) = 3 + 0 - 3 = 0.\]</span> This zero will get a special meaning in Section <a href="#sec-kosinus" class="quarto-xref"><span>1.5</span></a>.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.3 (Properties of the dot product)</div><div class="kotak-isi">
-<p>For all vectors <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in Rⁿ and every scalar <span class="math inline">\(k\)</span>:</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 1.3 (Properties of the dot product)</span></div><div class="kotak-isi">
+<p>For all vectors <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in R<sup>n</sup> and every scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
 <li>Commutative: <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = \mathbf{v} \cdot \mathbf{u}\)</span></li>
 <li>Distributive over vector addition: <span class="math inline">\(\mathbf{u} \cdot (\mathbf{v} + \mathbf{w}) = \mathbf{u} \cdot \mathbf{v} + \mathbf{u} \cdot \mathbf{w}\)</span></li>
@@ -1247,7 +1423,7 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </tbody>
 </table>
 <p>Items 1 to 3 are checked in the same way, component by component, because multiplication and addition of real numbers are commutative and distributive.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.13 (Using the properties of the dot product)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.13 (Using the properties of the dot product)</span></div><div class="kotak-isi">
 <p>Given <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = 5\)</span> and <span class="math inline">\(\lVert \mathbf{u} \rVert = \sqrt{10}\)</span>, compute <span class="math inline">\((2\mathbf{u}) \cdot (\mathbf{u} + \mathbf{v})\)</span> without knowing the components of the two vectors.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1278,16 +1454,26 @@ Figure&nbsp;1.4: The length of a vector in R³ is found with Pythagoras twice: o
 </table>
 <p>Check with <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> and <span class="math inline">\(\mathbf{v} = (1, 2)\)</span>, which satisfy both conditions: <span class="math inline">\((6, 2) \cdot (4, 3) = 24 + 6 = 30\)</span>.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: thinking that a dot product gives a vector</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: thinking that a dot product gives a vector</span></div><div class="kotak-isi">
 <p>A dot product is always a single number. If your result is a vector, you most likely multiplied the components pair by pair without adding them. In NumPy, this mistake happens when you use <code>u * v</code> instead of <code>u @ v</code> (see Section <a href="#sec-praktik" class="quarto-xref"><span>1.6</span></a>).</p>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Computers also use vectors to store the meaning of words. In 2013, Tomas Mikolov and his colleagues trained a program that turns every English word into a vector with hundreds of components. The vector computation <em>king</em> − <em>man</em> + <em>woman</em> gives a vector very close to <em>queen</em> <span class="citation" data-cites="mikolov2013">(<a href="bab01.html#ref-mikolov2013" role="doc-biblioref">Mikolov et al. 2013</a>)</span>. The relationship “male to female” turned out to be stored as a direction in the vector space.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow from man to woman is parallel to the arrow from king to queen"><img src="assets/img/il01-kata.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-kosinus" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="sec-kosinus"><span class="header-section-number">1.5</span> Angles between vectors and cosine similarity</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The dot product is computed from components. How is it related to the angle between two arrows? You do not need to memorize the relationship, because it can be derived from the law of cosines that you know from high school. The derivation uses the triangle in <a href="#fig-segitiga" class="quarto-xref">Figure&nbsp;<span>1.5</span></a>. The angle between <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> is written <span class="math inline">\(\theta\)</span>, a Greek letter read “theta”. So <span class="math inline">\(\cos\theta\)</span> is read “cosine theta”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three people raising both arms: an acute, a right, and an obtuse angle"><img src="assets/img/il01-lengan.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="deriving-the-angle-formula-from-the-law-of-cosines" class="level3" data-number="1.5.1">
 <h3 data-number="1.5.1" class="anchored" data-anchor-id="deriving-the-angle-formula-from-the-law-of-cosines"><span class="header-section-number">1.5.1</span> Deriving the angle formula from the law of cosines</h3>
 <div id="fig-segitiga" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The vectors u = (3, 1) in navy and v = (1, 2) in green start at the origin. A dashed gold line from the tip of v to the tip of u is labeled u − v. The angle theta is shaded between u and v.">
@@ -1341,9 +1527,14 @@ Figure&nbsp;1.5: The triangle with sides <span class="math inline">\(\mathbf{u}\
 </tr>
 </tbody>
 </table>
-<p>From R⁴ on, angles cannot be measured with a protractor. That is why the formula we just derived is used as the definition.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.8 (Angle between vectors)</div><div class="kotak-isi">
-<p>For nonzero vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ, the angle <span class="math inline">\(\theta\)</span> between them (<span class="math inline">\(0^\circ \leq \theta \leq 180^\circ\)</span>) satisfies</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>From R<sup>4</sup> on, angles cannot be measured with a protractor. That is why the formula we just derived is used as the definition.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A protractor measures the angle θ between two arrows"><img src="assets/img/il01-derajat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.8 (Angle between vectors)</span></div><div class="kotak-isi">
+<p>For nonzero vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup>, the angle <span class="math inline">\(\theta\)</span> between them (<span class="math inline">\(0^\circ \leq \theta \leq 180^\circ\)</span>) satisfies</p>
 <p><span class="math display">\[\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\lVert \mathbf{u} \rVert\,\lVert \mathbf{v} \rVert}.\]</span></p>
 <p>The value of the fraction is always between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>, so the angle always exists. This guarantee comes from the Cauchy–Schwarz inequality (Property 1.5 in Section <a href="#sec-mandiri" class="quarto-xref"><span>1.7</span></a>).</p>
 <p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 3.4</a>, pp.&nbsp;56–62)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 1.2</a>, pp.&nbsp;9–17)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, pp.&nbsp;165–166)</span>.</p>
@@ -1402,11 +1593,11 @@ Figure&nbsp;1.6: Three pairs of vectors. Left: <span class="math inline">\((3, 1
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.9 (Orthogonal)</div><div class="kotak-isi">
-<p>Two vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ are called <strong>orthogonal</strong>, or perpendicular, if <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = 0\)</span>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.9 (Orthogonal)</span></div><div class="kotak-isi">
+<p>Two vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup> are called <strong>orthogonal</strong>, or perpendicular, if <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = 0\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.3</a>, p.&nbsp;173)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.14 (An acute angle)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.14 (An acute angle)</span></div><div class="kotak-isi">
 <p>Find the angle between <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> and <span class="math inline">\(\mathbf{v} = (1, 2)\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1445,8 +1636,13 @@ Figure&nbsp;1.6: Three pairs of vectors. Left: <span class="math inline">\((3, 1
 </table>
 <p>Check with NumPy: <code>np.degrees(np.arccos(5 / np.sqrt(50)))</code> returns <code>45.0</code>. The angle is also visible in the left panel of <a href="#fig-sudut" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The function <code>np.arccos</code> in that check is the inverse cosine, written <span class="math inline">\(\arccos\)</span>. It takes a cosine value and returns the angle, for example <span class="math inline">\(\arccos\left(\tfrac{1}{\sqrt{2}}\right) = 45^\circ\)</span>. We use the inverse cosine when the cosine value does not belong to a special angle.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.15 (An obtuse angle)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="The angle 45° becomes the cosine 0.707 through np.cos and returns through np.arccos"><img src="assets/img/il01-arccos.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.15 (An obtuse angle)</span></div><div class="kotak-isi">
 <p>Find the angle between <span class="math inline">\(\mathbf{u} = (2, 0)\)</span> and <span class="math inline">\(\mathbf{v} = (-1, \sqrt{3})\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1479,12 +1675,15 @@ Figure&nbsp;1.6: Three pairs of vectors. Left: <span class="math inline">\((3, 1
 </tr>
 </tbody>
 </table>
+<div class="visual visual-bawah visual-1">
+<div class="visual-gambar" role="img" aria-label="The arrow u is horizontal and v leans to the left with an angle of 120° between them"><img src="assets/img/il01-contoh15.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.16 (Checking perpendicularity)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.16 (Checking perpendicularity)</span></div><div class="kotak-isi">
 <p>Are <span class="math inline">\(\mathbf{u} = (2, -1, 3)\)</span> and <span class="math inline">\(\mathbf{v} = (1, 5, 1)\)</span> perpendicular?</p>
 <p><strong>Solution.</strong> Their dot product is <span class="math inline">\(2 \cdot 1 + (-1) \cdot 5 + 3 \cdot 1 = 2 - 5 + 3 = 0\)</span>. So they are orthogonal (Definition 1.9) and <span class="math inline">\(\theta = 90^\circ\)</span>. There is no need to compute the norms, because a zero numerator is enough to make <span class="math inline">\(\cos\theta = 0\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.17 (Finding the value that makes vectors perpendicular)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.17 (Finding the value that makes vectors perpendicular)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(k\)</span> such that <span class="math inline">\((k, 2)\)</span> is perpendicular to <span class="math inline">\((3, -6)\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1515,7 +1714,7 @@ Figure&nbsp;1.6: Three pairs of vectors. Left: <span class="math inline">\((3, 1
 </table>
 <p>Check: <span class="math inline">\((4, 2) \cdot (3, -6) = 12 - 12 = 0\)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: 2D Plane, dot product tab (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: 2D Plane, dot product tab (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>With <span class="math inline">\(\mathbf{u} = (3, 1)\)</span>, find three positions of <span class="math inline">\(\mathbf{v}\)</span> that turn the angle arc gold (a right angle). What do the three have in common?</li>
 <li>Make an obtuse angle with a dot product of exactly −10.</li>
@@ -1539,12 +1738,17 @@ Figure&nbsp;1.6: Three pairs of vectors. Left: <span class="math inline">\((3, 1
 </section>
 <section id="cosine-similarity" class="level3" data-number="1.5.3">
 <h3 data-number="1.5.3" class="anchored" data-anchor-id="cosine-similarity"><span class="header-section-number">1.5.3</span> Cosine similarity</h3>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.10 (Cosine similarity)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.10 (Cosine similarity)</span></div><div class="kotak-isi">
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>The <strong>cosine similarity</strong> of nonzero vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> is the value <span class="math inline">\(\cos\theta\)</span> in Definition 1.8. A value of 1 means they point in exactly the same direction, 0 means they are perpendicular, and <span class="math inline">\(-1\)</span> means they point in exactly opposite directions.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two arrows in the same direction give 1, perpendicular arrows give 0, and opposite arrows give −1"><img src="assets/img/il01-kos-searah.svg" alt="" width="230" height="194"><img src="assets/img/il01-kos-tegak.svg" alt="" width="230" height="194"><img src="assets/img/il01-kos-lawan.svg" alt="" width="230" height="194"></div>
+</div>
 <p>Source: this measure has been used to compare documents in the vector space model since <span class="citation" data-cites="salton1975">Salton et al. (<a href="bab01.html#ref-salton1975" role="doc-biblioref">1975</a>)</span>.</p>
 </div></div>
 <p>Cosine similarity has one property that makes it useful for data.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.4 (Effect of a positive scalar)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 1.4 (Effect of a positive scalar)</span></div><div class="kotak-isi">
 <p>Cosine similarity does not change if one of the vectors is multiplied by a positive scalar.</p>
 <p>Source: derived by the author from Definition 1.10, Property 1.2, and Property 1.3, with the steps in the table below.</p>
 </div></div>
@@ -1574,8 +1778,13 @@ Figure&nbsp;1.6: Three pairs of vectors. Left: <span class="math inline">\((3, 1
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In other words, cosine similarity compares only direction, or pattern, and not the size of the numbers. This agrees with the fact in Section <a href="#sec-operasi" class="quarto-xref"><span>1.2</span></a> that a positive scalar never changes the direction.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.18 (Whose taste is the most similar?)</div><div class="kotak-isi">
+</div>
+<div class="visual-gambar" role="img" aria-label="The vectors v and kv point the same way, so the angle θ with u stays the same"><img src="assets/img/il01-arahsama.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.18 (Whose taste is the most similar?)</span></div><div class="kotak-isi">
 <p>Write your ratings as <span class="math inline">\(\mathbf{k} = (5, 1, 4, 2, 5)\)</span> and Rani’s ratings as <span class="math inline">\(\mathbf{r} = (3, 1, 2, 1, 3)\)</span>, following <a href="#tbl-rating" class="quarto-xref">Table&nbsp;<span>1.1</span></a>.</p>
 <p><strong>Solution</strong> for Rani.</p>
 <table class="caption-top table">
@@ -1658,11 +1867,16 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 </div>
 <p>By distance, Sinta is the closest. By cosine similarity, Rani is the most similar. Both answers are correct, but for different questions. Rani’s vector is almost equal to <span class="math inline">\(0.6\,\mathbf{k} = (3,\ 0.6,\ 2.4,\ 1.2,\ 3)\)</span>, so she likes and dislikes the same things as you do, only with smaller numbers. Property 1.4 explains why Rani’s habit of giving low ratings does not reduce the similarity. Sinta, on the other hand, gives high ratings to almost every genre, including the ones you avoid.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>If you want a friend to trade song recommendations with, Rani is the better choice, because the songs she likes most are probably songs you like too. Cosine similarity captures the pattern of a taste, not how generous someone is with ratings. That is why it is widely used to compare tastes, documents, and other data measured on different scales.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rating arrows for K-pop and Jazz. Rani points the same way as You, Sinta is longer and slightly off, and Dimas points in a very different direction"><img src="assets/img/il01-selera-besar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="oto oto-suka maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-suka.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>So Rani is your music match after all. She is just stingy with stars. Sinta is still a good friend; she simply gives almost every genre a high rating.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It Yourself: Music Match Calculator</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Music Match Calculator</span></div><div class="kotak-isi">
 <p>Change your own ratings and watch when cosine and distance pick the same person, and when they disagree. Can you make Dimas your music match?</p>
 <div class="sim" data-sim="jodoh"></div>
 </div></div>
@@ -1671,15 +1885,25 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 </section>
 <section id="sec-praktik" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="sec-praktik"><span class="header-section-number">1.6</span> Practice: vectors in Google Colab</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Everything we computed by hand will now be checked with a computer. This practice uses Google Colab, a free service for running Python in the browser without installing anything. The library we use is NumPy, a Python library for vector and matrix computations that is widely used in science and industry <span class="citation" data-cites="harris2020numpy">(<a href="bab01.html#ref-harris2020numpy" role="doc-biblioref"><span class="nocase">Harris et al.</span> 2020</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sheet of paper with the calculation √10 next to a computer screen showing 3.1622"><img src="assets/img/il01-periksa.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-0-getting-to-know-colab" class="level3" data-number="1.6.1">
 <h3 data-number="1.6.1" class="anchored" data-anchor-id="step-0-getting-to-know-colab"><span class="header-section-number">1.6.1</span> Step 0: getting to know Colab</h3>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="A notebook with one text cell, one code cell, and its output"><img src="assets/img/il01-sel.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Open <code>colab.research.google.com</code> and sign in with your Google account.</li>
 <li>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P01-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P01-NIM.ipynb</code></a> shared in class, then save a copy through <strong>File</strong>, <strong>Save a copy in Drive</strong>. Without the skeleton, choose <strong>New notebook</strong>. Replace NIM in the file name with your student number.</li>
 <li>A notebook consists of cells. Code cells contain Python, and text cells contain notes. Run a code cell with <strong>Shift + Enter</strong>.</li>
 <li>A variable created in one cell can be used in the next cells, as long as the earlier cell has been run. A <code>NameError</code> usually means that some cell above has not been run yet.</li>
 </ol>
+</div>
+</div>
 <p>Colab disconnects sessions that have been idle for a long time. Your notebook stays saved in Google Drive, but the values of the variables are lost. After a break, run all cells again through the <strong>Runtime</strong> menu, then <strong>Run all</strong>.</p>
 </section>
 <section id="step-1-creating-and-combining-vectors" class="level3" data-number="1.6.2">
@@ -1705,13 +1929,13 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cos)                          <span class="co"># 0.7071067811865475</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.degrees(np.arccos(cos)))   <span class="co"># 45.00000000000001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The last line shows 45.00000000000001 instead of exactly 45. Computers store decimal numbers in binary with limited precision, so tiny differences often appear in the far digits. The difference is not your mistake, and it is not NumPy’s either. Simply round the result when you report it.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: treating u * v as the dot product</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: treating u * v as the dot product</span></div><div class="kotak-isi">
 <p>In NumPy, the sign <code>*</code> between two vectors multiplies the paired components without adding them.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(u <span class="op">*</span> v)    <span class="co"># [3 2], still a vector</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(u <span class="op">@</span> v)    <span class="co"># 5, this is the dot product</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If your dot product comes out as a vector, you used <code>*</code>. Use <code>@</code> or <code>np.dot</code> instead.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: reading the result of np.arccos as degrees</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: reading the result of np.arccos as degrees</span></div><div class="kotak-isi">
 <p>The function <code>np.arccos</code> returns an angle in radians. The result of <code>np.arccos(1 / np.sqrt(2))</code> is <code>0.785</code>, which is <span class="math inline">\(\pi/4\)</span> radians, not 0.785 degrees. To get degrees, wrap the result in <code>np.degrees(...)</code>.</p>
 </div></div>
 </section>
@@ -1745,7 +1969,12 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>gambar_panah(u, v, u <span class="op">+</span> v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The picture should look like the left panel of <a href="#fig-jumlah" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>, only without the dashed lines. Add <span class="math inline">\(2\mathbf{u}\)</span> and <span class="math inline">\(-\mathbf{v}\)</span> to the picture yourself.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The picture should look like the right panel of <a href="#fig-jumlah" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>, only without the dashed lines. Add <span class="math inline">\(2\mathbf{u}\)</span> and <span class="math inline">\(-\mathbf{v}\)</span> to the picture yourself.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The program output: three arrows u, v, and u + v from the origin on a plane from −5 to 5"><img src="assets/img/il01-keluaran.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-5-colors-as-vectors" class="level3" data-number="1.6.6">
 <h3 data-number="1.6.6" class="anchored" data-anchor-id="step-5-colors-as-vectors"><span class="header-section-number">1.6.6</span> Step 5: colors as vectors</h3>
@@ -1759,7 +1988,12 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>oranye <span class="op">=</span> np.array([<span class="dv">255</span>, <span class="dv">140</span>, <span class="dv">0</span>])</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>biru <span class="op">=</span> np.array([<span class="dv">40</span>, <span class="dv">90</span>, <span class="dv">220</span>])</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>tampilkan_warna(oranye, biru, (oranye <span class="op">+</span> biru) <span class="op">/</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The third square is the 50 : 50 mix of the two colors from Example 1.4. The function <code>tampilkan_warna</code> (show colors) cuts off components outside 0 to 255 before drawing. You will use it for Misi 1A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The program output: an orange square, a blue square, and a square that mixes the two"><img src="assets/img/il01-petakwarna.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-6-music-match-with-numpy" class="level3" data-number="1.6.7">
 <h3 data-number="1.6.7" class="anchored" data-anchor-id="step-6-music-match-with-numpy"><span class="header-section-number">1.6.7</span> Step 6: Music Match with NumPy</h3>
@@ -1775,7 +2009,7 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Sinta 0.972 2.45</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimas 0.537 7.48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The numbers agree with <a href="#tbl-jodoh" class="quarto-xref">Table&nbsp;<span>1.3</span></a>. Replace the vector <code>kamu</code> (you) with your own ratings, then see who is most similar to you.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of your notebook, then hand it in:</p>
 <ol>
 <li>Without computing the angle, name the type of angle between (4, −2) and (1, 2).</li>
@@ -1786,7 +2020,7 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 </section>
 <section id="sec-mandiri" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="sec-mandiri"><span class="header-section-number">1.7</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 40 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 40 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and Misi. Read slowly and work through every example.</p>
 </div></div>
 <section id="orthogonal-projection" class="level3" data-number="1.7.1">
@@ -1822,7 +2056,7 @@ Table&nbsp;1.3: Comparing tastes: cosine picks Rani, distance picks Sinta
 </tr>
 </tbody>
 </table>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 1.11 (Orthogonal projection)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 1.11 (Orthogonal projection)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(\mathbf{v} \neq \mathbf{0}\)</span>, the <strong>orthogonal projection</strong> of <span class="math inline">\(\mathbf{u}\)</span> onto <span class="math inline">\(\mathbf{v}\)</span> is</p>
 <p><span class="math display">\[\operatorname{proj}_{\mathbf{v}} \mathbf{u} = \frac{\mathbf{u} \cdot \mathbf{v}}{\lVert \mathbf{v} \rVert^2}\,\mathbf{v}.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.3</a>, pp.&nbsp;172–182)</span>.</p>
@@ -1837,18 +2071,18 @@ Figure&nbsp;1.7: The projection of <span class="math inline">\(\mathbf{u} = (3, 
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 1.19 (Computing a projection)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 1.19 (Computing a projection)</span></div><div class="kotak-isi">
 <p>Find the projection of <span class="math inline">\(\mathbf{u} = (3, 1)\)</span> onto <span class="math inline">\(\mathbf{v} = (2, 0)\)</span>.</p>
 <p><strong>Solution.</strong> The formula in Definition 1.11 needs two numbers. The first number is <span class="math inline">\(\mathbf{u} \cdot \mathbf{v} = 3 \cdot 2 + 1 \cdot 0 = 6\)</span>. The second number is <span class="math inline">\(\lVert \mathbf{v} \rVert^2 = 2^2 + 0^2 = 4\)</span>, which equals <span class="math inline">\(\mathbf{v} \cdot \mathbf{v}\)</span> by Property 1.3 item 4. Put both numbers into the projection formula: <span class="math display">\[\operatorname{proj}_{\mathbf{v}} \mathbf{u} = \frac{6}{4}(2, 0) = (3, 0).\]</span> Check: <span class="math inline">\(\mathbf{u} - (3, 0) = (0, 1)\)</span>, and <span class="math inline">\((0, 1) \cdot (2, 0) = 0\)</span>, so the line from the shadow to the tip of <span class="math inline">\(\mathbf{u}\)</span> is indeed perpendicular to <span class="math inline">\(\mathbf{v}\)</span>. Projections return when we discuss least squares in week 10.</p>
 </div></div>
 </section>
 <section id="extra-the-cauchyschwarz-inequality" class="level3" data-number="1.7.2">
 <h3 data-number="1.7.2" class="anchored" data-anchor-id="extra-the-cauchyschwarz-inequality"><span class="header-section-number">1.7.2</span> Extra: the Cauchy–Schwarz inequality</h3>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 1.5 (Cauchy–Schwarz inequality)</div><div class="kotak-isi">
-<p>For all <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ, <span class="math inline">\(|\mathbf{u} \cdot \mathbf{v}| \leq \lVert \mathbf{u} \rVert\,\lVert \mathbf{v} \rVert\)</span>.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 1.5 (Cauchy–Schwarz inequality)</span></div><div class="kotak-isi">
+<p>For all <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup>, <span class="math inline">\(|\mathbf{u} \cdot \mathbf{v}| \leq \lVert \mathbf{u} \rVert\,\lVert \mathbf{v} \rVert\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 3.2</a>, Theorem 3.2.4, pp.&nbsp;166)</span>, together with its proof.</p>
 </div></div>
-<p>Because of this property, the fraction in Definition 1.8 is never greater than 1 or less than −1, so the angle is always defined, even in R¹⁰⁰⁰. Check with our example: <span class="math inline">\(|5| \leq \sqrt{10}\,\sqrt{5} \approx 7.07\)</span>. The triangle inequality in Property 1.2 item 3 is also derived from this property.</p>
+<p>Because of this property, the fraction in Definition 1.8 is never greater than 1 or less than −1, so the angle is always defined, even in R<sup>1000</sup>. Check with our example: <span class="math inline">\(|5| \leq \sqrt{10}\,\sqrt{5} \approx 7.07\)</span>. The triangle inequality in Property 1.2 item 3 is also derived from this property.</p>
 </section>
 <section id="numpy-basics-a-python-list-is-not-a-vector" class="level3" data-number="1.7.3">
 <h3 data-number="1.7.3" class="anchored" data-anchor-id="numpy-basics-a-python-list-is-not-a-vector"><span class="header-section-number">1.7.3</span> NumPy basics: a Python list is not a vector</h3>
@@ -1866,7 +2100,7 @@ Figure&nbsp;1.7: The projection of <span class="math inline">\(\mathbf{u} = (3, 
 <section id="sec-rangkuman" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="sec-rangkuman"><span class="header-section-number">1.8</span> Summary</h2>
 <ul>
-<li>A vector in Rⁿ is an ordered list of <span class="math inline">\(n\)</span> real numbers, which in R² and R³ can be drawn as an arrow. The position of the arrow does not matter. A lot of data is a vector, for example RGB colors in R³ and ratings in R⁵.</li>
+<li>A vector in R<sup>n</sup> is an ordered list of <span class="math inline">\(n\)</span> real numbers, which in R<sup>2</sup> and R<sup>3</sup> can be drawn as an arrow. The position of the arrow does not matter. A lot of data is a vector, for example RGB colors in R<sup>3</sup> and ratings in R<sup>5</sup>.</li>
 <li>Addition and scalar multiplication are computed component by component. Addition means walking one path after another, while a scalar lengthens, shortens, or reverses the arrow. Together they form linear combinations.</li>
 <li>The norm <span class="math inline">\(\lVert \mathbf{u} \rVert\)</span> is the square root of the sum of the squared components, derived from Pythagoras. A unit vector has norm 1 and is obtained by normalization. The distance between two vectors is the norm of their difference.</li>
 <li>The dot product <span class="math inline">\(\mathbf{u} \cdot \mathbf{v}\)</span> is a scalar, and <span class="math inline">\(\mathbf{u} \cdot \mathbf{u} = \lVert \mathbf{u} \rVert^2\)</span>.</li>
@@ -1895,7 +2129,7 @@ Table&nbsp;1.4: How to read the symbols in Chapter 1
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Rⁿ</td>
+<td style="text-align: left;">R<sup>n</sup></td>
 <td style="text-align: left;">R n</td>
 <td style="text-align: left;">the set of all vectors with <span class="math inline">\(n\)</span> real components</td>
 </tr>
@@ -1984,8 +2218,8 @@ Table&nbsp;1.4: How to read the symbols in Chapter 1
 </div>
 </figure>
 </div>
-<p>Key terms, with the Indonesian words used in class, quizzes, and exams: vector (<em>vektor</em>), component (<em>komponen</em>), position vector (<em>vektor posisi</em>), zero vector (<em>vektor nol</em>), Rⁿ, scalar (<em>skalar</em>), commutative (<em>komutatif</em>), associative (<em>asosiatif</em>), distributive (<em>distributif</em>), identity (<em>identitas</em>), linear combination (<em>kombinasi linear</em>), norm (<em>norma</em>), homogeneity (<em>homogenitas</em>), triangle inequality (<em>ketaksamaan segitiga</em>), unit vector (<em>vektor satuan</em>), normalization (<em>normalisasi</em>), distance (<em>jarak</em>), dot product (<em>hasil kali titik</em>), angle (<em>sudut</em>), acute (<em>lancip</em>), right (<em>siku</em>), obtuse (<em>tumpul</em>), orthogonal (<em>ortogonal</em> or <em>tegak lurus</em>), cosine similarity (<em>kemiripan kosinus</em>), orthogonal projection (<em>proyeksi ortogonal</em>).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>This week’s to-do list</div><div class="kotak-isi">
+<p>Key terms, with the Indonesian words used in class, quizzes, and exams: vector (<em>vektor</em>), component (<em>komponen</em>), position vector (<em>vektor posisi</em>), zero vector (<em>vektor nol</em>), R<sup>n</sup>, scalar (<em>skalar</em>), commutative (<em>komutatif</em>), associative (<em>asosiatif</em>), distributive (<em>distributif</em>), identity (<em>identitas</em>), linear combination (<em>kombinasi linear</em>), norm (<em>norma</em>), homogeneity (<em>homogenitas</em>), triangle inequality (<em>ketaksamaan segitiga</em>), unit vector (<em>vektor satuan</em>), normalization (<em>normalisasi</em>), distance (<em>jarak</em>), dot product (<em>hasil kali titik</em>), angle (<em>sudut</em>), acute (<em>lancip</em>), right (<em>siku</em>), obtuse (<em>tumpul</em>), orthogonal (<em>ortogonal</em> or <em>tegak lurus</em>), cosine similarity (<em>kemiripan kosinus</em>), orthogonal projection (<em>proyeksi ortogonal</em>).</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s to-do list</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri" class="quarto-xref"><span>1.7</span></a>.</label></li>
 <li><label><input type="checkbox">Play with the 2D Plane tool until you can guess the sum and the type of angle before the tool shows the answer.</label></li>
@@ -2007,7 +2241,7 @@ Table&nbsp;1.4: How to read the symbols in Chapter 1
 <li>Why does <span class="math inline">\(\lVert -2\mathbf{u} \rVert\)</span> equal <span class="math inline">\(2\lVert \mathbf{u} \rVert\)</span> and not <span class="math inline">\(-2\lVert \mathbf{u} \rVert\)</span>?</li>
 <li>Rani always gives lower ratings than Sinta, but Rani’s cosine similarity with you is higher. Why is the cosine not affected by how stingy or generous someone is with ratings?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers: Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers: Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>Yes. A vector is determined only by its length and direction, not by its position. Both arrows represent the same displacement.</li>
 <li>The order of the components carries meaning (Definition 1.1). The vector <span class="math inline">\((3, 1)\)</span> means three to the right and one up, while <span class="math inline">\((1, 3)\)</span> means one to the right and three up.</li>
@@ -2021,7 +2255,7 @@ Table&nbsp;1.4: How to read the symbols in Chapter 1
 <section id="sec-latihan" class="level2" data-number="1.10">
 <h2 data-number="1.10" class="anchored" data-anchor-id="sec-latihan"><span class="header-section-number">1.10</span> Exercises</h2>
 <p>These exercises are not graded. Work them out by hand, write the steps and reasons as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exercises for Chapter 1</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 1</span></div><div class="kotak-isi">
 <p>Vector operations</p>
 <ol>
 <li>Given <span class="math inline">\(\mathbf{u} = (2, -1)\)</span> and <span class="math inline">\(\mathbf{v} = (-3, 4)\)</span>, compute <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> and <span class="math inline">\(3\mathbf{u} - \mathbf{v}\)</span>.</li>
@@ -2049,7 +2283,7 @@ Table&nbsp;1.4: How to read the symbols in Chapter 1
 <li>Solve the six Quick Quiz questions in Section <a href="#sec-kosinus" class="quarto-xref"><span>1.5</span></a> by hand.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Answers to the Exercises for Chapter 1</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers to the Exercises for Chapter 1</span></summary><div class="kotak-isi">
 <ol>
 <li><span class="math inline">\(\mathbf{u} + \mathbf{v} = (-1, 3)\)</span> and <span class="math inline">\(3\mathbf{u} - \mathbf{v} = (6, -3) - (-3, 4) = (9, -7)\)</span>.</li>
 <li><span class="math inline">\(2a + b = 4\)</span> and <span class="math inline">\(a - b = 5\)</span>. Add the two equations: <span class="math inline">\(3a = 9\)</span>, so <span class="math inline">\(a = 3\)</span> and <span class="math inline">\(b = -2\)</span>. Check: <span class="math inline">\(3(2, 1) - 2(1, -1) = (4, 5)\)</span>.</li>
@@ -2283,6 +2517,7 @@ Extra Volume ISMP: 9–14. <a href="https://ems.press/content/book-chapter-files
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -578,7 +578,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 5 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 5 Map</span></div><div class="kotak-isi">
 <p>Goal: after this chapter, you can explain the conditions for a vector space and a subspace with examples and counterexamples, and explain what linear combinations and span mean, including how to check whether a vector is in a span (Sub-CPMK 62, level C2, understanding).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-span" class="quarto-xref"><span>5.1</span></a> to <a href="#sec-subruang" class="quarto-xref"><span>5.4</span></a>.</li>
@@ -592,10 +592,10 @@ window.Quarto = {
 <p>How could Rani know that without touching the dials? With two lamps, which colors can you make, and which colors are impossible? You already have the tools to answer this: linear combinations from Chapter 1 and Gaussian elimination from Chapter 3. The collection of all the mixtures turns out to have a neat shape, and that shape is the way into a bigger idea: the vector space.</p>
 <section id="sec-span" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-span"><span class="header-section-number">5.1</span> Linear combinations and span</h2>
-<p>A color is a vector (red, green, blue) in R³. To keep the numbers small, in this chapter one unit of brightness is worth 50 on the scale from 0 to 255. At setting 1, Dimas’s orange lamp is <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and his sky blue lamp is <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span>. If the first dial is set to <span class="math inline">\(c_1\)</span> and the second dial to <span class="math inline">\(c_2\)</span>, the light that reaches the wall is the sum of the two:</p>
+<p>A color is a vector (red, green, blue) in R<sup>3</sup>. To keep the numbers small, in this chapter one unit of brightness is worth 50 on the scale from 0 to 255. At setting 1, Dimas’s orange lamp is <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and his sky blue lamp is <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span>. If the first dial is set to <span class="math inline">\(c_1\)</span> and the second dial to <span class="math inline">\(c_2\)</span>, the light that reaches the wall is the sum of the two:</p>
 <p><span class="math display">\[c_1\mathbf{a} + c_2\mathbf{b} = c_1(2, 1, 0) + c_2(0, 1, 2) = (2c_1,\ c_1 + c_2,\ 2c_2).\]</span></p>
 <p>This is a linear combination of <span class="math inline">\(\mathbf{a}\)</span> and <span class="math inline">\(\mathbf{b}\)</span> (Definition 1.3). The numbers <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> are read “c one” and “c two”, and both are called coefficients.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.1 (Three lamp settings)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.1 (Three lamp settings)</span></div><div class="kotak-isi">
 <p>Find the color of the wall for these settings <span class="math inline">\((c_1, c_2)\)</span>: <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((2, 1)\)</span>, and <span class="math inline">\((0.5,\ 2)\)</span>.</p>
 <p><strong>Solution.</strong> The setting <span class="math inline">\((1, 1)\)</span> gives <span class="math inline">\((2, 1, 0) + (0, 1, 2) = (2, 2, 2)\)</span>. The three components are equal, so the color is a dim white. The setting <span class="math inline">\((2, 1)\)</span> gives <span class="math inline">\((4, 2, 0) + (0, 1, 2) = (4, 3, 2)\)</span>, a pale orange. The setting <span class="math inline">\((0.5,\ 2)\)</span> gives <span class="math inline">\((1,\ 0.5,\ 0) + (0, 2, 4) = (1,\ 2.5,\ 4)\)</span>, a blue. On the scale from 0 to 255 they are <span class="math inline">\((100, 100, 100)\)</span>, <span class="math inline">\((200, 150, 100)\)</span>, and <span class="math inline">\((50, 125, 200)\)</span>.</p>
 </div></div>
@@ -610,7 +610,7 @@ Figure&nbsp;5.1: All the mixtures of Dimas’s two lamps for settings from 0 to 
 </figure>
 </div>
 <p>In Chapter 1 we made one mixture. Now we ask about all of them at once. The collection of all these mixtures has a name.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.1 (Span)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.1 (Span)</span></div><div class="kotak-isi">
 <p>The <strong>span</strong> of the vectors <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> is the set of all their linear combinations:</p>
 <p><span class="math display">\[\operatorname{span}\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\} = \{k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r : k_1, k_2, \dots, k_r \in \mathbb{R}\}.\]</span></p>
 <p>We also say that these vectors <strong>span</strong> that set.</p>
@@ -618,7 +618,7 @@ Figure&nbsp;5.1: All the mixtures of Dimas’s two lamps for settings from 0 to 
 </div></div>
 <p>The symbol <span class="math inline">\(\operatorname{span}\{\mathbf{a}, \mathbf{b}\}\)</span> is read “the span of a and b”. Curly brackets mean a set, and the colon inside them is read “such that”. The symbol <span class="math inline">\(\mathbb{R}\)</span> is the set of real numbers, and <span class="math inline">\(k_1 \in \mathbb{R}\)</span> is read “k one is a member of the set of real numbers”. So the coefficients can be anything, including fractions, zero, and negative numbers. The ingredients are only two vectors, but there are infinitely many results.</p>
 <p>Now we can find out Rani’s secret.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.2 (The hidden rule of the two lamps)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.2 (The hidden rule of the two lamps)</span></div><div class="kotak-isi">
 <p>Show that <span class="math inline">\(\operatorname{span}\{\mathbf{a}, \mathbf{b}\}\)</span> contains exactly the colors <span class="math inline">\((x, y, z)\)</span> that satisfy <span class="math inline">\(x + z = 2y\)</span>. Then explain why green <span class="math inline">\((0, 3, 0)\)</span> is impossible.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -654,24 +654,24 @@ Figure&nbsp;5.1: All the mixtures of Dimas’s two lamps for settings from 0 to 
 <p>For green, <span class="math inline">\(x + z = 0\)</span> while <span class="math inline">\(2y = 6\)</span>. The rule is broken, so green is outside the span.</p>
 </div></div>
 <p>Rani was not guessing. She saw that the green component is always exactly halfway between the red and the blue components. Green shining on its own can never satisfy that rule, whatever the settings are.</p>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>In 1853 Hermann Grassmann stated the laws of mixing colored light. According to these laws, mixed lights follow the rules of addition <span class="citation" data-cites="grassmann1853">(<a href="bab01.html#ref-grassmann1853" role="doc-biblioref">Grassmann 1853</a>)</span>. Nine years earlier, the same person had published a book that contained many of the basic ideas of linear algebra. The book was hard to read and received almost no attention <span class="citation" data-cites="dorier1995">(<a href="bab01.html#ref-dorier1995" role="doc-biblioref">Dorier 1995, 241–45</a>)</span>.</p>
 </div></div>
 <section id="the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="the-shape-of-a-span-a-point-a-line-a-plane-or-the-whole-space"><span class="header-section-number">5.1.1</span> The shape of a span: a point, a line, a plane, or the whole space</h3>
 <p>The span of the two lamps may sound like a random collection. In the color cube, its shape is a flat plane (<a href="#fig-bidang-warna" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>). To see why, we start with one vector.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.3 (The span of one vector)</div><div class="kotak-isi">
-<p>Draw <span class="math inline">\(\operatorname{span}\{(3, 1)\}\)</span> in R². Are <span class="math inline">\((-6, -2)\)</span> and <span class="math inline">\((3, 2)\)</span> in it?</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.3 (The span of one vector)</span></div><div class="kotak-isi">
+<p>Draw <span class="math inline">\(\operatorname{span}\{(3, 1)\}\)</span> in R<sup>2</sup>. Are <span class="math inline">\((-6, -2)\)</span> and <span class="math inline">\((3, 2)\)</span> in it?</p>
 <p><strong>Solution.</strong> The linear combinations of one vector are just its multiples, <span class="math inline">\(k(3, 1) = (3k, k)\)</span>. All these multiples lie on one line through the origin and <span class="math inline">\((3, 1)\)</span>. The vector <span class="math inline">\((-6, -2)\)</span> is included, because it equals <span class="math inline">\(-2(3, 1)\)</span>. The vector <span class="math inline">\((3, 2)\)</span> is not. Its first component asks for <span class="math inline">\(k = 1\)</span>, but its second component asks for <span class="math inline">\(k = 2\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.4 (Two vectors in the same direction)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.4 (Two vectors in the same direction)</span></div><div class="kotak-isi">
 <p>Find the shape of <span class="math inline">\(\operatorname{span}\{(3, 1), (-6, -2)\}\)</span>.</p>
 <p><strong>Solution.</strong> The second vector is <span class="math inline">\(-2\)</span> times the first vector, so</p>
 <p><span class="math display">\[k_1(3, 1) + k_2(-6, -2) = k_1(3, 1) - 2k_2(3, 1) = (k_1 - 2k_2)(3, 1).\]</span></p>
 <p>The result is always a multiple of <span class="math inline">\((3, 1)\)</span>. The span is still the same line as in Example 5.3. The second vector adds nothing.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.5 (Two vectors in different directions)</div><div class="kotak-isi">
-<p>Show that <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> span all of R². Then write <span class="math inline">\((4, 3)\)</span> as a linear combination of them.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.5 (Two vectors in different directions)</span></div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> span all of R<sup>2</sup>. Then write <span class="math inline">\((4, 3)\)</span> as a linear combination of them.</p>
 <p><strong>Solution.</strong> Take any vector <span class="math inline">\((x, y)\)</span>. We look for <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> that satisfy <span class="math inline">\(c_1 + 2c_2 = x\)</span> and <span class="math inline">\(2c_1 - c_2 = y\)</span>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -701,21 +701,21 @@ Figure&nbsp;5.1: All the mixtures of Dimas’s two lamps for settings from 0 to 
 </table>
 <p>Both coefficients can always be computed, whatever <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are. So every point of the plane is a linear combination of <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span>. For <span class="math inline">\((4, 3)\)</span> we get <span class="math inline">\(c_1 = \frac{10}{5} = 2\)</span> and <span class="math inline">\(c_2 = \frac{5}{5} = 1\)</span>. Check: <span class="math inline">\(2(1, 2) + (2, -1) = (4, 3)\)</span>.</p>
 </div></div>
-<p>The pattern is now visible. The first vector opens one direction. The second vector opens a new direction only if it does not point along the first one. The same holds in R³ (<a href="#fig-bentuk-span" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> and <a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>).</p>
+<p>The pattern is now visible. The first vector opens one direction. The second vector opens a new direction only if it does not point along the first one. The same holds in R<sup>3</sup> (<a href="#fig-bentuk-span" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> and <a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>).</p>
 <div id="fig-bentuk-span" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: one vector spans a line. Middle: two vectors in different directions span a plane. Right: three vectors that do not lie in one plane span the whole space, drawn as a solid cube.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="assets/img/fig-bentuk-span.svg" class="img-fluid figure-img" alt="Left: one vector spans a line. Middle: two vectors in different directions span a plane. Right: three vectors that do not lie in one plane span the whole space, drawn as a solid cube.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: Three shapes of a span in R³. All of them pass through the origin. Source: made by the author.
+Figure&nbsp;5.2: Three shapes of a span in R<sup>3</sup>. All of them pass through the origin. Source: made by the author.
 </figcaption>
 </figure>
 </div>
 <div id="tbl-bentuk-span" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.1: Shapes of a span in R² and R³. “The same direction” here includes opposite directions
+Table&nbsp;5.1: Shapes of a span in R<sup>2</sup> and R<sup>3</sup>. “The same direction” here includes opposite directions
 </figcaption>
 <div aria-describedby="tbl-bentuk-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -740,11 +740,11 @@ Table&nbsp;5.1: Shapes of a span in R² and R³. “The same direction” here i
 </tr>
 <tr class="odd">
 <td style="text-align: left;">two vectors in different directions</td>
-<td style="text-align: left;">a plane through the origin (in R², this is all of R²)</td>
+<td style="text-align: left;">a plane through the origin (in R<sup>2</sup>, this is all of R<sup>2</sup>)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">three vectors in R³ that do not lie in one plane</td>
-<td style="text-align: left;">all of R³</td>
+<td style="text-align: left;">three vectors in R<sup>3</sup> that do not lie in one plane</td>
+<td style="text-align: left;">all of R<sup>3</sup></td>
 </tr>
 </tbody>
 </table>
@@ -762,7 +762,7 @@ Figure&nbsp;5.3: The span of Dimas’s two lamps inside the color cube is a plan
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Span Explorer (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Span Explorer (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>With <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span>, move <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> until the tip of the arrow is exactly on the target. Do three targets.</li>
 <li>Press <strong>Scatter 400 mixtures</strong>. What shape appears?</li>
@@ -774,7 +774,7 @@ Figure&nbsp;5.3: The span of Dimas’s two lamps inside the color cube is a plan
 <section id="the-picky-chess-knight" class="level3" data-number="5.1.2">
 <h3 data-number="5.1.2" class="anchored" data-anchor-id="the-picky-chess-knight"><span class="header-section-number">5.1.2</span> The picky chess knight</h3>
 <p>A knight jumps two squares in one direction and one square in the other. So its jumps are vectors such as <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, -1)\)</span>. Imagine a knight that is only willing to use these two jumps and their reverses. Can it get to the square right next to it, <span class="math inline">\((1, 0)\)</span>?</p>
-<p>By Example 5.5, the span of these two vectors is all of R², so <span class="math inline">\((1, 0)\)</span> must be in it. Its coefficients are <span class="math inline">\(c_1 = \frac{1}{5}\)</span> and <span class="math inline">\(c_2 = \frac{2}{5}\)</span>. Here is the problem: no knight can make one fifth of a jump. A span allows every real number as a coefficient, while a knight only knows whole numbers. As a result this picky knight reaches only one out of every five squares (<a href="#fig-kuda" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>, left).</p>
+<p>By Example 5.5, the span of these two vectors is all of R<sup>2</sup>, so <span class="math inline">\((1, 0)\)</span> must be in it. Its coefficients are <span class="math inline">\(c_1 = \frac{1}{5}\)</span> and <span class="math inline">\(c_2 = \frac{2}{5}\)</span>. Here is the problem: no knight can make one fifth of a jump. A span allows every real number as a coefficient, while a knight only knows whole numbers. As a result this picky knight reaches only one out of every five squares (<a href="#fig-kuda" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>, left).</p>
 <p>A real knight may use all eight of its jumps, and</p>
 <p><span class="math display">\[(1, 2) + (2, -1) + (-2, -1) = (1, 0).\]</span></p>
 <p>With three jumps it gets to the next square. Since the next square can always be reached, every square on a large enough board can be reached too, one after another.</p>
@@ -788,14 +788,14 @@ Figure&nbsp;5.4: The squares a knight reaches from the middle square. Left: with
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Knight Board (about 5 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Knight Board (about 5 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Choose <strong>Two jumps</strong>, then raise the number of jumps one by one. Guess first which squares will light up next.</li>
 <li>Choose <strong>All eight jumps</strong>. How many jumps are needed to light up the whole board?</li>
 </ol>
 <div class="sim" data-sim="kuda"></div>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The Human Knight (about 10 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: The Human Knight (about 10 minutes)</span></div><div class="kotak-isi">
 <p>The tiled classroom floor becomes a chessboard, and one student is the knight at the origin.</p>
 <ol>
 <li>The class names a square. The knight may only use the jumps <span class="math inline">\((1, 2)\)</span>, <span class="math inline">\((2, -1)\)</span>, and their reverses. Before the knight moves, everyone computes <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> on paper.</li>
@@ -808,12 +808,12 @@ Figure&nbsp;5.4: The squares a knight reaches from the middle square. Left: with
 <section id="sec-keanggotaan" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="sec-keanggotaan"><span class="header-section-number">5.2</span> Checking whether a vector is in a span</h2>
 <p>The rule <span class="math inline">\(x + z = 2y\)</span> only works for Dimas’s two lamps. For other vectors we need a method that always works. You already know it, because finding the coefficients of a linear combination is the same as solving a system of linear equations.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.1 (Span membership and linear systems)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.1 (Span membership and linear systems)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be the matrix whose columns are <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. The vector <span class="math inline">\(\mathbf{b}\)</span> is in <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_r\}\)</span> if and only if the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is consistent. Every solution is a set of coefficients that produces <span class="math inline">\(\mathbf{b}\)</span>.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.3</a>, pp.&nbsp;50–60)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.3</a>, pp.&nbsp;220–227)</span>.</p>
 </div></div>
 <p>The reason comes straight from Property 2.4: <span class="math inline">\(A\mathbf{x}\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span>, with the components of <span class="math inline">\(\mathbf{x}\)</span> as its coefficients. So “there is an <span class="math inline">\(\mathbf{x}\)</span> with <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>” and “there are coefficients that produce <span class="math inline">\(\mathbf{b}\)</span>” are two ways of saying the same thing. Remember, a consistent system is a system that has a solution.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.6 (A target that can be made)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.6 (A target that can be made)</span></div><div class="kotak-isi">
 <p>Dimas wants light blue <span class="math inline">\((2, 3, 4)\)</span>. Check whether this color is in the span of his two lamps. If it is, find the settings.</p>
 <p><strong>Solution.</strong> The lamp vectors become the columns, and the target becomes the right side.</p>
 <table class="caption-top table">
@@ -844,33 +844,33 @@ Figure&nbsp;5.4: The squares a knight reaches from the middle square. Left: with
 </table>
 <p>No row is contradictory, so the system is consistent and the target is in the span. The settings are <span class="math inline">\(c_1 = 1\)</span> and <span class="math inline">\(c_2 = 2\)</span>. Check: <span class="math inline">\((2, 1, 0) + 2(0, 1, 2) = (2, 3, 4)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.7 (An impossible target)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.7 (An impossible target)</span></div><div class="kotak-isi">
 <p>After failing to make green, Dimas tried purple <span class="math inline">\((4, 0, 4)\)</span>. Check it with elimination.</p>
 <p><strong>Solution.</strong> The operations are exactly the same as in Example 5.6, because the columns are the same:</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 2 &amp; 0 &amp; 4 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 2 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 8 \end{array}\right].\]</span></p>
 <p>The last row means <span class="math inline">\(0 = 8\)</span>, so the system has no solution and purple is outside the span. The first two rows ask for <span class="math inline">\(c_1 = 2\)</span> and <span class="math inline">\(c_2 = -2\)</span>. With these coefficients the blue component becomes <span class="math inline">\(-4\)</span>, while the target needs 4.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: stopping before every equation is checked</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: stopping before every equation is checked</span></div><div class="kotak-isi">
 <p>The first two equations in Example 5.7 do have a solution. If you stop there, you will think purple can be made. The coefficients you find must satisfy every equation, including the last one. So always carry the elimination through to the end, or put the coefficients back into every component.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.8 (Vectors that are not colors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.8 (Vectors that are not colors)</span></div><div class="kotak-isi">
 <p>Check whether <span class="math inline">\(\mathbf{w} = (4, -1, 5)\)</span> is in the span of <span class="math inline">\(\mathbf{u} = (1, -1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, 1, 1)\)</span>.</p>
 <p><strong>Solution.</strong> The columns are <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span>. The operations <span class="math inline">\(R_2 \leftarrow R_2 + R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - 2R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span>, give</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 4 \\ -1 &amp; 1 &amp; -1 \\ 2 &amp; 1 &amp; 5 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 4 \\ 0 &amp; 3 &amp; 3 \\ 0 &amp; -3 &amp; -3 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 4 \\ 0 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>The system is consistent, so <span class="math inline">\(\mathbf{w}\)</span> is in the span. From row 2, <span class="math inline">\(c_2 = 1\)</span>, and from row 1, <span class="math inline">\(c_1 = 4 - 2 = 2\)</span>. Check: <span class="math inline">\(2(1, -1, 2) + (2, 1, 1) = (4, -1, 5)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.9 (Finding the missing component)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.9 (Finding the missing component)</span></div><div class="kotak-isi">
 <p>Find <span class="math inline">\(k\)</span> so that <span class="math inline">\((2, k, 8)\)</span> is in <span class="math inline">\(\operatorname{span}\{(1, 2, 1), (0, 1, 3)\}\)</span>.</p>
 <p><strong>Solution.</strong> The first component gives <span class="math inline">\(c_1 = 2\)</span>. The third component gives <span class="math inline">\(c_1 + 3c_2 = 8\)</span>, so <span class="math inline">\(c_2 = 2\)</span>. Both coefficients are now fixed, so the second component must be <span class="math inline">\(k = 2c_1 + c_2 = 4 + 2 = 6\)</span>. For any other value of <span class="math inline">\(k\)</span>, the vector leaves the span.</p>
 </div></div>
 <p>In all the examples above there was only one pair of coefficients. That is not always the case.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.10 (More than one way)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.10 (More than one way)</span></div><div class="kotak-isi">
 <p>Write <span class="math inline">\((4, 2)\)</span> as a linear combination of <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((1, -1)\)</span>, and <span class="math inline">\((2, 0)\)</span>. How many ways are there?</p>
 <p><strong>Solution.</strong> The operation <span class="math inline">\(R_2 \leftarrow R_2 - R_1\)</span> gives</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; 4 \\ 1 &amp; -1 &amp; 0 &amp; 2 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; 4 \\ 0 &amp; -2 &amp; -2 &amp; -2 \end{array}\right].\]</span></p>
 <p>The third column has no pivot, so the third coefficient is free. Set <span class="math inline">\(k_3 = t\)</span>. Row 2 gives <span class="math inline">\(k_2 = 1 - t\)</span>, and row 1 gives <span class="math inline">\(k_1 = 4 - (1 - t) - 2t = 3 - t\)</span>. For <span class="math inline">\(t = 0\)</span> we get <span class="math inline">\(3(1, 1) + (1, -1) = (4, 2)\)</span>, and for <span class="math inline">\(t = 1\)</span> we get <span class="math inline">\(2(1, 1) + (2, 0) = (4, 2)\)</span>. There are infinitely many ways.</p>
 </div></div>
-<p>Three vectors turn out to be too many for the plane R². One of them is redundant. How to find and remove the redundant ones is the subject of Chapter 6. For now, just read the result of the elimination with the help of <a href="#tbl-baca-span" class="quarto-xref">Table&nbsp;<span>5.2</span></a>.</p>
+<p>Three vectors turn out to be too many for the plane R<sup>2</sup>. One of them is redundant. How to find and remove the redundant ones is the subject of Chapter 6. For now, just read the result of the elimination with the help of <a href="#tbl-baca-span" class="quarto-xref">Table&nbsp;<span>5.2</span></a>.</p>
 <div id="tbl-baca-span" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-baca-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -911,11 +911,11 @@ Table&nbsp;5.2: Reading span membership from the result of elimination. This tab
 </div>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.11 (Spanning all of R³)</div><div class="kotak-isi">
-<p>Show that <span class="math inline">\((1, 0, 0)\)</span>, <span class="math inline">\((1, 1, 0)\)</span>, and <span class="math inline">\((1, 1, 1)\)</span> span R³.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.11 (Spanning all of R<sup>3</sup>)</span></div><div class="kotak-isi">
+<p>Show that <span class="math inline">\((1, 0, 0)\)</span>, <span class="math inline">\((1, 1, 0)\)</span>, and <span class="math inline">\((1, 1, 1)\)</span> span R<sup>3</sup>.</p>
 <p><strong>Solution.</strong> We must show that every <span class="math inline">\((x, y, z)\)</span> can be made, not just one target. The system is <span class="math inline">\(k_1 + k_2 + k_3 = x\)</span>, <span class="math inline">\(k_2 + k_3 = y\)</span>, and <span class="math inline">\(k_3 = z\)</span>. Its coefficient matrix is already in row echelon form and every row has a pivot, so a contradictory row can never appear. Back substitution gives <span class="math inline">\(k_3 = z\)</span>, <span class="math inline">\(k_2 = y - z\)</span>, and <span class="math inline">\(k_1 = x - y\)</span>. For example, <span class="math inline">\((5, 2, 1) = 3(1, 0, 0) + 1(1, 1, 0) + 1(1, 1, 1)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Color Cube (about 10 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Color Cube (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Rotate the cube until the plane of mixtures looks like a line. On which side are green and purple?</li>
 <li>Choose the target <strong>light blue</strong>, then compare the coefficients with Example 5.6.</li>
@@ -930,8 +930,8 @@ Table&nbsp;5.2: Reading span membership from the result of elimination. This tab
 <section id="sec-ruang-vektor" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="sec-ruang-vektor"><span class="header-section-number">5.3</span> Vector spaces: the world where vectors live</h2>
 <p>So far a vector has always been a list of numbers. Now look at what we really used to talk about span. Just two things: vectors can be added, and vectors can be multiplied by a scalar. We never used the fact that a vector is an arrow.</p>
-<p>Other things can do the same. Two photos of the same size can be added pixel by pixel. Two sound recordings can be layered into one. If the rules of the game are the same as the rules in Rⁿ, everything we have learned about vectors holds for them too. Those rules are collected in one definition.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.2 (Vector space)</div><div class="kotak-isi">
+<p>Other things can do the same. Two photos of the same size can be added pixel by pixel. Two sound recordings can be layered into one. If the rules of the game are the same as the rules in R<sup>n</sup>, everything we have learned about vectors holds for them too. Those rules are collected in one definition.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.2 (Vector space)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(V\)</span> be a nonempty set whose members can be added and can be multiplied by scalars. <span class="math inline">\(V\)</span> is called a <strong>vector space</strong> if the following three things hold.</p>
 <ol>
 <li>If <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are in <span class="math inline">\(V\)</span>, then <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is also in <span class="math inline">\(V\)</span>. We say that <span class="math inline">\(V\)</span> is closed under addition.</li>
@@ -964,7 +964,7 @@ Table&nbsp;5.3: Four vector spaces that are used often
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Rⁿ, the lists of <span class="math inline">\(n\)</span> numbers</td>
+<td style="text-align: left;">R<sup>n</sup>, the lists of <span class="math inline">\(n\)</span> numbers</td>
 <td style="text-align: left;">the color <span class="math inline">\((4, 3, 2)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\((0, 0, \dots, 0)\)</span></td>
 </tr>
@@ -989,19 +989,19 @@ Table&nbsp;5.3: Four vector spaces that are used often
 </figure>
 </div>
 <p>The symbol <span class="math inline">\(M_{23}\)</span> is read “M two three” and means the set of all <span class="math inline">\(2 \times 3\)</span> matrices. The symbol <span class="math inline">\(P_2\)</span> is read “P two”. A polynomial is an expression such as <span class="math inline">\(1 + 2x - x^2\)</span>, and its degree is the highest power of <span class="math inline">\(x\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.12 (Matrices as vectors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.12 (Matrices as vectors)</span></div><div class="kotak-isi">
 <p>Given <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 3 &amp; 1 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(B = \begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 4 \end{bmatrix}\)</span> in <span class="math inline">\(M_{23}\)</span>. Compute <span class="math inline">\(2A - B\)</span>, then find the zero vector of <span class="math inline">\(M_{23}\)</span>.</p>
 <p><strong>Solution.</strong> The computation goes entry by entry (Definition 2.4):</p>
 <p><span class="math display">\[2A - B = \begin{bmatrix} 2 &amp; 0 &amp; 4 \\ 6 &amp; 2 &amp; 0 \end{bmatrix} - \begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 4 \end{bmatrix} = \begin{bmatrix} 2 &amp; -2 &amp; 3 \\ 5 &amp; 2 &amp; -4 \end{bmatrix}.\]</span></p>
 <p>The result is still a <span class="math inline">\(2 \times 3\)</span> matrix, so it does not leave <span class="math inline">\(M_{23}\)</span>. The zero vector is the member that changes nothing when it is added. Here that is the <span class="math inline">\(2 \times 3\)</span> zero matrix, not the number 0.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.13 (Polynomials as vectors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.13 (Polynomials as vectors)</span></div><div class="kotak-isi">
 <p>Given <span class="math inline">\(p = 1 + 2x - x^2\)</span> and <span class="math inline">\(q = 3 - x + 4x^2\)</span> in <span class="math inline">\(P_2\)</span>. Compute <span class="math inline">\(2p + q\)</span>.</p>
 <p><strong>Solution.</strong> Terms with the same power are combined:</p>
 <p><span class="math display">\[2p + q = (2 + 4x - 2x^2) + (3 - x + 4x^2) = 5 + 3x + 2x^2.\]</span></p>
-<p>Now write only the coefficients, starting from power zero. The polynomial <span class="math inline">\(p\)</span> becomes <span class="math inline">\((1, 2, -1)\)</span> and <span class="math inline">\(q\)</span> becomes <span class="math inline">\((3, -1, 4)\)</span>. The computation in R³ gives <span class="math inline">\(2(1, 2, -1) + (3, -1, 4) = (5, 3, 2)\)</span>, the coefficients of the result above. Polynomials in <span class="math inline">\(P_2\)</span> behave exactly like vectors in R³.</p>
+<p>Now write only the coefficients, starting from power zero. The polynomial <span class="math inline">\(p\)</span> becomes <span class="math inline">\((1, 2, -1)\)</span> and <span class="math inline">\(q\)</span> becomes <span class="math inline">\((3, -1, 4)\)</span>. The computation in R<sup>3</sup> gives <span class="math inline">\(2(1, 2, -1) + (3, -1, 4) = (5, 3, 2)\)</span>, the coefficients of the result above. Polynomials in <span class="math inline">\(P_2\)</span> behave exactly like vectors in R<sup>3</sup>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.14 (Signals as vectors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.14 (Signals as vectors)</span></div><div class="kotak-isi">
 <p>A signal stores the displacement of a sound wave at certain moments. The guitar recording is <span class="math inline">\(\mathbf{g} = (0, 2, 0, -2, 0)\)</span> and the recording of the singer is <span class="math inline">\(\mathbf{s} = (1, 1, -1, -1, 1)\)</span>. Find the signal when both are played together, and when the guitar is turned down to one half.</p>
 <p><strong>Solution.</strong> Sounds that are played together are added: <span class="math inline">\(\mathbf{g} + \mathbf{s} = (1, 3, -1, -3, 1)\)</span>. If the guitar is turned down, <span class="math inline">\(\frac{1}{2}\mathbf{g} + \mathbf{s} = (1, 2, -1, -2, 1)\)</span>. The volume slider in a music app is a coefficient of a linear combination. The zero vector is <span class="math inline">\((0, 0, 0, 0, 0)\)</span>, which is silence (<a href="#fig-sinyal" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>).</p>
 </div></div>
@@ -1016,7 +1016,7 @@ Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
 </figure>
 </div>
 <p>Because polynomials are vectors, span and span membership also apply to polynomials, and the way to check does not change.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.15 (Span in a space of polynomials)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.15 (Span in a space of polynomials)</span></div><div class="kotak-isi">
 <p>Check whether <span class="math inline">\(r = 5 + x + 4x^2\)</span> is in the span of <span class="math inline">\(p = 1 + x\)</span> and <span class="math inline">\(q = 1 - x + 2x^2\)</span>.</p>
 <p><strong>Solution.</strong> We look for <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> with <span class="math inline">\(c_1(1 + x) + c_2(1 - x + 2x^2) = 5 + x + 4x^2\)</span>. Two polynomials are equal if the coefficients of equal powers are equal:</p>
 <table class="caption-top table">
@@ -1043,19 +1043,19 @@ Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
 </table>
 <p>The third equation gives <span class="math inline">\(c_2 = 2\)</span>, and the first equation gives <span class="math inline">\(c_1 = 3\)</span>. The second equation holds as well, because <span class="math inline">\(3 - 2 = 1\)</span>. So <span class="math inline">\(r = 3p + 2q\)</span>, and <span class="math inline">\(r\)</span> is in the span.</p>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>The definition of a vector space as a list of rules was first written by Giuseppe Peano in 1888. Peano condensed the ideas of Grassmann, which had long been neglected. His definition was not followed up quickly either. The theory of vector spaces only really developed after 1920 <span class="citation" data-cites="dorier1995">(<a href="bab01.html#ref-dorier1995" role="doc-biblioref">Dorier 1995, 228</a> and 246–247)</span>.</p>
 </div></div>
 </section>
 <section id="sec-subruang" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-subruang"><span class="header-section-number">5.4</span> Subspaces: a small world inside a big world</h2>
-<p>The plane of Dimas’s lamp mixtures is a subset of R³. If two colors from the plane are added, the result stays in the plane. If one is multiplied by a scalar, the result stays there too. So the plane is a complete world of its own, only smaller.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.3 (Subspace)</div><div class="kotak-isi">
+<p>The plane of Dimas’s lamp mixtures is a subset of R<sup>3</sup>. If two colors from the plane are added, the result stays in the plane. If one is multiplied by a scalar, the result stays there too. So the plane is a complete world of its own, only smaller.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.3 (Subspace)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(W\)</span> be a subset of a vector space <span class="math inline">\(V\)</span>. <span class="math inline">\(W\)</span> is called a <strong>subspace</strong> of <span class="math inline">\(V\)</span> if <span class="math inline">\(W\)</span> is itself a vector space with the same addition and scalar multiplication as in <span class="math inline">\(V\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 3.1</a>, pp.&nbsp;85–92)</span>.</p>
 </div></div>
 <p>To check this, do we have to test all the rules again? Fortunately not. The eight rules in Property 1.1 hold for all vectors in <span class="math inline">\(V\)</span>, so they automatically hold for the vectors in <span class="math inline">\(W\)</span>. The only open question is whether the results stay in <span class="math inline">\(W\)</span>.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.2 (The three-condition test for a subspace)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.2 (The three-condition test for a subspace)</span></div><div class="kotak-isi">
 <p>A subset <span class="math inline">\(W\)</span> of a vector space <span class="math inline">\(V\)</span> is a subspace of <span class="math inline">\(V\)</span> if and only if the following three conditions are met.</p>
 <ol>
 <li>Contains the zero vector: <span class="math inline">\(\mathbf{0}\)</span> is in <span class="math inline">\(W\)</span>.</li>
@@ -1065,8 +1065,8 @@ Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
 </div></div>
 <p>The test is not used in a balanced way. To show that <span class="math inline">\(W\)</span> is a subspace, all three conditions must be proved for all its members. To show that <span class="math inline">\(W\)</span> is not a subspace, one counterexample is enough.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.16 (A line through the origin)</div><div class="kotak-isi">
-<p>Show that <span class="math inline">\(W\)</span>, the set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x - 3y = 0\)</span>, is a subspace of R².</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.16 (A line through the origin)</span></div><div class="kotak-isi">
+<p>Show that <span class="math inline">\(W\)</span>, the set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x - 3y = 0\)</span>, is a subspace of R<sup>2</sup>.</p>
 <p><strong>Solution.</strong> Take any two members of <span class="math inline">\(W\)</span>, say <span class="math inline">\(\mathbf{u} = (u_1, u_2)\)</span> and <span class="math inline">\(\mathbf{v} = (v_1, v_2)\)</span>. They satisfy <span class="math inline">\(u_1 - 3u_2 = 0\)</span> and <span class="math inline">\(v_1 - 3v_2 = 0\)</span>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1096,13 +1096,13 @@ Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
 </table>
 <p>All three hold for every <span class="math inline">\(\mathbf{u}\)</span>, <span class="math inline">\(\mathbf{v}\)</span>, and <span class="math inline">\(k\)</span>, so <span class="math inline">\(W\)</span> is a subspace.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.17 (A line that misses the origin)</div><div class="kotak-isi">
-<p>Is the set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(2x - y = 5\)</span> a subspace of R²?</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.17 (A line that misses the origin)</span></div><div class="kotak-isi">
+<p>Is the set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(2x - y = 5\)</span> a subspace of R<sup>2</sup>?</p>
 <p><strong>Solution.</strong> No.&nbsp;For <span class="math inline">\((0, 0)\)</span>, the left side is <span class="math inline">\(2 \cdot 0 - 0 = 0\)</span>, not 5. Condition 1 fails, so the other two conditions need not be checked.</p>
 </div></div>
 <p>Condition 1 is the fastest filter. But be careful: a set that contains the zero vector is not automatically a subspace.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.18 (Contains zero, but not a subspace)</div><div class="kotak-isi">
-<p>Check these two subsets of R²: (i) all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(|x| = |y|\)</span>, and (ii) all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> whole numbers.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.18 (Contains zero, but not a subspace)</span></div><div class="kotak-isi">
+<p>Check these two subsets of R<sup>2</sup>: (i) all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(|x| = |y|\)</span>, and (ii) all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> whole numbers.</p>
 <p><strong>Solution.</strong> Both contain <span class="math inline">\((0, 0)\)</span>.</p>
 <p>Set (i) consists of two lines that cross at the origin. The vectors <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span> are in it, but their sum is <span class="math inline">\((2, 0)\)</span>, and <span class="math inline">\(|2| \neq |0|\)</span>. Condition 2 fails, so this set is not a subspace.</p>
 <p>Set (ii) is the set of chessboard points. The sum of two whole numbers is always whole, so condition 2 holds. But <span class="math inline">\(\frac{1}{2}(1, 0) = \left(\frac{1}{2}, 0\right)\)</span> is no longer whole. Condition 3 fails, so this set is not a subspace either.</p>
@@ -1113,12 +1113,12 @@ Figure&nbsp;5.5: Two signals and their sum. Source: made by the author.
 <img src="assets/img/fig-subruang.svg" class="img-fluid figure-img" alt="Four panels. First: the line x − 3y = 0 through the origin, a subspace. Second: the line 2x − y = 5 does not contain (0, 0). Third: two crossing lines, the sum of (1, 1) and (1, −1) lands at (2, 0) off the lines. Fourth: grid points, half of (1, 0) lands between two points.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subruang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red marks show what goes wrong. Source: made by the author.
+Figure&nbsp;5.6: Four subsets of R<sup>2</sup>. Only the first is a subspace. The red marks show what goes wrong. Source: made by the author.
 </figcaption>
 </figure>
 </div>
 <p>Now back to span. Every span passes all three conditions, and we can prove it once and for all.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.3 (A span is always a subspace)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.3 (A span is always a subspace)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> are vectors in a vector space <span class="math inline">\(V\)</span>, then <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_r\}\)</span> is a subspace of <span class="math inline">\(V\)</span>. The span is also the smallest subspace that contains all these vectors.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.3</a>, pp.&nbsp;220–227)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
 </div></div>
@@ -1151,20 +1151,20 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 </table>
 <p>Why the smallest? A subspace that contains <span class="math inline">\(\mathbf{v}_1\)</span> and <span class="math inline">\(\mathbf{v}_2\)</span> must be closed under both operations, so all their linear combinations are forced in as well. In other words, any subspace that contains both vectors must contain the whole span.</p>
 <p>This property gives a shortcut. If a set can be written as a span, it must be a subspace, and the three conditions need not be checked again.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.19 (Writing a subspace as a span)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.19 (Writing a subspace as a span)</span></div><div class="kotak-isi">
 <p>Write the set of all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x + y - 2z = 0\)</span> as a span.</p>
 <p><strong>Solution.</strong> The equation is a system with one equation and three unknowns. The pivot is in the <span class="math inline">\(x\)</span> column, so <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> are free. Set <span class="math inline">\(y = s\)</span> and <span class="math inline">\(z = t\)</span>, so <span class="math inline">\(x = -s + 2t\)</span>. Separate the part with <span class="math inline">\(s\)</span> from the part with <span class="math inline">\(t\)</span>:</p>
 <p><span class="math display">\[(x, y, z) = (-s + 2t,\ s,\ t) = s(-1, 1, 0) + t(2, 0, 1).\]</span></p>
-<p>Since <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> can be anything, the set is <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>. By Property 5.3 it is a subspace of R³, and its shape is a plane through the origin.</p>
+<p>Since <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> can be anything, the set is <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>. By Property 5.3 it is a subspace of R<sup>3</sup>, and its shape is a plane through the origin.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.20 (Symmetric matrices)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.20 (Symmetric matrices)</span></div><div class="kotak-isi">
 <p>Show that the set of all symmetric <span class="math inline">\(2 \times 2\)</span> matrices is a subspace of <span class="math inline">\(M_{22}\)</span>.</p>
 <p><strong>Solution.</strong> A symmetric <span class="math inline">\(2 \times 2\)</span> matrix always has the form</p>
 <p><span class="math display">\[\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} = a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>So the set is the span of the three matrices on the right, and by Property 5.3 it is a subspace.</p>
 </div></div>
-<p>There are not many shapes of subspaces in R² and R³. In R² there are only the set that contains just the origin, lines through the origin, and R² itself. In R³ the list gets one more item, planes through the origin <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>. Compare this with <a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>. The lists are exactly the same.</p>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: mixing up span and subspace</div><div class="kotak-isi">
+<p>There are not many shapes of subspaces in R<sup>2</sup> and R<sup>3</sup>. In R<sup>2</sup> there are only the set that contains just the origin, lines through the origin, and R<sup>2</sup> itself. In R<sup>3</sup> the list gets one more item, planes through the origin <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.2</a>, pp.&nbsp;211–219)</span>. Compare this with <a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>. The lists are exactly the same.</p>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: mixing up span and subspace</span></div><div class="kotak-isi">
 <p>Span is a way of making a set: take all the linear combinations of certain vectors. Subspace is a property of a set: it passes the three-condition test. We may say “this plane is a subspace”, and we may say “this plane is the span of two vectors”. The sentence “this vector is a subspace” has no meaning.</p>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Quick Quiz: subspace or not?">
@@ -1292,10 +1292,10 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 <span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cari_pelanggaran(di_garis, contoh_garis))</span>
 <span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cari_pelanggaran(di_silang, contoh_silang))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The function <code>cari_pelanggaran</code> takes two other functions: the first checks whether a vector is a member, and the second makes one random member. The first line prints <code>tidak ditemukan pelanggaran</code> (no violation found), and the second line prints a pair of vectors whose sum leaves the set. The two answers are not equally strong. One violation already proves that a set is not a subspace. A thousand successful trials, on the other hand, prove nothing, because trial number 1,001 might fail. To be sure, you still need a proof like the one in Example 5.16.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Exit ticket (5 minutes before class ends)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
 <ol>
-<li>The span of two vectors in R³ turns out to be only a line. What can you conclude about the two vectors?</li>
+<li>The span of two vectors in R<sup>3</sup> turns out to be only a line. What can you conclude about the two vectors?</li>
 <li>In one sentence, explain why a line that misses the origin can never be a span.</li>
 </ol>
 </div></div>
@@ -1303,13 +1303,13 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 </section>
 <section id="sec-mandiri5" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="sec-mandiri5"><span class="header-section-number">5.6</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 60 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
 </div></div>
 <section id="the-full-list-of-ten-axioms" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="the-full-list-of-ten-axioms"><span class="header-section-number">5.6.1</span> The full list of ten axioms</h3>
 <p>Definition 5.2 names two closure properties and eight rules. Written out one by one, there are ten in total. A rule that is accepted as a requirement like this is called an <strong>axiom</strong>.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 5.4 (The ten axioms of a vector space)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.4 (The ten axioms of a vector space)</span></div><div class="kotak-isi">
 <p><span class="math inline">\(V\)</span> is a vector space if for all <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> in <span class="math inline">\(V\)</span> and all scalars <span class="math inline">\(a, b\)</span>:</p>
 <ol>
 <li>closed under addition: <span class="math inline">\(\mathbf{u} + \mathbf{v}\)</span> is in <span class="math inline">\(V\)</span>;</li>
@@ -1326,7 +1326,7 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.1</a>, pp.&nbsp;226–234)</span>.</p>
 </div></div>
 <p>Many other facts can be derived from these ten axioms. Some of them look so natural that we rarely notice they need a proof.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 5.4 (Consequences of the axioms)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.4 (Consequences of the axioms)</span></div><div class="kotak-isi">
 <p>For every vector <span class="math inline">\(\mathbf{u}\)</span> in a vector space <span class="math inline">\(V\)</span> and every scalar <span class="math inline">\(k\)</span>:</p>
 <ol>
 <li><span class="math inline">\(0\mathbf{u} = \mathbf{0}\)</span>;</li>
@@ -1371,11 +1371,11 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 <section id="sets-that-are-not-vector-spaces" class="level3" data-number="5.6.2">
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="sets-that-are-not-vector-spaces"><span class="header-section-number">5.6.2</span> Sets that are not vector spaces</h3>
 <p>A set can fail to be a vector space for two reasons. The results of its operations leave the set, or the operations themselves break the rules.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.21 (The result leaves the set)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.21 (The result leaves the set)</span></div><div class="kotak-isi">
 <p>Is the set of all polynomials of degree exactly 2 a vector space?</p>
 <p><strong>Solution.</strong> No.&nbsp;Take <span class="math inline">\(p = x^2 + 1\)</span> and <span class="math inline">\(q = -x^2 + x\)</span>. Both have degree 2, but <span class="math inline">\(p + q = 1 + x\)</span> has degree 1. Axiom 1 fails. The zero polynomial is not in the set either, so axiom 4 fails too. This is why <span class="math inline">\(P_2\)</span> is defined with degree “at most 2”, not “exactly 2”.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.22 (A strange operation)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.22 (A strange operation)</span></div><div class="kotak-isi">
 <p>In the set of all <span class="math inline">\((x, y)\)</span>, addition is as usual, but scalar multiplication is replaced by <span class="math inline">\(k(x, y) = (kx, 0)\)</span>. Which axiom fails?</p>
 <p><strong>Solution.</strong> The results of both operations are still pairs of numbers, so axioms 1 and 6 hold. Now check axiom 10 with <span class="math inline">\(\mathbf{u} = (3, 5)\)</span>. By the new rule, <span class="math inline">\(1\mathbf{u} = (1 \cdot 3,\ 0) = (3, 0)\)</span>, which is not equal to <span class="math inline">\(\mathbf{u}\)</span>. Axiom 10 fails, so the set with this operation is not a vector space.</p>
 </div></div>
@@ -1386,13 +1386,13 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 <p>The fourth world in <a href="#tbl-empat-dunia" class="quarto-xref">Table&nbsp;<span>5.3</span></a>, signals, records a sound only at a few moments. What if the sound is recorded at every moment? Such a record is a function. Two functions can be added and multiplied by a scalar point by point:</p>
 <p><span class="math display">\[(f + g)(x) = f(x) + g(x), \qquad (kf)(x) = k \cdot f(x).\]</span></p>
 <p>With these two operations, the set of all functions defined for every real number is a vector space <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.1</a>, pp.&nbsp;202–210)</span>. This set is called a <strong>function space</strong>. Its zero vector is the function whose value is always 0.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.23 (A shifted wave)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.23 (A shifted wave)</span></div><div class="kotak-isi">
 <p>Show that <span class="math inline">\(\sin(x + \pi/4)\)</span> is in <span class="math inline">\(\operatorname{span}\{\sin x, \cos x\}\)</span>.</p>
 <p><strong>Solution.</strong> The angle sum formula from high school gives</p>
 <p><span class="math display">\[\sin\left(x + \frac{\pi}{4}\right) = \sin x \cos\frac{\pi}{4} + \cos x \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}\sin x + \frac{\sqrt{2}}{2}\cos x.\]</span></p>
 <p>The right side is a linear combination of <span class="math inline">\(\sin x\)</span> and <span class="math inline">\(\cos x\)</span> with both coefficients equal to <span class="math inline">\(\frac{\sqrt{2}}{2}\)</span>. So a shifted wave can still be made from the same two basic waves.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 5.24 (A function outside a span)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.24 (A function outside a span)</span></div><div class="kotak-isi">
 <p>Show that <span class="math inline">\(x^2\)</span> is not in <span class="math inline">\(\operatorname{span}\{1, x\}\)</span>.</p>
 <p><strong>Solution.</strong> Suppose <span class="math inline">\(x^2 = c_1 \cdot 1 + c_2 x\)</span> for every <span class="math inline">\(x\)</span>. The equation must be true for any value of <span class="math inline">\(x\)</span>, so we may choose values that are easy. For <span class="math inline">\(x = 0\)</span> we get <span class="math inline">\(c_1 = 0\)</span>. For <span class="math inline">\(x = 1\)</span> we get <span class="math inline">\(1 = c_2\)</span>. But for <span class="math inline">\(x = 2\)</span> the left side is 4 and the right side is <span class="math inline">\(0 + 2 = 2\)</span>. These contradict each other, so no such coefficients exist.</p>
 </div></div>
@@ -1403,9 +1403,9 @@ Figure&nbsp;5.6: Four subsets of R². Only the first is a subspace. The red mark
 <h2 data-number="5.7" class="anchored" data-anchor-id="sec-rangkuman5"><span class="header-section-number">5.7</span> Summary</h2>
 <ul>
 <li>The span of some vectors is the set of all their linear combinations, with any real numbers as coefficients.</li>
-<li>In R² and R³, a span is always the origin, a line through the origin, a plane through the origin, or the whole space. A new vector enlarges the span only if it is not already in it.</li>
+<li>In R<sup>2</sup> and R<sup>3</sup>, a span is always the origin, a line through the origin, a plane through the origin, or the whole space. A new vector enlarges the span only if it is not already in it.</li>
 <li>The vector <span class="math inline">\(\mathbf{b}\)</span> is in the span of the columns of <span class="math inline">\(A\)</span> if and only if the system <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is consistent. The solution is the set of coefficients of the linear combination.</li>
-<li>A vector space is a set that is closed under addition and scalar multiplication, with operations that satisfy the same rules as in Rⁿ. Matrices, polynomials, signals, and functions are vectors too.</li>
+<li>A vector space is a set that is closed under addition and scalar multiplication, with operations that satisfy the same rules as in R<sup>n</sup>. Matrices, polynomials, signals, and functions are vectors too.</li>
 <li>A subspace is a vector space inside a vector space. The test has three parts: it contains the zero vector, it is closed under addition, and it is closed under scalar multiplication.</li>
 <li>To prove that a set is not a subspace, one counterexample is enough.</li>
 <li>A span is always a subspace. Writing a set as a span is a quick way to prove that the set is a subspace.</li>
@@ -1487,7 +1487,7 @@ Table&nbsp;5.4: How to read the symbols in Chapter 5
 </figure>
 </div>
 <p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linear combination (kombinasi linear), coefficient (koefisien), span (span, rentang), to span (merentang), vector space (ruang vektor), closed (tertutup), polynomial (polinom), signal (sinyal), subspace (subruang), axiom (aksioma), function space (ruang fungsi).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Mission this week</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Finish the reading in Section <a href="#sec-mandiri5" class="quarto-xref"><span>5.6</span></a>.</label></li>
 <li><label><input type="checkbox">Take Quiz 2 on Edlink. The quiz covers the material of this chapter.</label></li>
@@ -1502,19 +1502,19 @@ Table&nbsp;5.4: How to read the symbols in Chapter 5
 <p>Answer in your own words first, then look at the key.</p>
 <ol>
 <li>Why does a span always contain the zero vector?</li>
-<li>When is the span of two vectors in R³ a plane, and when is it only a line?</li>
+<li>When is the span of two vectors in R<sup>3</sup> a plane, and when is it only a line?</li>
 <li>The elimination of <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span> contains the row <span class="math inline">\((0, 0 \mid -3)\)</span>. What does that mean for <span class="math inline">\(\mathbf{b}\)</span>?</li>
 <li>A set contains the zero vector. Is it certain to be a subspace?</li>
 <li>Why may a black-and-white photo of size <span class="math inline">\(2 \times 3\)</span> be called a vector?</li>
 <li>Your friend checks ten pairs of vectors, and all of them pass the addition condition. Has the condition been proved?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>All the coefficients may be zero, and <span class="math inline">\(0\mathbf{v}_1 + \cdots + 0\mathbf{v}_r = \mathbf{0}\)</span>.</li>
 <li>A plane if the two vectors have different directions. A line if one is a multiple of the other, as long as they are not both zero (<a href="#tbl-bentuk-span" class="quarto-xref">Table&nbsp;<span>5.1</span></a>).</li>
 <li>The system has no solution, so <span class="math inline">\(\mathbf{b}\)</span> is not in the span of the columns of <span class="math inline">\(A\)</span> (Property 5.1).</li>
 <li>Not certain. The set of all <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(|x| = |y|\)</span> contains the zero vector, but it is not closed under addition (Example 5.18).</li>
-<li>The photo is a member of <span class="math inline">\(M_{23}\)</span>. Photos can be added and multiplied by scalars with the same rules as vectors in Rⁿ, and that is what Definition 5.2 asks for.</li>
+<li>The photo is a member of <span class="math inline">\(M_{23}\)</span>. Photos can be added and multiplied by scalars with the same rules as vectors in R<sup>n</sup>, and that is what Definition 5.2 asks for.</li>
 <li>Not yet. The condition must hold for all pairs, so the proof uses arbitrary vectors as in Example 5.16. Ten pairs only give a guess.</li>
 </ol>
 </div></details>
@@ -1522,7 +1522,7 @@ Table&nbsp;5.4: How to read the symbols in Chapter 5
 <section id="sec-latihan5" class="level2" data-number="5.9">
 <h2 data-number="5.9" class="anchored" data-anchor-id="sec-latihan5"><span class="header-section-number">5.9</span> Exercises</h2>
 <p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 5 Exercises</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 5 Exercises</span></div><div class="kotak-isi">
 <p>Linear combinations and the shape of a span</p>
 <ol>
 <li>With Dimas’s lamps, <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span>, find the colors for the settings <span class="math inline">\((2, 2)\)</span>, <span class="math inline">\((1,\ 0.5)\)</span>, and <span class="math inline">\((0, 2)\)</span>.</li>
@@ -1535,7 +1535,7 @@ Table&nbsp;5.4: How to read the symbols in Chapter 5
 <li>Use elimination to check whether the colors <span class="math inline">\((5, 4, 3)\)</span> and <span class="math inline">\((1, 3, 1)\)</span> are in the span of Dimas’s two lamps.</li>
 <li>Let <span class="math inline">\(\mathbf{u} = (1, 2, -1)\)</span> and <span class="math inline">\(\mathbf{v} = (3, 1, 2)\)</span>. Check whether (i) <span class="math inline">\((-1, 3, -4)\)</span> and (ii) <span class="math inline">\((4, 3, 2)\)</span> are in <span class="math inline">\(\operatorname{span}\{\mathbf{u}, \mathbf{v}\}\)</span>.</li>
 <li>Find <span class="math inline">\(k\)</span> so that <span class="math inline">\((3, k, 1)\)</span> is in <span class="math inline">\(\operatorname{span}\{(1, 1, 1), (1, 0, -1)\}\)</span>.</li>
-<li>Show that <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((3, 5)\)</span> span R² by finding the coefficients for an arbitrary <span class="math inline">\((x, y)\)</span>.</li>
+<li>Show that <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((3, 5)\)</span> span R<sup>2</sup> by finding the coefficients for an arbitrary <span class="math inline">\((x, y)\)</span>.</li>
 <li>Write <span class="math inline">\((3, 1)\)</span> in two different ways as a linear combination of <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, and <span class="math inline">\((1, 1)\)</span>.</li>
 </ol>
 <p>Vector spaces</p>
@@ -1548,7 +1548,7 @@ Table&nbsp;5.4: How to read the symbols in Chapter 5
 <ol start="13">
 <li>Decide whether each set is a subspace. Give a reason or a counterexample. (i) All <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(5x + y = 0\)</span>. (ii) All <span class="math inline">\((x, y)\)</span> with <span class="math inline">\(x - y = 3\)</span>. (iii) All <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(z = 3x - y\)</span>. (iv) All <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(xyz = 0\)</span>. (v) All <span class="math inline">\(2 \times 2\)</span> matrices whose entry in row 1 column 1 is zero.</li>
 <li>Write as a span: (i) all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x = 4y\)</span>, and (ii) all <span class="math inline">\((x, y, z)\)</span> with <span class="math inline">\(x + 3y - 2z = 0\)</span>.</li>
-<li>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(m \times n\)</span> matrix. Show that the set of all solutions of the homogeneous system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> is a subspace of Rⁿ. Then explain why the solution set of <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> with <span class="math inline">\(\mathbf{b} \neq \mathbf{0}\)</span> is not a subspace.</li>
+<li>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(m \times n\)</span> matrix. Show that the set of all solutions of the homogeneous system <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> is a subspace of R<sup>n</sup>. Then explain why the solution set of <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> with <span class="math inline">\(\mathbf{b} \neq \mathbf{0}\)</span> is not a subspace.</li>
 </ol>
 <p>Independent reading and reasoning</p>
 <ol start="16">
@@ -1559,11 +1559,11 @@ Table&nbsp;5.4: How to read the symbols in Chapter 5
 <li>Do the six Quick Quiz questions in Section <a href="#sec-subruang" class="quarto-xref"><span>5.4</span></a> and write down the reasons.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 5 Exercises</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Chapter 5 Exercises</span></summary><div class="kotak-isi">
 <ol>
 <li><span class="math inline">\((4, 4, 4)\)</span>, <span class="math inline">\((2,\ 1.5,\ 1)\)</span>, and <span class="math inline">\((0, 2, 4)\)</span>.</li>
 <li>With the formulas in Example 5.5: (i) <span class="math inline">\(c_1 = 3\)</span> and <span class="math inline">\(c_2 = -1\)</span>; (ii) <span class="math inline">\(c_1 = \frac{7}{5}\)</span> and <span class="math inline">\(c_2 = \frac{9}{5}\)</span>. The knight can only reach <span class="math inline">\((1, 7)\)</span>, because its coefficients are whole numbers.</li>
-<li>(i) A line. (ii) The same line, because <span class="math inline">\((-2, 1) = -\frac{1}{2}(4, -2)\)</span>. (iii) All of R². (iv) A line in R³, because the second vector is <span class="math inline">\(-2\)</span> times the first vector. (v) Only the origin.</li>
+<li>(i) A line. (ii) The same line, because <span class="math inline">\((-2, 1) = -\frac{1}{2}(4, -2)\)</span>. (iii) All of R<sup>2</sup>. (iv) A line in R<sup>3</sup>, because the second vector is <span class="math inline">\(-2\)</span> times the first vector. (v) Only the origin.</li>
 <li>One answer is <span class="math inline">\((2, 1) + (-1, 2) + (-1, -2) = (0, 1)\)</span>.</li>
 <li><span class="math inline">\((5, 4, 3)\)</span> is in the span with <span class="math inline">\(c_1 = \frac{5}{2}\)</span> and <span class="math inline">\(c_2 = \frac{3}{2}\)</span>. For <span class="math inline">\((1, 3, 1)\)</span>, the elimination ends with the row <span class="math inline">\((0, 0 \mid -4)\)</span>, so the color is outside the span.</li>
 <li>(i) Yes, with <span class="math inline">\(c_1 = 2\)</span> and <span class="math inline">\(c_2 = -1\)</span>. (ii) No.&nbsp;The first two components ask for <span class="math inline">\(c_1 = 1\)</span> and <span class="math inline">\(c_2 = 1\)</span>, but the third component becomes <span class="math inline">\(-1 + 2 = 1\)</span>, not 2.</li>
@@ -1654,6 +1654,7 @@ Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesle
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

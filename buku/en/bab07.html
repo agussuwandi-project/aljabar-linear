@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5842c57b0b3e5bfe766bc60142c07d5a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c2a61957c44e9f12a8f6e63caf85dbd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c3f50c430c6bcdb74780db1f7ea8056d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e0260ffd4cec160d3df1dba274763452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -585,7 +585,7 @@ window.Quarto = {
 </header>
 
 
-<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 7 Map</div><div class="kotak-isi">
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 7 Map</span></div><div class="kotak-isi">
 <p>Goal: after this chapter, you can explain the conditions for a linear transformation, its standard matrix, and its kernel and range (Sub-CPMK 62, level C2, understanding).</p>
 <ul>
 <li>Theory in class (about 100 minutes): Sections <a href="#sec-syarat" class="quarto-xref"><span>7.1</span></a> to <a href="#sec-kernel" class="quarto-xref"><span>7.5</span></a>.</li>
@@ -612,10 +612,10 @@ Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowe
 <p>It sounds like magic. In Chapter 6 we saw that two basis vectors are enough to write every vector in the plane. This chapter shows that two basis vectors are also enough to know an entire movement, as long as the movement meets two conditions.</p>
 <section id="sec-syarat" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="sec-syarat"><span class="header-section-number">7.1</span> The conditions for a linear transformation</h2>
-<p>In Chapter 2, a matrix was a machine that takes in a vector and gives out a new vector. Now we start with the machine itself, without mentioning matrices. A <strong>transformation</strong> <span class="math inline">\(T\)</span> from Rⁿ to Rᵐ is a rule that sends every vector in Rⁿ to exactly one vector in Rᵐ. The symbol <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is read “T from R n to R m”. The result, <span class="math inline">\(T(\mathbf{v})\)</span>, is read “T of v” and is called the image of <span class="math inline">\(\mathbf{v}\)</span>, as in Definition 2.6.</p>
+<p>In Chapter 2, a matrix was a machine that takes in a vector and gives out a new vector. Now we start with the machine itself, without mentioning matrices. A <strong>transformation</strong> <span class="math inline">\(T\)</span> from R<sup>n</sup> to R<sup>m</sup> is a rule that sends every vector in R<sup>n</sup> to exactly one vector in R<sup>m</sup>. The symbol <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is read “T from R n to R m”. The result, <span class="math inline">\(T(\mathbf{v})\)</span>, is read “T of v” and is called the image of <span class="math inline">\(\mathbf{v}\)</span>, as in Definition 2.6.</p>
 <p>Such a rule can be anything. The special ones are the rules that get along with the two basic operations on vectors, addition and scalar multiplication.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.1 (Linear transformation)</div><div class="kotak-isi">
-<p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called a <strong>linear transformation</strong> if the following two conditions hold for all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in Rⁿ and all scalars <span class="math inline">\(c\)</span>.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 7.1 (Linear transformation)</span></div><div class="kotak-isi">
+<p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called a <strong>linear transformation</strong> if the following two conditions hold for all vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> in R<sup>n</sup> and all scalars <span class="math inline">\(c\)</span>.</p>
 <ol>
 <li><strong>Additivity</strong>: <span class="math inline">\(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\)</span></li>
 <li>Homogeneity: <span class="math inline">\(T(c\mathbf{u}) = cT(\mathbf{u})\)</span></li>
@@ -623,7 +623,7 @@ Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowe
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.1</a>, pp.&nbsp;309–317)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.8</a>, pp.&nbsp;91–98)</span>.</p>
 </div></div>
 <p>Condition 1 says that the order does not matter: adding first and then sending gives the same result as sending first and then adding. Condition 2 says the same thing for scalar multiplication. For a fish, this means that straight lines never become curved, a neat grid stays a neat grid, and the origin stays where it is.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.1 (Checking both conditions)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.1 (Checking both conditions)</span></div><div class="kotak-isi">
 <p>Show that <span class="math inline">\(T(x, y) = (x + 2y,\ 3x)\)</span> is a linear transformation.</p>
 <p><strong>Solution.</strong> Both conditions must hold for all vectors, so we use letters instead of numbers. Let <span class="math inline">\(\mathbf{u} = (x_1, y_1)\)</span> and <span class="math inline">\(\mathbf{v} = (x_2, y_2)\)</span>.</p>
 <table class="caption-top table">
@@ -663,12 +663,12 @@ Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowe
 <p>Both conditions hold, so <span class="math inline">\(T\)</span> is linear.</p>
 </div></div>
 <p>Disproving a rule takes less work. A single example that fails is enough.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.2 (One example that fails)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.2 (One example that fails)</span></div><div class="kotak-isi">
 <p>Is <span class="math inline">\(S(x, y) = (xy,\ x)\)</span> linear?</p>
 <p><strong>Solution.</strong> Try condition 2 with <span class="math inline">\(\mathbf{u} = (1, 1)\)</span> and <span class="math inline">\(c = 2\)</span>. If we multiply first, <span class="math inline">\(S(2, 2) = (4, 2)\)</span>. If we send first, <span class="math inline">\(2S(1, 1) = 2(1, 1) = (2, 2)\)</span>. The results differ, so <span class="math inline">\(S\)</span> is not linear. The cause is <span class="math inline">\(xy\)</span>: when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are both doubled, their product becomes four times as large.</p>
 </div></div>
 <p>Two consequences of Definition 7.1 will be used throughout this chapter.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.1 (Two consequences of linearity)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.1 (Two consequences of linearity)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(T\)</span> is a linear transformation, then</p>
 <ol>
 <li><span class="math inline">\(T(\mathbf{0}) = \mathbf{0}\)</span>;</li>
@@ -677,23 +677,23 @@ Figure&nbsp;7.1: Left: the original fish. Middle: the fish with every point lowe
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.8</a>, pp.&nbsp;91–98)</span>.</p>
 </div></div>
 <p>Item 1 follows from condition 2 with <span class="math inline">\(c = 0\)</span>, because <span class="math inline">\(T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}\)</span>. Item 2 is called the <strong>superposition principle</strong>, and it follows by using condition 1 and condition 2 repeatedly.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.3 (Computing without knowing the rule)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.3 (Computing without knowing the rule)</span></div><div class="kotak-isi">
 <p>The transformation <span class="math inline">\(T\)</span> is linear, with <span class="math inline">\(T(\mathbf{u}) = (2, 1)\)</span> and <span class="math inline">\(T(\mathbf{v}) = (0, 3)\)</span>. Find <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v})\)</span>.</p>
 <p><strong>Solution.</strong> By Property 7.1 item 2, <span class="math inline">\(T(3\mathbf{u} - 2\mathbf{v}) = 3T(\mathbf{u}) - 2T(\mathbf{v}) = 3(2, 1) - 2(0, 3) = (6, -3)\)</span>. We do not even need to know which vectors <span class="math inline">\(\mathbf{u}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are.</p>
 </div></div>
 <section id="a-shift-is-not-a-linear-transformation" class="level3" data-number="7.1.1">
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="a-shift-is-not-a-linear-transformation"><span class="header-section-number">7.1.1</span> A shift is not a linear transformation</h3>
 <p>In a game, a fish does more than turn. It also swims, which means that all its points are shifted by the same distance. A shift like this is called a <strong>translation</strong>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.4 (Translation)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.4 (Translation)</span></div><div class="kotak-isi">
 <p>The rule <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> shifts the fish two units to the left and one unit up. Is <span class="math inline">\(G\)</span> linear?</p>
 <p><strong>Solution.</strong> Send the origin: <span class="math inline">\(G(0, 0) = (-2, 1)\)</span>. By Property 7.1 item 1, a linear transformation must send <span class="math inline">\(\mathbf{0}\)</span> to <span class="math inline">\(\mathbf{0}\)</span>. So <span class="math inline">\(G\)</span> is not linear. Condition 1 fails as well. In <span class="math inline">\(G(\mathbf{u} + \mathbf{v})\)</span> the shift is counted once, while in <span class="math inline">\(G(\mathbf{u}) + G(\mathbf{v})\)</span> the shift is counted twice.</p>
 </div></div>
 <p>So swimming is harder than turning, at least for a matrix. Section <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a> shows the way out.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.5 (A straight line that is not linear)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.5 (A straight line that is not linear)</span></div><div class="kotak-isi">
 <p>At school, <span class="math inline">\(f(x) = 2x + 1\)</span> is called a linear function because its graph is a straight line. Is <span class="math inline">\(f\)</span> a linear transformation from R to R?</p>
 <p><strong>Solution.</strong> No, because <span class="math inline">\(f(0) = 1\)</span>, not 0. The word “linear” has a stricter meaning here. The only linear transformations from R to R are those of the form <span class="math inline">\(f(x) = mx\)</span>, the straight lines through the origin.</p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: thinking that T(0) = 0 is enough</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: thinking that T(0) = 0 is enough</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(T(\mathbf{0}) \neq \mathbf{0}\)</span>, the transformation is certainly not linear. The converse does not hold. The rule <span class="math inline">\(T(x, y) = (x^2,\ y)\)</span> sends <span class="math inline">\((0, 0)\)</span> to <span class="math inline">\((0, 0)\)</span>, but <span class="math inline">\(T(2, 0) = (4, 0)\)</span>, while <span class="math inline">\(2T(1, 0) = (2, 0)\)</span>. Checking the origin can only disprove, never prove.</p>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Quick Quiz: linear or not?">
@@ -727,8 +727,8 @@ Figure&nbsp;7.2: Left: the nose of the fish is 3 times e₁ plus 1 time e₂. Ri
 </figure>
 </div>
 <p>A linear combination of two vectors is a matrix times a vector (Property 2.4). So all we have to do is make the two images the columns of a matrix.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.2 (Every linear transformation has a matrix)</div><div class="kotak-isi">
-<p>If <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is linear, then there is exactly one matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(m \times n\)</span> such that <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> for every <span class="math inline">\(\mathbf{x}\)</span> in Rⁿ, namely</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.2 (Every linear transformation has a matrix)</span></div><div class="kotak-isi">
+<p>If <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is linear, then there is exactly one matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(m \times n\)</span> such that <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> for every <span class="math inline">\(\mathbf{x}\)</span> in R<sup>n</sup>, namely</p>
 <p><span class="math display">\[A = \begin{bmatrix} T(\mathbf{e}_1) &amp; T(\mathbf{e}_2) &amp; \cdots &amp; T(\mathbf{e}_n) \end{bmatrix}.\]</span></p>
 <p>Conversely, every matrix transformation <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> is a linear transformation.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.2</a>, pp.&nbsp;318–326)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
@@ -764,28 +764,28 @@ Figure&nbsp;7.2: Left: the nose of the fish is 3 times e₁ plus 1 time e₂. Ri
 </tbody>
 </table>
 <p>There is only one such matrix, because column <span class="math inline">\(j\)</span> must equal <span class="math inline">\(A\mathbf{e}_j\)</span>, and that value is already fixed by <span class="math inline">\(T(\mathbf{e}_j)\)</span>.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.2 (Standard matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 7.2 (Standard matrix)</span></div><div class="kotak-isi">
 <p>The matrix <span class="math inline">\(A\)</span> in Property 7.2 is called the <strong>standard matrix</strong> of <span class="math inline">\(T\)</span>. Column <span class="math inline">\(j\)</span> of the standard matrix is the image of the standard basis vector <span class="math inline">\(\mathbf{e}_j\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.6 (From the images of the basis vectors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.6 (From the images of the basis vectors)</span></div><div class="kotak-isi">
 <p>A linear transformation <span class="math inline">\(T\)</span> sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\((2, 1)\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> to <span class="math inline">\((-1, 3)\)</span>. Find its standard matrix and the image of the point <span class="math inline">\((4, 2)\)</span>.</p>
 <p><strong>Solution.</strong> The image of <span class="math inline">\(\mathbf{e}_1\)</span> becomes the first column and the image of <span class="math inline">\(\mathbf{e}_2\)</span> becomes the second column:</p>
 <p><span class="math display">\[A = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 3 \end{bmatrix}.\]</span></p>
 <p>The image of the point <span class="math inline">\((4, 2)\)</span> is</p>
 <p><span class="math display">\[T(4, 2) = 4\begin{bmatrix} 2 \\ 1 \end{bmatrix} + 2\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 6 \\ 10 \end{bmatrix}.\]</span></p>
 </div></div>
-<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Common mistake: writing the images as rows</div><div class="kotak-isi">
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: writing the images as rows</span></div><div class="kotak-isi">
 <p>In Example 7.6, students often write <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ -1 &amp; 3 \end{bmatrix}\)</span>. That matrix sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\((2, -1)\)</span>, although it should go to <span class="math inline">\((2, 1)\)</span>. There is a quick check: multiply your matrix by <span class="math inline">\(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)</span>, then see whether the result is <span class="math inline">\(T(\mathbf{e}_1)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.7 (From a formula)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.7 (From a formula)</span></div><div class="kotak-isi">
 <p>Find the standard matrix of <span class="math inline">\(T(x, y, z) = (x - 2z,\ 3y + z)\)</span>.</p>
 <p><strong>Solution.</strong> Put in the three basis vectors one by one. The results are <span class="math inline">\(T(1, 0, 0) = (1, 0)\)</span>, then <span class="math inline">\(T(0, 1, 0) = (0, 3)\)</span>, and <span class="math inline">\(T(0, 0, 1) = (-2, 1)\)</span>. So</p>
 <p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 0 &amp; -2 \\ 0 &amp; 3 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Its size is <span class="math inline">\(2 \times 3\)</span>, because the input has three components and the output has two. The rows can also be read directly from the formula: the first row holds the coefficients of <span class="math inline">\(x - 2z\)</span>, and the second row holds the coefficients of <span class="math inline">\(3y + z\)</span>.</p>
 </div></div>
 <p>The basis vectors do not have to be the standard ones. The images of any two linearly independent vectors are enough too, with one extra step.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.8 (From the images of two other vectors)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.8 (From the images of two other vectors)</span></div><div class="kotak-isi">
 <p>A linear transformation <span class="math inline">\(T\)</span> satisfies <span class="math inline">\(T(1, 1) = (3, 1)\)</span> and <span class="math inline">\(T(1, -1) = (1, 5)\)</span>. Find its standard matrix.</p>
 <p><strong>Solution.</strong> First we write the standard basis vectors as linear combinations of <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span>.</p>
 <table class="caption-top table">
@@ -820,7 +820,7 @@ Figure&nbsp;7.2: Left: the nose of the fish is 3 times e₁ plus 1 time e₂. Ri
 </table>
 <p>So <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 1 \\ 3 &amp; -2 \end{bmatrix}\)</span>. Check: <span class="math inline">\(A\)</span> times <span class="math inline">\((1, 1)\)</span> gives <span class="math inline">\((3, 1)\)</span>, and <span class="math inline">\(A\)</span> times <span class="math inline">\((1, -1)\)</span> gives <span class="math inline">\((1, 5)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Just Two Points (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Just Two Points (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Drag the tips of the two arrows. Notice that the whole fish changes, although you only move two points.</li>
 <li>Press <strong>Challenge</strong>, then drag the two arrows until the green fish covers the dashed fish. Write down the matrix.</li>
@@ -918,7 +918,7 @@ Table&nbsp;7.1: Standard matrices of some transformations of the plane <span cla
 </figure>
 </div>
 <p>A <strong>shear</strong> is different from a translation. In a translation all points move by the same distance. In a horizontal shear, higher points move farther, while the points on the <span class="math inline">\(x\)</span>-axis stay still.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.9 (What Dimas did)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.9 (What Dimas did)</span></div><div class="kotak-isi">
 <p>Dimas lowered every point by half of its horizontal distance. Write down the matrix and name its type.</p>
 <p><strong>Solution.</strong> The rule is <span class="math inline">\(M(x, y) = (x,\ y - \frac{1}{2}x)\)</span>. The image of <span class="math inline">\(\mathbf{e}_1\)</span> is <span class="math inline">\((1, -\frac{1}{2})\)</span>, and <span class="math inline">\(\mathbf{e}_2\)</span> stays at <span class="math inline">\((0, 1)\)</span>. The matrix is</p>
 <p><span class="math display">\[M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix},\]</span></p>
@@ -938,13 +938,13 @@ Figure&nbsp;7.4: A rotation by <span class="math inline">\(\theta\)</span>. Both
 </figure>
 </div>
 <p>The vector <span class="math inline">\(\mathbf{e}_1\)</span> has length 1, and after the turn it makes an angle <span class="math inline">\(\theta\)</span> with the <span class="math inline">\(x\)</span>-axis. By the meaning of sine and cosine, its tip is at <span class="math inline">\((\cos\theta, \sin\theta)\)</span>. The vector <span class="math inline">\(\mathbf{e}_2\)</span> is always 90° ahead of <span class="math inline">\(\mathbf{e}_1\)</span>, so its tip is that same point turned by another 90°. In Chapter 2 we saw that a rotation by 90° changes <span class="math inline">\((x, y)\)</span> into <span class="math inline">\((-y, x)\)</span>. The result is <span class="math inline">\((-\sin\theta, \cos\theta)\)</span>.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.3 (Rotation matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.3 (Rotation matrix)</span></div><div class="kotak-isi">
 <p>The rotation by <span class="math inline">\(\theta\)</span> counterclockwise about the origin has the standard matrix</p>
 <p><span class="math display">\[R_\theta = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.8</a>, pp.&nbsp;76–89)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 7.1</a>, pp.&nbsp;129–131)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(R_\theta\)</span> is read “R theta”.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.10 (A fish that truly dives)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.10 (A fish that truly dives)</span></div><div class="kotak-isi">
 <p>Rotate the nose of the fish <span class="math inline">\((3, 1)\)</span> by 30° clockwise. Check that its distance from the origin does not change.</p>
 <p><strong>Solution.</strong> Clockwise means <span class="math inline">\(\theta = -30°\)</span>. The cosine is <span class="math inline">\(\cos(-30°) = \frac{\sqrt{3}}{2} \approx 0.87\)</span>, and the sine is <span class="math inline">\(\sin(-30°) = -\frac{1}{2}\)</span>. So</p>
 <p><span class="math display">\[R_{-30°}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \\ -\frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{3\sqrt{3} + 1}{2} \\ \frac{\sqrt{3} - 3}{2} \end{bmatrix} \approx \begin{bmatrix} 3.10 \\ -0.63 \end{bmatrix}.\]</span></p>
@@ -956,7 +956,7 @@ Figure&nbsp;7.4: A rotation by <span class="math inline">\(\theta\)</span>. Both
 </section>
 <section id="reading-and-making-matrices" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="reading-and-making-matrices"><span class="header-section-number">7.3.2</span> Reading and making matrices</h3>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.11 (Reading a matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.11 (Reading a matrix)</span></div><div class="kotak-isi">
 <p>What does each of the following matrices do to the plane: (i) <span class="math inline">\(\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span>, (ii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}\)</span>, and (iii) <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}\)</span>?</p>
 <p><strong>Solution.</strong> Look at the columns.</p>
 <table class="caption-top table">
@@ -991,14 +991,14 @@ Figure&nbsp;7.4: A rotation by <span class="math inline">\(\theta\)</span>. Both
 </tbody>
 </table>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.12 (Projection onto the line y = x)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.12 (Projection onto the line y = x)</span></div><div class="kotak-isi">
 <p>Find the standard matrix of the orthogonal projection onto the line <span class="math inline">\(y = x\)</span>, then find the image of the fish’s nose <span class="math inline">\((3, 1)\)</span>.</p>
 <p><strong>Solution.</strong> The line points along <span class="math inline">\(\mathbf{d} = (1, 1)\)</span>. We apply the projection formula in Definition 1.11 to <span class="math inline">\(\mathbf{e}_1\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span>:</p>
 <p><span class="math display">\[\frac{\mathbf{e}_1 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1),\]</span></p>
 <p><span class="math display">\[\frac{\mathbf{e}_2 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1).\]</span></p>
 <p>Both columns are the same, so <span class="math inline">\(P = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>. The image of the nose is <span class="math inline">\(P(3, 1) = \frac{1}{2}(4, 4) = (2, 2)\)</span>. The point <span class="math inline">\((2, 2)\)</span> does lie on the line <span class="math inline">\(y = x\)</span>.</p>
 </div></div>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Class activity: The Letter L on the Floor (about 15 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: The Letter L on the Floor (about 15 minutes)</span></div><div class="kotak-isi">
 <p>Six students stand on a floor marked with coordinate axes, at the points <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((2, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, <span class="math inline">\((0, 2)\)</span>, and <span class="math inline">\((0, 3)\)</span>. Together they form the letter L.</p>
 <ol>
 <li>The lecturer names a matrix. Only two people may calculate, the ones standing at <span class="math inline">\((1, 0)\)</span> and <span class="math inline">\((0, 1)\)</span>. Both move to their new places.</li>
@@ -1011,18 +1011,18 @@ Figure&nbsp;7.4: A rotation by <span class="math inline">\(\theta\)</span>. Both
 <section id="sec-komposisi" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="sec-komposisi"><span class="header-section-number">7.4</span> Composition</h2>
 <p>A fish in a game often goes through several movements at once. It is widened so that it looks well fed, then rotated so that it faces up. Two movements carried out one after the other are one new movement.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.3 (Composition)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 7.3 (Composition)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^k\)</span> and <span class="math inline">\(S: \mathbb{R}^k \to \mathbb{R}^m\)</span> be linear transformations. The <strong>composition</strong> <span class="math inline">\(S \circ T\)</span> is the transformation that does <span class="math inline">\(T\)</span> first and then <span class="math inline">\(S\)</span>:</p>
 <p><span class="math display">\[(S \circ T)(\mathbf{x}) = S(T(\mathbf{x})).\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.9</a>, pp.&nbsp;90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.2</a>, pp.&nbsp;183–185)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(S \circ T\)</span> is read “S composed with T”. The one written on the right works first, because it is the one closest to <span class="math inline">\(\mathbf{x}\)</span>.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.4 (The matrix of a composition)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.4 (The matrix of a composition)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(A\)</span> is the standard matrix of <span class="math inline">\(T\)</span> and <span class="math inline">\(B\)</span> is the standard matrix of <span class="math inline">\(S\)</span>, then <span class="math inline">\(S \circ T\)</span> is linear as well, and its standard matrix is <span class="math inline">\(BA\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.9</a>, pp.&nbsp;90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 10.2</a>, pp.&nbsp;183–185)</span>.</p>
 </div></div>
 <p>The reason takes one line: <span class="math inline">\(S(T(\mathbf{x})) = B(A\mathbf{x}) = (BA)\mathbf{x}\)</span>. This answers a question you may have kept since Chapter 2: why is matrix multiplication defined in such a complicated way? The rule is designed so that the product of two matrices is exactly the same as two movements carried out one after the other.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.13 (Widen then rotate, or rotate then widen)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.13 (Widen then rotate, or rotate then widen)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> make a picture twice as wide, and let <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> rotate it by 90° counterclockwise. Compare the two orders.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1063,13 +1063,13 @@ Figure&nbsp;7.5: Top row: the fish is widened first, then rotated. Bottom row: t
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.14 (Two rotations)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.14 (Two rotations)</span></div><div class="kotak-isi">
 <p>Compute <span class="math inline">\(R_{30°}R_{30°}\)</span> and explain the result.</p>
 <p><strong>Solution.</strong> With <span class="math inline">\(\cos 30° = \frac{\sqrt{3}}{2}\)</span> and <span class="math inline">\(\sin 30° = \frac{1}{2}\)</span>,</p>
 <p><span class="math display">\[\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \frac{3}{4} - \frac{1}{4} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{3}{4} - \frac{1}{4} \end{bmatrix} = \begin{bmatrix} \frac{1}{2} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
 <p>The result is <span class="math inline">\(R_{60°}\)</span>. Turning by 30° twice is indeed the same as turning by 60° once. In general, <span class="math inline">\(R_\alpha R_\beta = R_{\alpha + \beta}\)</span>. If this product is worked out with letters, the entry in row 1, column 1 gives <span class="math inline">\(\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta\)</span>. A formula you once had to memorize turns out to be nothing more than the product of two matrices.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.15 (Undoing a movement)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.15 (Undoing a movement)</span></div><div class="kotak-isi">
 <p>Dimas wants to undo his shear, <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Which matrix should he use?</p>
 <p><strong>Solution.</strong> We are looking for a transformation whose composition with <span class="math inline">\(M\)</span> changes nothing, and that is <span class="math inline">\(M^{-1}\)</span> from Chapter 4. The determinant is 1, so</p>
 <p><span class="math display">\[M^{-1} = \begin{bmatrix} 1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}.\]</span></p>
@@ -1093,23 +1093,23 @@ Figure&nbsp;7.6: Two fish in different places with the same image on the screen.
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.4 (Kernel and range)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 7.4 (Kernel and range)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> be a linear transformation.</p>
 <ol>
-<li>The <strong>kernel</strong> of <span class="math inline">\(T\)</span> is the set of all vectors in Rⁿ that are sent to the zero vector, written <span class="math inline">\(\ker(T)\)</span>.</li>
-<li>The <strong>range</strong> of <span class="math inline">\(T\)</span> is the set of all images in Rᵐ, written <span class="math inline">\(\operatorname{ran}(T)\)</span>.</li>
+<li>The <strong>kernel</strong> of <span class="math inline">\(T\)</span> is the set of all vectors in R<sup>n</sup> that are sent to the zero vector, written <span class="math inline">\(\ker(T)\)</span>.</li>
+<li>The <strong>range</strong> of <span class="math inline">\(T\)</span> is the set of all images in R<sup>m</sup>, written <span class="math inline">\(\operatorname{ran}(T)\)</span>.</li>
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.1</a>, pp.&nbsp;446–458)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 8.1</a>, pp.&nbsp;309–317)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
 </div></div>
 <p>The symbol <span class="math inline">\(\ker(T)\)</span> is read “the kernel of T”, and <span class="math inline">\(\operatorname{ran}(T)\)</span> is read “the range of T”. The kernel lives on the input side, while the range lives on the output side. The kernel shows what is lost, and the range shows what can be produced.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.16 (Kernel and range of Dimas’s camera)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.16 (Kernel and range of Dimas’s camera)</span></div><div class="kotak-isi">
 <p>Find the kernel and the range of <span class="math inline">\(T(x, y, z) = \left(x + \frac{1}{2}z,\ y + \frac{1}{2}z\right)\)</span>.</p>
 <p><strong>Solution.</strong> The kernel is the set of solutions of <span class="math inline">\(T(x, y, z) = (0, 0)\)</span>, that is, <span class="math inline">\(x + \frac{1}{2}z = 0\)</span> and <span class="math inline">\(y + \frac{1}{2}z = 0\)</span>. Set <span class="math inline">\(z = 2t\)</span>, then <span class="math inline">\(x = -t\)</span> and <span class="math inline">\(y = -t\)</span>. So</p>
 <p><span class="math display">\[\ker(T) = \{t(-1, -1, 2)\},\]</span></p>
-<p>a line through the origin. The range is all of R², because every point <span class="math inline">\((a, b)\)</span> on the screen is the image of <span class="math inline">\((a, b, 0)\)</span>.</p>
+<p>a line through the origin. The range is all of R<sup>2</sup>, because every point <span class="math inline">\((a, b)\)</span> on the screen is the image of <span class="math inline">\((a, b, 0)\)</span>.</p>
 </div></div>
 <p>That line is the viewing direction of the camera. Moving along it changes nothing on the screen.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.17 (Kernel and range of a projection)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.17 (Kernel and range of a projection)</span></div><div class="kotak-isi">
 <p>Find the kernel and the range of the projection onto the line <span class="math inline">\(y = x\)</span> in Example 7.12.</p>
 <p><strong>Solution.</strong> The formula is <span class="math inline">\(P(x, y) = \left(\frac{x + y}{2},\ \frac{x + y}{2}\right)\)</span>. The result is <span class="math inline">\((0, 0)\)</span> only if <span class="math inline">\(x + y = 0\)</span>. So the kernel is the line <span class="math inline">\(y = -x\)</span>, all multiples of <span class="math inline">\((1, -1)\)</span>. The two components of an image are always equal, and any number can appear. So the range is the line <span class="math inline">\(y = x\)</span>, all multiples of <span class="math inline">\((1, 1)\)</span>.</p>
 </div></div>
@@ -1123,24 +1123,24 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 </figcaption>
 </figure>
 </div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.18 (Kernel and range of a rotation)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.18 (Kernel and range of a rotation)</span></div><div class="kotak-isi">
 <p>Find the kernel and the range of <span class="math inline">\(R_\theta\)</span>.</p>
-<p><strong>Solution.</strong> A rotation does not change lengths. An image of length 0 can only come from a vector of length 0, so <span class="math inline">\(\ker(R_\theta) = \{\mathbf{0}\}\)</span>. Every point <span class="math inline">\(\mathbf{b}\)</span> in the plane can also be reached, from the point <span class="math inline">\(R_{-\theta}\mathbf{b}\)</span>. So <span class="math inline">\(\operatorname{ran}(R_\theta)\)</span> is all of R².</p>
+<p><strong>Solution.</strong> A rotation does not change lengths. An image of length 0 can only come from a vector of length 0, so <span class="math inline">\(\ker(R_\theta) = \{\mathbf{0}\}\)</span>. Every point <span class="math inline">\(\mathbf{b}\)</span> in the plane can also be reached, from the point <span class="math inline">\(R_{-\theta}\mathbf{b}\)</span>. So <span class="math inline">\(\operatorname{ran}(R_\theta)\)</span> is all of R<sup>2</sup>.</p>
 </div></div>
 <section id="points-with-the-same-image" class="level3" data-number="7.5.1">
 <h3 data-number="7.5.1" class="anchored" data-anchor-id="points-with-the-same-image"><span class="header-section-number">7.5.1</span> Points with the same image</h3>
 <p>The two fish differ by <span class="math inline">\((1, 1, 2) - (2, 2, 0) = (-1, -1, 2)\)</span>, and that difference is in the kernel. This is no coincidence.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.5 (When two images are the same)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.5 (When two images are the same)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(T\)</span> be linear. Then <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> if and only if <span class="math inline">\(\mathbf{u} - \mathbf{v}\)</span> is in <span class="math inline">\(\ker(T)\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.2</a>, pp.&nbsp;459–470)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
 </div></div>
 <p>The reason is that <span class="math inline">\(T(\mathbf{u}) = T(\mathbf{v})\)</span> means the same as <span class="math inline">\(T(\mathbf{u}) - T(\mathbf{v}) = \mathbf{0}\)</span>. By Property 7.1 item 2, the left side is <span class="math inline">\(T(\mathbf{u} - \mathbf{v})\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.19 (Where is the fish?)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.19 (Where is the fish?)</span></div><div class="kotak-isi">
 <p>On Dimas’s screen a fish appears at the point <span class="math inline">\((3, 1)\)</span>. Where could the fish be?</p>
 <p><strong>Solution.</strong> One possible place is <span class="math inline">\((3, 1, 0)\)</span>. By Property 7.5, the other places differ from it by a multiple of <span class="math inline">\((-1, -1, 2)\)</span>, so they all have the form <span class="math inline">\((3, 1, 0) + t(-1, -1, 2)\)</span>. For <span class="math inline">\(t = 1\)</span> we get <span class="math inline">\((2, 0, 2)\)</span>. Check: <span class="math inline">\(T(2, 0, 2) = (2 + 1,\ 0 + 1) = (3, 1)\)</span>. From the screen alone, the real place of the fish cannot be determined.</p>
 </div></div>
 <p>A transformation whose kernel contains a vector other than zero cannot be undone. A square matrix of this kind is a singular matrix (Chapter 4), and a matrix that is not square, such as <span class="math inline">\(K\)</span>, has no inverse in the first place.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Try It: Aquarium Camera (about 8 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Aquarium Camera (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Set the position of the red fish with the three sliders, then look at its place on the screen. Find two different positions that give the screen point <span class="math inline">\((2, 2)\)</span>.</li>
 <li>Use the slider <strong>along the kernel</strong>. What changes in the aquarium, and what changes on the screen?</li>
@@ -1235,7 +1235,7 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linalg.matrix_rank(K)</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, r, <span class="st">"| nulitas:"</span>, K.shape[<span class="dv">1</span>] <span class="op">-</span> r)    <span class="co"># rank: 2 | nulitas: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Four different places give the same point on the screen, as in Example 7.19.</p>
-<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Closing questions</div><div class="kotak-isi">
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Closing questions</span></div><div class="kotak-isi">
 <p>Answer in a text cell of the notebook:</p>
 <ol>
 <li>Write down the matrix that reflects the fish across the <span class="math inline">\(x\)</span>-axis, then check it with <code>gambar</code>.</li>
@@ -1246,13 +1246,13 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 </section>
 <section id="sec-mandiri7" class="level2" data-number="7.7">
 <h2 data-number="7.7" class="anchored" data-anchor-id="sec-mandiri7"><span class="header-section-number">7.7</span> Reading on your own</h2>
-<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Reading on your own (about 60 minutes)</div><div class="kotak-isi">
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Reading on your own (about 60 minutes)</span></div><div class="kotak-isi">
 <p>This section is not discussed at length in class, but its content may still appear in quizzes and in Misi tasks. Read it slowly and work through every example.</p>
 </div></div>
 <section id="kernel-and-range-inside-the-matrix" class="level3" data-number="7.7.1">
 <h3 data-number="7.7.1" class="anchored" data-anchor-id="kernel-and-range-inside-the-matrix"><span class="header-section-number">7.7.1</span> Kernel and range inside the matrix</h3>
 <p>The kernel and the range are really two old friends from Chapter 6.</p>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.6 (Reading the kernel and the range from the standard matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.6 (Reading the kernel and the range from the standard matrix)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be the standard matrix of <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
 <ol>
 <li><span class="math inline">\(\ker(T)\)</span> is the null space of <span class="math inline">\(A\)</span>, and <span class="math inline">\(\operatorname{ran}(T)\)</span> is the column space of <span class="math inline">\(A\)</span>. Both are subspaces.</li>
@@ -1261,7 +1261,7 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.1</a>, pp.&nbsp;446–458)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.2</a>, pp.&nbsp;235–245)</span>.</p>
 </div></div>
 <p>For item 1, <span class="math inline">\(T(\mathbf{x}) = \mathbf{0}\)</span> means the same as <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>, and an image <span class="math inline">\(A\mathbf{x}\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span>. Item 2 is the rank–nullity theorem (Property 6.9) under a new name. For Dimas’s camera, the 3 dimensions of the input split into 2 dimensions that show on the screen and 1 dimension that is lost.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.20 (Kernel and range by elimination)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.20 (Kernel and range by elimination)</span></div><div class="kotak-isi">
 <p>Find a basis for the kernel and a basis for the range of <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> with <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 2 &amp; 1 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; -1 \end{bmatrix}\)</span>.</p>
 <p><strong>Solution.</strong> The operations <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> and <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, then <span class="math inline">\(R_3 \leftarrow R_3 + R_2\)</span>, give</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 &amp; 0 \\ 0 &amp; -1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}.\]</span></p>
@@ -1271,11 +1271,11 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 <section id="one-to-one-and-onto" class="level3" data-number="7.7.2">
 <h3 data-number="7.7.2" class="anchored" data-anchor-id="one-to-one-and-onto"><span class="header-section-number">7.7.2</span> One-to-one and onto</h3>
 <p>Two questions can be asked about every transformation. Are there two inputs with the same image? Can every output be reached?</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.5 (One-to-one and onto)</div><div class="kotak-isi">
-<p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called <strong>one-to-one</strong> if different vectors always have different images. It is called <strong>onto</strong> if every vector in Rᵐ is the image of at least one vector.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 7.5 (One-to-one and onto)</span></div><div class="kotak-isi">
+<p>A transformation <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> is called <strong>one-to-one</strong> if different vectors always have different images. It is called <strong>onto</strong> if every vector in R<sup>m</sup> is the image of at least one vector.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.2</a>, pp.&nbsp;459–470)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
 </div></div>
-<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Property 7.7 (Testing one-to-one and onto)</div><div class="kotak-isi">
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 7.7 (Testing one-to-one and onto)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be the standard matrix of <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
 <ol>
 <li><span class="math inline">\(T\)</span> is one-to-one if and only if <span class="math inline">\(\ker(T) = \{\mathbf{0}\}\)</span>, that is, if the rank of <span class="math inline">\(A\)</span> equals <span class="math inline">\(n\)</span>.</li>
@@ -1283,8 +1283,8 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 8.2</a>, pp.&nbsp;459–470)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.9</a>, pp.&nbsp;99–108)</span>.</p>
 </div></div>
-<p>Item 1 comes from Property 7.5: two different inputs have the same image exactly when the kernel contains a vector other than zero. Item 2 says that the range must fill all of Rᵐ, and the dimension of the range is the rank.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.21 (Four possibilities)</div><div class="kotak-isi">
+<p>Item 1 comes from Property 7.5: two different inputs have the same image exactly when the kernel contains a vector other than zero. Item 2 says that the range must fill all of R<sup>m</sup>, and the dimension of the range is the rank.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.21 (Four possibilities)</span></div><div class="kotak-isi">
 <p>Decide whether each of the following transformations is one-to-one and whether it is onto: the rotation <span class="math inline">\(R_\theta\)</span>, Dimas’s camera, <span class="math inline">\(T(x, y) = (x, y, x + y)\)</span>, and the projection onto the line <span class="math inline">\(y = x\)</span>.</p>
 <p><strong>Solution.</strong></p>
 <table class="caption-top table">
@@ -1304,51 +1304,51 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">rotation, R² to R²</td>
+<td style="text-align: left;">rotation, R<sup>2</sup> to R<sup>2</sup></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">yes</td>
 <td style="text-align: center;">yes</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Dimas’s camera, R³ to R²</td>
+<td style="text-align: left;">Dimas’s camera, R<sup>3</sup> to R<sup>2</sup></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">no, because <span class="math inline">\(n = 3\)</span></td>
 <td style="text-align: center;">yes</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\((x, y, x + y)\)</span>, R² to R³</td>
+<td style="text-align: left;"><span class="math inline">\((x, y, x + y)\)</span>, R<sup>2</sup> to R<sup>3</sup></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: center;">yes</td>
 <td style="text-align: center;">no, because <span class="math inline">\(m = 3\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">projection, R² to R²</td>
+<td style="text-align: left;">projection, R<sup>2</sup> to R<sup>2</sup></td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">no</td>
 <td style="text-align: center;">no</td>
 </tr>
 </tbody>
 </table>
-<p>A transformation from R³ to R² is never one-to-one, because its rank is at most 2. That is why a single photo is not enough to know how far an object is from the camera.</p>
+<p>A transformation from R<sup>3</sup> to R<sup>2</sup> is never one-to-one, because its rank is at most 2. That is why a single photo is not enough to know how far an object is from the camera.</p>
 </div></div>
 </section>
 <section id="homogeneous-coordinates-and-affine-transformations" class="level3" data-number="7.7.3">
 <h3 data-number="7.7.3" class="anchored" data-anchor-id="homogeneous-coordinates-and-affine-transformations"><span class="header-section-number">7.7.3</span> Homogeneous coordinates and affine transformations</h3>
 <p>A translation is not linear, so no <span class="math inline">\(2 \times 2\)</span> matrix can carry it out. Yet a game needs turns and shifts together. The way out is to add one component.</p>
-<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Definition 7.6 (Affine transformation and homogeneous coordinates)</div><div class="kotak-isi">
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 7.6 (Affine transformation and homogeneous coordinates)</span></div><div class="kotak-isi">
 <p>A transformation of the form <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> is called an <strong>affine transformation</strong>. The <strong>homogeneous coordinates</strong> of the point <span class="math inline">\((x, y)\)</span> are <span class="math inline">\((x, y, 1)\)</span>.</p>
 <p>Source: <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 8.1</a>, pp.&nbsp;147–149)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.7</a>, pp.&nbsp;171–178)</span>.</p>
 </div></div>
 <p>An affine transformation is a linear transformation followed by a translation. In homogeneous coordinates, an affine transformation becomes a single matrix multiplication:</p>
 <p><span class="math display">\[\begin{bmatrix} a_{11} &amp; a_{12} &amp; b_1 \\ a_{21} &amp; a_{22} &amp; b_2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} x \\ y \\ 1 \end{bmatrix} = \begin{bmatrix} a_{11}x + a_{12}y + b_1 \\ a_{21}x + a_{22}y + b_2 \\ 1 \end{bmatrix}.\]</span></p>
 <p>The job of the number 1 in the third component is to bring in <span class="math inline">\(b_1\)</span> and <span class="math inline">\(b_2\)</span>.</p>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.22 (A translation as a 3 × 3 matrix)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.22 (A translation as a 3 × 3 matrix)</span></div><div class="kotak-isi">
 <p>Write <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> as a <span class="math inline">\(3 \times 3\)</span> matrix, then shift the fish’s nose <span class="math inline">\((3, 1)\)</span>.</p>
 <p><strong>Solution.</strong> The linear part is the identity matrix, and the shift <span class="math inline">\((-2, 1)\)</span> goes into the third column:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; -2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\begin{bmatrix} 3 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}.\]</span></p>
 <p>The first two components give the point <span class="math inline">\((1, 2)\)</span>, the same as <span class="math inline">\((3 - 2,\ 1 + 1)\)</span>.</p>
 </div></div>
-<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Example 7.23 (Turning about its nose)</div><div class="kotak-isi">
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 7.23 (Turning about its nose)</span></div><div class="kotak-isi">
 <p>The fish has to rotate by 90° counterclockwise about its nose, <span class="math inline">\((3, 1)\)</span>, instead of the origin. Find the <span class="math inline">\(3 \times 3\)</span> matrix.</p>
 <p><strong>Solution.</strong> We only have matrices for rotations about the origin. So first move the nose to the origin, then rotate, then move it back.</p>
 <table class="caption-top table">
@@ -1379,7 +1379,7 @@ Figure&nbsp;7.7: Projection onto the line <span class="math inline">\(y = x\)</s
 </table>
 <p>The matrix is <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Check: the nose <span class="math inline">\((3, 1)\)</span> is sent to <span class="math inline">\((-1 + 4,\ 3 - 2) = (3, 1)\)</span>, so the nose does stay still. The same matrix is obtained by multiplying the three <span class="math inline">\(3 \times 3\)</span> matrices from right to left.</p>
 </div></div>
-<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Did You Know?</div><div class="kotak-isi">
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
 <p>Homogeneous coordinates were introduced long before there were computers. Four people discovered them independently, Bobillier, Plücker, Feuerbach, and Möbius, and Möbius’s work on them appeared in 1827 <span class="citation" data-cites="ghali2008">(<a href="bab01.html#ref-ghali2008" role="doc-biblioref">Ghali 2008, chap. 12</a> and 13)</span>. Today these coordinates are widely used in computer graphics programs.</p>
 </div></div>
 </section>
@@ -1418,7 +1418,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 <tr class="odd">
 <td style="text-align: center;"><span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span></td>
 <td style="text-align: left;">T from R n to R m</td>
-<td style="text-align: left;">a transformation with inputs in Rⁿ and outputs in Rᵐ</td>
+<td style="text-align: left;">a transformation with inputs in R<sup>n</sup> and outputs in R<sup>m</sup></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><span class="math inline">\(T(\mathbf{v})\)</span></td>
@@ -1456,7 +1456,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 </figure>
 </div>
 <p>Key terms, with the Indonesian terms used in class, quizzes, and exams: linear transformation (transformasi linear), additivity (aditivitas), homogeneity (homogenitas), superposition principle (prinsip superposisi), standard matrix (matriks standar), scaling (skala), reflection (cermin), rotation (rotasi), shear (geser miring), projection (proyeksi), translation (translasi), composition (komposisi), kernel (kernel), range (jangkauan), one-to-one (satu-satu), onto (pada), affine transformation (transformasi afin), homogeneous coordinates (koordinat homogen).</p>
-<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Mission this week</div><div class="kotak-isi">
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Mission this week</span></div><div class="kotak-isi">
 <ul class="task-list">
 <li><label><input type="checkbox">Write down the visitors’ questions that you could not answer at Pameran Kasus 1, then find the answers.</label></li>
 <li><label><input type="checkbox">Check whether the model of your Kasus Pilihan contains a linear transformation, and write down its matrix.</label></li>
@@ -1471,16 +1471,16 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 <p>Answer in your own words first, then look at the key.</p>
 <ol>
 <li>Why is a translation not a linear transformation?</li>
-<li>How many images do you need to know to determine a linear transformation from R² to R²? Why is that enough?</li>
+<li>How many images do you need to know to determine a linear transformation from R<sup>2</sup> to R<sup>2</sup>? Why is that enough?</li>
 <li>What does the second column of the standard matrix contain?</li>
 <li>A picture is reflected with <span class="math inline">\(C\)</span> first, then rotated with <span class="math inline">\(R\)</span>. Write down the single matrix.</li>
 <li>The kernel of a transformation contains only the zero vector. What does this mean for two different points?</li>
 <li>The standard matrix of <span class="math inline">\(T\)</span> has size <span class="math inline">\(2 \times 3\)</span>. Why does its kernel have to contain a vector other than zero?</li>
 </ol>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to Check Your Understanding</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
 <ol>
 <li>A translation sends the origin to another place, while a linear transformation must send <span class="math inline">\(\mathbf{0}\)</span> to <span class="math inline">\(\mathbf{0}\)</span> (Property 7.1).</li>
-<li>Two, as long as the two vectors are linearly independent. They form a basis for R², so every other vector is a linear combination of them, and its image is determined too.</li>
+<li>Two, as long as the two vectors are linearly independent. They form a basis for R<sup>2</sup>, so every other vector is a linear combination of them, and its image is determined too.</li>
 <li>The image of <span class="math inline">\(\mathbf{e}_2\)</span>.</li>
 <li><span class="math inline">\(RC\)</span>. The one that works first is written on the right.</li>
 <li>Two different points always have different images (Property 7.5).</li>
@@ -1491,7 +1491,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 <section id="sec-latihan7" class="level2" data-number="7.10">
 <h2 data-number="7.10" class="anchored" data-anchor-id="sec-latihan7"><span class="header-section-number">7.10</span> Exercises</h2>
 <p>These exercises are not graded. Work by hand, write the reason for every step as in the examples, then check your answers with NumPy.</p>
-<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Chapter 7 Exercises</div><div class="kotak-isi">
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 7 Exercises</span></div><div class="kotak-isi">
 <p>Conditions for linearity</p>
 <ol>
 <li>Check whether each of the following transformations is linear: (i) <span class="math inline">\(T(x, y) = (2x - y,\ x)\)</span>, (ii) <span class="math inline">\(T(x, y) = (x,\ y^2)\)</span>, (iii) <span class="math inline">\(T(x, y) = (x + y,\ x - 5)\)</span>.</li>
@@ -1504,7 +1504,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 <li>Find the standard matrix of <span class="math inline">\(T(x, y) = (3x + y,\ -x,\ 2y)\)</span>.</li>
 <li>A linear transformation <span class="math inline">\(T\)</span> sends <span class="math inline">\(\mathbf{e}_1\)</span> to <span class="math inline">\((0, 2)\)</span> and <span class="math inline">\(\mathbf{e}_2\)</span> to <span class="math inline">\((-1, 1)\)</span>. Find its standard matrix and <span class="math inline">\(T(3, -2)\)</span>.</li>
 <li>A linear transformation <span class="math inline">\(T\)</span> satisfies <span class="math inline">\(T(2, 1) = (5, 0)\)</span> and <span class="math inline">\(T(1, 1) = (3, 1)\)</span>. Find its standard matrix.</li>
-<li>What is the size of the standard matrix of a linear transformation from R⁵ to R²?</li>
+<li>What is the size of the standard matrix of a linear transformation from R<sup>5</sup> to R<sup>2</sup>?</li>
 </ol>
 <p>Transformations of the plane and composition</p>
 <ol start="9">
@@ -1528,7 +1528,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 <li>Do the six Quick Quiz questions in Section <a href="#sec-syarat" class="quarto-xref"><span>7.1</span></a> and write down the reasons.</li>
 </ol>
 </div></div>
-<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span>Key to the Chapter 7 Exercises</summary><div class="kotak-isi">
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Chapter 7 Exercises</span></summary><div class="kotak-isi">
 <ol>
 <li>(i) Linear, with the standard matrix <span class="math inline">\(\begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>. (ii) No, because <span class="math inline">\(T(0, 2) = (0, 4)\)</span>, while <span class="math inline">\(2T(0, 1) = (0, 2)\)</span>. (iii) No, because <span class="math inline">\(T(0, 0) = (0, -5)\)</span>.</li>
 <li><span class="math inline">\(2(1, 4) + 3(2, -1) = (8, 5)\)</span>.</li>
@@ -1547,7 +1547,7 @@ Table&nbsp;7.2: How to read the symbols in Chapter 7
 <li>The kernel is the line <span class="math inline">\(y = x\)</span>, all multiples of <span class="math inline">\((1, 1)\)</span>. The range is the line <span class="math inline">\(y = 2x\)</span>, all multiples of <span class="math inline">\((1, 2)\)</span>.</li>
 <li><span class="math inline">\(\ker(T) = \{t(1, 0, 1)\}\)</span>. Examples of other points: <span class="math inline">\((0, 1, 0)\)</span> and <span class="math inline">\((2, 1, 2)\)</span>. All three are drawn at <span class="math inline">\((0, 1)\)</span>.</li>
 <li>The dimension of the range is 2, and the dimension of the kernel is <span class="math inline">\(4 - 2 = 2\)</span>.</li>
-<li>(i) One-to-one but not onto, because the rank is 2 and the outputs are in R³. (ii) Onto but not one-to-one, because the rank is 2 and the inputs are in R³.</li>
+<li>(i) One-to-one but not onto, because the rank is 2 and the outputs are in R<sup>3</sup>. (ii) Onto but not one-to-one, because the rank is 2 and the inputs are in R<sup>3</sup>.</li>
 <li>Rotate then shift: <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\((1, 1)\)</span> is sent to <span class="math inline">\((1, 1)\)</span>. Shift then rotate: <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>, and <span class="math inline">\((1, 1)\)</span> is sent to <span class="math inline">\((-1, 3)\)</span>.</li>
 <li>Linear, not linear, linear, not linear, linear, not linear.</li>
 </ol>
@@ -1623,6 +1623,7 @@ Strang, Gilbert. 2023. <em>Introduction to Linear Algebra</em>. 6th ed. Wellesle
 <script src="../assets/js/penggeserpca.js" defer=""></script>
 <script src="../assets/js/kartumatriks.js" defer=""></script>
 <script src="../assets/js/latihanbaru.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

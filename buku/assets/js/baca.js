@@ -38,27 +38,28 @@
   }
   // rumus di daftar sifat dan definisi: yang muat satu baris tidak dipatahkan; yang hampir muat diperkecil sedikit (paling banyak 12 persen)
   // penandanya dipasang di pembungkus (span.math), karena pustaka rumus bisa mengganti mjx-container setelah selesai
+  const RUMUS = "main :is(p, li) span.math.inline", DALAM = ".kotak-sifat ol > li, .kotak-definisi ol > li";
   function rumusUtuh() {
-    const L = [...document.querySelectorAll(".kotak-sifat ol > li span.math.inline, .kotak-definisi ol > li span.math.inline")].filter((e) => e.querySelector("mjx-container"));
+    const L = [...document.querySelectorAll(RUMUS)].filter((e) => !e.closest("td, th") && e.querySelector("mjx-container"));
     L.forEach((e) => {
       e.classList.remove("rumus-utuh"); e.style.fontSize = "";
-      const n = e.nextSibling, t = n && n.nodeType === 3 && /^[;.,]/.test(n.data) ? n.data[0] : ""; // tanda baca ikut rumusnya, supaya tidak turun sendirian
-      if (t) { n.data = n.data.slice(1); e.append(t); }
+      const n = e.nextSibling, t = n && n.nodeType === 3 ? (n.data.match(/^[;.,:?!)”’]+/) || [""])[0] : ""; // tanda baca ikut rumusnya, supaya tidak turun sendirian
+      if (t) { n.data = n.data.slice(t.length); e.append(t); }
+      const v = e.previousSibling, d = v && v.nodeType === 3 ? (v.data.match(/[(“‘]+$/) || [""])[0] : ""; // kurung buka juga ikut, supaya tidak tertinggal di ujung baris
+      if (d) { v.data = v.data.slice(0, -d.length); e.prepend(d); }
     });
-    const ukur = L.map((e) => {
-      const li = e.closest("li"), g = getComputedStyle(li); e.classList.add("rumus-utuh"); e.style.position = "absolute"; e.style.width = "max-content";
-      const w = e.getBoundingClientRect().width; e.style.position = e.style.width = ""; e.classList.remove("rumus-utuh");
-      return [w, li.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight) - 8];
-    });
+    // semua lebar dibaca sekaligus, supaya halaman hanya ditata ulang dua kali
+    const wadah = L.map((e) => { const b = e.closest("p, li"), g = getComputedStyle(b); return b.clientWidth - parseFloat(g.paddingLeft) - parseFloat(g.paddingRight) - 8; });
+    L.forEach((e) => { e.classList.add("rumus-utuh"); e.style.position = "absolute"; e.style.width = "max-content"; }); const lebar = L.map((e) => e.getBoundingClientRect().width);
     L.forEach((e, i) => {
-      const [w, ada] = ukur[i]; if (!w || w * 0.88 > ada) return;
-      if (w > ada) e.style.fontSize = (100 * ada / w).toFixed(1) + "%";
-      e.classList.add("rumus-utuh");
+      e.style.position = e.style.width = ""; const w = lebar[i], ada = wadah[i], butir = e.closest(DALAM);
+      if (!w || ada <= 0 || (butir ? w * 0.88 > ada : w > ada * 0.62)) return e.classList.remove("rumus-utuh");   // rumus panjang tetap boleh terputus di tanda operasi
+      if (butir && w > ada) e.style.fontSize = (100 * ada / w).toFixed(1) + "%";
     });
   }
   // dikerjakan begitu rumus di kotak-kotak itu tampil, lalu sekali lagi setelah huruf dan pustaka rumus selesai
   function siapkanRumus(k) {
-    const L = [...document.querySelectorAll(".kotak-sifat ol > li span.math.inline, .kotak-definisi ol > li span.math.inline")]; if (!L.length) return;
+    const L = [...document.querySelectorAll(RUMUS)]; if (!L.length) return;
     if (!L.every((e) => e.querySelector("mjx-container"))) { if (k < 150) setTimeout(() => siapkanRumus(k + 1), 150); return; }
     rumusUtuh(); const m = window.MathJax && window.MathJax.startup && window.MathJax.startup.promise; if (m) m.then(() => setTimeout(rumusUtuh, 150));
   }
