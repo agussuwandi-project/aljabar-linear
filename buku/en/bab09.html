@@ -586,11 +586,48 @@ window.Quarto = {
 <li>Result of this week: you start Misi 3 part 1A (your own system solver) and part 1B (a traffic network).</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Carry elimination all the way to the RREF</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A matrix with 1s on the diagonal and 0s elsewhere"><img src="assets/img/il09-rref-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Write infinitely many solutions using parameters</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two sliders named s and t"><img src="assets/img/il09-param-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose the pivot row so that the computer does not go wrong</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The row with entry 8 swapped with the row with entry 2"><img src="assets/img/il09-pivot-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Estimate how long a computer needs to solve a system</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small cube and a cube with sides twice as long"><img src="assets/img/il09-biaya-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani is an intern at the city transportation office. Her first day starts with a map of the market area: four intersections, five one-way roads, and five question marks (<a href="#fig-pasar" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>). The traffic into and out of the area has been counted, but the traffic on the five roads has not.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A road with three cars, a counter at the roadside, and a display reading 60"><img src="assets/img/il09-rani.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“How many traffic counters do we have to install?” asks the head of her division.</p>
 <p>“Five,” says Rani. There are five roads, after all.</p>
 <p>“We only have three.”</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>That night Rani calls Dimas. He scribbles for a while, then laughs. “Three is one too many.”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three counters. Two are used and one is crossed out"><img src="assets/img/il09-tigaalat.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-pasar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four intersections A, B, C, D form a rectangle. 60 enter A, 10 enter B, 50 leave C, 20 leave D. Road x1 goes from A to B, x2 from A to D, x3 from B to C, x4 from D to C, x5 from B to D.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pasar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -604,7 +641,12 @@ Figure&nbsp;9.1: The market area. The numbers on the arrows are vehicles per min
 <p>Dimas is right, and in this chapter we will see why. We have known the tool since Chapter 3: elimination. This time we carry the elimination all the way through and then hand it over to a computer. We will also see that a computer, if nobody keeps an eye on it, can answer 0 to a problem whose answer is 1.</p>
 <section id="sec-rref" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="sec-rref"><span class="header-section-number">9.1</span> Elimination all the way</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In Chapter 3, Gaussian elimination stopped as soon as the augmented matrix reached row echelon form. The values of the unknowns were then computed one by one from the bottom, by back substitution. Back substitution can also be done with row operations: you simply make the entries above each pivot zero as well. The final form has its own name.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Someone stops halfway up the stairs at the Gauss stage, while the flag is at the top at the RREF stage"><img src="assets/img/il09-tuntas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 9.1 (Reduced row echelon form)</span></div><div class="kotak-isi">
 <p>A matrix is in <strong>reduced row echelon form</strong> (<em>bentuk eselon baris tereduksi</em>), or RREF for short, if</p>
 <ol>
@@ -640,6 +682,9 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 <p><strong>Gauss–Jordan elimination</strong> (<em>eliminasi Gauss–Jordan</em>) solves a linear system by turning its augmented matrix into reduced row echelon form with row operations and then reading the solution directly from the result.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="One column of a matrix. Its pivot is 1, and all entries above and below it are 0"><img src="assets/img/il09-langkah.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Repeat these steps for every variable column, from left to right.</p>
 <ol>
 <li>Find a row with a nonzero entry in that column, starting from the first row that has no pivot yet and going down. If there is none, move on to the next column.</li>
@@ -647,6 +692,8 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 <li>Divide the row by its pivot, so that the pivot becomes 1.</li>
 <li>Make all other entries in the column zero, both below and above the pivot.</li>
 </ol>
+</div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.2 (Continuing the three purchases)</span></div><div class="kotak-isi">
 <p>In Example 3.9, the elimination stopped at the row echelon form below. Continue until you reach the RREF.</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 5 &amp; 10 \end{array}\right]\]</span></p>
@@ -689,7 +736,12 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Every row now contains only one unknown: <span class="math inline">\(x = 5\)</span>, <span class="math inline">\(y = 3\)</span>, and <span class="math inline">\(z = 2\)</span>. The result is the same as with back substitution in Chapter 3, as it should be. Every row operation above is one step of back substitution, written as a matrix.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Coffee with x = 5, bread with y = 3, and milk with z = 2"><img src="assets/img/il09-tigaharga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.3 (From the start to the RREF)</span></div><div class="kotak-isi">
 <p>Solve the system <span class="math inline">\(2x + 4y - 2z = 6\)</span>, <span class="math inline">\(x + 3y + z = 8\)</span>, and <span class="math inline">\(3x + 5y - 4z = 6\)</span> with Gauss–Jordan elimination.</p>
@@ -742,14 +794,24 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 </table>
 <p>The solution is <span class="math inline">\((3, 1, 2)\)</span>. Check the third equation: <span class="math inline">\(3 \cdot 3 + 5 \cdot 1 - 4 \cdot 2 = 6\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The row echelon form of a matrix is not unique. Two people who are both right can get different numbers, depending on the order of their operations. The RREF is not like that.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two different orders of operations end at the same RREF"><img src="assets/img/il09-tunggal.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 9.1 (There is only one RREF)</span></div><div class="kotak-isi">
 <p>Every matrix has exactly one reduced row echelon form, whatever the order of the row operations.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, Theorem 1, p.&nbsp;38)</span>.</p>
 </div></div>
 <p>This property is useful for checking your work. If your RREF differs from your friend’s RREF, somebody has made a mistake. If only the row echelon forms differ, there may be no mistake at all.</p>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: clearing with a row that is not ready</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Once column 1 is finished, do not use row 1 again to clear entries in column 2. Row 1 has a 1 in the first column, so it would spoil the column you have just cleaned. To clear column 2, use the second pivot row, because its entry in column 1 is already zero.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The first column, already clean, contains minus 1 again"><img src="assets/img/il09-kotorlagi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Row Operation Animator to RREF (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
@@ -761,12 +823,22 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 <div class="sim" data-sim="obe" data-tuju="rref"></div>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The Jordan in the name of this method is Wilhelm Jordan, a German expert in geodesy. He described it in the third edition of his handbook of surveying in 1888, to solve linear systems that came from measurements. In the same year a man named Clasen published a similar method, and it seems that the two did not know of each other <span class="citation" data-cites="althoen1987">(<a href="bab01.html#ref-althoen1987" role="doc-biblioref">Althoen and McLaughlin 1987</a>)</span>. We will meet the kind of measurement system that kept Jordan busy in Chapter 10.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A surveying instrument on a tripod aiming at a measuring rod"><img src="assets/img/il09-geodesi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-parametrik" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="sec-parametrik"><span class="header-section-number">9.2</span> When there are infinitely many solutions</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Back to Rani’s map. The rule is the same as in Example 3.21: at every intersection, as many vehicles enter as leave.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A junction whose two incoming flows equal its two outgoing flows"><img src="assets/img/il09-simpang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.4 (Five roads, four intersections)</span></div><div class="kotak-isi">
 <p>Set up the linear system for <a href="#fig-pasar" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>, then turn its augmented matrix into RREF.</p>
 <p><strong>Solution.</strong> Write one equation for every intersection, then move all the unknowns to the left side.</p>
@@ -811,7 +883,12 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 <p><span class="math display">\[\left[\begin{array}{ccccc|c} 1 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 40 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 50 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>The RREF is reached. The equation of intersection D turns out to repeat the other three, so its row disappears.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The pivots are in columns 1, 2, and 3. Columns 4 and 5 have no pivot, so <span class="math inline">\(x_4\)</span> and <span class="math inline">\(x_5\)</span> are free variables. With two free variables we need two parameters, say <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three pivot columns and two free columns given the parameters s and t"><img src="assets/img/il09-bebas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.5 (The parametric solution of Rani’s map)</span></div><div class="kotak-isi">
 <p>Write down all possible flows on the five roads. Then find the flows if the counter on road <span class="math inline">\(x_4\)</span> shows 30 and the counter on road <span class="math inline">\(x_5\)</span> shows 15.</p>
 <p><strong>Solution.</strong> Fill the free variables with parameters, <span class="math inline">\(x_4 = s\)</span> and <span class="math inline">\(x_5 = t\)</span>. Every row of the RREF gives one leading variable.</p>
@@ -843,7 +920,12 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 </table>
 <p>The signs of <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> flip because those terms move to the right side. For <span class="math inline">\(s = 30\)</span> and <span class="math inline">\(t = 15\)</span> we get <span class="math inline">\(x_1 = 25\)</span>, <span class="math inline">\(x_2 = 35\)</span>, and <span class="math inline">\(x_3 = 20\)</span>. Check intersection D: <span class="math inline">\(35 + 15 = 50\)</span> enter, and <span class="math inline">\(30 + 20 = 50\)</span> leave.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Two numbers are enough to know all five flows. That is what Dimas meant. The number of counters you need equals the number of free variables.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A map of four junctions with two counters on roads x₄ and x₅. The other three flows are computed"><img src="assets/img/il09-duaalat.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 9.2 (The number of free variables)</span></div><div class="kotak-isi">
 <p>If a linear system with <span class="math inline">\(n\)</span> unknowns is consistent and its coefficient matrix has rank <span class="math inline">\(r\)</span>, its solution has <span class="math inline">\(n - r\)</span> free variables.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24, and Section 4.9, pp.&nbsp;276–290)</span>.</p>
@@ -851,10 +933,20 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 <p>The reason is the same as for the rank–nullity theorem (Property 6.9). Every variable column either has a pivot or does not, and the number of columns with a pivot is <span class="math inline">\(r\)</span>. On Rani’s map, <span class="math inline">\(n = 5\)</span> and <span class="math inline">\(r = 3\)</span>, so there are <span class="math inline">\(5 - 3 = 2\)</span> free variables.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.6 (Where should the counters go?)</span></div><div class="kotak-isi">
 <p>Rani installs her two counters on roads <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_4\)</span>. Can all five flows be found?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> No.&nbsp;Row 3 of the RREF says <span class="math inline">\(x_3 + x_4 = 50\)</span>. As soon as <span class="math inline">\(x_3\)</span> is known, <span class="math inline">\(x_4\)</span> is fixed, so the second counter gives no new information. The value of <span class="math inline">\(t\)</span> stays unknown, and so do <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, and <span class="math inline">\(x_5\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bar of length 50 split into x₃ and x₄. If one is known, the other is certain"><img src="assets/img/il09-batang.svg" alt="" width="346" height="259"></div>
+</div>
 <p>The pair <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> fails in the same way, because <span class="math inline">\(x_1 + x_2 = 60\)</span>. The other eight pairs are enough. For example, <span class="math inline">\(x_3\)</span> and <span class="math inline">\(x_1\)</span> give <span class="math inline">\(s = 50 - x_3\)</span>, and then <span class="math inline">\(t = x_1 - 40 + s\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Not every value of <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> makes sense. The roads are one-way, so a flow cannot be negative. The linear system does not contain a condition like this. It comes from the story, and you are the one who has to add it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A car driving the wrong way on a one-way road"><img src="assets/img/il09-negatif.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.7 (A closed road)</span></div><div class="kotak-isi">
 <p>The road from B to D is closed for repairs, so <span class="math inline">\(x_5 = 0\)</span>. Which values of <span class="math inline">\(x_4\)</span> are possible, and what does this mean for the road from A to D?</p>
 <p><strong>Solution.</strong> With <span class="math inline">\(t = 0\)</span>, the solution is <span class="math inline">\(x_1 = 40 - s\)</span>, <span class="math inline">\(x_2 = 20 + s\)</span>, <span class="math inline">\(x_3 = 50 - s\)</span>, and <span class="math inline">\(x_4 = s\)</span>. No flow may be negative.</p>
@@ -884,7 +976,12 @@ Figure&nbsp;9.2: Row echelon form on the left and reduced row echelon form on th
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>All four conditions must hold at the same time, so <span class="math inline">\(0 \leq s \leq 40\)</span>. The strictest condition decides the upper limit. Because <span class="math inline">\(x_2 = 20 + s\)</span>, the flow from A to D is at least 20 and at most 60 vehicles per minute. During the repairs, that road is never empty.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A number line with s from 0 to 40"><img src="assets/img/il09-selang.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-daerah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A plane with an s-axis from 0 to 60 and a t-axis from 0 to 80. The green region is a pentagon with corners (0, 0), (40, 0), (50, 10), (50, 70), and (0, 20). The bottom side from (0, 0) to (40, 0) is red.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -907,7 +1004,12 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 </div></div>
 <section id="two-parameters-in-one-line" class="level3" data-number="9.2.1">
 <h3 data-number="9.2.1" class="anchored" data-anchor-id="two-parameters-in-one-line"><span class="header-section-number">9.2.1</span> Two parameters in one line</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A solution with several parameters is easier to read as a linear combination.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three column vectors: p, plus s times u, plus t times v"><img src="assets/img/il09-kombinasi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.8 (Reading a solution from the RREF)</span></div><div class="kotak-isi">
 <p>The RREF of a system with four unknowns is</p>
 <p><span class="math display">\[\left[\begin{array}{cccc|c} 1 &amp; 3 &amp; 0 &amp; -2 &amp; 5 \\ 0 &amp; 0 &amp; 1 &amp; 4 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
@@ -955,12 +1057,22 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>If Dimas remembers that he has all three kinds of coins, only one answer is left: the middle row.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three 100, four 200, and five 500 rupiah coins"><img src="assets/img/il09-koin.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="homogeneous-systems-and-systems-without-a-solution" class="level3" data-number="9.2.2">
 <h3 data-number="9.2.2" class="anchored" data-anchor-id="homogeneous-systems-and-systems-without-a-solution"><span class="header-section-number">9.2.2</span> Homogeneous systems and systems without a solution</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Homogeneous systems are solved in the same way. The right side is zero and stays zero under every row operation, so you may leave that column out.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A coefficient matrix whose right-hand column stays zero"><img src="assets/img/il09-homogen.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.10 (A homogeneous system with four unknowns)</span></div><div class="kotak-isi">
 <p>Find all solutions of the system <span class="math inline">\(x_1 - 2x_2 + 3x_3 + x_4 = 0\)</span> and <span class="math inline">\(2x_1 - 4x_2 + 7x_3 + 5x_4 = 0\)</span>.</p>
 <p><strong>Solution.</strong> The operations are <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>, then <span class="math inline">\(R_1 \leftarrow R_1 - 3R_2\)</span>.</p>
@@ -1006,7 +1118,12 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Row 3 means <span class="math inline">\(0 = 2\)</span>, so this system has no solution. We may stop here. If we go on to the RREF, the last row becomes <span class="math inline">\((0, 0, 0 \mid 1)\)</span>, and its pivot is in the right-side column. That is the sign: a system is inconsistent exactly when the right-side column gets a pivot.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The statement 0 = 2 crossed out"><img src="assets/img/il09-nolsamadua.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Quick Quiz: what does the RREF say?">
 <script type="application/json">
@@ -1025,12 +1142,22 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 </section>
 <section id="sec-pivot" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="sec-pivot"><span class="header-section-number">9.3</span> A forgetful computer</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A computer stores every number with a limited number of digits. Python stores decimal numbers with about 16 significant digits. The 17th digit and everything after it are lost.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sixteen boxes holding the digit 3. The digits after them are lost"><img src="assets/img/il09-memori.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 9.3 (Roundoff error)</span></div><div class="kotak-isi">
 <p><strong>Roundoff error</strong> (<em>galat pembulatan</em>) is the difference between the true value and the value that is stored after rounding.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, pp.&nbsp;37–49)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>You hardly notice a single rounding. But elimination uses rounded results to compute the next numbers, and those results are rounded again. To see what can happen without writing 16 digits, imagine a computer that remembers only 3 significant digits.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four stages of a calculation with a growing error"><img src="assets/img/il09-berantai.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.12 (The answer 0 to a problem whose answer is 1)</span></div><div class="kotak-isi">
 <p>Solve <span class="math inline">\(0.0001x + y = 1\)</span> and <span class="math inline">\(x + y = 2\)</span> on a computer that rounds every result to 3 significant digits.</p>
 <p><strong>Solution.</strong> The pivot is 0.0001, and the entry below it is 1. The multiplier is <span class="math inline">\(\frac{1}{0.0001} = 10000\)</span>.</p>
@@ -1065,9 +1192,19 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The value of <span class="math inline">\(y\)</span> is almost right, but the value of <span class="math inline">\(x\)</span> is completely wrong. The true solution is about <span class="math inline">\((1.0001,\ 0.9999)\)</span>, while this computer answers <span class="math inline">\((0, 1)\)</span>. Put it into the second equation: <span class="math inline">\(0 + 1\)</span> is clearly not 2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The computer answers x = 0, while the correct x is almost 1"><img src="assets/img/il09-duajawaban.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>What happened? The multiplier 10,000 made row 1 enormous. When it was subtracted, the numbers 1 and 2 of row 2 drowned and were lost in the rounding. The information of the second equation disappeared.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 10000 floats while the numbers 1 and 2 are under water"><img src="assets/img/il09-tenggelam.svg" alt="" width="346" height="259"></div>
+</div>
 <p>The cause is the tiny pivot, and you already know the cure.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.13 (Same computer, swapped rows)</span></div><div class="kotak-isi">
 <p>Swap the two rows first, then repeat the work on the same 3-digit computer.</p>
@@ -1103,7 +1240,12 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The answer is <span class="math inline">\((1, 1)\)</span>. With 3 significant digits, no answer can be better than that. The problem is the same and the computer is the same. Only the order of the rows is different.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The two equations swap places, and the answer becomes (1, 1)"><img src="assets/img/il09-ditukar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 9.4 (Partial pivoting)</span></div><div class="kotak-isi">
 <p><strong>Partial pivoting</strong> (<em>pivot parsial</em>) is a rule for choosing the pivot row: among the rows that have no pivot yet, use the row whose entry in that column has the largest absolute value.</p>
@@ -1113,11 +1255,21 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.14 (Choosing the pivot row)</span></div><div class="kotak-isi">
 <p>Column 1 of the following matrix is finished. Which row becomes the pivot row of column 2 under partial pivoting, and what are the multipliers?</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 5 &amp; 1 &amp; 2 &amp; 9 \\ 0 &amp; 2 &amp; -1 &amp; 4 \\ 0 &amp; -8 &amp; 3 &amp; 1 \\ 0 &amp; 4 &amp; 6 &amp; 7 \end{array}\right]\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> Row 1 already has a pivot, so we only compare rows 2, 3, and 4. The absolute values of their entries in column 2 are 2, 8, and 4. The largest is 8, so row 3 is swapped with row 2. The minus sign in <span class="math inline">\(-8\)</span> does not matter, because we compare absolute values.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three bars of height 2, 8, and 4. The tallest is in row 3"><img src="assets/img/il09-terbesar.svg" alt="" width="346" height="259"></div>
+</div>
 <p>After the swap, the multipliers for the rows below are <span class="math inline">\(\frac{2}{-8} = -\frac{1}{4}\)</span> and <span class="math inline">\(\frac{4}{-8} = -\frac{1}{2}\)</span>. Neither of them is greater than 1 in absolute value.</p>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: always swapping when you work by hand</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Partial pivoting was made for computers that round. On paper you use exact fractions, so there is no roundoff error. Choose the pivot that makes the work easy, for example 1 or <span class="math inline">\(-1\)</span>. On paper there is only one rule: the pivot must not be zero.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="On paper the result is the fraction five sixths, on a computer it is 0.8333"><img src="assets/img/il09-kertaslayar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: The Forgetful Computer (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
@@ -1131,13 +1283,28 @@ Figure&nbsp;9.3: All pairs of values of <span class="math inline">\(s\)</span> a
 <p>I remember 16 significant digits, and this problem can still trap me. Just replace 0.0001 with an even smaller number. You will do that in the practice section.</p>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Small roundings can pile up. In 1982 the stock exchange in Vancouver, Canada, launched a new index that started at 1,000. In less than two years it lost almost half of its value, although the average stock price rose by about 10%. The reason: every time the index was recomputed, the result was cut off after a few decimals instead of being rounded <span class="citation" data-cites="szpiro2006">(<a href="bab01.html#ref-szpiro2006" role="doc-biblioref">Szpiro 2006, chap. 24</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The line of stock prices rises slightly while the index line keeps falling"><img src="assets/img/il09-indeks.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-biaya" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="sec-biaya"><span class="header-section-number">9.4</span> How much work is it?</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A system with 3 unknowns takes a few minutes. What about 1,000 unknowns? To find out, count the operations: additions, subtractions, multiplications, and divisions.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small grid for 3 unknowns next to a very dense grid for 1,000 unknowns"><img src="assets/img/il09-tigaseribu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>There are <span class="math inline">\(n\)</span> pivots to work on. For every pivot, about <span class="math inline">\(n\)</span> other rows are changed. For every row, about <span class="math inline">\(n\)</span> entries are recomputed. So the work is proportional to <span class="math inline">\(n \cdot n \cdot n = n^3\)</span>. The symbol <span class="math inline">\(n^3\)</span> is read “n cubed”. In fact the matrix gets smaller after every pivot, so a careful count gives a lower number.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="n pivots times n rows times n entries equals n cubed"><img src="assets/img/il09-nnn.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 9.3 (The number of operations in elimination)</span></div><div class="kotak-isi">
 <p>For large <span class="math inline">\(n\)</span>, elimination on a system with <span class="math inline">\(n\)</span> equations and <span class="math inline">\(n\)</span> unknowns takes about <span class="math inline">\(\frac{2}{3}n^3\)</span> arithmetic operations. Back substitution only takes about <span class="math inline">\(n^2\)</span> operations.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 1.2</a>, p.&nbsp;45)</span>; <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.3</a>, pp.&nbsp;528–531)</span>.</p>
@@ -1155,25 +1322,45 @@ Figure&nbsp;9.4: The small cube stands for the work with n unknowns. With 2n unk
 </div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.15 (Estimating the time)</span></div><div class="kotak-isi">
 <p>A computer solves a system with 2,000 unknowns in 0.1 seconds. Estimate the time for 4,000 unknowns and for 20,000 unknowns.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> For 4,000 unknowns, <span class="math inline">\(n\)</span> becomes 2 times as large, so the time becomes <span class="math inline">\(2^3 = 8\)</span> times as long, which is 0.8 seconds. For 20,000 unknowns, <span class="math inline">\(n\)</span> becomes 10 times as large, so the time becomes <span class="math inline">\(10^3 = 1000\)</span> times as long, which is 100 seconds.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three time bars: 0.1 seconds, 0.8 seconds, and 100 seconds"><img src="assets/img/il09-waktu.svg" alt="" width="346" height="259"></div>
+</div>
 <p>This is an estimate. The real time also depends on the memory and the number of processor cores.</p>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.16 (Doing it by hand)</span></div><div class="kotak-isi">
 <p>Suppose that one operation on paper takes 5 seconds. How long does a system with 1,000 unknowns take if you work without a break?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The number of operations is about <span class="math inline">\(\frac{2}{3} \cdot 1000^3\)</span>, which is about 667 million. Times 5 seconds, that is about 3.33 billion seconds. One year has <span class="math inline">\(365 \cdot 24 \cdot 3600 = 31{,}536{,}000\)</span> seconds, so it takes about 106 years. In the practice section, your computer will finish it in less than a second.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A calendar reading 106 years"><img src="assets/img/il09-seabad.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: The Gauss Race (about 15 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="A student with a sheet of paper beside a computer"><img src="assets/img/il09-balapan.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Everyone solves the same system on paper: <span class="math inline">\(x + y + 2z = 7\)</span>, <span class="math inline">\(x + 2y + z = 9\)</span>, and <span class="math inline">\(2x + 3y + 4z = 17\)</span>.</li>
 <li>At the same time, the lecturer runs a random system with 1,000 unknowns on the screen.</li>
 <li>Write down the time of the first person with the correct answer and the time of the computer. Compare them per operation, not per problem.</li>
 <li>Compare the operations of two people who are both right. Are their RREFs the same?</li>
 </ol>
+</div>
+</div>
 </div></div>
 </section>
 <section id="sec-praktik9" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="sec-praktik9"><span class="header-section-number">9.5</span> Practice: a linear system solver</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P09-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P09-NIM.ipynb</code></a> shared in class, or create a new notebook with that name. The function you write here is the starting point for Misi 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop showing a matrix in reduced row echelon form"><img src="assets/img/il09-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-1-the-race" class="level3" data-number="9.5.1">
 <h3 data-number="9.5.1" class="anchored" data-anchor-id="step-1-the-race"><span class="header-section-number">9.5.1</span> Step 1: the race</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
@@ -1247,7 +1434,12 @@ Figure&nbsp;9.4: The small cube stands for the work with n unknowns. With 2n unk
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ditukar <span class="op">=</span> [jahat[<span class="dv">1</span>], jahat[<span class="dv">0</span>]]</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gauss_jordan(ditukar)[<span class="dv">0</span>][:, <span class="op">-</span><span class="dv">1</span>])          <span class="co"># [1. 1.]</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.solve([[eps, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">1</span>]], [<span class="dv">1</span>, <span class="dv">2</span>]))   <span class="co"># [1. 1.]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The notation <code>1e-17</code> means <span class="math inline">\(10^{-17}\)</span>, which is read “10 to the minus 17”. Our function answers <span class="math inline">\(x = 0\)</span>, although the answer is 1. It is exactly what happened in Example 9.12, only with 16 significant digits. Our function always takes the first row with a nonzero entry. In Misi 3 part 1A, you improve it with partial pivoting and make it report the type of solution.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Zero point many zeros and then 1, which is 10 to the power of minus 17"><img src="assets/img/il09-nolbanyak.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-5-is-it-really-the-cube" class="level3" data-number="9.5.5">
 <h3 data-number="9.5.5" class="anchored" data-anchor-id="step-5-is-it-really-the-cube"><span class="header-section-number">9.5.5</span> Step 5: is it really the cube?</h3>
@@ -1273,7 +1465,12 @@ Figure&nbsp;9.4: The small cube stands for the work with n unknowns. With 2n unk
 </div></div>
 <section id="a-curve-through-every-point" class="level3" data-number="9.6.1">
 <h3 data-number="9.6.1" class="anchored" data-anchor-id="a-curve-through-every-point"><span class="header-section-number">9.6.1</span> A curve through every point</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>You have some points and want a curve that passes through all of them. If the curve is a polynomial, its coefficients are the solution of a linear system. This is called <strong>polynomial interpolation</strong> (<em>interpolasi polinom</em>), and you will meet it again in the course Komputasi Numerik (Numerical Computation).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A smooth curve through four points"><img src="assets/img/il09-kurva.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 9.4 (Polynomial interpolation)</span></div><div class="kotak-isi">
 <p>For <span class="math inline">\(n\)</span> points with different <span class="math inline">\(x\)</span> values, there is exactly one polynomial of degree at most <span class="math inline">\(n - 1\)</span> that passes through all of them.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.10</a>, pp.&nbsp;98–109)</span>.</p>
@@ -1320,7 +1517,12 @@ Figure&nbsp;9.5: The path <span class="math inline">\(y = 1 + 4x - x^2\)</span> 
 </section>
 <section id="balancing-chemical-reactions" class="level3" data-number="9.6.2">
 <h3 data-number="9.6.2" class="anchored" data-anchor-id="balancing-chemical-reactions"><span class="header-section-number">9.6.2</span> Balancing chemical reactions</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In a chemical reaction, atoms neither appear nor disappear. The number of atoms of each kind must be the same before and after the reaction. Every kind of atom gives one equation, and all the right sides are zero. So the system is homogeneous.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A balanced scale: the atoms before and after the reaction are equal in number"><img src="assets/img/il09-atom.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.18 (The flame on the stove)</span></div><div class="kotak-isi">
 <p>The gas used in Indonesian kitchens is mostly propane and butane. When propane burns, propane (<span class="math inline">\(\text{C}_3\text{H}_8\)</span>) and oxygen (<span class="math inline">\(\text{O}_2\)</span>) turn into carbon dioxide (<span class="math inline">\(\text{CO}_2\)</span>) and water (<span class="math inline">\(\text{H}_2\text{O}\)</span>). Balance the reaction.</p>
 <p><strong>Solution.</strong> Let the numbers of molecules be <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span>, and <span class="math inline">\(x_4\)</span>, in that order. Count every kind of atom.</p>
@@ -1354,17 +1556,32 @@ Figure&nbsp;9.5: The path <span class="math inline">\(y = 1 + 4x - x^2\)</span> 
 <p><span class="math display">\[\begin{bmatrix} 3 &amp; 0 &amp; -1 &amp; 0 \\ 8 &amp; 0 &amp; 0 &amp; -2 \\ 0 &amp; 2 &amp; -2 &amp; -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; -\frac{1}{4} \\ 0 &amp; 1 &amp; 0 &amp; -\frac{5}{4} \\ 0 &amp; 0 &amp; 1 &amp; -\frac{3}{4} \end{bmatrix}.\]</span></p>
 <p>With <span class="math inline">\(x_4 = t\)</span>, we get <span class="math inline">\(x_1 = \frac{1}{4}t\)</span>, <span class="math inline">\(x_2 = \frac{5}{4}t\)</span>, and <span class="math inline">\(x_3 = \frac{3}{4}t\)</span>. The numbers of molecules must be positive whole numbers, and the smallest <span class="math inline">\(t\)</span> that works is 4. The result is <span class="math inline">\((1, 5, 3, 4)\)</span>, or</p>
 <p><span class="math display">\[\text{C}_3\text{H}_8 + 5\,\text{O}_2 \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Check the oxygen: 10 atoms before the reaction and <span class="math inline">\(6 + 4 = 10\)</span> atoms after it. One molecule of propane needs five molecules of oxygen. That is why a kitchen must be well ventilated.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One propane molecule and five oxygen molecules become three carbon dioxide molecules and four water molecules"><img src="assets/img/il09-kompor.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="lu-factorization-enrichment" class="level3" data-number="9.6.3">
 <h3 data-number="9.6.3" class="anchored" data-anchor-id="lu-factorization-enrichment"><span class="header-section-number">9.6.3</span> LU factorization (enrichment)</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Suppose you have a hundred linear systems with the same coefficient matrix and different right sides. Repeating the elimination a hundred times is a waste, because the expensive part is always the same. The elimination can be saved.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One coefficient matrix with many right-hand sides"><img src="assets/img/il09-seratus.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 9.5 (LU factorization)</span></div><div class="kotak-isi">
 <p>An <strong>LU factorization</strong> (<em>faktorisasi LU</em>) of a square matrix <span class="math inline">\(A\)</span> writes it as <span class="math inline">\(A = LU\)</span>, where <span class="math inline">\(L\)</span> is a lower triangular matrix and <span class="math inline">\(U\)</span> is an upper triangular matrix.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.1</a>, pp.&nbsp;509–518)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 2.5</a>, pp.&nbsp;156–164)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The letter <span class="math inline">\(L\)</span> stands for <em>lower</em>, and <span class="math inline">\(U\)</span> stands for <em>upper</em>. If the elimination of <span class="math inline">\(A\)</span> finishes without swapping rows, you have already computed both matrices. <span class="math inline">\(U\)</span> is the row echelon form. <span class="math inline">\(L\)</span> holds all the multipliers, with 1s on the diagonal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matrix L holds the lower part with 1s on the diagonal, and matrix U holds the upper part"><img src="assets/img/il09-lu.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 9.19 (Multipliers that are saved)</span></div><div class="kotak-isi">
 <p>Find an LU factorization of the coefficient matrix in Example 3.9.</p>
 <p><strong>Solution.</strong> In Example 3.9, the multipliers for rows 2 and 3 in column 1 are 2 and 1. The multiplier for row 3 in column 2 is 2. Put every multiplier in the place of the entry it cleared:</p>
@@ -1400,7 +1617,12 @@ Figure&nbsp;9.5: The path <span class="math inline">\(y = 1 + 4x - x^2\)</span> 
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Coffee now costs 5,800 rupiah, bread 3,600 rupiah, and milk 2,600 rupiah. Both stages are only substitutions. For <span class="math inline">\(n\)</span> unknowns, each stage takes about <span class="math inline">\(n^2\)</span> operations, much cheaper than repeating the elimination.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The rising prices of coffee, bread, and milk"><img src="assets/img/il09-hargabaru.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 </section>

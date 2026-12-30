@@ -588,7 +588,39 @@ window.Quarto = {
 <li>Result of this week: Markov chain or PageRank code for Misi 4 part 2A.</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Recognize vectors that a matrix does not turn</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An arrow that gets longer without turning"><img src="assets/img/il13-eigen-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Find eigenvalues and eigenvectors with the characteristic equation</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The equation determinant of A minus lambda I equals zero"><img src="assets/img/il13-kar-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Predict the long-term state of a Markov chain</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The sun and a rain cloud taking turns"><img src="assets/img/il13-markov-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Find an eigenvector by repeated multiplication</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Several arrows getting closer to one direction"><img src="assets/img/il13-iterasi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sinta draws eight arrows on her old T-shirt, all from one point and in every direction. Andi holds the top right corner, Dewi holds the bottom left corner, and both of them pull (<a href="#fig-kaus" class="quarto-xref">Figure&nbsp;<span>13.1</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A shirt with eight arrows from one point"><img src="assets/img/il13-kaus.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“The arrows are a mess,” says Dewi. “The level ones are slanted now.”</p>
 <p>“Not all of them,” says Sinta. “The one that pointed at Andi still points at Andi. The one perpendicular to it did not change at all.”</p>
 <div id="fig-kaus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels with eight arrows from one point. In the right panel, two red arrows on a slanted line become twice as long, the two red arrows perpendicular to them do not change, and four gray arrows turn toward the slanted line.">
@@ -601,10 +633,20 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Almost every matrix has a few stubborn directions like these. Once they are known, the behavior of the matrix is much easier to read, also when the matrix is applied over and over. In this chapter we use them for two questions: how often it rains in the long run, and which web page matters the most.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two fixed directions among other arrows that turn"><img src="assets/img/il13-arah.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-eigen" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="sec-eigen"><span class="header-section-number">13.1</span> Vectors that do not turn</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The pull on Sinta’s shirt is a linear transformation with the matrix</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A cloth pulled at two corners with two fixed directions"><img src="assets/img/il13-tarik.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[A = \begin{bmatrix} \frac{3}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{3}{2} \end{bmatrix}.\]</span></p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.1 (Eigenvalue and eigenvector)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(n \times n\)</span> matrix. A <strong>nonzero</strong> vector <span class="math inline">\(\mathbf{v}\)</span> is called an <strong>eigenvector</strong> of <span class="math inline">\(A\)</span> if</p>
@@ -612,7 +654,12 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 <p>for some number <span class="math inline">\(\lambda\)</span>. That number is called an <strong>eigenvalue</strong> of <span class="math inline">\(A\)</span>, and <span class="math inline">\(\mathbf{v}\)</span> is called an eigenvector for <span class="math inline">\(\lambda\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 5.1</a>, pp.&nbsp;291–300)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 5.1</a>, pp.&nbsp;298–305)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The letter <span class="math inline">\(\lambda\)</span> is read “lambda”. The equation <span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span> is read “A v equals lambda v”. It means that for this one vector, multiplying by the whole matrix is the same as multiplying by a single number.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow v and the arrow Av, in the same direction but longer"><img src="assets/img/il13-lambda.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.1 (Testing three arrows)</span></div><div class="kotak-isi">
 <p>Which of <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((1, -1)\)</span>, and <span class="math inline">\((1, 0)\)</span> are eigenvectors of the matrix of Sinta’s shirt?</p>
 <p><strong>Solution.</strong> Multiply each one, then see whether the result is a multiple of the original vector.</p>
@@ -647,20 +694,40 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>That is what Sinta saw. The slanted arrow becomes twice as long, and the arrow perpendicular to it does not change.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The slanted arrow doubles, the arrow perpendicular to it stays, and the horizontal arrow turns"><img src="assets/img/il13-tigapanah.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A slanted arrow that is five units long does not turn either. What is special is its direction, not its length.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Several arrows of different lengths on one line"><img src="assets/img/il13-kelipatan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.1 (Multiples of an eigenvector)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(\mathbf{v}\)</span> is an eigenvector of <span class="math inline">\(A\)</span> for <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(c \neq 0\)</span>, then <span class="math inline">\(c\mathbf{v}\)</span> is also an eigenvector for <span class="math inline">\(\lambda\)</span>. All eigenvectors for <span class="math inline">\(\lambda\)</span> together with the zero vector form a subspace, namely the null space of <span class="math inline">\(A - \lambda I\)</span>. This subspace is called the <strong>eigenspace</strong>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 5.1</a>, pp.&nbsp;291–300)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 5.1</a>, pp.&nbsp;298–305)</span>.</p>
 </div></div>
 <p>The reason is that <span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span> can be written as <span class="math inline">\(A\mathbf{v} - \lambda\mathbf{v} = \mathbf{0}\)</span>, that is, <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span>. So finding eigenvectors is the same as finding a null space, and you have known how to do that since Chapter 6.</p>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the zero vector as an answer</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The zero vector always satisfies <span class="math inline">\(A\mathbf{0} = \lambda\mathbf{0}\)</span> for any <span class="math inline">\(\lambda\)</span>, so it tells us nothing. That is why the zero vector does not count as an eigenvector. The eigenvalue itself may be zero. If <span class="math inline">\(\lambda = 0\)</span>, its eigenvectors are sent to the origin, and the matrix has no inverse.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The origin circled and not counted"><img src="assets/img/il13-nol.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="reading-an-eigenvalue" class="level3" data-number="13.1.1">
 <h3 data-number="13.1.1" class="anchored" data-anchor-id="reading-an-eigenvalue"><span class="header-section-number">13.1.1</span> Reading an eigenvalue</h3>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>An eigenvalue tells us what happens along that direction. If <span class="math inline">\(\lvert\lambda\rvert &gt; 1\)</span>, the vector gets longer. If <span class="math inline">\(\lvert\lambda\rvert &lt; 1\)</span>, the vector gets shorter. If <span class="math inline">\(\lambda\)</span> is negative, the vector is reversed but stays on the same line.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three effects: longer for lambda greater than 1, shorter for lambda between 0 and 1, and reversed for negative lambda"><img src="assets/img/il13-panjang.svg" alt="" width="230" height="194"><img src="assets/img/il13-pendek.svg" alt="" width="230" height="194"><img src="assets/img/il13-balik.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.2 (Eigenvectors of familiar motions)</span></div><div class="kotak-isi">
 <p>Find the eigenvectors of four transformations from Chapter 7 without calculating, just by picturing the motion.</p>
 <p><strong>Solution.</strong></p>
@@ -710,7 +777,12 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In a 90° rotation every vector turns by 90°, so none of them stays on its line.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An arrow turned by 90 degrees"><img src="assets/img/il13-putar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Direction Hunter (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
@@ -721,11 +793,16 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 <div class="sim" data-sim="pemburu"></div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Cloth with arrows (about 15 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="A cloth with eight arrows pulled from two corners"><img src="assets/img/il13-kain.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Each table gets a piece of stretchy cloth. Draw eight arrows from one point.</li>
 <li>Two people pull the cloth at two opposite corners. A third person takes a photo before and after.</li>
 <li>Mark the arrows that do not turn. Measure their lengths before and after, then estimate the eigenvalues.</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Quick Quiz: what happens to this vector?">
 <script type="application/json">
@@ -744,8 +821,18 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 </section>
 <section id="sec-karakteristik" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="sec-karakteristik"><span class="header-section-number">13.2</span> The characteristic equation</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Guessing a vector and then testing it is not reliable. We need a method that always works.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five guessed arrows, all with question marks"><img src="assets/img/il13-tebak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Eigenvectors are the nonzero solutions of <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span>. Such solutions exist only if the matrix <span class="math inline">\(A - \lambda I\)</span> has no inverse, and by Property 11.5 that means its determinant is zero. We do not know the vector yet, but now we have an equation that contains only <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A flow from A minus lambda I times v equals zero, to determinant equals zero, to the values of lambda"><img src="assets/img/il13-alur.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.2 (Characteristic equation)</span></div><div class="kotak-isi">
 <p>The number <span class="math inline">\(\lambda\)</span> is an eigenvalue of <span class="math inline">\(A\)</span> if and only if</p>
 <p><span class="math display">\[\det(A - \lambda I) = 0.\]</span></p>
@@ -784,29 +871,59 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 </table>
 <p>For <span class="math inline">\(\lambda = 5\)</span>, the matrix is <span class="math inline">\(A - 5I = \begin{bmatrix} -3 &amp; 3 \\ 1 &amp; -1 \end{bmatrix}\)</span>. Both rows say <span class="math inline">\(v_1 = v_2\)</span>, so the eigenvector is <span class="math inline">\((1, 1)\)</span> and all its multiples.</p>
 <p>For <span class="math inline">\(\lambda = 1\)</span>, the matrix is <span class="math inline">\(A - I = \begin{bmatrix} 1 &amp; 3 \\ 1 &amp; 3 \end{bmatrix}\)</span>. The rows say <span class="math inline">\(v_1 = -3v_2\)</span>, so the eigenvector is <span class="math inline">\((3, -1)\)</span> and all its multiples.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Check: <span class="math inline">\(A(1, 1) = (5, 5)\)</span> and <span class="math inline">\(A(3, -1) = (6 - 3,\ 3 - 4) = (3, -1)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow (1, 1) becomes five times longer, while the arrow (3, −1) stays the same"><img src="assets/img/il13-lima.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The two rows of <span class="math inline">\(A - \lambda I\)</span> are always multiples of each other. That is the point, because the determinant has been made zero. If your two rows are not multiples of each other, the <span class="math inline">\(\lambda\)</span> you used is wrong.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The first row, minus 3 and 3, is minus three times the second row, 1 and minus 1"><img src="assets/img/il13-duabaris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.3 (Two quick checks)</span></div><div class="kotak-isi">
 <p>The characteristic equation of the matrix <span class="math inline">\(\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\)</span> is</p>
 <p><span class="math display">\[\lambda^2 - (a + d)\lambda + (ad - bc) = 0.\]</span></p>
 <p>So the sum of the two eigenvalues is <span class="math inline">\(a + d\)</span>, and their product is <span class="math inline">\(\det A\)</span>.</p>
 <p>Source: derived from Property 13.2.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The number <span class="math inline">\(a + d\)</span>, the sum of the diagonal entries, is called the <strong>trace</strong> and written <span class="math inline">\(\operatorname{tr} A\)</span>. In Example 13.3, the sum is <span class="math inline">\(5 + 1 = 6 = 2 + 4\)</span> and the product is <span class="math inline">\(5 \cdot 1 = 5 = \det A\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The diagonal 2 and 4 adds up to 6, the same as the sum of the eigenvalues 5 and 1"><img src="assets/img/il13-trace.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.4 (A negative eigenvalue)</span></div><div class="kotak-isi">
 <p>Find the eigenvalues and eigenvectors of <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 1 &amp; 1 \end{bmatrix}\)</span>, then explain what the negative value means.</p>
 <p><strong>Solution.</strong> The trace is 2 and the determinant is <span class="math inline">\(-3\)</span>, so <span class="math inline">\(\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0\)</span>. The eigenvalues are 3 and <span class="math inline">\(-1\)</span>.</p>
 <p>For <span class="math inline">\(\lambda = 3\)</span>, the first row of <span class="math inline">\(A - 3I\)</span> is <span class="math inline">\((-2, 4)\)</span>, so <span class="math inline">\(v_1 = 2v_2\)</span> and the eigenvector is <span class="math inline">\((2, 1)\)</span>. For <span class="math inline">\(\lambda = -1\)</span>, the first row of <span class="math inline">\(A + I\)</span> is <span class="math inline">\((2, 4)\)</span>, so <span class="math inline">\(v_1 = -2v_2\)</span> and the eigenvector is <span class="math inline">\((2, -1)\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The value <span class="math inline">\(-1\)</span> means that <span class="math inline">\((2, -1)\)</span> is sent to <span class="math inline">\((-2, 1)\)</span>. Its length stays the same and its direction is reversed.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow (2, −1) reverses to (−2, 1) on the same line"><img src="assets/img/il13-minus.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.5 (A rotation has no fixed direction)</span></div><div class="kotak-isi">
 <p>Use the characteristic equation to prove that a 90° rotation has no real eigenvalues.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The matrix is <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, with trace 0 and determinant 1. The equation is <span class="math inline">\(\lambda^2 + 1 = 0\)</span>. The square of a real number is never <span class="math inline">\(-1\)</span>, so no real <span class="math inline">\(\lambda\)</span> satisfies it. This agrees with Example 13.2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The curve lambda squared plus 1 never touches the horizontal axis"><img src="assets/img/il13-takpotong.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.6 (Only one direction)</span></div><div class="kotak-isi">
 <p>Find the eigenvalues and eigenvectors of the shear <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The equation is <span class="math inline">\((1 - \lambda)^2 = 0\)</span>, so the only eigenvalue is 1. The matrix <span class="math inline">\(A - I = \begin{bmatrix} 0 &amp; 3 \\ 0 &amp; 0 \end{bmatrix}\)</span> says <span class="math inline">\(v_2 = 0\)</span>, so the eigenvectors are only the multiples of <span class="math inline">\((1, 0)\)</span>. A <span class="math inline">\(2 \times 2\)</span> matrix does not always have two directions.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="In a shear, only the horizontal arrow does not turn"><img src="assets/img/il13-satuarah.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>For larger matrices, the equation has a higher degree and is usually left to a computer. One kind of matrix stays easy.</p>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.4 (Eigenvalues of a triangular matrix)</span></div><div class="kotak-isi">
@@ -815,23 +932,48 @@ Figure&nbsp;13.1: Left: the shirt before the pull. Right: after the pull. The re
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.7 (Three eigenvalues without calculating)</span></div><div class="kotak-isi">
 <p>Find the eigenvalues of <span class="math inline">\(\begin{bmatrix} 2 &amp; 7 &amp; 1 \\ 0 &amp; -1 &amp; 4 \\ 0 &amp; 0 &amp; 5 \end{bmatrix}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The matrix <span class="math inline">\(A - \lambda I\)</span> is also triangular, so its determinant is <span class="math inline">\((2 - \lambda)(-1 - \lambda)(5 - \lambda)\)</span> by Property 11.3. The product is zero if <span class="math inline">\(\lambda\)</span> equals 2, <span class="math inline">\(-1\)</span>, or 5.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A triangular matrix with diagonal 2, minus 1, and 5"><img src="assets/img/il13-segitiga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: reducing the rows before finding the eigenvalues</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Row operations keep the solutions of a system, but they change the eigenvalues. The echelon form of <span class="math inline">\(\begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> has 2 and <span class="math inline">\(\frac{5}{2}\)</span> on its diagonal, while the eigenvalues of the matrix are 5 and 1. Use row operations only after <span class="math inline">\(\lambda\)</span> is known, to find the vectors.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The original matrix has eigenvalues 5 and 1, while the diagonal of its echelon form is 2 and two and a half"><img src="assets/img/il13-obe.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-markov" class="level2" data-number="13.3">
 <h2 data-number="13.3" class="anchored" data-anchor-id="sec-markov"><span class="header-section-number">13.3</span> Rain in the long run</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani recorded the weather outside her boarding house in Batam for several months. She found a simple pattern. If today is dry, the probability that tomorrow is dry is 0.7. If today is rainy, the probability that tomorrow is rainy is 0.5. The numbers are made up, but the method is the same for real data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The sun and a rain cloud with transition probabilities 0.3 and 0.5"><img src="assets/img/il13-cuaca.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[P = \begin{bmatrix} 0.7 &amp; 0.5 \\ 0.3 &amp; 0.5 \end{bmatrix}\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The first column answers “if today is dry”, and the second column “if today is rainy”. The first row is the probability of a dry day tomorrow, and the second row the probability of a rainy day. Each column adds up to 1, because tomorrow is certainly one of the two.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A probability matrix with columns for today's weather and rows for tomorrow's weather"><img src="assets/img/il13-tabelcuaca.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.2 (Markov chain)</span></div><div class="kotak-isi">
 <p>A <strong>probability vector</strong> is a vector whose components are nonnegative and add up to 1. A <strong>transition matrix</strong> is a square matrix in which every column is a probability vector. A <strong>Markov chain</strong> is a sequence of probability vectors with</p>
 <p><span class="math display">\[\mathbf{x}_{k+1} = P\mathbf{x}_k.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 5.5</a>, pp.&nbsp;329–340)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 5.9</a>, pp.&nbsp;359–372)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbol <span class="math inline">\(\mathbf{x}_k\)</span> is read “x k”, the state after <span class="math inline">\(k\)</span> steps. The key feature is that tomorrow’s state depends only on today’s state, not on the days before it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three states in a chain, today, tomorrow, and in two days, linked by multiplication with P"><img src="assets/img/il13-rantai.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.8 (Tomorrow, the day after, and so on)</span></div><div class="kotak-isi">
 <p>Today is rainy. What is the probability of rain tomorrow, the day after tomorrow, and the days after that?</p>
 <p><strong>Solution.</strong> It is certainly raining today, so <span class="math inline">\(\mathbf{x}_0 = (0, 1)\)</span>. Multiply by <span class="math inline">\(P\)</span> over and over. For the day after tomorrow, the probability of rain is <span class="math inline">\(0.3 \cdot 0.5 + 0.5 \cdot 0.5 = 0.4\)</span>.</p>
@@ -893,18 +1035,33 @@ Figure&nbsp;13.2: The probability of rain from day to day for two different star
 <p>Find the steady state of the weather outside Rani’s boarding house.</p>
 <p><strong>Solution.</strong> Solve <span class="math inline">\((P - I)\mathbf{q} = \mathbf{0}\)</span> with <span class="math inline">\(P - I = \begin{bmatrix} -0.3 &amp; 0.5 \\ 0.3 &amp; -0.5 \end{bmatrix}\)</span>. The rows say <span class="math inline">\(0.3q_1 = 0.5q_2\)</span>, so <span class="math inline">\(q_1 : q_2\)</span> equals <span class="math inline">\(5 : 3\)</span>. To make the sum 1, divide both by 8:</p>
 <p><span class="math display">\[\mathbf{q} = \left(\frac{5}{8}, \frac{3}{8}\right) = (0.625,\ 0.375).\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In the long run, 37.5 percent of the days are rainy, or about 137 days a year. Today’s weather does not affect that number.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Out of eight days, five are dry and three are rainy"><img src="assets/img/il13-limatiga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="how-quickly-todays-weather-is-forgotten" class="level3" data-number="13.3.1">
 <h3 data-number="13.3.1" class="anchored" data-anchor-id="how-quickly-todays-weather-is-forgotten"><span class="header-section-number">13.3.1</span> How quickly today’s weather is forgotten</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The matrix <span class="math inline">\(P\)</span> has a second eigenvalue. Its trace is <span class="math inline">\(1.2\)</span>, and one eigenvalue is 1, so the other one is <span class="math inline">\(0.2\)</span>. Its eigenvector is <span class="math inline">\((1, -1)\)</span>. This second number turns out to control the speed.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bars that become 0.2 times as tall at every step"><img src="assets/img/il13-lupa.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.10 (Splitting today into two directions)</span></div><div class="kotak-isi">
 <p>Write <span class="math inline">\(\mathbf{x}_0 = (0, 1)\)</span> as a combination of the two eigenvectors, then find the probability of rain on day <span class="math inline">\(k\)</span>.</p>
 <p><strong>Solution.</strong> The combination is <span class="math inline">\((0, 1) = \left(\frac{5}{8}, \frac{3}{8}\right) - \frac{5}{8}(1, -1)\)</span>. Every multiplication by <span class="math inline">\(P\)</span> multiplies the first part by 1 and the second part by <span class="math inline">\(0.2\)</span>. After <span class="math inline">\(k\)</span> days,</p>
 <p><span class="math display">\[\mathbf{x}_k = \left(\frac{5}{8}, \frac{3}{8}\right) - \frac{5}{8}(0.2)^k(1, -1).\]</span></p>
 <p>So the probability of rain is <span class="math inline">\(\frac{3}{8} + \frac{5}{8}(0.2)^k\)</span>. For <span class="math inline">\(k = 2\)</span> the result is <span class="math inline">\(0.375 + 0.025 = 0.4\)</span>, the same as in Example 13.8. The influence of today’s weather shrinks to one fifth every day, so after four days it can hardly be felt.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>This works in general. Split the starting vector along the eigenvectors, then multiply each part by a power of its eigenvalue. Repeated matrix multiplication turns into powers of ordinary numbers.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One vector split into two eigen directions, each multiplied by a power of its eigenvalue"><img src="assets/img/il13-pecah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Rani’s Forecast (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Change today’s weather from rainy to dry. Which part of the chart changes, and which part stays the same?</li>
@@ -920,12 +1077,22 @@ Figure&nbsp;13.2: The probability of rain from day to day for two different star
 </section>
 <section id="sec-pangkat" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="sec-pangkat"><span class="header-section-number">13.4</span> Finding an eigenvector by multiplying again and again</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In a Markov chain, repeated multiplication takes any vector to the eigenvector for the largest eigenvalue. The same thing happens with other matrices, as long as the length is kept in check.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Arrows that get closer to one direction at every step"><img src="assets/img/il13-iterasi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.6 (Power method)</span></div><div class="kotak-isi">
 <p>Suppose <span class="math inline">\(A\)</span> has <span class="math inline">\(n\)</span> linearly independent eigenvectors, and one of its eigenvalues, <span class="math inline">\(\lambda_1\)</span>, has the largest absolute value. For almost every starting vector, the sequence <span class="math inline">\(A\mathbf{x}_0, A^2\mathbf{x}_0, A^3\mathbf{x}_0, \dots\)</span> lines up more and more with an eigenvector for <span class="math inline">\(\lambda_1\)</span>. This procedure is called the <strong>power method</strong>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.2</a>, pp.&nbsp;519–527)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 5.8</a>, pp.&nbsp;353–358)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The reason is the same as in Example 13.10. After many multiplications, the part with the largest eigenvalue beats all the others. The speed is set by the ratio of the second eigenvalue to the largest one.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The bars for 5 to the power of k grow fast, while the bars for 1 to the power of k stay the same"><img src="assets/img/il13-menang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.11 (Four steps toward the direction)</span></div><div class="kotak-isi">
 <p>Carry out the power method on <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> from <span class="math inline">\((1, 0)\)</span>. After each step, divide the result by its largest component.</p>
 <p><strong>Solution.</strong> The result of each step becomes <span class="math inline">\(\mathbf{x}\)</span> in the next step.</p>
@@ -977,14 +1144,29 @@ Figure&nbsp;13.3: The starting vector (1, 0) and the results of the first four s
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The power method needs only products of a matrix and a vector. That is why it still works for matrices with millions of rows, as long as most of the entries are zero. The characteristic equation cannot be used at that size.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A large matrix with mostly empty entries, times one vector"><img src="assets/img/il13-jarang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The word <em>eigen</em> comes from German and means “own”. David Hilbert used the term <em>Eigenwert</em> in 1904. In English it went by several names for a while, among them <em>characteristic value</em>, <em>latent root</em>, and <em>proper value</em> <span class="citation" data-cites="miller-eigen">(<a href="bab01.html#ref-miller-eigen" role="doc-biblioref">Miller, n.d.</a>)</span>. The one that survived is the term that was only half translated.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The word eigen with its meaning, its own"><img src="assets/img/il13-kata.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-praktik13" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="sec-praktik13"><span class="header-section-number">13.5</span> Practice: an ellipse, the weather, and rankings</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P13-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P13-NIM.ipynb</code></a> shared in class, or create a new notebook with that name.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop showing a circle turning into an ellipse"><img src="assets/img/il13-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-1-eigenvalues-in-numpy" class="level3" data-number="13.5.1">
 <h3 data-number="13.5.1" class="anchored" data-anchor-id="step-1-eigenvalues-in-numpy"><span class="header-section-number">13.5.1</span> Step 1: eigenvalues in NumPy</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1085,7 +1267,12 @@ Figure&nbsp;13.3: The starting vector (1, 0) and the results of the first four s
 </div></div>
 <section id="diagonalization" class="level3" data-number="13.6.1">
 <h3 data-number="13.6.1" class="anchored" data-anchor-id="diagonalization"><span class="header-section-number">13.6.1</span> Diagonalization</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>If a <span class="math inline">\(2 \times 2\)</span> matrix has two eigendirections, those two directions can serve as a basis. In that basis, the matrix only stretches and shrinks.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matrix A written as Q times D times Q inverse with D diagonal"><img src="assets/img/il13-qdq.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.7 (Diagonalization)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be an <span class="math inline">\(n \times n\)</span> matrix with <span class="math inline">\(n\)</span> linearly independent eigenvectors. If <span class="math inline">\(Q\)</span> is the matrix whose columns are those eigenvectors and <span class="math inline">\(D\)</span> is the diagonal matrix that holds their eigenvalues in the same order, then</p>
 <p><span class="math display">\[A = QDQ^{-1} \qquad \text{and} \qquad A^k = QD^kQ^{-1}.\]</span></p>
@@ -1102,8 +1289,18 @@ Figure&nbsp;13.3: The starting vector (1, 0) and the results of the first four s
 </section>
 <section id="pagerank" class="level3" data-number="13.6.2">
 <h3 data-number="13.6.2" class="anchored" data-anchor-id="pagerank"><span class="header-section-number">13.6.2</span> PageRank</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A search engine has to decide which pages to show first. The idea of PageRank is that a page is important if important pages link to it. It sounds circular, but that is exactly the form of an eigenvalue equation.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One web page linked by three other pages"><img src="assets/img/il13-halaman.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Picture a visitor who keeps clicking links at random. If a page has 3 links, each one is chosen with probability <span class="math inline">\(\frac{1}{3}\)</span>. The movement is a Markov chain, and the score of each page is its steady state.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One page with three links, each with probability one third"><img src="assets/img/il13-sepertiga.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.13 (Three pages)</span></div><div class="kotak-isi">
 <p>Andi’s page links to Dewi’s page and Sinta’s page. Dewi’s page links to Sinta’s page. Sinta’s page links to Andi’s page (<a href="#fig-web" class="quarto-xref">Figure&nbsp;<span>13.4</span></a>). Which page is the most important?</p>
 <p><strong>Solution.</strong> In the order Andi, Dewi, Sinta, the link matrix is</p>
@@ -1120,20 +1317,35 @@ Figure&nbsp;13.4: The links among the three pages. The number on an arrow is the
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A real network has dead ends and separate groups of pages, so there can be more than one steady state. The way out is this: with probability <span class="math inline">\(d = 0.85\)</span> the visitor clicks a link, and with probability <span class="math inline">\(0.15\)</span> the visitor jumps to a random page:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The visitor follows a link with probability 0.85 or jumps with probability 0.15"><img src="assets/img/il13-lompat.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[G = dL + \frac{1 - d}{n}J,\]</span></p>
 <p>where <span class="math inline">\(J\)</span> is the <span class="math inline">\(n \times n\)</span> matrix whose entries are all 1. The number <span class="math inline">\(d\)</span> is called the <strong>damping factor</strong>. All entries of <span class="math inline">\(G\)</span> are positive, so Property 13.5 guarantees a single steady state <span class="citation" data-cites="bryan2006">(<a href="bab01.html#ref-bryan2006" role="doc-biblioref">Bryan and Leise 2006</a>)</span>.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.14 (With a damping factor)</span></div><div class="kotak-isi">
 <p>Calculate the scores of the three pages in Example 13.13 with <span class="math inline">\(d = 0.85\)</span>.</p>
 <p><strong>Solution.</strong> Because <span class="math inline">\(x_1 + x_2 + x_3 = 1\)</span>, the second term adds <span class="math inline">\(\frac{0.15}{3} = 0.05\)</span> to every page:</p>
 <p><span class="math display">\[\begin{aligned} x_1 &amp;= 0.05 + 0.85x_3 \\ x_2 &amp;= 0.05 + 0.425x_1 \\ x_3 &amp;= 0.05 + 0.425x_1 + 0.85x_2. \end{aligned}\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The solution is about <span class="math inline">\((0.388,\ 0.215,\ 0.397)\)</span>. Now Sinta is slightly ahead of Andi, because two pages link to her.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The scores are Andi 0.388, Dewi 0.215, and Sinta 0.397"><img src="assets/img/il13-skor.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>The title of the cited article mentions an eigenvector worth 25 billion dollars. That was the approximate value of Google when it went public in 2004 <span class="citation" data-cites="bryan2006">(<a href="bab01.html#ref-bryan2006" role="doc-biblioref">Bryan and Leise 2006</a>)</span>.</p>
 </section>
 <section id="symmetric-matrices" class="level3" data-number="13.6.3">
 <h3 data-number="13.6.3" class="anchored" data-anchor-id="symmetric-matrices"><span class="header-section-number">13.6.3</span> Symmetric matrices</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sinta’s shirt has two eigendirections that are perpendicular to each other. That happens because its matrix is symmetric.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ellipse with two perpendicular axes"><img src="assets/img/il13-simetris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.8 (Eigenvectors of a symmetric matrix)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(A^T = A\)</span>, all eigenvalues of <span class="math inline">\(A\)</span> are real, eigenvectors for different eigenvalues are perpendicular, and <span class="math inline">\(A\)</span> can always be diagonalized.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 7.2</a>, pp.&nbsp;408–415)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.1</a>, pp.&nbsp;443–448)</span>.</p>

@@ -597,11 +597,48 @@ window.Quarto = {
 <li>Hasil minggu ini: Misi 3 bagian 1A (mesin pemecah SPL) dan 1B (jaringan lalu lintas) mulai dikerjakan.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengerjakan eliminasi sampai tuntas, yaitu sampai RREF</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks dengan angka 1 di diagonal dan 0 di tempat lain"><img src="assets/img/il09-rref-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menuliskan solusi yang tak hingga banyaknya dengan parameter</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua penggeser bernama s dan t"><img src="assets/img/il09-param-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memilih baris pivot supaya komputer tidak salah hitung</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris berentri 8 ditukar ke tempat baris berentri 2"><img src="assets/img/il09-pivot-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menaksir lamanya komputer menyelesaikan sebuah SPL</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kubus kecil dan kubus dengan panjang sisi dua kali lipat"><img src="assets/img/il09-biaya-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani magang di dinas perhubungan. Hari pertamanya dimulai dengan selembar peta kawasan pasar: empat simpang, lima ruas jalan satu arah, dan lima tanda tanya (<a href="#fig-pasar" class="quarto-xref">Gambar&nbsp;<span>9.1</span></a>). Arus yang masuk dan keluar kawasan sudah dihitung, sedangkan arus di kelima ruas itu belum.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jalan dengan tiga mobil, alat hitung di tepi jalan, dan layar bertuliskan 60"><img src="assets/img/il09-rani.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“Berapa alat hitung yang harus kita pasang?” tanya kepala bidangnya.</p>
 <p>“Lima,” jawab Rani. Ruasnya memang lima.</p>
 <p>“Alat kita cuma tiga.”</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Malamnya Rani menelepon Dimas. Dimas mencoret-coret sebentar, lalu tertawa. “Tiga itu kelebihan satu.”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga alat hitung. Dua dipakai dan satu dicoret"><img src="assets/img/il09-tigaalat.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-pasar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Empat simpang A, B, C, D membentuk persegi. Ke A masuk 60, ke B masuk 10, dari C keluar 50, dari D keluar 20. Ruas x1 dari A ke B, x2 dari A ke D, x3 dari B ke C, x4 dari D ke C, x5 dari B ke D.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pasar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -615,7 +652,12 @@ Gambar&nbsp;9.1: Kawasan pasar. Angka pada panah adalah banyaknya kendaraan per 
 <p>Dimas benar, dan di bab ini kita akan melihat alasannya. Alatnya sudah kita kenal sejak Bab 3, yaitu eliminasi. Kali ini eliminasinya dikerjakan sampai tuntas, lalu diserahkan kepada komputer. Kita juga akan melihat bahwa komputer, kalau tidak diawasi, bisa menjawab 0 untuk soal yang jawabannya 1.</p>
 <section id="sec-rref" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="sec-rref"><span class="header-section-number">9.1</span> Eliminasi sampai tuntas</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Di Bab 3, eliminasi Gauss berhenti begitu matriks diperbesarnya mencapai bentuk eselon baris. Nilai peubahnya lalu dihitung satu per satu dari bawah dengan substitusi balik. Substitusi balik sebenarnya juga bisa dikerjakan dengan OBE. Caranya, entri di atas pivot ikut dinolkan. Bentuk akhirnya punya nama sendiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Seseorang berhenti di tengah tangga pada tahap Gauss, sedangkan benderanya ada di puncak pada tahap RREF"><img src="assets/img/il09-tuntas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 9.1 (Bentuk eselon baris tereduksi)</span></div><div class="kotak-isi">
 <p>Sebuah matriks berada dalam <strong>bentuk eselon baris tereduksi</strong> (<em>reduced row echelon form</em>), disingkat RREF, jika</p>
 <ol>
@@ -651,6 +693,9 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 <p><strong>Eliminasi Gauss–Jordan</strong> (<em>Gauss–Jordan elimination</em>) adalah cara menyelesaikan SPL dengan mengubah matriks diperbesarnya menjadi bentuk eselon baris tereduksi memakai OBE, lalu membaca solusinya langsung dari hasil itu.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Satu kolom matriks. Pivotnya 1, dan semua entri di atas dan di bawahnya 0"><img src="assets/img/il09-langkah.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Langkahnya diulang untuk setiap kolom peubah, dari kiri ke kanan.</p>
 <ol>
 <li>Cari baris yang entrinya bukan nol di kolom itu, mulai dari baris yang belum punya pivot ke bawah. Kalau tidak ada, pindah ke kolom berikutnya.</li>
@@ -658,6 +703,8 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 <li>Bagi baris itu dengan pivotnya, sehingga pivotnya menjadi 1.</li>
 <li>Nolkan semua entri lain di kolom itu, baik yang di bawah maupun yang di atas pivot.</li>
 </ol>
+</div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.2 (Melanjutkan tiga belanjaan)</span></div><div class="kotak-isi">
 <p>Pada Contoh 3.9, eliminasi berhenti pada bentuk eselon baris di bawah ini. Lanjutkan sampai RREF.</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 5 &amp; 10 \end{array}\right]\]</span></p>
@@ -700,7 +747,12 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setiap baris sekarang memuat satu peubah saja: <span class="math inline">\(x = 5\)</span>, <span class="math inline">\(y = 3\)</span>, dan <span class="math inline">\(z = 2\)</span>. Hasilnya sama dengan substitusi balik di Bab 3, dan memang begitu seharusnya. Setiap OBE di atas adalah satu langkah substitusi balik yang ditulis sebagai matriks.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kopi dengan x = 5, roti dengan y = 3, dan susu dengan z = 2"><img src="assets/img/il09-tigaharga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.3 (Dari awal sampai RREF)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL <span class="math inline">\(2x + 4y - 2z = 6\)</span>, <span class="math inline">\(x + 3y + z = 8\)</span>, dan <span class="math inline">\(3x + 5y - 4z = 6\)</span> dengan eliminasi Gauss–Jordan.</p>
@@ -753,14 +805,24 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 </table>
 <p>Solusinya <span class="math inline">\((3, 1, 2)\)</span>. Cek persamaan ketiga: <span class="math inline">\(3 \cdot 3 + 5 \cdot 1 - 4 \cdot 2 = 6\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Bentuk eselon baris sebuah matriks tidak tunggal. Dua orang yang benar bisa mendapat angka yang berbeda, tergantung urutan operasinya. RREF tidak begitu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua urutan operasi yang berbeda berakhir di RREF yang sama"><img src="assets/img/il09-tunggal.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 9.1 (RREF hanya satu)</span></div><div class="kotak-isi">
 <p>Setiap matriks punya tepat satu bentuk eselon baris tereduksi, apa pun urutan OBE yang dipakai.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.2, Teorema 1, hlm. 38)</span>.</p>
 </div></div>
 <p>Sifat ini berguna saat memeriksa pekerjaan. Kalau RREF-mu berbeda dengan RREF temanmu, pasti ada yang salah hitung. Kalau yang berbeda hanya bentuk eselon barisnya, belum tentu ada yang salah.</p>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menolkan dengan baris yang belum siap</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setelah kolom 1 selesai, jangan memakai baris 1 lagi untuk menolkan entri di kolom 2. Baris 1 punya angka 1 di kolom pertama, jadi kolom yang sudah bersih akan rusak lagi. Untuk menolkan kolom 2, pakailah baris pivot kedua, karena entri kolom 1-nya sudah nol.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kolom pertama yang sudah bersih berisi angka minus 1 lagi"><img src="assets/img/il09-kotorlagi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Animator OBE sampai RREF (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -772,12 +834,22 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 <div class="sim" data-sim="obe" data-tuju="rref"></div>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jordan pada nama cara ini adalah Wilhelm Jordan, ahli geodesi dari Jerman. Ia menuliskannya dalam edisi ketiga buku pegangan ilmu ukur tanahnya pada tahun 1888, untuk menyelesaikan SPL dari data pengukuran. Pada tahun yang sama, seorang bernama Clasen menerbitkan cara yang serupa, dan tampaknya keduanya tidak saling mengetahui <span class="citation" data-cites="althoen1987">(<a href="bab01.html#ref-althoen1987" role="doc-biblioref">Althoen dan McLaughlin 1987</a>)</span>. SPL dari data pengukuran yang membuat Jordan repot itu akan kita temui di Bab 10.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Alat ukur tanah di atas kaki tiga yang membidik tongkat ukur"><img src="assets/img/il09-geodesi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-parametrik" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="sec-parametrik"><span class="header-section-number">9.2</span> Kalau solusinya tak hingga</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kembali ke peta Rani. Aturannya sama dengan Contoh 3.21: di setiap simpang, kendaraan yang masuk sama banyak dengan yang keluar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Simpang jalan dengan dua arus masuk dan dua arus keluar yang jumlahnya sama"><img src="assets/img/il09-simpang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.4 (Lima ruas jalan, empat simpang)</span></div><div class="kotak-isi">
 <p>Susun SPL dari <a href="#fig-pasar" class="quarto-xref">Gambar&nbsp;<span>9.1</span></a>, lalu ubah matriks diperbesarnya menjadi RREF.</p>
 <p><strong>Penyelesaian.</strong> Tulis satu persamaan untuk setiap simpang, lalu pindahkan semua peubah ke ruas kiri.</p>
@@ -822,7 +894,12 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 <p><span class="math display">\[\left[\begin{array}{ccccc|c} 1 &amp; 0 &amp; 0 &amp; 1 &amp; -1 &amp; 40 \\ 0 &amp; 1 &amp; 0 &amp; -1 &amp; 1 &amp; 20 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 0 &amp; 50 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>RREF tercapai. Persamaan simpang D ternyata hanya mengulang ketiga persamaan lain, sehingga barisnya habis.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pivotnya ada di kolom 1, 2, dan 3. Kolom 4 dan 5 tidak punya pivot, jadi <span class="math inline">\(x_4\)</span> dan <span class="math inline">\(x_5\)</span> adalah variabel bebas. Karena ada dua variabel bebas, kita memerlukan dua parameter, misalnya <span class="math inline">\(s\)</span> dan <span class="math inline">\(t\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga kolom berpivot dan dua kolom bebas yang diberi parameter s dan t"><img src="assets/img/il09-bebas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.5 (Solusi parametrik untuk peta Rani)</span></div><div class="kotak-isi">
 <p>Tuliskan semua kemungkinan arus di kelima ruas. Lalu tentukan arusnya kalau alat di ruas <span class="math inline">\(x_4\)</span> mencatat 30 dan alat di ruas <span class="math inline">\(x_5\)</span> mencatat 15.</p>
 <p><strong>Penyelesaian.</strong> Isi variabel bebasnya dengan parameter, yaitu <span class="math inline">\(x_4 = s\)</span> dan <span class="math inline">\(x_5 = t\)</span>. Setiap baris RREF memberi satu variabel utama.</p>
@@ -854,7 +931,12 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 </table>
 <p>Tanda di depan <span class="math inline">\(s\)</span> dan <span class="math inline">\(t\)</span> berbalik karena suku itu dipindahkan ke ruas kanan. Untuk <span class="math inline">\(s = 30\)</span> dan <span class="math inline">\(t = 15\)</span> diperoleh <span class="math inline">\(x_1 = 25\)</span>, <span class="math inline">\(x_2 = 35\)</span>, dan <span class="math inline">\(x_3 = 20\)</span>. Cek simpang D: yang masuk <span class="math inline">\(35 + 15 = 50\)</span>, dan yang keluar <span class="math inline">\(30 + 20 = 50\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dua angka sudah cukup untuk mengetahui kelima arus. Itulah maksud Dimas. Banyaknya alat yang diperlukan sama dengan banyaknya variabel bebas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Peta empat simpang dengan dua alat di ruas x₄ dan x₅. Ketiga arus lain dihitung"><img src="assets/img/il09-duaalat.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 9.2 (Banyaknya variabel bebas)</span></div><div class="kotak-isi">
 <p>Jika SPL dengan <span class="math inline">\(n\)</span> peubah konsisten dan matriks koefisiennya punya rank <span class="math inline">\(r\)</span>, solusinya punya <span class="math inline">\(n - r\)</span> variabel bebas.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24, dan Subbab 4.9, hlm. 276–290)</span>.</p>
@@ -862,10 +944,20 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 <p>Alasannya sama dengan Teorema rank–nulitas (Sifat 6.9). Setiap kolom peubah punya pivot atau tidak punya pivot, dan banyaknya kolom yang punya pivot adalah <span class="math inline">\(r\)</span>. Pada peta Rani, <span class="math inline">\(n = 5\)</span> dan <span class="math inline">\(r = 3\)</span>, jadi variabel bebasnya <span class="math inline">\(5 - 3 = 2\)</span>.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.6 (Di mana alatnya dipasang?)</span></div><div class="kotak-isi">
 <p>Rani memasang kedua alatnya di ruas <span class="math inline">\(x_3\)</span> dan <span class="math inline">\(x_4\)</span>. Apakah kelima arus bisa diketahui?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Tidak. Baris 3 RREF berkata <span class="math inline">\(x_3 + x_4 = 50\)</span>. Begitu <span class="math inline">\(x_3\)</span> terbaca, <span class="math inline">\(x_4\)</span> sudah pasti, jadi alat kedua tidak memberi keterangan baru. Nilai <span class="math inline">\(t\)</span> tetap tidak diketahui, sehingga <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, dan <span class="math inline">\(x_5\)</span> juga tidak diketahui.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang sepanjang 50 yang terbagi menjadi x₃ dan x₄. Kalau satu diketahui, yang lain pasti"><img src="assets/img/il09-batang.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Pasangan <span class="math inline">\(x_1\)</span> dan <span class="math inline">\(x_2\)</span> bernasib sama, karena <span class="math inline">\(x_1 + x_2 = 60\)</span>. Kedelapan pasangan lainnya cukup. Misalnya, dari <span class="math inline">\(x_3\)</span> dan <span class="math inline">\(x_1\)</span> diperoleh <span class="math inline">\(s = 50 - x_3\)</span>, lalu <span class="math inline">\(t = x_1 - 40 + s\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tidak semua nilai <span class="math inline">\(s\)</span> dan <span class="math inline">\(t\)</span> masuk akal. Jalannya satu arah, jadi arusnya tidak boleh negatif. Syarat seperti ini tidak ada di dalam SPL. Syarat itu datang dari ceritanya, dan kamulah yang harus menambahkannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mobil melaju melawan arah di jalan satu arah"><img src="assets/img/il09-negatif.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.7 (Satu ruas ditutup)</span></div><div class="kotak-isi">
 <p>Ruas dari B ke D ditutup karena perbaikan, jadi <span class="math inline">\(x_5 = 0\)</span>. Berapa saja nilai <span class="math inline">\(x_4\)</span> yang mungkin, dan apa akibatnya bagi ruas dari A ke D?</p>
 <p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(t = 0\)</span>, solusinya <span class="math inline">\(x_1 = 40 - s\)</span>, <span class="math inline">\(x_2 = 20 + s\)</span>, <span class="math inline">\(x_3 = 50 - s\)</span>, dan <span class="math inline">\(x_4 = s\)</span>. Setiap arus tidak boleh negatif.</p>
@@ -895,7 +987,12 @@ Gambar&nbsp;9.2: Bentuk eselon baris di kiri dan bentuk eselon baris tereduksi d
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Keempat syarat harus dipenuhi sekaligus, jadi <span class="math inline">\(0 \leq s \leq 40\)</span>. Yang menentukan batas atasnya adalah syarat yang paling ketat. Karena <span class="math inline">\(x_2 = 20 + s\)</span>, arus dari A ke D paling sedikit 20 dan paling banyak 60 kendaraan per menit. Selama perbaikan, ruas itu tidak pernah kosong.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis bilangan dengan nilai s dari 0 sampai 40"><img src="assets/img/il09-selang.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-daerah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Bidang dengan sumbu s dari 0 sampai 60 dan sumbu t dari 0 sampai 80. Daerah hijau berbentuk segi lima dengan titik sudut (0, 0), (40, 0), (50, 10), (50, 70), dan (0, 20). Sisi bawah dari (0, 0) sampai (40, 0) berwarna merah.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -918,7 +1015,12 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 </div></div>
 <section id="dua-parameter-dalam-satu-tulisan" class="level3" data-number="9.2.1">
 <h3 data-number="9.2.1" class="anchored" data-anchor-id="dua-parameter-dalam-satu-tulisan"><span class="header-section-number">9.2.1</span> Dua parameter dalam satu tulisan</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Solusi dengan beberapa parameter lebih mudah dibaca kalau ditulis sebagai kombinasi linear.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga vektor kolom: p, ditambah s kali u, ditambah t kali v"><img src="assets/img/il09-kombinasi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.8 (Membaca solusi dari RREF)</span></div><div class="kotak-isi">
 <p>RREF sebuah SPL dengan empat peubah adalah</p>
 <p><span class="math display">\[\left[\begin{array}{cccc|c} 1 &amp; 3 &amp; 0 &amp; -2 &amp; 5 \\ 0 &amp; 0 &amp; 1 &amp; 4 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
@@ -966,12 +1068,22 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kalau Dimas ingat bahwa ketiga jenis koin itu ada, jawabannya tinggal satu, yaitu baris tengah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga koin 100, empat koin 200, dan lima koin 500 rupiah"><img src="assets/img/il09-koin.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="spl-homogen-dan-spl-tanpa-solusi" class="level3" data-number="9.2.2">
 <h3 data-number="9.2.2" class="anchored" data-anchor-id="spl-homogen-dan-spl-tanpa-solusi"><span class="header-section-number">9.2.2</span> SPL homogen dan SPL tanpa solusi</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>SPL homogen dikerjakan dengan cara yang sama. Ruas kanannya nol dan tetap nol setelah OBE apa pun, jadi kolomnya boleh tidak ditulis.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks koefisien dengan kolom ruas kanan yang tetap nol"><img src="assets/img/il09-homogen.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.10 (SPL homogen dengan empat peubah)</span></div><div class="kotak-isi">
 <p>Tentukan semua solusi SPL <span class="math inline">\(x_1 - 2x_2 + 3x_3 + x_4 = 0\)</span> dan <span class="math inline">\(2x_1 - 4x_2 + 7x_3 + 5x_4 = 0\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Operasinya <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>, lalu <span class="math inline">\(R_1 \leftarrow R_1 - 3R_2\)</span>.</p>
@@ -1017,7 +1129,12 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Baris 3 berarti <span class="math inline">\(0 = 2\)</span>, jadi SPL ini tidak punya solusi. Kita boleh berhenti di sini. Kalau diteruskan sampai RREF, baris terakhirnya menjadi <span class="math inline">\((0, 0, 0 \mid 1)\)</span>, dan pivotnya berada di kolom ruas kanan. Itulah tandanya: SPL tidak konsisten tepat ketika kolom ruas kanan mendapat pivot.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tulisan 0 = 2 yang dicoret"><img src="assets/img/il09-nolsamadua.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Kuis Kilat: apa kata RREF?">
 <script type="application/json">
@@ -1036,12 +1153,22 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 </section>
 <section id="sec-pivot" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="sec-pivot"><span class="header-section-number">9.3</span> Komputer yang pelupa</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Komputer menyimpan setiap bilangan dengan banyak angka yang terbatas. Python menyimpan bilangan desimal dengan ketelitian sekitar 16 angka penting. Angka ke-17 dan seterusnya hilang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Enam belas kotak berisi angka 3. Angka berikutnya hilang"><img src="assets/img/il09-memori.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 9.3 (Galat pembulatan)</span></div><div class="kotak-isi">
 <p><strong>Galat pembulatan</strong> (<em>roundoff error</em>) adalah selisih antara nilai yang sebenarnya dan nilai yang disimpan setelah dibulatkan.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.2, hlm. 37–49)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Satu pembulatan hampir tidak terasa. Eliminasi memakai hasil yang sudah dibulatkan untuk menghitung angka berikutnya, lalu hasilnya dibulatkan lagi. Untuk melihat akibatnya tanpa menulis 16 angka, bayangkan sebuah komputer yang hanya ingat 3 angka penting.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat tahap hitungan dengan galat yang makin besar"><img src="assets/img/il09-berantai.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.12 (Jawaban 0 untuk soal yang jawabannya 1)</span></div><div class="kotak-isi">
 <p>Selesaikan <span class="math inline">\(0{,}0001x + y = 1\)</span> dan <span class="math inline">\(x + y = 2\)</span> dengan komputer yang membulatkan setiap hasil ke 3 angka penting.</p>
 <p><strong>Penyelesaian.</strong> Pivotnya 0,0001, dan entri di bawahnya 1. Pengalinya <span class="math inline">\(\frac{1}{0{,}0001} = 10000\)</span>.</p>
@@ -1076,9 +1203,19 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Nilai <span class="math inline">\(y\)</span> hampir tepat, tetapi nilai <span class="math inline">\(x\)</span> salah sama sekali. Solusi yang sebenarnya kira-kira <span class="math inline">\((1{,}0001;\ 0{,}9999)\)</span>, sedangkan komputer ini menjawab <span class="math inline">\((0, 1)\)</span>. Masukkan ke persamaan kedua: <span class="math inline">\(0 + 1\)</span> jelas bukan 2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Komputer menjawab x = 0, sedangkan yang benar x hampir 1"><img src="assets/img/il09-duajawaban.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Apa yang terjadi? Pengali 10000 membuat baris 1 menjadi sangat besar. Saat dikurangkan, angka 1 dan 2 milik baris 2 tenggelam dan hilang karena pembulatan. Keterangan dari persamaan kedua lenyap.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 10000 mengapung, sedangkan angka 1 dan 2 tenggelam di bawah air"><img src="assets/img/il09-tenggelam.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Penyebabnya adalah pivot yang sangat kecil, dan obatnya sudah kamu kenal.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.13 (Komputer yang sama, barisnya ditukar)</span></div><div class="kotak-isi">
 <p>Tukar dahulu kedua barisnya, lalu ulangi dengan komputer 3 angka penting yang sama.</p>
@@ -1114,7 +1251,12 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jawabannya <span class="math inline">\((1, 1)\)</span>. Dengan 3 angka penting, tidak ada jawaban yang lebih baik daripada itu. Soalnya sama dan komputernya sama. Yang berbeda hanya urutan barisnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kedua persamaan bertukar tempat, dan jawabannya menjadi (1, 1)"><img src="assets/img/il09-ditukar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 9.4 (Pivot parsial)</span></div><div class="kotak-isi">
 <p><strong>Pivot parsial</strong> (<em>partial pivoting</em>) adalah aturan memilih baris pivot: di antara baris-baris yang belum punya pivot, pakailah baris yang entrinya di kolom itu punya nilai mutlak terbesar.</p>
@@ -1124,11 +1266,21 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.14 (Memilih baris pivot)</span></div><div class="kotak-isi">
 <p>Kolom 1 sudah selesai pada matriks berikut. Baris mana yang menjadi pivot kolom 2 menurut pivot parsial, dan berapa saja pengalinya?</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 5 &amp; 1 &amp; 2 &amp; 9 \\ 0 &amp; 2 &amp; -1 &amp; 4 \\ 0 &amp; -8 &amp; 3 &amp; 1 \\ 0 &amp; 4 &amp; 6 &amp; 7 \end{array}\right]\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Baris 1 sudah punya pivot, jadi yang dibandingkan hanya baris 2, 3, dan 4. Nilai mutlak entrinya di kolom 2 adalah 2, 8, dan 4. Yang terbesar 8, jadi baris 3 ditukar dengan baris 2. Tanda minus pada <span class="math inline">\(-8\)</span> tidak berpengaruh, karena yang dibandingkan nilai mutlaknya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga batang setinggi 2, 8, dan 4. Yang tertinggi berada di baris 3"><img src="assets/img/il09-terbesar.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Setelah ditukar, pengali untuk baris di bawahnya adalah <span class="math inline">\(\frac{2}{-8} = -\frac{1}{4}\)</span> dan <span class="math inline">\(\frac{4}{-8} = -\frac{1}{2}\)</span>. Nilai mutlak keduanya memang tidak lebih dari 1.</p>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: selalu menukar saat menghitung dengan tangan</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pivot parsial dibuat untuk komputer yang membulatkan. Di kertas kamu memakai pecahan yang tepat, jadi tidak ada galat pembulatan. Pilih saja pivot yang membuat hitungannya mudah, misalnya 1 atau <span class="math inline">\(-1\)</span>. Yang wajib di kertas hanya satu: pivotnya bukan nol.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Di kertas hasilnya pecahan lima per enam, di komputer hasilnya 0,8333"><img src="assets/img/il09-kertaslayar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Komputer Pelupa (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -1142,13 +1294,28 @@ Gambar&nbsp;9.3: Semua pasangan nilai <span class="math inline">\(s\)</span> dan
 <p>Aku ingat 16 angka penting, dan soal ini tetap bisa menjebakku. Cukup ganti 0,0001 dengan angka yang lebih kecil lagi. Kamu akan melakukannya di bagian praktik.</p>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pembulatan yang kecil bisa menumpuk. Pada tahun 1982, bursa saham Vancouver di Kanada meluncurkan indeks baru dengan nilai awal 1.000. Belum sampai dua tahun, indeks itu turun hampir setengahnya, padahal harga rata-rata sahamnya naik sekitar 10%. Penyebabnya, setiap kali indeks dihitung ulang, hasilnya dipotong setelah beberapa angka di belakang koma, bukan dibulatkan <span class="citation" data-cites="szpiro2006">(<a href="bab01.html#ref-szpiro2006" role="doc-biblioref">Szpiro 2006, bb. 24</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis harga saham naik sedikit, sedangkan garis indeks terus turun"><img src="assets/img/il09-indeks.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-biaya" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="sec-biaya"><span class="header-section-number">9.4</span> Berapa banyak pekerjaannya?</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>SPL dengan 3 peubah selesai dalam beberapa menit. Bagaimana dengan 1.000 peubah? Untuk menjawabnya, hitunglah operasinya: penjumlahan, pengurangan, perkalian, dan pembagian.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Petak kecil untuk 3 peubah di samping petak yang sangat rapat untuk 1.000 peubah"><img src="assets/img/il09-tigaseribu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Ada <span class="math inline">\(n\)</span> pivot yang harus dikerjakan. Untuk setiap pivot, ada kira-kira <span class="math inline">\(n\)</span> baris lain yang diubah. Untuk setiap baris, ada kira-kira <span class="math inline">\(n\)</span> entri yang dihitung ulang. Jadi pekerjaannya sebanding dengan <span class="math inline">\(n \cdot n \cdot n = n^3\)</span>. Lambang <span class="math inline">\(n^3\)</span> dibaca “n pangkat tiga”. Sebenarnya matriksnya makin kecil setelah setiap pivot, jadi hitungan yang teliti memberi angka yang lebih rendah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="n pivot dikali n baris dikali n entri sama dengan n pangkat tiga"><img src="assets/img/il09-nnn.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 9.3 (Banyaknya operasi eliminasi)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(n\)</span> yang besar, eliminasi pada SPL dengan <span class="math inline">\(n\)</span> persamaan dan <span class="math inline">\(n\)</span> peubah memerlukan kira-kira <span class="math inline">\(\frac{2}{3}n^3\)</span> operasi hitung. Substitusi baliknya hanya memerlukan kira-kira <span class="math inline">\(n^2\)</span> operasi.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.2, hlm. 45)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.3, hlm. 528–531)</span>.</p>
@@ -1166,25 +1333,45 @@ Gambar&nbsp;9.4: Kubus kecil mewakili pekerjaan untuk n peubah. Untuk 2n peubah,
 </div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.15 (Menaksir waktu)</span></div><div class="kotak-isi">
 <p>Sebuah komputer menyelesaikan SPL dengan 2.000 peubah dalam 0,1 detik. Taksirlah waktunya untuk 4.000 peubah dan untuk 20.000 peubah.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Untuk 4.000 peubah, <span class="math inline">\(n\)</span> menjadi 2 kali lipat, jadi waktunya <span class="math inline">\(2^3 = 8\)</span> kali lipat, yaitu 0,8 detik. Untuk 20.000 peubah, <span class="math inline">\(n\)</span> menjadi 10 kali lipat, jadi waktunya <span class="math inline">\(10^3 = 1000\)</span> kali lipat, yaitu 100 detik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga batang waktu: 0,1 detik, 0,8 detik, dan 100 detik"><img src="assets/img/il09-waktu.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Ini taksiran. Waktu yang sebenarnya juga bergantung pada memori dan banyaknya inti prosesor.</p>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.16 (Kalau dikerjakan dengan tangan)</span></div><div class="kotak-isi">
 <p>Misalkan satu operasi di kertas memerlukan 5 detik. Berapa lama SPL dengan 1.000 peubah selesai kalau dikerjakan tanpa istirahat?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Banyaknya operasi kira-kira <span class="math inline">\(\frac{2}{3} \cdot 1000^3\)</span>, yaitu sekitar 667 juta. Dikalikan 5 detik, hasilnya sekitar 3,33 miliar detik. Satu tahun berisi <span class="math inline">\(365 \cdot 24 \cdot 3600 = 31.536.000\)</span> detik, jadi waktunya sekitar 106 tahun. Di bagian praktik, komputermu akan menyelesaikannya dalam waktu kurang dari satu detik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kalender bertuliskan 106 tahun"><img src="assets/img/il09-seabad.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Balapan Gauss (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Seorang mahasiswa dengan kertas di samping sebuah komputer"><img src="assets/img/il09-balapan.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Setiap mahasiswa mengerjakan SPL yang sama di kertas: <span class="math inline">\(x + y + 2z = 7\)</span>, <span class="math inline">\(x + 2y + z = 9\)</span>, dan <span class="math inline">\(2x + 3y + 4z = 17\)</span>.</li>
 <li>Pada saat yang sama, dosen menjalankan SPL acak dengan 1.000 peubah di layar.</li>
 <li>Catat waktu orang pertama yang jawabannya benar dan waktu komputer. Hitung perbandingannya per operasi, bukan per soal.</li>
 <li>Bandingkan urutan operasi dua orang yang sama-sama benar. Apakah RREF mereka sama?</li>
 </ol>
+</div>
+</div>
 </div></div>
 </section>
 <section id="sec-praktik9" class="level2" data-number="9.5">
 <h2 data-number="9.5" class="anchored" data-anchor-id="sec-praktik9"><span class="header-section-number">9.5</span> Praktik: mesin pemecah SPL</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P09-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P09-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Fungsi yang kamu tulis di sini menjadi bahan awal Misi 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop yang menampilkan matriks dalam bentuk RREF"><img src="assets/img/il09-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-balapan" class="level3" data-number="9.5.1">
 <h3 data-number="9.5.1" class="anchored" data-anchor-id="langkah-1-balapan"><span class="header-section-number">9.5.1</span> Langkah 1: balapan</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
@@ -1258,7 +1445,12 @@ Gambar&nbsp;9.4: Kubus kecil mewakili pekerjaan untuk n peubah. Untuk 2n peubah,
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ditukar <span class="op">=</span> [jahat[<span class="dv">1</span>], jahat[<span class="dv">0</span>]]</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gauss_jordan(ditukar)[<span class="dv">0</span>][:, <span class="op">-</span><span class="dv">1</span>])          <span class="co"># [1. 1.]</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.solve([[eps, <span class="dv">1</span>], [<span class="dv">1</span>, <span class="dv">1</span>]], [<span class="dv">1</span>, <span class="dv">2</span>]))   <span class="co"># [1. 1.]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tulisan <code>1e-17</code> berarti <span class="math inline">\(10^{-17}\)</span>, dan dibaca “10 pangkat min 17”. Fungsi buatan kita menjawab <span class="math inline">\(x = 0\)</span>, padahal jawabannya 1. Kejadiannya persis seperti Contoh 9.12, hanya angka pentingnya 16. Fungsi kita selalu mengambil baris pertama yang entrinya bukan nol. Di Misi 3 bagian 1A, kamu memperbaikinya dengan pivot parsial dan membuatnya melaporkan jenis solusi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bilangan nol koma dengan banyak nol lalu angka 1, yaitu 10 pangkat min 17"><img src="assets/img/il09-nolbanyak.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="langkah-5-benarkah-pangkat-tiga" class="level3" data-number="9.5.5">
 <h3 data-number="9.5.5" class="anchored" data-anchor-id="langkah-5-benarkah-pangkat-tiga"><span class="header-section-number">9.5.5</span> Langkah 5: benarkah pangkat tiga?</h3>
@@ -1284,7 +1476,12 @@ Gambar&nbsp;9.4: Kubus kecil mewakili pekerjaan untuk n peubah. Untuk 2n peubah,
 </div></div>
 <section id="kurva-yang-melewati-semua-titik" class="level3" data-number="9.6.1">
 <h3 data-number="9.6.1" class="anchored" data-anchor-id="kurva-yang-melewati-semua-titik"><span class="header-section-number">9.6.1</span> Kurva yang melewati semua titik</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kamu punya beberapa titik dan ingin mencari kurva yang melewati semuanya. Kalau kurvanya polinom, koefisiennya adalah solusi sebuah SPL. Cara ini disebut <strong>interpolasi polinom</strong> (<em>polynomial interpolation</em>), dan akan kamu temui lagi di mata kuliah Komputasi Numerik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kurva halus yang melewati empat titik"><img src="assets/img/il09-kurva.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 9.4 (Interpolasi polinom)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(n\)</span> titik yang nilai <span class="math inline">\(x\)</span>-nya berbeda-beda, ada tepat satu polinom berderajat paling tinggi <span class="math inline">\(n - 1\)</span> yang melewati semuanya.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.10, hlm. 98–109)</span>.</p>
@@ -1331,7 +1528,12 @@ Gambar&nbsp;9.5: Lintasan <span class="math inline">\(y = 1 + 4x - x^2\)</span> 
 </section>
 <section id="menyetarakan-reaksi-kimia" class="level3" data-number="9.6.2">
 <h3 data-number="9.6.2" class="anchored" data-anchor-id="menyetarakan-reaksi-kimia"><span class="header-section-number">9.6.2</span> Menyetarakan reaksi kimia</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada reaksi kimia, atom tidak muncul dan tidak hilang. Banyaknya setiap jenis atom sebelum dan sesudah reaksi harus sama. Setiap jenis atom memberi satu persamaan, dan semua ruas kanannya nol. Jadi SPL-nya homogen.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Timbangan yang seimbang: atom sebelum dan sesudah reaksi sama banyak"><img src="assets/img/il09-atom.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.18 (Api di kompor)</span></div><div class="kotak-isi">
 <p>Gas elpiji di dapur terutama berisi propana dan butana. Saat propana terbakar, propana (<span class="math inline">\(\text{C}_3\text{H}_8\)</span>) dan oksigen (<span class="math inline">\(\text{O}_2\)</span>) menjadi karbon dioksida (<span class="math inline">\(\text{CO}_2\)</span>) dan air (<span class="math inline">\(\text{H}_2\text{O}\)</span>). Setarakan reaksinya.</p>
 <p><strong>Penyelesaian.</strong> Misalkan banyaknya molekul berturut-turut <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span>, dan <span class="math inline">\(x_4\)</span>. Hitung setiap jenis atom.</p>
@@ -1365,17 +1567,32 @@ Gambar&nbsp;9.5: Lintasan <span class="math inline">\(y = 1 + 4x - x^2\)</span> 
 <p><span class="math display">\[\begin{bmatrix} 3 &amp; 0 &amp; -1 &amp; 0 \\ 8 &amp; 0 &amp; 0 &amp; -2 \\ 0 &amp; 2 &amp; -2 &amp; -1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; -\frac{1}{4} \\ 0 &amp; 1 &amp; 0 &amp; -\frac{5}{4} \\ 0 &amp; 0 &amp; 1 &amp; -\frac{3}{4} \end{bmatrix}.\]</span></p>
 <p>Dengan <span class="math inline">\(x_4 = t\)</span>, diperoleh <span class="math inline">\(x_1 = \frac{1}{4}t\)</span>, <span class="math inline">\(x_2 = \frac{5}{4}t\)</span>, dan <span class="math inline">\(x_3 = \frac{3}{4}t\)</span>. Banyaknya molekul harus bilangan bulat positif, dan nilai <span class="math inline">\(t\)</span> terkecil yang memenuhinya adalah 4. Hasilnya <span class="math inline">\((1, 5, 3, 4)\)</span>, atau</p>
 <p><span class="math display">\[\text{C}_3\text{H}_8 + 5\,\text{O}_2 \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Cek oksigennya: 10 atom sebelum reaksi, dan <span class="math inline">\(6 + 4 = 10\)</span> atom sesudahnya. Satu molekul propana memerlukan lima molekul oksigen. Itulah sebabnya dapur harus punya ventilasi yang baik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu molekul propana dan lima molekul oksigen menjadi tiga molekul karbon dioksida dan empat molekul air"><img src="assets/img/il09-kompor.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="faktorisasi-lu-pengayaan" class="level3" data-number="9.6.3">
 <h3 data-number="9.6.3" class="anchored" data-anchor-id="faktorisasi-lu-pengayaan"><span class="header-section-number">9.6.3</span> Faktorisasi LU (pengayaan)</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Misalkan ada seratus SPL dengan matriks koefisien yang sama dan ruas kanan yang berbeda. Mengulang eliminasi seratus kali jelas boros, karena bagian yang mahal selalu sama. Eliminasinya bisa disimpan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu matriks koefisien dengan banyak ruas kanan"><img src="assets/img/il09-seratus.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 9.5 (Faktorisasi LU)</span></div><div class="kotak-isi">
 <p><strong>Faktorisasi LU</strong> (<em>LU factorization</em>) sebuah matriks persegi <span class="math inline">\(A\)</span> adalah penulisan <span class="math inline">\(A = LU\)</span>, dengan <span class="math inline">\(L\)</span> matriks segitiga bawah dan <span class="math inline">\(U\)</span> matriks segitiga atas.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.1, hlm. 509–518)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.5, hlm. 156–164)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Huruf <span class="math inline">\(L\)</span> berasal dari kata <em>lower</em> (bawah), dan <span class="math inline">\(U\)</span> dari kata <em>upper</em> (atas). Kalau eliminasi <span class="math inline">\(A\)</span> selesai tanpa menukar baris, kedua matriks itu sudah kamu hitung. <span class="math inline">\(U\)</span> adalah bentuk eselon barisnya. <span class="math inline">\(L\)</span> berisi semua pengalinya, dengan angka 1 di diagonal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks L berisi bagian bawah dengan angka 1 di diagonal, dan matriks U berisi bagian atas"><img src="assets/img/il09-lu.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 9.19 (Pengali yang disimpan)</span></div><div class="kotak-isi">
 <p>Tentukan faktorisasi LU matriks koefisien pada Contoh 3.9.</p>
 <p><strong>Penyelesaian.</strong> Di Contoh 3.9, pengali untuk baris 2 dan baris 3 pada kolom 1 adalah 2 dan 1. Pengali untuk baris 3 pada kolom 2 adalah 2. Letakkan setiap pengali di tempat entri yang dinolkannya:</p>
@@ -1411,7 +1628,12 @@ Gambar&nbsp;9.5: Lintasan <span class="math inline">\(y = 1 + 4x - x^2\)</span> 
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kopi sekarang berharga 5.800 rupiah, roti 3.600 rupiah, dan susu 2.600 rupiah. Kedua tahap itu hanya substitusi. Untuk <span class="math inline">\(n\)</span> peubah, setiap tahap memerlukan kira-kira <span class="math inline">\(n^2\)</span> operasi, jauh lebih murah daripada mengulang eliminasinya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Harga kopi, roti, dan susu yang naik"><img src="assets/img/il09-hargabaru.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 </section>

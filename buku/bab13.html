@@ -599,7 +599,39 @@ window.Quarto = {
 <li>Hasil minggu ini: kode rantai Markov atau PageRank untuk Misi 4 bagian 2A.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengenali vektor yang tidak berbelok oleh sebuah matriks</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah yang memanjang tanpa berbelok"><img src="assets/img/il13-eigen-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mencari nilai dan vektor eigen dengan persamaan karakteristik</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Persamaan determinan A minus lambda I sama dengan nol"><img src="assets/img/il13-kar-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Meramal keadaan jangka panjang sebuah rantai Markov</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matahari dan awan hujan yang saling berganti"><img src="assets/img/il13-markov-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mencari vektor eigen dengan perkalian yang diulang</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Beberapa panah yang makin mendekati satu arah"><img src="assets/img/il13-iterasi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sinta menggambar delapan panah di kaus lamanya, semuanya dari satu titik ke segala arah. Andi memegang ujung kanan atas, Dewi memegang ujung kiri bawah, dan keduanya menarik (<a href="#fig-kaus" class="quarto-xref">Gambar&nbsp;<span>13.1</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaus dengan delapan panah dari satu titik"><img src="assets/img/il13-kaus.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“Panahnya berantakan,” kata Dewi. “Yang tadinya mendatar sekarang serong.”</p>
 <p>“Tidak semuanya,” kata Sinta. “Yang mengarah ke Andi masih mengarah ke Andi. Yang tegak lurus dengannya malah tidak berubah sama sekali.”</p>
 <div id="fig-kaus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua panel dengan delapan panah dari satu titik. Di panel kanan, dua panah merah pada garis serong menjadi dua kali lebih panjang, dua panah merah yang tegak lurus tidak berubah, dan empat panah abu-abu berbelok mendekati garis serong.">
@@ -612,10 +644,20 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Hampir setiap matriks punya beberapa arah yang keras kepala seperti itu. Kalau arah itu diketahui, tingkah laku matriksnya jauh lebih mudah dibaca, juga kalau matriksnya dipakai berulang-ulang. Di bab ini kita memakainya untuk dua pertanyaan: seberapa sering hujan turun dalam jangka panjang, dan halaman web mana yang paling penting.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua garis arah yang tetap di antara panah-panah lain yang berbelok"><img src="assets/img/il13-arah.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-eigen" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="sec-eigen"><span class="header-section-number">13.1</span> Vektor yang tidak berbelok</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tarikan pada kaus Sinta adalah transformasi linear dengan matriks</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kain yang ditarik pada dua sudut dengan dua arah yang tetap"><img src="assets/img/il13-tarik.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[A = \begin{bmatrix} \frac{3}{2} &amp; \frac{1}{2} \\ \frac{1}{2} &amp; \frac{3}{2} \end{bmatrix}.\]</span></p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.1 (Nilai eigen dan vektor eigen)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n \times n\)</span>. Vektor <span class="math inline">\(\mathbf{v}\)</span> yang <strong>bukan nol</strong> disebut <strong>vektor eigen</strong> (<em>eigenvector</em>) dari <span class="math inline">\(A\)</span> jika</p>
@@ -623,7 +665,12 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 <p>untuk suatu bilangan <span class="math inline">\(\lambda\)</span>. Bilangan itu disebut <strong>nilai eigen</strong> (<em>eigenvalue</em>) dari <span class="math inline">\(A\)</span>, dan <span class="math inline">\(\mathbf{v}\)</span> disebut vektor eigen untuk <span class="math inline">\(\lambda\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, hlm. 291–300)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.1, hlm. 298–305)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Huruf <span class="math inline">\(\lambda\)</span> dibaca “lambda”. Persamaan <span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span> dibaca “A v sama dengan lambda v”. Artinya, untuk vektor yang satu ini, perkalian dengan seluruh matriks sama saja dengan perkalian dengan satu bilangan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah v dan panah Av yang searah tetapi lebih panjang"><img src="assets/img/il13-lambda.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.1 (Menguji tiga panah)</span></div><div class="kotak-isi">
 <p>Mana dari <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((1, -1)\)</span>, dan <span class="math inline">\((1, 0)\)</span> yang merupakan vektor eigen matriks kaus Sinta?</p>
 <p><strong>Penyelesaian.</strong> Kalikan masing-masing, lalu lihat apakah hasilnya kelipatan vektor semula.</p>
@@ -658,20 +705,40 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Itulah yang dilihat Sinta. Panah serong menjadi dua kali lebih panjang, dan panah yang tegak lurus dengannya tidak berubah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah serong menjadi dua kali, panah yang tegak lurus dengannya tetap, dan panah mendatar berbelok"><img src="assets/img/il13-tigapanah.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Panah serong yang panjangnya lima satuan juga tidak berbelok. Yang istimewa adalah arahnya, bukan panjangnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Beberapa panah dengan panjang berbeda pada satu garis"><img src="assets/img/il13-kelipatan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.1 (Kelipatan vektor eigen)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(\mathbf{v}\)</span> vektor eigen <span class="math inline">\(A\)</span> untuk <span class="math inline">\(\lambda\)</span> dan <span class="math inline">\(c \neq 0\)</span>, maka <span class="math inline">\(c\mathbf{v}\)</span> juga vektor eigen untuk <span class="math inline">\(\lambda\)</span>. Semua vektor eigen untuk <span class="math inline">\(\lambda\)</span> bersama vektor nol membentuk subruang, yaitu ruang null dari <span class="math inline">\(A - \lambda I\)</span>. Subruang ini disebut <strong>ruang eigen</strong> (<em>eigenspace</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.1, hlm. 291–300)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.1, hlm. 298–305)</span>.</p>
 </div></div>
 <p>Alasannya, <span class="math inline">\(A\mathbf{v} = \lambda\mathbf{v}\)</span> bisa ditulis <span class="math inline">\(A\mathbf{v} - \lambda\mathbf{v} = \mathbf{0}\)</span>, yaitu <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span>. Jadi mencari vektor eigen sama dengan mencari ruang null, dan itu sudah kamu kuasai sejak Bab 6.</p>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: vektor nol sebagai jawaban</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Vektor nol selalu memenuhi <span class="math inline">\(A\mathbf{0} = \lambda\mathbf{0}\)</span> untuk <span class="math inline">\(\lambda\)</span> berapa pun, jadi tidak memberi keterangan apa-apa. Karena itu vektor nol tidak dihitung sebagai vektor eigen. Nilai eigennya sendiri boleh nol. Kalau <span class="math inline">\(\lambda = 0\)</span>, vektor eigennya dikirim ke titik asal, dan matriksnya tidak punya invers.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik asal yang dilingkari dan tidak dihitung"><img src="assets/img/il13-nol.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="membaca-nilai-eigen" class="level3" data-number="13.1.1">
 <h3 data-number="13.1.1" class="anchored" data-anchor-id="membaca-nilai-eigen"><span class="header-section-number">13.1.1</span> Membaca nilai eigen</h3>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>Nilai eigen bercerita tentang apa yang terjadi di sepanjang arah itu. Kalau <span class="math inline">\(\lvert\lambda\rvert &gt; 1\)</span>, vektornya memanjang. Kalau <span class="math inline">\(\lvert\lambda\rvert &lt; 1\)</span>, vektornya memendek. Kalau <span class="math inline">\(\lambda\)</span> negatif, vektornya berbalik, tetapi tetap berada pada garis yang sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga akibat: memanjang untuk lambda lebih dari 1, memendek untuk lambda antara 0 dan 1, dan berbalik untuk lambda negatif"><img src="assets/img/il13-panjang.svg" alt="" width="230" height="194"><img src="assets/img/il13-pendek.svg" alt="" width="230" height="194"><img src="assets/img/il13-balik.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.2 (Eigen dari gerakan yang sudah dikenal)</span></div><div class="kotak-isi">
 <p>Tentukan vektor eigen dari empat transformasi di Bab 7 tanpa menghitung, hanya dengan membayangkan gerakannya.</p>
 <p><strong>Penyelesaian.</strong></p>
@@ -721,7 +788,12 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada putaran 90°, setiap vektor berbelok 90°, jadi tidak ada yang tetap pada garisnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah yang berbelok 90 derajat"><img src="assets/img/il13-putar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Pemburu Arah (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -732,11 +804,16 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 <div class="sim" data-sim="pemburu"></div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Kain bergambar panah (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Kain bergambar delapan panah yang ditarik dari dua sudut"><img src="assets/img/il13-kain.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Setiap meja mendapat sepotong kain yang elastis. Gambar delapan panah dari satu titik.</li>
 <li>Dua orang menarik kain pada dua sudut yang berhadapan. Orang ketiga memotret sebelum dan sesudahnya.</li>
 <li>Tandai panah yang tidak berbelok. Ukur panjangnya sebelum dan sesudah, lalu perkirakan nilai eigennya.</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Kuis Kilat: apa yang terjadi pada vektor ini?">
 <script type="application/json">
@@ -755,8 +832,18 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 </section>
 <section id="sec-karakteristik" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="sec-karakteristik"><span class="header-section-number">13.2</span> Persamaan karakteristik</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Menebak vektor lalu mengujinya tidak bisa diandalkan. Kita memerlukan cara yang pasti.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima panah tebakan yang semuanya diberi tanda tanya"><img src="assets/img/il13-tebak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Vektor eigen adalah solusi bukan nol dari <span class="math inline">\((A - \lambda I)\mathbf{v} = \mathbf{0}\)</span>. Solusi seperti itu ada hanya kalau matriks <span class="math inline">\(A - \lambda I\)</span> tidak punya invers, dan menurut Sifat 11.5 itu berarti determinannya nol. Vektornya belum diketahui, tetapi sekarang ada persamaan yang hanya memuat <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Alur dari A minus lambda I kali v sama dengan nol, ke determinan sama dengan nol, ke nilai lambda"><img src="assets/img/il13-alur.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.2 (Persamaan karakteristik)</span></div><div class="kotak-isi">
 <p>Bilangan <span class="math inline">\(\lambda\)</span> adalah nilai eigen <span class="math inline">\(A\)</span> jika dan hanya jika</p>
 <p><span class="math display">\[\det(A - \lambda I) = 0.\]</span></p>
@@ -795,29 +882,59 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 </table>
 <p>Untuk <span class="math inline">\(\lambda = 5\)</span>, matriksnya <span class="math inline">\(A - 5I = \begin{bmatrix} -3 &amp; 3 \\ 1 &amp; -1 \end{bmatrix}\)</span>. Kedua barisnya berkata <span class="math inline">\(v_1 = v_2\)</span>, jadi vektor eigennya <span class="math inline">\((1, 1)\)</span> dan semua kelipatannya.</p>
 <p>Untuk <span class="math inline">\(\lambda = 1\)</span>, matriksnya <span class="math inline">\(A - I = \begin{bmatrix} 1 &amp; 3 \\ 1 &amp; 3 \end{bmatrix}\)</span>. Barisnya berkata <span class="math inline">\(v_1 = -3v_2\)</span>, jadi vektor eigennya <span class="math inline">\((3, -1)\)</span> dan semua kelipatannya.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Cek: <span class="math inline">\(A(1, 1) = (5, 5)\)</span> dan <span class="math inline">\(A(3, -1) = (6 - 3,\ 3 - 4) = (3, -1)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah (1, 1) menjadi lima kali lebih panjang, sedangkan panah (3, −1) tetap"><img src="assets/img/il13-lima.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kedua baris <span class="math inline">\(A - \lambda I\)</span> selalu saling kelipatan. Itu memang tujuannya, karena determinannya sudah dibuat nol. Kalau kedua barismu tidak saling kelipatan, <span class="math inline">\(\lambda\)</span> yang kamu pakai keliru.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris pertama minus 3 dan 3 adalah minus tiga kali baris kedua 1 dan minus 1"><img src="assets/img/il13-duabaris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.3 (Dua pemeriksaan cepat)</span></div><div class="kotak-isi">
 <p>Persamaan karakteristik matriks <span class="math inline">\(\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\)</span> adalah</p>
 <p><span class="math display">\[\lambda^2 - (a + d)\lambda + (ad - bc) = 0.\]</span></p>
 <p>Karena itu jumlah kedua nilai eigennya <span class="math inline">\(a + d\)</span>, dan hasil kalinya <span class="math inline">\(\det A\)</span>.</p>
 <p>Sumber: diturunkan dari Sifat 13.2.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Bilangan <span class="math inline">\(a + d\)</span>, yaitu jumlah entri diagonal, disebut <strong>trace</strong> dan ditulis <span class="math inline">\(\operatorname{tr} A\)</span>. Pada Contoh 13.3, jumlahnya <span class="math inline">\(5 + 1 = 6 = 2 + 4\)</span> dan hasil kalinya <span class="math inline">\(5 \cdot 1 = 5 = \det A\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Diagonal 2 dan 4 berjumlah 6, sama dengan jumlah nilai eigen 5 dan 1"><img src="assets/img/il13-trace.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.4 (Nilai eigen negatif)</span></div><div class="kotak-isi">
 <p>Tentukan nilai dan vektor eigen dari <span class="math inline">\(\begin{bmatrix} 1 &amp; 4 \\ 1 &amp; 1 \end{bmatrix}\)</span>, lalu jelaskan arti nilai yang negatif.</p>
 <p><strong>Penyelesaian.</strong> Trace-nya 2 dan determinannya <span class="math inline">\(-3\)</span>, jadi <span class="math inline">\(\lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1) = 0\)</span>. Nilai eigennya 3 dan <span class="math inline">\(-1\)</span>.</p>
 <p>Untuk <span class="math inline">\(\lambda = 3\)</span>, baris pertama <span class="math inline">\(A - 3I\)</span> adalah <span class="math inline">\((-2, 4)\)</span>, jadi <span class="math inline">\(v_1 = 2v_2\)</span> dan vektor eigennya <span class="math inline">\((2, 1)\)</span>. Untuk <span class="math inline">\(\lambda = -1\)</span>, baris pertama <span class="math inline">\(A + I\)</span> adalah <span class="math inline">\((2, 4)\)</span>, jadi <span class="math inline">\(v_1 = -2v_2\)</span> dan vektor eigennya <span class="math inline">\((2, -1)\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Nilai <span class="math inline">\(-1\)</span> berarti <span class="math inline">\((2, -1)\)</span> dikirim ke <span class="math inline">\((-2, 1)\)</span>. Panjangnya tetap dan arahnya berbalik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah (2, −1) berbalik menjadi (−2, 1) pada garis yang sama"><img src="assets/img/il13-minus.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.5 (Putaran tidak punya arah tetap)</span></div><div class="kotak-isi">
 <p>Buktikan dengan persamaan karakteristik bahwa putaran 90° tidak punya nilai eigen real.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Matriksnya <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>, dengan trace 0 dan determinan 1. Persamaannya <span class="math inline">\(\lambda^2 + 1 = 0\)</span>. Kuadrat bilangan real tidak pernah <span class="math inline">\(-1\)</span>, jadi tidak ada <span class="math inline">\(\lambda\)</span> real yang memenuhi. Ini cocok dengan Contoh 13.2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kurva lambda kuadrat tambah 1 tidak pernah menyentuh sumbu mendatar"><img src="assets/img/il13-takpotong.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.6 (Hanya satu arah)</span></div><div class="kotak-isi">
 <p>Tentukan nilai dan vektor eigen dari geser miring <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Persamaannya <span class="math inline">\((1 - \lambda)^2 = 0\)</span>, jadi satu-satunya nilai eigen adalah 1. Matriks <span class="math inline">\(A - I = \begin{bmatrix} 0 &amp; 3 \\ 0 &amp; 0 \end{bmatrix}\)</span> berkata <span class="math inline">\(v_2 = 0\)</span>, jadi vektor eigennya hanya kelipatan <span class="math inline">\((1, 0)\)</span>. Matriks <span class="math inline">\(2 \times 2\)</span> tidak selalu punya dua arah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pada geser miring, hanya panah mendatar yang tidak berbelok"><img src="assets/img/il13-satuarah.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Untuk matriks yang lebih besar, persamaannya berderajat lebih tinggi dan biasanya dikerjakan komputer. Satu jenis matriks tetap mudah.</p>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.4 (Nilai eigen matriks segitiga)</span></div><div class="kotak-isi">
@@ -826,23 +943,48 @@ Gambar&nbsp;13.1: Kiri: kaus sebelum ditarik. Kanan: setelah ditarik. Panah mera
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.7 (Tiga nilai eigen tanpa menghitung)</span></div><div class="kotak-isi">
 <p>Tentukan nilai eigen dari <span class="math inline">\(\begin{bmatrix} 2 &amp; 7 &amp; 1 \\ 0 &amp; -1 &amp; 4 \\ 0 &amp; 0 &amp; 5 \end{bmatrix}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Matriks <span class="math inline">\(A - \lambda I\)</span> juga segitiga, jadi determinannya <span class="math inline">\((2 - \lambda)(-1 - \lambda)(5 - \lambda)\)</span> menurut Sifat 11.3. Hasil kali itu nol kalau <span class="math inline">\(\lambda\)</span> sama dengan 2, <span class="math inline">\(-1\)</span>, atau 5.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks segitiga dengan diagonal 2, minus 1, dan 5"><img src="assets/img/il13-segitiga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: mereduksi baris sebelum mencari nilai eigen</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>OBE menjaga solusi SPL, tetapi mengubah nilai eigen. Bentuk eselon <span class="math inline">\(\begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> punya diagonal 2 dan <span class="math inline">\(\frac{5}{2}\)</span>, padahal nilai eigen matriksnya 5 dan 1. Pakai OBE hanya setelah <span class="math inline">\(\lambda\)</span> diketahui, yaitu untuk mencari vektornya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks asal punya nilai eigen 5 dan 1, sedangkan diagonal bentuk eselonnya 2 dan dua setengah"><img src="assets/img/il13-obe.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-markov" class="level2" data-number="13.3">
 <h2 data-number="13.3" class="anchored" data-anchor-id="sec-markov"><span class="header-section-number">13.3</span> Hujan dalam jangka panjang</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani mencatat cuaca di depan kosnya di Batam selama beberapa bulan. Ia menemukan pola sederhana. Kalau hari ini kering, peluang besok kering 0,7. Kalau hari ini hujan, peluang besok hujan 0,5. Angka-angka ini rekaan, tetapi caranya sama untuk data sungguhan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matahari dan awan hujan dengan peluang berganti 0,3 dan 0,5"><img src="assets/img/il13-cuaca.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[P = \begin{bmatrix} 0{,}7 &amp; 0{,}5 \\ 0{,}3 &amp; 0{,}5 \end{bmatrix}\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kolom pertama menjawab “kalau hari ini kering”, dan kolom kedua “kalau hari ini hujan”. Baris pertama peluang besok kering, dan baris kedua peluang besok hujan. Setiap kolom berjumlah 1, karena besok pasti salah satu dari keduanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks peluang dengan kolom untuk cuaca hari ini dan baris untuk cuaca besok"><img src="assets/img/il13-tabelcuaca.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.2 (Rantai Markov)</span></div><div class="kotak-isi">
 <p><strong>Vektor peluang</strong> (<em>probability vector</em>) adalah vektor dengan komponen yang tidak negatif dan berjumlah 1. <strong>Matriks transisi</strong> (<em>transition matrix</em>) adalah matriks persegi yang setiap kolomnya vektor peluang. <strong>Rantai Markov</strong> (<em>Markov chain</em>) adalah barisan vektor peluang dengan</p>
 <p><span class="math display">\[\mathbf{x}_{k+1} = P\mathbf{x}_k.\]</span></p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 5.5, hlm. 329–340)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.9, hlm. 359–372)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(\mathbf{x}_k\)</span> dibaca “x k”, yaitu keadaan setelah <span class="math inline">\(k\)</span> langkah. Cirinya, keadaan besok hanya bergantung pada keadaan hari ini, tidak pada hari-hari sebelumnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga keadaan berantai, yaitu hari ini, besok, dan lusa, dihubungkan perkalian dengan P"><img src="assets/img/il13-rantai.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.8 (Besok, lusa, dan seterusnya)</span></div><div class="kotak-isi">
 <p>Hari ini hujan. Berapa peluang hujan besok, lusa, dan hari-hari berikutnya?</p>
 <p><strong>Penyelesaian.</strong> Hari ini pasti hujan, jadi <span class="math inline">\(\mathbf{x}_0 = (0, 1)\)</span>. Kalikan dengan <span class="math inline">\(P\)</span> berulang-ulang. Untuk lusa, peluang hujannya <span class="math inline">\(0{,}3 \cdot 0{,}5 + 0{,}5 \cdot 0{,}5 = 0{,}4\)</span>.</p>
@@ -904,18 +1046,33 @@ Gambar&nbsp;13.2: Peluang hujan dari hari ke hari untuk dua permulaan yang berbe
 <p>Tentukan keadaan tunak cuaca di depan kos Rani.</p>
 <p><strong>Penyelesaian.</strong> Selesaikan <span class="math inline">\((P - I)\mathbf{q} = \mathbf{0}\)</span> dengan <span class="math inline">\(P - I = \begin{bmatrix} -0{,}3 &amp; 0{,}5 \\ 0{,}3 &amp; -0{,}5 \end{bmatrix}\)</span>. Barisnya berkata <span class="math inline">\(0{,}3q_1 = 0{,}5q_2\)</span>, jadi <span class="math inline">\(q_1 : q_2\)</span> sama dengan <span class="math inline">\(5 : 3\)</span>. Supaya jumlahnya 1, keduanya dibagi 8:</p>
 <p><span class="math display">\[\mathbf{q} = \left(\frac{5}{8}, \frac{3}{8}\right) = (0{,}625;\ 0{,}375).\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dalam jangka panjang, 37,5 persen harinya hujan, atau sekitar 137 hari dalam setahun. Cuaca hari ini tidak memengaruhi angka itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dari delapan hari, lima hari cerah dan tiga hari hujan"><img src="assets/img/il13-limatiga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="seberapa-cepat-cuaca-hari-ini-dilupakan" class="level3" data-number="13.3.1">
 <h3 data-number="13.3.1" class="anchored" data-anchor-id="seberapa-cepat-cuaca-hari-ini-dilupakan"><span class="header-section-number">13.3.1</span> Seberapa cepat cuaca hari ini dilupakan</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks <span class="math inline">\(P\)</span> punya nilai eigen kedua. Trace-nya <span class="math inline">\(1{,}2\)</span>, dan salah satu nilai eigennya 1, jadi yang satunya <span class="math inline">\(0{,}2\)</span>. Vektor eigennya <span class="math inline">\((1, -1)\)</span>. Angka kedua ini ternyata mengatur kecepatannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang yang setiap langkahnya menjadi 0,2 kali sebelumnya"><img src="assets/img/il13-lupa.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.10 (Memecah hari ini menjadi dua arah)</span></div><div class="kotak-isi">
 <p>Tulis <span class="math inline">\(\mathbf{x}_0 = (0, 1)\)</span> sebagai kombinasi kedua vektor eigen, lalu tentukan peluang hujan pada hari ke-<span class="math inline">\(k\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kombinasinya <span class="math inline">\((0, 1) = \left(\frac{5}{8}, \frac{3}{8}\right) - \frac{5}{8}(1, -1)\)</span>. Setiap perkalian dengan <span class="math inline">\(P\)</span> mengalikan bagian pertama dengan 1 dan bagian kedua dengan <span class="math inline">\(0{,}2\)</span>. Setelah <span class="math inline">\(k\)</span> hari,</p>
 <p><span class="math display">\[\mathbf{x}_k = \left(\frac{5}{8}, \frac{3}{8}\right) - \frac{5}{8}(0{,}2)^k(1, -1).\]</span></p>
 <p>Jadi peluang hujannya <span class="math inline">\(\frac{3}{8} + \frac{5}{8}(0{,}2)^k\)</span>. Untuk <span class="math inline">\(k = 2\)</span> hasilnya <span class="math inline">\(0{,}375 + 0{,}025 = 0{,}4\)</span>, sama dengan Contoh 13.8. Pengaruh cuaca hari ini tinggal seperlima setiap hari, sehingga setelah empat hari hampir tidak terasa.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Cara ini berlaku umum. Pecah vektor awalnya menurut vektor eigen, lalu kalikan setiap bagian dengan pangkat nilai eigennya. Perkalian matriks yang diulang-ulang berubah menjadi perpangkatan bilangan biasa.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu vektor dipecah menjadi dua arah eigen, masing-masing dikali pangkat nilai eigennya"><img src="assets/img/il13-pecah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Ramalan Rani (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Ubah cuaca hari ini dari hujan menjadi kering. Bagian mana dari grafik yang berubah, dan bagian mana yang tetap?</li>
@@ -931,12 +1088,22 @@ Gambar&nbsp;13.2: Peluang hujan dari hari ke hari untuk dua permulaan yang berbe
 </section>
 <section id="sec-pangkat" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="sec-pangkat"><span class="header-section-number">13.4</span> Mencari vektor eigen dengan mengalikan terus</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada rantai Markov, perkalian berulang membawa vektor apa pun ke vektor eigen untuk nilai eigen terbesar. Hal yang sama terjadi pada matriks lain, asalkan panjangnya dijaga.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah-panah yang setiap langkahnya makin mendekati satu arah"><img src="assets/img/il13-iterasi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.6 (Iterasi pangkat)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> punya <span class="math inline">\(n\)</span> vektor eigen yang bebas linear, dan satu nilai eigennya, <span class="math inline">\(\lambda_1\)</span>, punya nilai mutlak yang paling besar. Untuk hampir semua vektor awal, barisan <span class="math inline">\(A\mathbf{x}_0, A^2\mathbf{x}_0, A^3\mathbf{x}_0, \dots\)</span> makin searah dengan vektor eigen untuk <span class="math inline">\(\lambda_1\)</span>. Cara ini disebut <strong>iterasi pangkat</strong> (<em>power method</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.2, hlm. 519–527)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 5.8, hlm. 353–358)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Alasannya sama dengan Contoh 13.10. Setelah banyak perkalian, bagian dengan nilai eigen terbesar mengalahkan yang lain. Kecepatannya ditentukan oleh perbandingan nilai eigen kedua dengan yang terbesar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang 5 pangkat k tumbuh cepat, sedangkan batang 1 pangkat k tetap"><img src="assets/img/il13-menang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.11 (Empat langkah menuju arahnya)</span></div><div class="kotak-isi">
 <p>Kerjakan iterasi pangkat pada <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> dari <span class="math inline">\((1, 0)\)</span>. Setelah setiap langkah, bagi hasilnya dengan komponen terbesarnya.</p>
 <p><strong>Penyelesaian.</strong> Hasil setiap langkah menjadi <span class="math inline">\(\mathbf{x}\)</span> pada langkah berikutnya.</p>
@@ -988,14 +1155,29 @@ Gambar&nbsp;13.3: Vektor awal (1, 0) dan hasil empat langkah pertama. Setiap lan
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Iterasi pangkat hanya memerlukan perkalian matriks dengan vektor. Karena itu cara ini masih bisa dipakai untuk matriks dengan jutaan baris, asalkan sebagian besar entrinya nol. Persamaan karakteristik tidak bisa dipakai sebesar itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks besar yang sebagian besar entrinya kosong, dikali satu vektor"><img src="assets/img/il13-jarang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kata <em>eigen</em> berasal dari bahasa Jerman dan artinya “milik sendiri”. David Hilbert memakai istilah <em>Eigenwert</em> pada tahun 1904. Dalam bahasa Inggris, namanya sempat bermacam-macam, antara lain <em>characteristic value</em>, <em>latent root</em>, dan <em>proper value</em> <span class="citation" data-cites="miller-eigen">(<a href="bab01.html#ref-miller-eigen" role="doc-biblioref">Miller, t.t.</a>)</span>. Yang bertahan justru istilah yang separuhnya tidak diterjemahkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kata eigen dengan artinya, milik sendiri"><img src="assets/img/il13-kata.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-praktik13" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="sec-praktik13"><span class="header-section-number">13.5</span> Praktik: elips, cuaca, dan peringkat</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P13-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P13-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop yang menampilkan lingkaran berubah menjadi elips"><img src="assets/img/il13-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-eigen-di-numpy" class="level3" data-number="13.5.1">
 <h3 data-number="13.5.1" class="anchored" data-anchor-id="langkah-1-eigen-di-numpy"><span class="header-section-number">13.5.1</span> Langkah 1: eigen di NumPy</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1096,7 +1278,12 @@ Gambar&nbsp;13.3: Vektor awal (1, 0) dan hasil empat langkah pertama. Setiap lan
 </div></div>
 <section id="diagonalisasi" class="level3" data-number="13.6.1">
 <h3 data-number="13.6.1" class="anchored" data-anchor-id="diagonalisasi"><span class="header-section-number">13.6.1</span> Diagonalisasi</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kalau matriks <span class="math inline">\(2 \times 2\)</span> punya dua arah eigen, kedua arah itu bisa dijadikan basis. Dalam basis itu, matriksnya hanya memanjangkan dan memendekkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks A ditulis sebagai Q kali D kali Q invers dengan D diagonal"><img src="assets/img/il13-qdq.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.7 (Diagonalisasi)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks <span class="math inline">\(n \times n\)</span> dengan <span class="math inline">\(n\)</span> vektor eigen yang bebas linear. Jika <span class="math inline">\(Q\)</span> matriks yang kolomnya vektor-vektor eigen itu dan <span class="math inline">\(D\)</span> matriks diagonal yang berisi nilai eigennya dengan urutan yang sama, maka</p>
 <p><span class="math display">\[A = QDQ^{-1} \qquad \text{dan} \qquad A^k = QD^kQ^{-1}.\]</span></p>
@@ -1113,8 +1300,18 @@ Gambar&nbsp;13.3: Vektor awal (1, 0) dan hasil empat langkah pertama. Setiap lan
 </section>
 <section id="pagerank" class="level3" data-number="13.6.2">
 <h3 data-number="13.6.2" class="anchored" data-anchor-id="pagerank"><span class="header-section-number">13.6.2</span> PageRank</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Mesin pencari harus memutuskan halaman mana yang ditampilkan lebih dahulu. Gagasan PageRank: sebuah halaman penting kalau halaman yang penting menautkan kepadanya. Kedengarannya berputar-putar, tetapi itulah bentuk persamaan eigen.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu halaman web yang ditautkan oleh tiga halaman lain"><img src="assets/img/il13-halaman.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Bayangkan seorang pengunjung yang terus menekan tautan secara acak. Kalau sebuah halaman punya 3 tautan, masing-masing dipilih dengan peluang <span class="math inline">\(\frac{1}{3}\)</span>. Perpindahannya rantai Markov, dan skor setiap halaman adalah keadaan tunaknya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu halaman dengan tiga tautan yang peluangnya masing-masing sepertiga"><img src="assets/img/il13-sepertiga.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.13 (Tiga halaman)</span></div><div class="kotak-isi">
 <p>Halaman Andi menautkan ke halaman Dewi dan halaman Sinta. Halaman Dewi menautkan ke halaman Sinta. Halaman Sinta menautkan ke halaman Andi (<a href="#fig-web" class="quarto-xref">Gambar&nbsp;<span>13.4</span></a>). Halaman mana yang paling penting?</p>
 <p><strong>Penyelesaian.</strong> Dengan urutan Andi, Dewi, Sinta, matriks tautannya</p>
@@ -1131,20 +1328,35 @@ Gambar&nbsp;13.4: Tautan di antara tiga halaman. Angka pada panah adalah peluang
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jaringan yang sebenarnya punya halaman buntu dan kelompok halaman yang terpisah, sehingga keadaan tunaknya bisa lebih dari satu. Jalan keluarnya, dengan peluang <span class="math inline">\(d = 0{,}85\)</span> pengunjung menekan tautan, dan dengan peluang <span class="math inline">\(0{,}15\)</span> ia melompat ke halaman acak:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pengunjung menekan tautan dengan peluang 0,85 atau melompat dengan peluang 0,15"><img src="assets/img/il13-lompat.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[G = dL + \frac{1 - d}{n}J,\]</span></p>
 <p>dengan <span class="math inline">\(J\)</span> matriks <span class="math inline">\(n \times n\)</span> yang semua entrinya 1. Bilangan <span class="math inline">\(d\)</span> disebut <strong>faktor redaman</strong> (<em>damping factor</em>). Semua entri <span class="math inline">\(G\)</span> positif, jadi Sifat 13.5 menjamin satu keadaan tunak <span class="citation" data-cites="bryan2006">(<a href="bab01.html#ref-bryan2006" role="doc-biblioref">Bryan dan Leise 2006</a>)</span>.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.14 (Dengan faktor redaman)</span></div><div class="kotak-isi">
 <p>Hitung skor ketiga halaman pada Contoh 13.13 dengan <span class="math inline">\(d = 0{,}85\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Karena <span class="math inline">\(x_1 + x_2 + x_3 = 1\)</span>, suku kedua menambahkan <span class="math inline">\(\frac{0{,}15}{3} = 0{,}05\)</span> ke setiap halaman:</p>
 <p><span class="math display">\[\begin{aligned} x_1 &amp;= 0{,}05 + 0{,}85x_3 \\ x_2 &amp;= 0{,}05 + 0{,}425x_1 \\ x_3 &amp;= 0{,}05 + 0{,}425x_1 + 0{,}85x_2. \end{aligned}\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Solusinya sekitar <span class="math inline">\((0{,}388;\ 0{,}215;\ 0{,}397)\)</span>. Sekarang Sinta sedikit di atas Andi, karena ia ditautkan dari dua halaman.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Skor Andi 0,388, Dewi 0,215, dan Sinta 0,397"><img src="assets/img/il13-skor.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Judul artikel rujukannya menyebut vektor eigen seharga 25 miliar dolar. Itu perkiraan nilai Google ketika mulai dijual di bursa pada tahun 2004 <span class="citation" data-cites="bryan2006">(<a href="bab01.html#ref-bryan2006" role="doc-biblioref">Bryan dan Leise 2006</a>)</span>.</p>
 </section>
 <section id="matriks-simetris" class="level3" data-number="13.6.3">
 <h3 data-number="13.6.3" class="anchored" data-anchor-id="matriks-simetris"><span class="header-section-number">13.6.3</span> Matriks simetris</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kaus Sinta punya dua arah eigen yang saling tegak lurus. Itu terjadi karena matriksnya simetris.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Elips dengan dua sumbu yang saling tegak lurus"><img src="assets/img/il13-simetris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.8 (Eigen matriks simetris)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(A^T = A\)</span>, semua nilai eigen <span class="math inline">\(A\)</span> real, vektor eigen untuk nilai eigen yang berbeda saling tegak lurus, dan <span class="math inline">\(A\)</span> selalu bisa didiagonalkan.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 7.2, hlm. 408–415)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.1, hlm. 443–448)</span>.</p>

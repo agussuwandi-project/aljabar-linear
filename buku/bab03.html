@@ -601,6 +601,33 @@ window.Quarto = {
 <li>Hasil minggu ini: Misi 1 bagian 2A (pencari harga) dan 2B (detektif SPL) mulai dikerjakan, dan Kuis 1 dibuka di Edlink. Seluruh Misi 1 dikumpulkan pada akhir minggu ke-4.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengubah cerita menjadi SPL dan matriks diperbesar</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua struk dengan total 8 dan 20, tanpa harga satuan"><img src="assets/img/il03-struk-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memakai operasi baris elementer tanpa mengubah solusinya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks diperbesar sebelum dan sesudah satu operasi baris, dengan nol di kiri bawah"><img src="assets/img/il03-obe-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menyelesaikan SPL dengan eliminasi Gauss</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bentuk eselon baris yang menurun seperti tangga"><img src="assets/img/il03-tangga-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membedakan tiga jenis solusi dan menggambarnya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua garis berpotongan, sejajar, dan berimpit"><img src="assets/img/il03-tiga-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
 <p>Andi dan Dewi baru kembali dari kantin. Struk mereka hanya memuat nama barang dan total bayar. Andi membeli satu es teh dan dua gorengan seharga 8 ribu rupiah. Dewi membeli tiga es teh dan empat gorengan seharga 20 ribu rupiah (<a href="#fig-struk" class="quarto-xref">Gambar&nbsp;<span>3.1</span></a>). Berapa harga satu es teh, dan berapa harga satu gorengan?</p>
 <div id="fig-struk" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua struk bersebelahan. Struk Andi: 1 es teh, 2 gorengan, total 8. Struk Dewi: 3 es teh, 4 gorengan, total 20. Harga satuan ditulis dengan tanda tanya.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -612,24 +639,44 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Di Bab 2, harga barang diketahui dan total belanjanya dihitung. Sekarang pertanyaannya dibalik: totalnya diketahui, dan harganya dicari. Kamu bisa mencoba menebak. Kalau es teh berharga 3 ribu dan gorengan 2,5 ribu, struk Andi cocok, karena totalnya memang 8 ribu. Sayangnya struk Dewi tidak cocok, karena totalnya menjadi 19 ribu. Menebak satu per satu akan melelahkan, apalagi kalau barangnya ada sepuluh. Bab ini memberi cara yang pasti.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bab 2 berjalan dari harga ke total, sedangkan Bab 3 berjalan dari total ke harga"><img src="assets/img/il03-balik.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Ada satu teka-teki lagi yang akan kita selesaikan di tengah bab. Sebuah kotak berisi pensil dan pulpen, dan tiga saksi memberi keterangan.</p>
 <ul>
 <li>Saksi 1 berkata, “Jumlah pensil dan pulpennya 10.”</li>
 <li>Saksi 2 berkata, “Pulpennya dua lebih banyak daripada pensilnya.”</li>
 <li>Saksi 3 berkata, “Dua kali banyaknya pensil ditambah banyaknya pulpen sama dengan 17.”</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Paling sedikit satu saksi keliru. Bisakah kita membuktikannya tanpa membuka kotak? Bisakah kita tahu siapa yang keliru? Tulis dulu dugaanmu. Jawabannya ada di Subbab <a href="#sec-jenis-solusi" class="quarto-xref"><span>3.4</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga saksi dengan keterangannya masing-masing di belakang sebuah kotak tertutup"><img src="assets/img/il03-kotaksaksi.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-spl" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-spl"><span class="header-section-number">3.1</span> Persamaan linear dan SPL</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Misalkan <span class="math inline">\(x\)</span> adalah harga satu es teh dan <span class="math inline">\(y\)</span> adalah harga satu gorengan, keduanya dalam ribu rupiah. Besaran yang nilainya belum diketahui seperti ini disebut <strong>peubah</strong> (<em>variable</em>). Struk Andi berkata <span class="math inline">\(x + 2y = 8\)</span>, dan struk Dewi berkata <span class="math inline">\(3x + 4y = 20\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Segelas es teh diberi nama x, dan sepotong gorengan diberi nama y"><img src="assets/img/il03-peubah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.1 (Persamaan linear)</span></div><div class="kotak-isi">
 <p><strong>Persamaan linear</strong> (<em>linear equation</em>) dalam peubah <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> adalah persamaan yang dapat ditulis sebagai</p>
 <p><span class="math display">\[a_1x_1 + a_2x_2 + \cdots + a_nx_n = b,\]</span></p>
 <p>dengan <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> dan <span class="math inline">\(b\)</span> bilangan yang diketahui, dan <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> tidak semuanya nol. Bilangan <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> disebut <strong>koefisien</strong> (<em>coefficient</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 8.3, hlm. 152–158)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada persamaan linear, setiap peubah hanya dikali dengan sebuah bilangan, lalu semuanya dijumlahkan. Peubahnya tidak dipangkatkan, tidak dikalikan dengan peubah lain, dan tidak berada di dalam akar atau di penyebut. Kalau peubahnya hanya dua atau tiga, kita biasanya menulis <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, dan <span class="math inline">\(z\)</span> supaya lebih ringkas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Suku yang linear: 3x, −2y, dan 0,5z. Suku yang bukan linear: y kuadrat, x kali y, dan 1 per x"><img src="assets/img/il03-bentuklinear.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.1 (Linear atau bukan)</span></div><div class="kotak-isi">
 <p>Manakah yang merupakan persamaan linear: (i) <span class="math inline">\(3x - 2y = 7\)</span>, (ii) <span class="math inline">\(y = 4x + 1\)</span>, (iii) <span class="math inline">\(x + y^2 = 5\)</span>, (iv) <span class="math inline">\(xy = 12\)</span>, dan (v) <span class="math inline">\(\dfrac{1}{x} + y = 3\)</span>?</p>
 <p><strong>Penyelesaian.</strong></p>
@@ -653,11 +700,21 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <li>Untuk <span class="math inline">\((2, 3)\)</span>: <span class="math inline">\(2 + 2 \cdot 3 = 8\)</span> cocok dengan persamaan pertama, tetapi <span class="math inline">\(3 \cdot 2 + 4 \cdot 3 = 18\)</span> tidak sama dengan 20. Jadi <span class="math inline">\((2, 3)\)</span> bukan solusi.</li>
 <li>Untuk <span class="math inline">\((4, 2)\)</span>: <span class="math inline">\(4 + 2 \cdot 2 = 8\)</span> dan <span class="math inline">\(3 \cdot 4 + 4 \cdot 2 = 20\)</span>. Kedua persamaan terpenuhi, jadi <span class="math inline">\((4, 2)\)</span> adalah solusi.</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Memenuhi satu persamaan saja belum cukup. Di sini calon jawabannya sudah diberikan. Pertanyaan berikutnya adalah bagaimana menemukannya sendiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik (2, 3) cocok dengan struk Andi tetapi tidak dengan struk Dewi. Titik (4, 2) cocok dengan keduanya"><img src="assets/img/il03-periksa.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="dari-spl-ke-matriks" class="level3" data-number="3.1.1">
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="dari-spl-ke-matriks"><span class="header-section-number">3.1.1</span> Dari SPL ke matriks</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Ruas kiri struk Andi, yaitu <span class="math inline">\(1 \cdot x + 2 \cdot y\)</span>, adalah hasil kali titik baris <span class="math inline">\((1, 2)\)</span> dan vektor <span class="math inline">\((x, y)\)</span>. Ruas kiri struk Dewi adalah hasil kali titik baris <span class="math inline">\((3, 4)\)</span> dan vektor yang sama. Menurut Definisi 2.5, kedua hasil kali titik itu dapat ditulis sebagai satu perkalian matriks:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks A dikali vektor x sama dengan vektor b. Baris pertama memberi 1 kali x ditambah 2 kali y sama dengan 8"><img src="assets/img/il03-bariskaliharga.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 8 \\ 20 \end{bmatrix}.\]</span></p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.3 (Bentuk matriks dan matriks diperbesar)</span></div><div class="kotak-isi">
 <p>SPL dengan <span class="math inline">\(m\)</span> persamaan dan <span class="math inline">\(n\)</span> peubah dapat ditulis sebagai <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>. Matriks <span class="math inline">\(A\)</span> yang berukuran <span class="math inline">\(m \times n\)</span> berisi semua koefisiennya dan disebut <strong>matriks koefisien</strong> (<em>coefficient matrix</em>). Vektor <span class="math inline">\(\mathbf{x}\)</span> berisi peubahnya, dan vektor <span class="math inline">\(\mathbf{b}\)</span> berisi ruas kanannya.</p>
@@ -666,7 +723,12 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 </div></div>
 <p>Lambang <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> dibaca “A kali vektor x sama dengan vektor b”. Lambang <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span> dibaca “matriks A diperbesar dengan b”. Untuk struk Andi dan Dewi,</p>
 <p><span class="math display">\[\left[A \mid \mathbf{b}\right] = \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 3 &amp; 4 &amp; 20 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Garis tegaknya hanya pemisah, pengganti tanda sama dengan. Setiap baris adalah satu persamaan, dan setiap kolom di sebelah kiri garis adalah milik satu peubah. Nama peubahnya tidak ditulis lagi, karena letak kolom sudah memberi tahu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks diperbesar dengan kolom x, kolom y, dan garis tegak merah sebagai pengganti tanda sama dengan"><img src="assets/img/il03-diperbesar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.3 (Dari cerita ke matriks diperbesar)</span></div><div class="kotak-isi">
 <p>Tiga orang berbelanja kopi, roti, dan susu di toko yang sama. Belanjaan pertama berisi 1 kopi, 1 roti, dan 1 susu seharga 10 ribu rupiah. Belanjaan kedua berisi 2 kopi, 3 roti, dan 1 susu seharga 21 ribu rupiah. Belanjaan ketiga berisi 1 kopi, 3 roti, dan 4 susu seharga 22 ribu rupiah. Tulis SPL, bentuk <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>, dan matriks diperbesarnya.</p>
 <p><strong>Penyelesaian.</strong> Misalkan <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, dan <span class="math inline">\(z\)</span> adalah harga satu kopi, satu roti, dan satu susu dalam ribu rupiah. Setiap belanjaan memberi satu persamaan: <span class="math inline">\(x + y + z = 10\)</span>, <span class="math inline">\(2x + 3y + z = 21\)</span>, dan <span class="math inline">\(x + 3y + 4z = 22\)</span>. Jadi</p>
@@ -681,16 +743,31 @@ Gambar&nbsp;3.1: Dua struk kantin tanpa harga satuan. Sumber: dibuat penulis, da
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.5 (Dari matriks diperbesar ke SPL)</span></div><div class="kotak-isi">
 <p>Tulis SPL dari matriks diperbesar <span class="math inline">\(\left[\begin{array}{cc|c} 2 &amp; -1 &amp; 4 \\ 0 &amp; 4 &amp; 8 \end{array}\right]\)</span>, lalu tentukan solusinya.</p>
 <p><strong>Penyelesaian.</strong> Baris 1 berarti <span class="math inline">\(2x - y = 4\)</span>, dan baris 2 berarti <span class="math inline">\(4y = 8\)</span>. Baris 2 hanya memuat satu peubah, jadi langsung diperoleh <span class="math inline">\(y = 2\)</span>. Masukkan ke baris 1: <span class="math inline">\(2x - 2 = 4\)</span>, jadi <span class="math inline">\(x = 3\)</span>. Solusinya <span class="math inline">\((3, 2)\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Perhatikan betapa mudahnya SPL ini, karena entri kiri bawahnya nol. Angka nol itulah yang akan kita kejar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Entri nol di kiri bawah disorot, sehingga baris 2 tinggal memuat y"><img src="assets/img/il03-nolkiri.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: urutan peubah tidak sama di setiap baris</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Persamaan <span class="math inline">\(2x + 3y = 7\)</span> dan <span class="math inline">\(5y + x = 9\)</span> sering langsung disalin menjadi baris <span class="math inline">\((2, 3 \mid 7)\)</span> dan <span class="math inline">\((5, 1 \mid 9)\)</span>. Baris kedua itu keliru, karena koefisien <span class="math inline">\(x\)</span> masuk ke kolom <span class="math inline">\(y\)</span>. Susun dulu setiap persamaan dengan urutan peubah yang sama, sehingga baris keduanya menjadi <span class="math inline">\((1, 5 \mid 9)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kiri: koefisien x dan y tertukar kolomnya, diberi tanda silang. Kanan: urutannya sudah sama, diberi tanda centang"><img src="assets/img/il03-urutan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-obe" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="sec-obe"><span class="header-section-number">3.2</span> Operasi baris elementer</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>SPL pada Contoh 3.5 mudah karena baris terakhirnya hanya memuat satu peubah. Rencana kita sederhana: ubah SPL apa pun menjadi SPL yang semudah itu, tanpa mengubah solusinya. Ada tiga tindakan yang aman.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks penuh berubah menjadi matriks berbentuk tangga dengan nol di bawahnya"><img src="assets/img/il03-rencana.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.4 (Operasi baris elementer)</span></div><div class="kotak-isi">
 <p><strong>Operasi baris elementer</strong> (<em>elementary row operation</em>), disingkat OBE, adalah salah satu dari tiga tindakan berikut pada baris-baris matriks:</p>
 <ol>
@@ -741,12 +818,22 @@ Tabel&nbsp;3.1: Tiga operasi baris elementer, masing-masing dengan satu contoh
 </div>
 </figure>
 </div>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>Baris yang berubah hanya baris di sebelah kiri panah. Pada operasi <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span>, baris 1 dipakai untuk menghitung, tetapi baris 1 sendiri tetap seperti semula.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga operasi baris: menukar dua baris, mengalikan satu baris dengan 2, dan menambahkan −3 kali baris 1 ke baris 2"><img src="assets/img/il03-obe-tukar.svg" alt="" width="230" height="194"><img src="assets/img/il03-obe-kali.svg" alt="" width="230" height="194"><img src="assets/img/il03-obe-tambah.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 3.1 (OBE tidak mengubah solusi)</span></div><div class="kotak-isi">
 <p>Jika matriks diperbesar sebuah SPL diubah dengan operasi baris elementer, SPL yang baru punya solusi yang sama persis dengan SPL semula.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.1, hlm. 2–10)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Mengapa solusinya tidak berubah? Ambil satu solusi SPL semula, jadi semua persamaannya bernilai benar. Persamaan yang letaknya ditukar tetap benar. Persamaan yang kedua ruasnya dikalikan bilangan yang sama tetap benar. Dua persamaan yang benar, kalau dijumlahkan, menghasilkan persamaan yang benar juga. Jadi tidak ada solusi yang hilang. Tidak ada pula solusi baru yang menyusup, karena setiap operasi dapat dibatalkan dengan operasi yang sejenis (<a href="#tbl-batal" class="quarto-xref">Tabel&nbsp;<span>3.2</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Timbangan yang tetap seimbang karena beban yang sama ditambahkan di kedua sisinya"><img src="assets/img/il03-timbangan.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-batal" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-batal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -838,12 +925,22 @@ Gambar&nbsp;3.2: Garis-garis dari SPL struk kantin sebelum dan sesudah satu OBE.
 <p>Baris 2 yang baru adalah <span class="math inline">\((0, 3, 7 \mid 6)\)</span>.</p>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: ruas kanan tertinggal</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Operasi baris berlaku untuk seluruh baris, termasuk entri di kanan garis tegak. Kalau pada Contoh 3.6 ruas kanannya lupa dikurangi, baris 2 menjadi <span class="math inline">\((0, -2 \mid 20)\)</span> dan harga gorengan menjadi <span class="math inline">\(-10\)</span> ribu rupiah. Hasil yang tidak masuk akal seperti itu adalah tanda untuk memeriksa ulang hitungan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Seluruh baris 2 dibingkai merah, termasuk entri di kanan garis tegak"><img src="assets/img/il03-ruaskanan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-gauss" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-gauss"><span class="header-section-number">3.3</span> Eliminasi Gauss</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Contoh 3.6 selesai dengan satu operasi. Untuk SPL yang lebih besar, kita perlu tahu bentuk apa yang dituju dan kapan harus berhenti.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tangga yang menurun dari R₁ ke R₂ dan R₃, dengan panah dari kiri atas ke kanan bawah"><img src="assets/img/il03-gauss.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 3.5 (Pivot dan bentuk eselon baris)</span></div><div class="kotak-isi">
 <p>Entri bukan nol pertama dari kiri pada sebuah baris disebut <strong>pivot</strong> (<em>pivot</em>) baris itu. Sebuah matriks berada dalam <strong>bentuk eselon baris</strong> (<em>row echelon form</em>) jika</p>
 <ol>
@@ -879,6 +976,9 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 2.1, hlm. 40–48)</span>.</p>
 </div></div>
 <p>Langkahnya selalu sama, berapa pun besarnya SPL.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Empat tahap berurutan: pilih pivot, nolkan bawahnya, ulangi, lalu substitusi balik"><img src="assets/img/il03-langkah.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Tulis matriks diperbesarnya, lalu mulai dari kolom paling kiri.</li>
 <li>Pastikan entri teratas di kolom itu bukan nol. Kalau nol, tukar barisnya dengan baris di bawahnya yang entrinya bukan nol. Entri itulah pivotnya.</li>
@@ -887,6 +987,8 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 <li>Setelah bentuk eselon baris tercapai, kerjakan substitusi balik.</li>
 <li>Masukkan hasilnya ke SPL semula untuk memeriksa.</li>
 </ol>
+</div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.9 (Tiga belanjaan, tiga harga)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL pada Contoh 3.3.</p>
 <p><strong>Penyelesaian.</strong></p>
@@ -936,11 +1038,21 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kopi berharga 5 ribu, roti 3 ribu, dan susu 2 ribu rupiah. Cek dengan ketiga belanjaan: <span class="math inline">\(5 + 3 + 2 = 10\)</span>, lalu <span class="math inline">\(2 \cdot 5 + 3 \cdot 3 + 2 = 21\)</span>, dan <span class="math inline">\(5 + 3 \cdot 3 + 4 \cdot 2 = 22\)</span>. Bandingkan hasil ini dengan tabel harga di Bab 2. Toko mana yang mereka datangi?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kopi 5 ribu, roti 3 ribu, dan susu 2 ribu rupiah"><img src="assets/img/il03-harga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.10 (Entri teratas nol)</span></div><div class="kotak-isi">
 <p>Selesaikan SPL <span class="math inline">\(2y + z = 7\)</span>, <span class="math inline">\(x + y + z = 6\)</span>, dan <span class="math inline">\(2x - y + z = 3\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Persamaan pertama tidak memuat <span class="math inline">\(x\)</span>, jadi entri kiri atasnya nol dan tidak bisa menjadi pivot. Tukar dulu barisnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris yang diawali nol ditukar dengan baris di bawahnya, sehingga pivotnya menjadi 1"><img src="assets/img/il03-tukarbaris.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1009,7 +1121,12 @@ Gambar&nbsp;3.3: Bentuk eselon baris. Pivot (bertanda kotak) menuruni matriks se
 </section>
 <section id="sec-jenis-solusi" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="sec-jenis-solusi"><span class="header-section-number">3.4</span> Tiga jenis solusi dan maknanya</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sampai di sini setiap SPL punya tepat satu solusi. Ternyata tidak selalu begitu. Untuk dua peubah, alasannya terlihat dari gambar. Setiap persamaan adalah sebuah garis, dan solusi SPL adalah titik yang berada di kedua garis sekaligus. Dua garis pada bidang hanya punya tiga kemungkinan (<a href="#fig-tiga-jenis" class="quarto-xref">Gambar&nbsp;<span>3.4</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga keadaan dua garis: berpotongan di satu titik, sejajar, dan berimpit"><img src="assets/img/il03-tigagaris.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-tiga-jenis" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga bidang koordinat. Kiri: dua garis berpotongan di satu titik, tepat satu solusi. Tengah: dua garis sejajar, tidak ada solusi. Kanan: dua garis berimpit, tak hingga banyaknya solusi.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tiga-jenis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1051,7 +1168,12 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Begitu ada dua solusi, semua titik pada garis yang melalui keduanya ikut menjadi solusi, sehingga banyaknya tak hingga.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis melalui titik p dan q, dengan titik-titik lain di garis itu yang juga menjadi solusi"><img src="assets/img/il03-garissolusi.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="membaca-jenis-solusi-dari-bentuk-eselon-baris" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="membaca-jenis-solusi-dari-bentuk-eselon-baris"><span class="header-section-number">3.4.1</span> Membaca jenis solusi dari bentuk eselon baris</h3>
 <p>Gambar hanya membantu untuk dua atau tiga peubah. Untuk SPL yang lebih besar, jenis solusinya dibaca dari hasil eliminasi.</p>
@@ -1064,23 +1186,41 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Butir 1 mudah dipahami kalau barisnya dibaca sebagai persamaan. Baris <span class="math inline">\((0, 0 \mid 5)\)</span> berarti <span class="math inline">\(0x + 0y = 5\)</span>, dan tidak ada nilai <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> yang bisa membuat 0 sama dengan 5. Pada butir 3, peubah yang kolomnya tidak punya pivot boleh diisi bilangan apa saja. Peubah seperti itu disebut <strong>variabel bebas</strong> (<em>free variable</em>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris 0, 0, 5 berarti tidak ada solusi. Baris 0, 4, 8 memberi satu nilai. Baris 0, 0, 0 menyisakan tak hingga pilihan"><img src="assets/img/il03-bacabaris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.12 (Dua struk yang bertentangan)</span></div><div class="kotak-isi">
 <p>Hari ini seseorang membayar 8 ribu rupiah untuk 1 es teh dan 2 gorengan. Orang lain membayar 30 ribu rupiah untuk 3 es teh dan 6 gorengan. Berapa harga satuannya?</p>
 <p><strong>Penyelesaian.</strong> SPL-nya <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(3x + 6y = 30\)</span>. Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span> memberi</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 3 &amp; 6 &amp; 30 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 0 &amp; 0 &amp; 6 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Baris 2 berarti <span class="math inline">\(0 = 6\)</span>, jadi menurut Sifat 3.3 butir 1 SPL ini tidak punya solusi. Ceritanya masuk akal: belanjaan kedua tepat 3 kali belanjaan pertama, jadi seharusnya totalnya 24 ribu, bukan 30 ribu. Harga satuan kedua orang itu pasti tidak sama, atau ada struk yang salah catat. Pada gambar, kedua garisnya sejajar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua garis sejajar yang tidak pernah bertemu"><img src="assets/img/il03-sejajar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.13 (Dua struk yang mengatakan hal yang sama)</span></div><div class="kotak-isi">
 <p>Bagaimana kalau orang kedua membeli 2 es teh dan 4 gorengan seharga 16 ribu rupiah?</p>
 <p><strong>Penyelesaian.</strong> SPL-nya <span class="math inline">\(x + 2y = 8\)</span> dan <span class="math inline">\(2x + 4y = 16\)</span>. Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> memberi</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 2 &amp; 4 &amp; 16 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Baris 2 berarti <span class="math inline">\(0 = 0\)</span>. Persamaan ini selalu benar, tetapi tidak memberi keterangan baru. Kolom <span class="math inline">\(y\)</span> tidak punya pivot, jadi <span class="math inline">\(y\)</span> adalah variabel bebas dan solusinya tak hingga banyaknya. Kalau <span class="math inline">\(y = 2\)</span>, maka <span class="math inline">\(x = 4\)</span>. Kalau <span class="math inline">\(y = 3\)</span>, maka <span class="math inline">\(x = 2\)</span>. Struk kedua hanya mengulang struk pertama, sehingga harga satuannya tidak bisa dipastikan. Pada gambar, kedua garisnya berimpit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua garis yang berimpit sehingga tampak seperti satu garis"><img src="assets/img/il03-impit.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: 0 = 0 dibaca sebagai tidak ada solusi</span></div><div class="kotak-isi">
 <p>Baris <span class="math inline">\((0, 0 \mid 0)\)</span> dan baris <span class="math inline">\((0, 0 \mid 6)\)</span> terlihat mirip, tetapi artinya berlawanan. Baris pertama berkata <span class="math inline">\(0 = 0\)</span>, yang selalu benar. Baris kedua berkata <span class="math inline">\(0 = 6\)</span>, yang tidak mungkin benar. Hanya baris kedua yang membuat SPL tidak punya solusi.</p>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Detektif SPL (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Tiga saksi berdiri berjajar. Masing-masing memberi satu keterangan"><img src="assets/img/il03-detektif.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Tiga mahasiswa maju sebagai saksi dan membacakan keterangan tentang kotak pensil dan pulpen di awal bab.</p>
 <ol>
 <li>Tulis SPL-nya di kertas, dengan <span class="math inline">\(x\)</span> banyaknya pensil dan <span class="math inline">\(y\)</span> banyaknya pulpen.</li>
@@ -1088,6 +1228,8 @@ Gambar&nbsp;3.4: Tiga hubungan dua garis dan banyaknya solusi SPL. Sumber: dibua
 <li>Kelas memilih dengan mengangkat tangan: siapa yang keliru?</li>
 <li>Kerjakan eliminasi untuk ketiga persamaan sekaligus. Apakah hasilnya mendukung pilihan kelas?</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.14 (Tiga saksi)</span></div><div class="kotak-isi">
 <p>Tunjukkan bahwa ketiga saksi tidak mungkin semuanya benar.</p>
@@ -1113,7 +1255,12 @@ Gambar&nbsp;3.5: Keterangan ketiga saksi sebagai tiga garis. Setiap dua garis be
 <li>Kalau <span class="math inline">\(k = 6\)</span>, baris itu menjadi <span class="math inline">\((0, 0 \mid 2)\)</span>, jadi SPL-nya tidak punya solusi.</li>
 <li>Kalau <span class="math inline">\(k \neq 6\)</span>, kolom <span class="math inline">\(y\)</span> punya pivot, jadi SPL-nya punya tepat satu solusi.</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jadi jawabannya <span class="math inline">\(k = 6\)</span>. Tidak ada nilai <span class="math inline">\(k\)</span> yang membuat solusinya tak hingga, karena ruas kanan baris 2 selalu 2 dan tidak pernah 0.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Beberapa garis kuning untuk nilai k yang berbeda, dan garis merah untuk k = 6 yang sejajar dengan garis biru"><img src="assets/img/il03-kputar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Detektif Dua Garis (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -1169,7 +1316,12 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 </section>
 <section id="sec-praktik3" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="sec-praktik3"><span class="header-section-number">3.5</span> Praktik: mencari harga dengan NumPy</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P03-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P03-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Siapkan struk belanja yang diminta pada minggu lalu. Struk itu akan kamu pakai untuk Misi 1 bagian 2A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Struk di sebelah laptop yang menampilkan harga hasil perintah solve"><img src="assets/img/il03-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-np.linalg.solve" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="langkah-1-np.linalg.solve"><span class="header-section-number">3.5.1</span> Langkah 1: np.linalg.solve</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1211,7 +1363,12 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> (M[<span class="dv">0</span>, <span class="dv">3</span>] <span class="op">-</span> M[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">*</span> y <span class="op">-</span> M[<span class="dv">0</span>, <span class="dv">2</span>] <span class="op">*</span> z) <span class="op">/</span> M[<span class="dv">0</span>, <span class="dv">0</span>]</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, y, z)          <span class="co"># 5.0 3.0 2.0</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: matriks bertipe bilangan bulat</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kalau <code>dtype=float</code> lupa ditulis, NumPy menyimpan matriks sebagai bilangan bulat. Hasil hitungan yang berupa pecahan akan dipotong tanpa peringatan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bilangan −9,5 terpotong menjadi −9"><img src="assets/img/il03-potong.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">16</span>], [<span class="dv">5</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>]])</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>N[<span class="dv">1</span>] <span class="op">=</span> N[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">5</span> <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> N[<span class="dv">0</span>]</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(N)        <span class="co"># [[  2   3  16]</span></span>
@@ -1248,7 +1405,12 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(nama, np.linalg.solve(A, b))</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> np.linalg.LinAlgError <span class="im">as</span> galat:</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(nama, galat)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Untuk soal kedua dan ketiga, NumPy hanya menampilkan <code>Singular matrix</code>. Pesannya sama, padahal jenis solusinya berbeda. Komputer memberi tahu bahwa solusinya tidak tunggal, tetapi yang membedakan “tidak ada” dari “tak hingga” adalah kamu, dengan membaca baris terakhir hasil eliminasi. Istilah <em>singular</em> dibahas di Bab 4.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Layar laptop menampilkan pesan Singular matrix, dan di bawahnya tertulis tidak ada atau tak hingga dengan tanda tanya"><img src="assets/img/il03-singular.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="langkah-5-hitungan-tangan-dicek-komputer" class="level3" data-number="3.5.5">
 <h3 data-number="3.5.5" class="anchored" data-anchor-id="langkah-5-hitungan-tangan-dicek-komputer"><span class="header-section-number">3.5.5</span> Langkah 5: hitungan tangan dicek komputer</h3>
@@ -1273,7 +1435,12 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 <p>SPL disebut <strong>homogen</strong> (<em>homogeneous</em>) jika semua ruas kanannya nol, yaitu <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. Solusi <span class="math inline">\(\mathbf{x} = \mathbf{0}\)</span> disebut <strong>solusi trivial</strong> (<em>trivial solution</em>). Solusi lain, kalau ada, disebut solusi nontrivial.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>SPL homogen tidak pernah tidak punya solusi, karena mengisi semua peubah dengan nol selalu memenuhi semua persamaannya. Jadi pertanyaannya tinggal satu: apakah solusi trivial itu satu-satunya?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga garis yang semuanya melewati titik asal"><img src="assets/img/il03-homogen.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 3.4 (SPL homogen dengan banyak peubah)</span></div><div class="kotak-isi">
 <p>SPL homogen yang banyaknya peubah melebihi banyaknya persamaan punya tak hingga banyaknya solusi.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.2, hlm. 11–24)</span>.</p>
@@ -1324,7 +1491,12 @@ Gambar&nbsp;3.6: Tiga bidang di ruang. Kiri: berpotongan di satu titik. Tengah: 
 </table>
 <p>Solusinya <span class="math inline">\((-2 + 3t,\ 3 - t,\ t)\)</span> untuk semua bilangan <span class="math inline">\(t\)</span>. Untuk <span class="math inline">\(t = 0\)</span> diperoleh <span class="math inline">\((-2, 3, 0)\)</span>, dan untuk <span class="math inline">\(t = 1\)</span> diperoleh <span class="math inline">\((1, 2, 1)\)</span>. Cek <span class="math inline">\((1, 2, 1)\)</span>: <span class="math inline">\(1 + 4 - 1 = 4\)</span> dan <span class="math inline">\(2 + 1 = 3\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Solusi parametrik akan dipakai lagi dan diperdalam di Bab 9.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis solusi dengan titik untuk t = 0, t = 1, dan t = 2, serta sebuah penggeser"><img src="assets/img/il03-parameter.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="gambar-baris-dan-gambar-kolom" class="level3" data-number="3.6.3">
 <h3 data-number="3.6.3" class="anchored" data-anchor-id="gambar-baris-dan-gambar-kolom"><span class="header-section-number">3.6.3</span> Gambar baris dan gambar kolom</h3>
@@ -1349,7 +1521,12 @@ Gambar&nbsp;3.7: Satu SPL, dua gambar. Kiri: dua garis berpotongan di (2, 1). Ka
 <p>Sebuah kedai punya sirup dengan kadar gula 20% dan sirup dengan kadar gula 50%. Kedai itu ingin membuat 6 liter sirup dengan kadar gula 30%. Berapa liter masing-masing yang dicampur?</p>
 <p><strong>Penyelesaian.</strong> Misalkan <span class="math inline">\(x\)</span> liter sirup 20% dan <span class="math inline">\(y\)</span> liter sirup 50%. Banyaknya campuran memberi <span class="math inline">\(x + y = 6\)</span>. Banyaknya gula memberi <span class="math inline">\(0{,}2x + 0{,}5y = 0{,}3 \cdot 6 = 1{,}8\)</span>. Kalikan persamaan kedua dengan 10 supaya desimalnya hilang, lalu eliminasi dengan <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>:</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 1 &amp; 6 \\ 2 &amp; 5 &amp; 18 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 1 &amp; 6 \\ 0 &amp; 3 &amp; 6 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jadi <span class="math inline">\(y = 2\)</span> dan <span class="math inline">\(x = 4\)</span>. Kedai itu mencampur 4 liter sirup 20% dan 2 liter sirup 50%. Cek gulanya: <span class="math inline">\(0{,}2 \cdot 4 + 0{,}5 \cdot 2 = 1{,}8\)</span> liter.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat liter sirup 20% dicampur dua liter sirup 50% menjadi enam liter sirup 30%"><img src="assets/img/il03-campur.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.20 (Arus pada rangkaian listrik)</span></div><div class="kotak-isi">
 <p>Pada rangkaian di <a href="#fig-rangkaian" class="quarto-xref">Gambar&nbsp;<span>3.8</span></a>, sebuah baterai 14 volt mengalirkan arus <span class="math inline">\(I_1\)</span> melalui hambatan 2 ohm. Arus itu bercabang menjadi <span class="math inline">\(I_2\)</span> yang melalui hambatan 4 ohm dan <span class="math inline">\(I_3\)</span> yang melalui hambatan 8 ohm. Tentukan ketiga arusnya dalam ampere.</p>
@@ -1406,7 +1583,12 @@ Gambar&nbsp;3.8: Rangkaian listrik dengan satu baterai dan tiga hambatan. Sumber
 <p><strong>Penyelesaian.</strong> Persimpangan A memberi <span class="math inline">\(x_1 + x_2 = 40\)</span>. Persimpangan B memberi <span class="math inline">\(x_1 + 10 = x_3\)</span>, atau <span class="math inline">\(-x_1 + x_3 = 10\)</span>. Persimpangan C memberi <span class="math inline">\(x_2 + x_3 = 50\)</span>. Operasi <span class="math inline">\(R_2 \leftarrow R_2 + R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>, memberi</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ -1 &amp; 0 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; 1 &amp; 50 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ 0 &amp; 1 &amp; 1 &amp; 50 \\ 0 &amp; 1 &amp; 1 &amp; 50 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ 0 &amp; 1 &amp; 1 &amp; 50 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>Kolom <span class="math inline">\(x_3\)</span> tidak punya pivot. Dengan <span class="math inline">\(x_3 = t\)</span>, diperoleh <span class="math inline">\(x_2 = 50 - t\)</span> dan <span class="math inline">\(x_1 = 40 - (50 - t) = t - 10\)</span>. Banyaknya kendaraan tidak boleh negatif, jadi <span class="math inline">\(t\)</span> berada di antara 10 dan 50.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Apa artinya? Angka yang sudah diukur belum cukup untuk mengetahui keadaan semua jalan. Untungnya cukup satu alat hitung tambahan. Kalau alat di jalan ketiga mencatat 30, langsung diketahui <span class="math inline">\(x_2 = 20\)</span> dan <span class="math inline">\(x_1 = 20\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Alat hitung di tepi jalan mencatat 30 kendaraan per menit"><img src="assets/img/il03-alatjalan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-jalan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Persimpangan A menerima 40 kendaraan dan bercabang ke B lewat x1 dan ke C lewat x2. B menerima tambahan 10 dan meneruskan x3 ke C. Dari C keluar 50 kendaraan.">
 <figure class="quarto-float quarto-float-fig figure">

@@ -616,7 +616,39 @@ window.Quarto = {
 <li>Hasil minggu ini: Misi 1C (foto sebagai matriks) mulai dikerjakan, dan tema Kasus Pilihan ditetapkan. Seluruh Misi 1 dikumpulkan pada akhir minggu ke-4.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membaca matriks lewat baris, kolom, dan ukurannya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks dengan satu baris dan satu kolom disorot"><img src="assets/img/il02-matriks-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengedit foto dengan penjumlahan dan perkalian skalar</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto huruf F yang asli, dicerahkan, dan dijadikan negatif"><img src="assets/img/il02-edit-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengalikan dua matriks dan memeriksa syarat ukurannya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris 1 dan kolom 1 disorot, menghasilkan entri 19"><img src="assets/img/il02-kali-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memakai matriks untuk mengubah vektor dan bentuk</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Huruf F berubah menjadi huruf F yang miring"><img src="assets/img/il02-mesin-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka satu foto di ponselmu, lalu perbesar terus sampai tidak bisa diperbesar lagi. Yang tersisa adalah kotak-kotak kecil, masing-masing dengan satu warna. Kotak itu disebut piksel. Ponsel tidak menyimpan “wajah” atau “langit”. Yang disimpan hanyalah angka untuk setiap piksel, tersusun rapi dalam baris dan kolom (<a href="#fig-foto-matriks" class="quarto-xref">Gambar&nbsp;<span>2.1</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto pemandangan di ponsel, dengan satu bagian kecil diperbesar menjadi kotak-kotak abu-abu berangka"><img src="assets/img/il02-piksel.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-foto-matriks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua panel. Kiri: kotak-kotak abu-abu yang membentuk huruf F. Kanan: tabel lima baris empat kolom berisi angka, misalnya baris 1 berisi 30, 50, 70, 200.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-foto-matriks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -627,8 +659,18 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Susunan angka seperti itu disebut matriks. Begitu foto dipandang sebagai matriks, setiap tombol di aplikasi edit foto menjadi sebuah hitungan. Mencerahkan foto adalah penjumlahan, menaikkan kontras adalah perkalian, dan membalik foto adalah perkalian dengan matriks lain.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga tombol: cerahkan berarti dijumlah, kontras berarti dikali skalar, balik berarti dikali matriks"><img src="assets/img/il02-tombol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Ada satu pertanyaan yang akan kita jawab di tengah bab. Memakai kaus kaki lalu sepatu jelas berbeda dengan memakai sepatu lalu kaus kaki. Sebaliknya, memakai topi lalu jam tangan sama saja dengan urutan terbaliknya. Menurutmu, perkalian dua matriks lebih mirip kaus kaki dan sepatu, atau lebih mirip topi dan jam tangan? Tulis dulu dugaanmu. Jawabannya ada di Subbab <a href="#sec-kali" class="quarto-xref"><span>2.4</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaus kaki lalu sepatu dengan keterangan urutan penting. Topi dan jam tangan dengan keterangan urutan bebas"><img src="assets/img/il02-kaus.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-notasi-matriks" class="level2 page-columns page-full" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-notasi-matriks"><span class="header-section-number">2.1</span> Matriks dan notasinya</h2>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.1 (Matriks)</span></div><div class="kotak-isi">
@@ -642,12 +684,22 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 <p>Ukuran <span class="math inline">\(m \times n\)</span> dibaca “m kali n”. Baris selalu disebut lebih dahulu, jadi matriks <span class="math inline">\(5 \times 4\)</span> punya 5 baris dan 4 kolom.</p>
 <p>Entri <span class="math inline">\(a_{ij}\)</span> dibaca “a i j”. Angka pertama menunjuk baris, dan angka kedua menunjuk kolom. Jadi <span class="math inline">\(a_{12}\)</span> dibaca “a satu dua”, bukan “a dua belas”.</p>
 <p>Titik-titik <span class="math inline">\(\cdots\)</span> dan <span class="math inline">\(\vdots\)</span> dibaca “dan seterusnya”, ke kanan atau ke bawah.</p>
-</div></div><p>Baris (<em>row</em>) berjalan mendatar, sedangkan kolom (<em>column</em>) berjalan tegak. Matriks diberi nama dengan huruf besar, misalnya <span class="math inline">\(A\)</span>, dan entrinya memakai huruf kecil yang sama, misalnya <span class="math inline">\(a_{12}\)</span>.</p>
+</div></div><div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Baris (<em>row</em>) berjalan mendatar, sedangkan kolom (<em>column</em>) berjalan tegak. Matriks diberi nama dengan huruf besar, misalnya <span class="math inline">\(A\)</span>, dan entrinya memakai huruf kecil yang sama, misalnya <span class="math inline">\(a_{12}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 3 kali 3. Panah mendatar menunjuk baris 1, panah tegak menunjuk kolom 2, dan keduanya bertemu di entri a₁₂"><img src="assets/img/il02-bariskolom.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.1 (Ukuran dan entri)</span></div><div class="kotak-isi">
 <p>Foto huruf F pada <a href="#fig-foto-matriks" class="quarto-xref">Gambar&nbsp;<span>2.1</span></a> disimpan sebagai matriks</p>
 <p><span class="math display">\[F = \begin{bmatrix} 30 &amp; 50 &amp; 70 &amp; 200 \\ 40 &amp; 190 &amp; 195 &amp; 205 \\ 50 &amp; 60 &amp; 200 &amp; 210 \\ 60 &amp; 195 &amp; 205 &amp; 215 \\ 70 &amp; 200 &amp; 210 &amp; 220 \end{bmatrix}.\]</span></p>
 <p>Tentukan ukuran <span class="math inline">\(F\)</span>, lalu tentukan <span class="math inline">\(f_{14}\)</span> dan <span class="math inline">\(f_{41}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Matriks <span class="math inline">\(F\)</span> punya 5 baris dan 4 kolom, jadi ukurannya <span class="math inline">\(5 \times 4\)</span> dan banyaknya entri <span class="math inline">\(5 \cdot 4 = 20\)</span>. Entri <span class="math inline">\(f_{14}\)</span> ada di baris 1 kolom 4, yaitu 200. Entri <span class="math inline">\(f_{41}\)</span> ada di baris 4 kolom 1, yaitu 60. Kedua entri itu berbeda karena urutan indeks menentukan letak: baris dahulu, baru kolom.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks F dengan entri baris 1 kolom 4, yaitu 200, dan entri baris 4 kolom 1, yaitu 60, disorot"><img src="assets/img/il02-entri.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.2 (Kesamaan dua matriks)</span></div><div class="kotak-isi">
 <p>Tentukan <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> agar</p>
@@ -656,22 +708,40 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 </div></div>
 <section id="vektor-juga-matriks" class="level3" data-number="2.1.1">
 <h3 data-number="2.1.1" class="anchored" data-anchor-id="vektor-juga-matriks"><span class="header-section-number">2.1.1</span> Vektor juga matriks</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Vektor <span class="math inline">\((3, 1)\)</span> dari Bab 1 bisa ditulis tegak sebagai matriks <span class="math inline">\(2 \times 1\)</span>. Matriks yang hanya punya satu kolom disebut <strong>vektor kolom</strong> (<em>column vector</em>), dan matriks yang hanya punya satu baris disebut <strong>vektor baris</strong> (<em>row vector</em>):</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 3 dan 1 disusun tegak sebagai vektor kolom, lalu mendatar sebagai vektor baris"><img src="assets/img/il02-kolombaris.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[\begin{bmatrix} 3 \\ 1 \end{bmatrix} \text{ berukuran } 2 \times 1, \qquad \begin{bmatrix} 3 &amp; 1 \end{bmatrix} \text{ berukuran } 1 \times 2.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Mulai bab ini, vektor yang dikalikan dengan matriks selalu ditulis sebagai vektor kolom. Sebaliknya, sebuah matriks bisa dipandang sebagai kumpulan vektor: setiap barisnya adalah vektor, dan setiap kolomnya juga vektor. Cara pandang ini dipakai terus sampai akhir semester.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu matriks diwarnai menurut barisnya, dan satu matriks lagi diwarnai menurut kolomnya"><img src="assets/img/il02-kumpulan.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="data-sebagai-matriks" class="level3" data-number="2.1.2">
 <h3 data-number="2.1.2" class="anchored" data-anchor-id="data-sebagai-matriks"><span class="header-section-number">2.1.2</span> Data sebagai matriks</h3>
 <p>Data yang punya dua arah, misalnya orang dan barang, atau baris dan kolom piksel, paling wajar disimpan sebagai matriks.</p>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <ul>
 <li>Tabel rating musik di Bab 1 berisi empat orang dan lima genre, jadi tabel itu adalah matriks <span class="math inline">\(4 \times 5\)</span>. Setiap barisnya adalah vektor selera satu orang.</li>
 <li>Nilai kuis 32 mahasiswa untuk 4 kuis adalah matriks <span class="math inline">\(32 \times 4\)</span>.</li>
 <li>Foto hitam-putih berukuran 400 × 300 piksel adalah matriks dengan 120.000 entri. Entrinya disebut nilai kecerahan, dari 0 (hitam) sampai 255 (putih).</li>
 </ul>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga matriks: rating 4 orang untuk 5 genre, nilai 32 mahasiswa untuk 4 kuis, dan foto 400 kali 300 piksel"><img src="assets/img/il02-data-musik.svg" alt="" width="230" height="194"><img src="assets/img/il02-data-kuis.svg" alt="" width="230" height="194"><img src="assets/img/il02-data-foto.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Kata <em>matrix</em> dipakai dalam matematika oleh James Joseph Sylvester pada tahun 1850. Sebelum itu, kata ini sudah lama berarti tempat asal sesuatu. Yang “lahir” dari matriks menurut Sylvester adalah determinan, yang akan kita pelajari di Bab 11. Tidak semua orang setuju dengan nama itu. Lewis Carroll, penulis <em>Alice in Wonderland</em> yang juga matematikawan, lebih suka menyebutnya <em>block</em> <span class="citation" data-cites="miller-matrix">(<a href="bab01.html#ref-miller-matrix" role="doc-biblioref">Miller, t.t.</a>)</span>.</p>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Foto Manusia (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Dua belas orang berdiri dalam 3 baris dan 4 kolom, masing-masing memegang kertas gelap atau terang"><img src="assets/img/il02-fotomanusia.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Dua belas mahasiswa berdiri membentuk 3 baris dan 4 kolom. Setiap orang memegang satu kertas, gelap atau terang, sehingga dari depan terlihat sebuah gambar.</p>
 <ol>
 <li>Dosen menyebut letak, misalnya “baris 2, kolom 3”. Orang yang berdiri di sana mengangkat kertasnya.</li>
@@ -679,12 +749,19 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 <li>Kembali ke posisi awal. Dosen berseru “baris menjadi kolom”. Orang di baris 1 pindah menjadi kolom 1, orang di baris 2 menjadi kolom 2, dan seterusnya. Berapa ukuran susunan yang baru?</li>
 </ol>
 <p>Gerakan ketiga itu punya nama, dan namanya dibahas di subbab berikutnya.</p>
+</div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-jenis" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="sec-jenis"><span class="header-section-number">2.2</span> Jenis matriks dan transpose</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Beberapa bentuk matriks begitu sering muncul sehingga diberi nama. Entri <span class="math inline">\(a_{11}, a_{22}, a_{33}\)</span>, dan seterusnya, yang nomor baris dan nomor kolomnya sama, membentuk <strong>diagonal utama</strong> (<em>main diagonal</em>). Letaknya miring dari kiri atas ke kanan bawah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 4 kali 4 dengan entri a₁₁, a₂₂, a₃₃, dan a₄₄ disorot sebagai diagonal utama"><img src="assets/img/il02-diagonal.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.2 (Jenis-jenis matriks)</span></div><div class="kotak-isi">
 <ol>
 <li><strong>Matriks nol</strong> (<em>zero matrix</em>) adalah matriks yang semua entrinya 0, ditulis <span class="math inline">\(0\)</span> atau <span class="math inline">\(0_{m \times n}\)</span>.</li>
@@ -695,7 +772,12 @@ Gambar&nbsp;2.1: Foto hitam-putih berukuran 5 baris dan 4 kolom. Kiri: foto huru
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.3, hlm. 25–39, Subbab 1.4, hlm. 40–52, dan Subbab 1.7, hlm. 69–75)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.2, hlm. 113–114)</span>.</p>
 </div></div>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(I_n\)</span> dibaca “matriks identitas berukuran n kali n”, atau singkatnya “I n”. Contoh setiap jenis untuk ukuran <span class="math inline">\(2 \times 2\)</span> terlihat pada <a href="#tbl-jenis" class="quarto-xref">Tabel&nbsp;<span>2.1</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga matriks 3 kali 3: diagonal, identitas, dan segitiga atas. Entri yang tidak nol diberi warna"><img src="assets/img/il02-jenis-diag.svg" alt="" width="230" height="194"><img src="assets/img/il02-jenis-ident.svg" alt="" width="230" height="194"><img src="assets/img/il02-jenis-segitiga.svg" alt="" width="230" height="194"></div>
+</div>
 <div id="tbl-jenis" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-jenis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -741,7 +823,12 @@ Tabel&nbsp;2.1: Contoh jenis matriks berukuran 2 × 2
 <p>Matriks persegi yang memenuhi <span class="math inline">\(A^T = A\)</span> disebut <strong>matriks simetris</strong> (<em>symmetric matrix</em>).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.3, hlm. 25–39, dan Subbab 1.7, hlm. 69–75)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.3, hlm. 115–117)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(A^T\)</span> dibaca “A transpose”. Huruf <span class="math inline">\(T\)</span> di sini bukan pangkat. Lambang <span class="math inline">\((A^T)_{ij}\)</span> dibaca “entri baris i kolom j dari A transpose”. Rumusnya berkata bahwa entri itu diambil dari baris <span class="math inline">\(j\)</span> kolom <span class="math inline">\(i\)</span> matriks <span class="math inline">\(A\)</span>, jadi nomor baris dan nomor kolomnya bertukar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 2 kali 3 berubah menjadi 3 kali 2. Baris biru dan baris kuning menjadi kolom biru dan kolom kuning"><img src="assets/img/il02-transpose.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.3 (Menentukan transpose)</span></div><div class="kotak-isi">
 <p>Tentukan transpose dari <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Baris 1, yaitu 1, 2, 3, dijadikan kolom 1. Baris 2, yaitu 4, 5, 6, dijadikan kolom 2:</p>
@@ -761,7 +848,12 @@ Tabel&nbsp;2.1: Contoh jenis matriks berukuran 2 × 2
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.5 (Mencari entri agar simetris)</span></div><div class="kotak-isi">
 <p>Tentukan <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, dan <span class="math inline">\(c\)</span> agar <span class="math inline">\(\begin{bmatrix} 1 &amp; a + 2 &amp; 5 \\ 4 &amp; 0 &amp; b \\ c &amp; -1 &amp; 3 \end{bmatrix}\)</span> simetris.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Matriks simetris memenuhi <span class="math inline">\(a_{ij} = a_{ji}\)</span>, jadi entri yang letaknya bercermin terhadap diagonal utama harus sama. Pasangan baris 1 kolom 2 dan baris 2 kolom 1 memberi <span class="math inline">\(a + 2 = 4\)</span>, jadi <span class="math inline">\(a = 2\)</span>. Pasangan baris 1 kolom 3 dan baris 3 kolom 1 memberi <span class="math inline">\(c = 5\)</span>. Pasangan baris 2 kolom 3 dan baris 3 kolom 2 memberi <span class="math inline">\(b = -1\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 3 kali 3 dengan garis diagonal. Pasangan entri yang bercermin diberi warna yang sama"><img src="assets/img/il02-simetris.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Pada foto, transpose mencerminkan gambar terhadap diagonal utamanya, sehingga sisi panjang foto menjadi sisi pendek (<a href="#fig-cermin" class="quarto-xref">Gambar&nbsp;<span>2.2</span></a>, paling kanan). Membalik urutan kolom mencerminkan foto kiri dan kanan, sedangkan membalik urutan baris mencerminkan foto atas dan bawah.</p>
 <div id="fig-cermin" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Empat panel foto berangka: asli 5 kali 4; urutan kolom dibalik sehingga huruf F menghadap ke kiri; urutan baris dibalik sehingga huruf F terbalik; dan transpose berukuran 4 kali 5.">
@@ -784,7 +876,12 @@ Gambar&nbsp;2.2: Foto huruf F dan tiga cara menyusun ulang entrinya. Angkanya ti
 <p>Selisihnya didefinisikan sebagai <span class="math inline">\(A - B = A + (-1)B\)</span>. Matriks yang ukurannya berbeda tidak dapat dijumlahkan.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.3, hlm. 25–39)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 6.3, hlm. 115–117)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Aturannya sama persis dengan vektor pada Definisi 1.2. Bedanya hanya letak angkanya, yang sekarang tersusun dalam baris dan kolom.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Entri 1 dan entri 4 yang seletak dijumlahkan menjadi 5"><img src="assets/img/il02-seletak.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.6 (Menghitung operasi matriks)</span></div><div class="kotak-isi">
 <p>Untuk <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 4 &amp; -1 \\ 2 &amp; 5 \end{bmatrix}\)</span>, hitung <span class="math inline">\(A + B\)</span> dan <span class="math inline">\(2A - 3B\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Penjumlahan dihitung entri demi entri:</p>
@@ -795,7 +892,12 @@ Gambar&nbsp;2.2: Foto huruf F dan tiga cara menyusun ulang entrinya. Angkanya ti
 </div></div>
 <section id="penerapan-tombol-kecerahan-kontras-dan-negatif" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="penerapan-tombol-kecerahan-kontras-dan-negatif"><span class="header-section-number">2.3.1</span> Penerapan: tombol kecerahan, kontras, dan negatif</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tiga tombol yang ada di hampir semua aplikasi edit foto hanya memakai Definisi 2.4. Supaya setiap piksel bisa ditambah angka yang sama, kita perlu matriks yang semua entrinya 1. Matriks itu kita beri nama <span class="math inline">\(J\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penggeser kecerahan, penggeser kontras, dan sakelar negatif"><img src="assets/img/il02-penggeser.svg" alt="" width="346" height="259"></div>
+</div>
 <ul>
 <li>Kecerahan: setiap entri ditambah angka <span class="math inline">\(t\)</span> yang sama, yaitu <span class="math inline">\(F + tJ\)</span>.</li>
 <li>Kontras: setiap entri dikali angka <span class="math inline">\(k\)</span> yang sama, yaitu <span class="math inline">\(kF\)</span>.</li>
@@ -815,7 +917,12 @@ Gambar&nbsp;2.3: Tiga edit pada foto huruf F. Bingkai merah menandai entri yang 
 <p>Sebuah foto kecil disimpan sebagai <span class="math inline">\(G = \begin{bmatrix} 100 &amp; 200 \\ 60 &amp; 180 \end{bmatrix}\)</span>. Hitung foto yang kecerahannya ditambah 50, foto dengan kontras 1,5 kali, dan foto negatifnya.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[G + 50J = \begin{bmatrix} 150 &amp; 250 \\ 110 &amp; 230 \end{bmatrix}, \quad 1{,}5\,G = \begin{bmatrix} 150 &amp; 300 \\ 90 &amp; 270 \end{bmatrix}, \quad 255J - G = \begin{bmatrix} 155 &amp; 55 \\ 195 &amp; 75 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada foto kedua, entri 300 dan 270 melewati 255. Layar memotong keduanya menjadi 255, sehingga dua piksel yang tadinya berbeda (200 dan 180) sekarang terlihat sama-sama putih. Inilah sebabnya foto yang kontrasnya terlalu tinggi kehilangan rincian di bagian yang terang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat batang: 150, 300, 90, dan 270. Batang 300 dan 270 melewati garis batas 255"><img src="assets/img/il02-terpotong.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Editor Foto Mini (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -826,16 +933,31 @@ Gambar&nbsp;2.3: Tiga edit pada foto huruf F. Bingkai merah menandai entri yang 
 <div class="sim" data-sim="foto"></div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menjumlahkan matriks yang ukurannya berbeda</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks <span class="math inline">\(2 \times 3\)</span> dan <span class="math inline">\(3 \times 2\)</span> sama-sama punya enam entri, tetapi keduanya tidak dapat dijumlahkan. Entri baris 1 kolom 3 pada matriks pertama tidak punya pasangan pada matriks kedua. Yang harus sama adalah banyaknya baris dan banyaknya kolom, bukan banyaknya entri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 2 kali 3 dan 3 kali 2 berdampingan. Entri baris 1 kolom 3 tidak punya pasangan"><img src="assets/img/il02-takcocok.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-kali" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="sec-kali"><span class="header-section-number">2.4</span> Perkalian matriks</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Perkalian matriks terlihat aneh saat pertama kali bertemu. Dua matriks tidak dikalikan entri demi entri seperti pada penjumlahan. Aturannya masuk akal begitu kita melihat pekerjaan yang diselesaikannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua matriks dikalikan, hasilnya masih tanda tanya"><img src="assets/img/il02-tanyakali.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="dari-belanja-ke-perkalian-matriks" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="dari-belanja-ke-perkalian-matriks"><span class="header-section-number">2.4.1</span> Dari belanja ke perkalian matriks</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Andi dan Dewi mau membeli kopi, roti, dan susu. Ada dua toko dengan harga berbeda. Siapa sebaiknya belanja di mana?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Andi dan Dewi di depan Toko P dan Toko Q, dengan kopi, roti, dan susu di atasnya"><img src="assets/img/il02-belanja.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-belanja" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-belanja-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -933,7 +1055,12 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Mengapa angka di tengah harus sama? Setiap entri <span class="math inline">\(AB\)</span> adalah hasil kali titik antara satu baris <span class="math inline">\(A\)</span> dan satu kolom <span class="math inline">\(B\)</span>. Hasil kali titik membutuhkan dua vektor yang banyak komponennya sama. Panjang satu baris <span class="math inline">\(A\)</span> adalah banyaknya kolom <span class="math inline">\(A\)</span>, sedangkan panjang satu kolom <span class="math inline">\(B\)</span> adalah banyaknya baris <span class="math inline">\(B\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris 2, 1, 0 dihubungkan satu per satu dengan kolom 4, 4, 3, dan jumlahnya 12"><img src="assets/img/il02-pasangan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.8 (Belanja di dua toko)</span></div><div class="kotak-isi">
 <p>Tulis <a href="#tbl-belanja" class="quarto-xref">Tabel&nbsp;<span>2.2</span></a> sebagai matriks <span class="math inline">\(A\)</span> dan <a href="#tbl-harga" class="quarto-xref">Tabel&nbsp;<span>2.3</span></a> sebagai matriks <span class="math inline">\(B\)</span>, lalu hitung <span class="math inline">\(AB\)</span>. Siapa yang sebaiknya belanja di toko mana?</p>
 <p><strong>Penyelesaian.</strong> Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 3\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(3 \times 2\)</span>. Angka di tengah sama-sama 3, jadi <span class="math inline">\(AB\)</span> terdefinisi dan berukuran <span class="math inline">\(2 \times 2\)</span>.</p>
@@ -973,7 +1100,12 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.9 (Perkalian dua matriks 2 × 2)</span></div><div class="kotak-isi">
 <p>Hitung <span class="math inline">\(AB\)</span> untuk <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Letakkan jari kiri pada baris <span class="math inline">\(A\)</span> dan jari kanan pada kolom <span class="math inline">\(B\)</span>. Jari kiri bergerak ke kanan, dan jari kanan bergerak ke bawah. Setiap pasangan yang ditunjuk dikalikan, lalu dijumlahkan:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah mendatar di atas baris 1 matriks A dan panah tegak di samping kolom 1 matriks B, hasilnya 19"><img src="assets/img/il02-jari.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[AB = \begin{bmatrix} 1 \cdot 5 + 2 \cdot 7 &amp; 1 \cdot 6 + 2 \cdot 8 \\ 3 \cdot 5 + 4 \cdot 7 &amp; 3 \cdot 6 + 4 \cdot 8 \end{bmatrix} = \begin{bmatrix} 5 + 14 &amp; 6 + 16 \\ 15 + 28 &amp; 18 + 32 \end{bmatrix} = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}.\]</span></p>
 <p>Baris <span class="math inline">\(A\)</span> menentukan baris hasil, dan kolom <span class="math inline">\(B\)</span> menentukan kolom hasil. Karena itu, baris 1 dari <span class="math inline">\(A\)</span> dipakai dua kali untuk mengisi seluruh baris 1 dari <span class="math inline">\(AB\)</span>.</p>
 </div></div>
@@ -1044,7 +1176,12 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 <p>Untuk <span class="math inline">\(A\)</span> dan <span class="math inline">\(B\)</span> pada Contoh 2.9, hitung <span class="math inline">\(BA\)</span> dan bandingkan dengan <span class="math inline">\(AB\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Sekarang barisnya diambil dari <span class="math inline">\(B\)</span> dan kolomnya diambil dari <span class="math inline">\(A\)</span>:</p>
 <p><span class="math display">\[BA = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 + 18 &amp; 10 + 24 \\ 7 + 24 &amp; 14 + 32 \end{bmatrix} = \begin{bmatrix} 23 &amp; 34 \\ 31 &amp; 46 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada Contoh 2.9 diperoleh <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>. Tidak ada satu entri pun yang sama, padahal matriks yang dikalikan sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="AB dan BA berdampingan dengan empat entri yang semuanya berbeda"><img src="assets/img/il02-tukar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 2.1 (Perkalian matriks tidak komutatif)</span></div><div class="kotak-isi">
 <p>Pada umumnya <span class="math inline">\(AB \neq BA\)</span>. Ada tiga kemungkinan penyebabnya:</p>
@@ -1103,7 +1240,12 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks yang sama menghasilkan dua efek yang berbeda. Dikalikan dari kanan, <span class="math inline">\(C\)</span> mengubah kolom. Dikalikan dari kiri, <span class="math inline">\(C\)</span> mengubah baris. Ini contoh nyata dari Sifat 2.1: <span class="math inline">\(GC \neq CG\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto G yang asli, GC dengan kolom bertukar, dan CG dengan baris bertukar"><img src="assets/img/il02-tukarfoto.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Perkalian Matriks Langkah demi Langkah (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -1117,7 +1259,12 @@ Gambar&nbsp;2.5: Syarat ukuran perkalian matriks. Sumber: dibuat penulis.
 </section>
 <section id="sec-pengubah" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="sec-pengubah"><span class="header-section-number">2.5</span> Matriks sebagai pengubah vektor</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sejauh ini matriks dipandang sebagai tabel. Cara pandang kedua jauh lebih penting: matriks adalah mesin yang menerima sebuah vektor dan mengeluarkan vektor baru.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Vektor x masuk ke kotak A, lalu keluar sebagai vektor Ax yang berbeda arah dan panjangnya"><img src="assets/img/il02-mesin.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Kalau <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 2\)</span> dan <span class="math inline">\(\mathbf{x}\)</span> adalah vektor kolom <span class="math inline">\(2 \times 1\)</span>, maka <span class="math inline">\(A\mathbf{x}\)</span> berukuran <span class="math inline">\(2 \times 1\)</span>, jadi hasilnya vektor lagi:</p>
 <p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} a_{11}x_1 + a_{12}x_2 \\ a_{21}x_1 + a_{22}x_2 \end{bmatrix}.\]</span></p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.6 (Transformasi matriks)</span></div><div class="kotak-isi">
@@ -1139,11 +1286,21 @@ Gambar&nbsp;2.6: Huruf F diubah oleh empat matriks. Garis titik-titik adalah ben
 <p>Tentukan bayangan <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}\)</span> oleh tiga matriks pada <a href="#fig-pengubah" class="quarto-xref">Gambar&nbsp;<span>2.6</span></a>, yaitu <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, <span class="math inline">\(B = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span>, dan <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[A\mathbf{x} = \begin{bmatrix} 2 \cdot 2 + 0 \cdot 3 \\ 0 \cdot 2 + 1 \cdot 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}, \quad B\mathbf{x} = \begin{bmatrix} -2 \\ 3 \end{bmatrix}, \quad R\mathbf{x} = \begin{bmatrix} 0 \cdot 2 + (-1) \cdot 3 \\ 1 \cdot 2 + 0 \cdot 3 \end{bmatrix} = \begin{bmatrix} -3 \\ 2 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks <span class="math inline">\(A\)</span> menggandakan komponen mendatar dan membiarkan komponen tegak, sehingga bentuknya melebar. Matriks <span class="math inline">\(B\)</span> hanya membalik tanda komponen mendatar, sehingga bentuknya tercermin terhadap sumbu <span class="math inline">\(y\)</span>. Matriks <span class="math inline">\(R\)</span> memutar vektor 90° berlawanan arah jarum jam. Putaran itu bisa diperiksa dengan hasil kali titik dari Bab 1: <span class="math inline">\((2, 3) \cdot (-3, 2) = -6 + 6 = 0\)</span>, jadi vektor lama dan vektor baru memang tegak lurus. Normanya juga tetap, yaitu <span class="math inline">\(\sqrt{13}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Vektor (2, 3) dan tiga bayangannya: (4, 3) yang melebar, (−2, 3) yang tercermin, dan (−3, 2) yang diputar 90 derajat"><img src="assets/img/il02-tigabayangan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Matriks identitas adalah mesin yang tidak melakukan apa-apa. Untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di R<sup>2</sup>,</p>
 <p><span class="math display">\[I\mathbf{x} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 1 \cdot x_1 + 0 \cdot x_2 \\ 0 \cdot x_1 + 1 \cdot x_2 \end{bmatrix} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \mathbf{x}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dengan alasan yang sama, <span class="math inline">\(AI = A\)</span> dan <span class="math inline">\(IA = A\)</span> untuk setiap matriks <span class="math inline">\(A\)</span> yang ukurannya sesuai. Peran ini sama dengan peran bilangan 1 pada perkalian biasa. Sebaliknya, matriks nol mengirim semua vektor ke <span class="math inline">\(\mathbf{0}\)</span>, sehingga bentuk aslinya hilang sama sekali.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks identitas membiarkan huruf F tetap sama, sedangkan matriks nol mengirimnya ke satu titik"><img src="assets/img/il02-identitas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Matriks Pengubah Bentuk (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Tekan <strong>Miring</strong>, lalu lihat titik (2, 3). Ke mana titik itu pindah? Periksa dengan hitungan tangan.</li>
@@ -1154,7 +1311,12 @@ Gambar&nbsp;2.6: Huruf F diubah oleh empat matriks. Garis titik-titik adalah ben
 </div></div>
 <section id="dua-mesin-dijalankan-berurutan" class="level3" data-number="2.5.1">
 <h3 data-number="2.5.1" class="anchored" data-anchor-id="dua-mesin-dijalankan-berurutan"><span class="header-section-number">2.5.1</span> Dua mesin dijalankan berurutan</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Misalkan sebuah vektor diolah oleh matriks <span class="math inline">\(R\)</span> dahulu, lalu hasilnya diolah oleh matriks <span class="math inline">\(C\)</span>. Hasil akhirnya <span class="math inline">\(C(R\mathbf{x})\)</span>. Perkalian matriks punya sifat <span class="math inline">\(C(R\mathbf{x}) = (CR)\mathbf{x}\)</span> (Sifat 2.2 butir 3 di Subbab <a href="#sec-mandiri2" class="quarto-xref"><span>2.7</span></a>). Artinya, dua mesin bisa digabung menjadi satu mesin, yaitu <span class="math inline">\(CR\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Vektor x melewati kotak R lalu kotak C, sama dengan satu mesin CR"><img src="assets/img/il02-duamesin.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Perhatikan urutannya. Matriks yang bekerja lebih dahulu, yaitu <span class="math inline">\(R\)</span>, ditulis di sebelah kanan, karena <span class="math inline">\(R\)</span> harus berada tepat di samping <span class="math inline">\(\mathbf{x}\)</span>. Kita membaca hasil kali matriks dari kanan ke kiri.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.16 (Diputar lalu dicerminkan, atau sebaliknya)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> memutar 90° berlawanan arah jarum jam dan <span class="math inline">\(C = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\)</span> mencerminkan terhadap sumbu <span class="math inline">\(x\)</span>. Bandingkan kedua urutan untuk <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>.</p>
@@ -1204,7 +1366,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </section>
 <section id="satu-lapisan-jaringan-saraf" class="level3" data-number="2.5.2">
 <h3 data-number="2.5.2" class="anchored" data-anchor-id="satu-lapisan-jaringan-saraf"><span class="header-section-number">2.5.2</span> Satu lapisan jaringan saraf</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks sebagai pengubah vektor juga bekerja di dalam program yang mengenali foto. Program seperti itu dibuat dengan <strong>pembelajaran mesin</strong> (<em>machine learning</em>), yaitu cara membuat program yang mencari aturannya sendiri dari contoh data. Salah satu modelnya, <strong>jaringan saraf</strong> (<em>neural network</em>), tersusun dari beberapa lapisan. Setiap lapisan menerima sebuah vektor, mengalikannya dengan matriks, lalu menambahkan satu vektor lain.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua masukan, kecerahan 8 dan biru 6, dihubungkan dengan dua keluaran, pantai 10 dan malam −2"><img src="assets/img/il02-saraf.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 2.7 (Satu lapisan jaringan saraf)</span></div><div class="kotak-isi">
 <p>Satu <strong>lapisan</strong> (<em>layer</em>) jaringan saraf dengan masukan <span class="math inline">\(\mathbf{x}\)</span> di R<sup>n</sup> menghitung keluaran <span class="math inline">\(\mathbf{y}\)</span> di R<sup>m</sup> dengan rumus</p>
 <p><span class="math display">\[\mathbf{y} = W\mathbf{x} + \mathbf{b}.\]</span></p>
@@ -1241,7 +1408,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Nilai “pantai” adalah 10 dan nilai “malam hari” adalah <span class="math inline">\(-2\)</span>, jadi aplikasi menebak pantai. Untuk foto gelap dengan <span class="math inline">\(\mathbf{x} = (1, 3)\)</span>, keluarannya <span class="math inline">\((1 + 6 - 10,\ -2 + 3 + 8) = (-3, 9)\)</span>, jadi tebakannya malam hari.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gambar pantai dengan nilai 10 dan tanda centang, serta gambar malam hari dengan nilai −2"><img src="assets/img/il02-pantai.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Dari mana angka-angka di <span class="math inline">\(W\)</span> dan <span class="math inline">\(\mathbf{b}\)</span> berasal? Pada contoh ini angkanya sengaja dibuat sederhana supaya bisa dihitung dengan tangan. Pada program sungguhan, komputer mencarinya dari ribuan foto yang jenisnya sudah diketahui. Cara mencari seperti itu dalam bentuk yang paling sederhana, yaitu garis regresi, akan kita hitung sendiri di Bab 10.</p>
 <p>Jaringan saraf sungguhan memiliki banyak lapisan. Di antara dua lapisan biasanya ada satu aturan tambahan yang tidak linear, misalnya mengganti setiap nilai negatif dengan 0. Aturan itu tidak dibahas di buku ini, tetapi bagian terbesar hitungannya tetap perkalian matriks yang baru saja kamu kerjakan.</p>
@@ -1249,7 +1421,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </section>
 <section id="sec-praktik2" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="sec-praktik2"><span class="header-section-number">2.6</span> Praktik: foto sebagai matriks</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P02-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P02-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Siapkan foto milikmu sendiri yang diminta pada minggu lalu, yaitu pemandangan, benda, atau hewan, bukan wajah orang lain.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto kotak-kotak di sebelah laptop yang menampilkan angka-angkanya"><img src="assets/img/il02-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-matriks-di-numpy" class="level3" data-number="2.6.1">
 <h3 data-number="2.6.1" class="anchored" data-anchor-id="langkah-1-matriks-di-numpy"><span class="header-section-number">2.6.1</span> Langkah 1: matriks di NumPy</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1264,7 +1441,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">+</span> B)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">@</span> B)      <span class="co"># [[19 22] [43 50]]</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">@</span> A)      <span class="co"># [[23 34] [31 46]]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Indeks NumPy dimulai dari 0, jadi entri <span class="math inline">\(a_{12}\)</span> ditulis <code>A[0, 1]</code>. Cocokkan <code>A @ B</code> dengan Contoh 2.9 dan <code>B @ A</code> dengan Contoh 2.11.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 2 kali 3 dengan nomor baris 0 dan 1 serta nomor kolom 0, 1, dan 2. Entri A[0, 1] disorot"><img src="assets/img/il02-indeks.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: A * B dianggap perkalian matriks</span></div><div class="kotak-isi">
 <p>Sama seperti pada vektor, tanda <code>*</code> mengalikan entri yang seletak. Perkalian matriks memakai tanda <code>@</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A <span class="op">*</span> B)    <span class="co"># [[ 5 12] [21 32]], bukan perkalian matriks</span></span>
@@ -1313,7 +1495,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>contoh <span class="op">=</span> np.array([<span class="dv">200</span>, <span class="dv">100</span>], dtype<span class="op">=</span>np.uint8)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contoh <span class="op">+</span> <span class="dv">100</span>)                  <span class="co"># [ 44 200]</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(contoh.astype(<span class="bu">float</span>) <span class="op">+</span> <span class="dv">100</span>)    <span class="co"># [300. 200.]</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Nilai 300 berubah menjadi 44, karena 300 dikurangi 256 adalah 44. Piksel terang mendadak menjadi gelap. Cegah dengan mengubah tipe data ke <code>float</code> sebelum menghitung.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lingkaran seperti jam dari 0 sampai 255. Nilai 300 berputar melewati 255 dan berhenti di 44"><img src="assets/img/il02-putar256.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="langkah-4-cermin-dengan-dua-cara" class="level3" data-number="2.6.4">
@@ -1328,7 +1515,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>tampil(F, kiri_kanan, atas_bawah,</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>       judul<span class="op">=</span>[<span class="st">"asli"</span>, <span class="st">"kiri dan kanan"</span>, <span class="st">"atas dan bawah"</span>])</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks <code>K</code> adalah versi besar dari matriks <span class="math inline">\(C\)</span> pada Contoh 2.14. Mengalikannya dari kanan membalik urutan kolom. Coba buat sendiri versi yang dikalikan dari kiri untuk membalik urutan baris. Petunjuk: matriksnya harus berukuran <code>m</code> kali <code>m</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 4 kali 4 yang angka satunya terletak dari kanan atas ke kiri bawah"><img src="assets/img/il02-balikmatriks.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="langkah-5-hitungan-tangan-dicek-komputer" class="level3" data-number="2.6.5">
 <h3 data-number="2.6.5" class="anchored" data-anchor-id="langkah-5-hitungan-tangan-dicek-komputer"><span class="header-section-number">2.6.5</span> Langkah 5: hitungan tangan dicek komputer</h3>
@@ -1349,6 +1541,9 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <section id="pasar-kasus-sekitar-20-menit" class="level3" data-number="2.6.7">
 <h3 data-number="2.6.7" class="anchored" data-anchor-id="pasar-kasus-sekitar-20-menit"><span class="header-section-number">2.6.7</span> Pasar Kasus (sekitar 20 menit)</h3>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Pasar Kasus</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Tiga lapak pasar bertuliskan Kesehatan, Bisnis, dan Transportasi"><img src="assets/img/il02-pasar.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Hari ini kamu memilih tema Kasus Pilihan yang akan dikerjakan sampai akhir semester.</p>
 <ol>
 <li>Baca <a href="../katalog/index.html">katalog tema di Rencana Tugas Mahasiswa</a>. Pilih dua tema yang paling menarik bagimu.</li>
@@ -1356,6 +1551,8 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <li>Tetapkan satu tema dan tulis namamu di daftar kelas. Satu tema boleh dipilih paling banyak oleh dua mahasiswa. Keduanya mengerjakan sendiri-sendiri dengan data yang berbeda.</li>
 <li>Tulis satu kalimat: bagian mana dari temamu yang bisa ditulis sebagai matriks, dan apa arti baris serta kolomnya.</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tiket keluar (5 menit sebelum kelas usai)</span></div><div class="kotak-isi">
 <p>Jawab di kertas kecil atau di sel teks notebook, lalu kumpulkan:</p>
@@ -1428,7 +1625,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.4, hlm. 40–52)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Butir 3 membalik urutan. Alasannya bisa dilihat dari ukurannya. Kalau <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(2 \times 3\)</span> dan <span class="math inline">\(B\)</span> berukuran <span class="math inline">\(3 \times 4\)</span>, maka <span class="math inline">\((AB)^T\)</span> berukuran <span class="math inline">\(4 \times 2\)</span>. Hasil kali <span class="math inline">\(B^T A^T\)</span> juga berukuran <span class="math inline">\(4 \times 2\)</span>, sedangkan <span class="math inline">\(A^T B^T\)</span> bahkan tidak terdefinisi, karena <span class="math inline">\(A^T\)</span> berukuran <span class="math inline">\(3 \times 2\)</span> dan <span class="math inline">\(B^T\)</span> berukuran <span class="math inline">\(4 \times 3\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="B transpose berukuran 4 kali 3 di sebelah A transpose berukuran 3 kali 2. Kedua angka 3 di tengah sama"><img src="assets/img/il02-baliktranspose.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.18 (Transpose sebuah hasil kali)</span></div><div class="kotak-isi">
 <p>Periksa Sifat 2.3 butir 3 untuk <span class="math inline">\(A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\)</span> dan <span class="math inline">\(B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Dari Contoh 2.9, <span class="math inline">\(AB = \begin{bmatrix} 19 &amp; 22 \\ 43 &amp; 50 \end{bmatrix}\)</span>, jadi <span class="math inline">\((AB)^T = \begin{bmatrix} 19 &amp; 43 \\ 22 &amp; 50 \end{bmatrix}\)</span>. Ruas kanannya</p>
@@ -1475,7 +1677,12 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <p>Hitung <span class="math inline">\(\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} 2 \\ 1 \end{bmatrix}\)</span> dengan dua cara.</p>
 <p><strong>Penyelesaian.</strong> Cara baris kali kolom memberi <span class="math inline">\((1 \cdot 2 + 3 \cdot 1,\ 2 \cdot 2 + 1 \cdot 1) = (5, 5)\)</span>. Cara kombinasi linear kolom memberi</p>
 <p><span class="math display">\[2 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + 1 \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 + 3 \\ 4 + 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 5 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Soal ini sebenarnya sudah pernah kita temui. Pada Contoh 1.3 kita mencari <span class="math inline">\(a\)</span> dan <span class="math inline">\(b\)</span> agar <span class="math inline">\(a(1, 2) + b(3, 1) = (5, 5)\)</span>, dan jawabannya 2 dan 1. Jadi mencari koefisien kombinasi linear sama dengan mencari <span class="math inline">\(\mathbf{x}\)</span> yang memenuhi <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>. Itulah tema Bab 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua panah a₁ dan satu panah a₂ disambung sampai ke titik (5, 5)"><img src="assets/img/il02-kombinasikolom.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="pangkat-matriks" class="level3" data-number="2.7.3">
@@ -1490,18 +1697,33 @@ Gambar&nbsp;2.7: Vektor <span class="math inline">\(\mathbf{x} = (2, 1)\)</span>
 <p>Untuk <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}\)</span>, hitung <span class="math inline">\(M^2\)</span> dan <span class="math inline">\(M^3\)</span>, lalu tebak <span class="math inline">\(M^{10}\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
 <p><span class="math display">\[M^2 = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix}, \qquad M^3 = M^2 M = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 3 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setiap kali dikalikan <span class="math inline">\(M\)</span>, hanya entri kanan atas yang bertambah 1. Jadi <span class="math inline">\(M^{10} = \begin{bmatrix} 1 &amp; 10 \\ 0 &amp; 1 \end{bmatrix}\)</span>. Cek dengan NumPy: <code>np.linalg.matrix_power(M, 10)</code>. Perhatikan bahwa <span class="math inline">\(M^{10}\)</span> bukan matriks yang setiap entrinya dipangkatkan 10.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks M, M kuadrat, dan M pangkat tiga. Entri kanan atasnya 1, 2, dan 3"><img src="assets/img/il02-pangkat.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="foto-berwarna-sebagai-tiga-matriks" class="level3" data-number="2.7.4">
 <h3 data-number="2.7.4" class="anchored" data-anchor-id="foto-berwarna-sebagai-tiga-matriks"><span class="header-section-number">2.7.4</span> Foto berwarna sebagai tiga matriks</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Foto berwarna menyimpan tiga angka untuk setiap piksel, yaitu merah, hijau, dan biru. Jadi satu foto berwarna adalah tiga matriks berukuran sama: <span class="math inline">\(R\)</span>, <span class="math inline">\(G\)</span>, dan <span class="math inline">\(B\)</span>. Di NumPy, ketiganya ditumpuk sehingga <code>np.array(asli).shape</code> menghasilkan tiga angka, misalnya <code>(300, 400, 3)</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga lembar matriks bertumpuk: merah, hijau, dan biru"><img src="assets/img/il02-rgb.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Foto berwarna diubah menjadi hitam-putih dengan menggabungkan ketiga matriks itu:</p>
 <p><span class="math display">\[Y = 0{,}299\,R + 0{,}587\,G + 0{,}114\,B.\]</span></p>
 <p>Rumus ini memakai Definisi 2.4 saja, yaitu perkalian skalar dan penjumlahan. Bentuknya mirip kombinasi linear dari Bab 1, tetapi yang digabung adalah matriks. Bobotnya berasal dari standar televisi digital <span class="citation" data-cites="itu601">(<a href="bab01.html#ref-itu601" role="doc-biblioref">International Telecommunication Union 2011</a>)</span> dan dipakai juga oleh perintah <code>convert("L")</code> pada Langkah 2. Hijau mendapat bobot terbesar karena mata manusia paling peka terhadap cahaya hijau. Jumlah ketiga bobot itu 1, sehingga putih <span class="math inline">\((255, 255, 255)\)</span> tetap menjadi 255.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 2.21 (Dari warna ke hitam-putih)</span></div><div class="kotak-isi">
 <p>Hitung nilai kecerahan oranye <span class="math inline">\((255, 140, 0)\)</span> dan biru <span class="math inline">\((40, 90, 220)\)</span> dari Contoh 1.4.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Untuk oranye, <span class="math inline">\(Y = 0{,}299 \cdot 255 + 0{,}587 \cdot 140 + 0{,}114 \cdot 0 = 76{,}245 + 82{,}18 + 0 = 158{,}425\)</span>, dibulatkan menjadi 158. Untuk biru, <span class="math inline">\(Y = 0{,}299 \cdot 40 + 0{,}587 \cdot 90 + 0{,}114 \cdot 220 = 11{,}96 + 52{,}83 + 25{,}08 = 89{,}87\)</span>, dibulatkan menjadi 90. Oranye tampil lebih terang daripada biru di foto hitam-putih, sesuai dengan yang kita rasakan saat melihat kedua warna itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Oranye berubah menjadi abu-abu 158, dan biru berubah menjadi abu-abu 90"><img src="assets/img/il02-abu.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 </section>

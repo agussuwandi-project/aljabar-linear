@@ -593,7 +593,39 @@ window.Quarto = {
 <li>Result of this week: Misi 2 part 1C (data cleaner) and part 2A (model of your Kasus Pilihan) are finished. All of Misi 2 and the poster for Pameran Kasus 1 are submitted one day before meeting 7.</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Check whether some vectors are linearly independent</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two arrows in different directions with a check mark, and two arrows in the same direction with a cross"><img src="assets/img/il06-bebas-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Find a basis, its dimension, and coordinates in that basis</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A slanted grid built from two basis arrows, with one red point"><img src="assets/img/il06-basis-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Read the column space, row space, and null space of a matrix</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A matrix with three columns and one row highlighted"><img src="assets/img/il06-tiga-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Use rank to find redundant data</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five columns: three count toward the rank, two toward the nullity"><img src="assets/img/il06-rank-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dimas’s futsal team is about to enter a tournament between study programs, and Dimas has appointed himself data analyst. He spent the whole evening on a spreadsheet with five columns for every player. In the morning he turned his laptop toward Rani. “Five columns. Complete.”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dimas with a futsal ball in front of a laptop showing a table with five columns"><img src="assets/img/il06-dimas.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-futsal" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-futsal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -652,10 +684,20 @@ Table&nbsp;6.1: The spreadsheet of Dimas’s futsal team. The Training column ho
 <p>Rani looked at it for a moment. “That is only three columns.”</p>
 <p>“Five. Just count them.”</p>
 <p>“Three. The other two are only along for the ride.”</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Who is right? Both of them see the same table, but they count different things. Dimas counts the columns on the screen. Rani counts the columns that carry new information. At the end of Chapter 5 we saw that a vector that is already in a span adds nothing. This chapter gives you a way to find such vectors, throw them out, and count how many are left.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dimas counts five columns. Rani counts only columns 1, 2, and 4"><img src="assets/img/il06-limatiga.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-bebas" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="sec-bebas"><span class="header-section-number">6.1</span> Linear independence and dependence</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Every column in <a href="#tbl-futsal" class="quarto-xref">Table&nbsp;<span>6.1</span></a> is a vector in R<sup>4</sup>, with one component for each player. Call the five columns <span class="math inline">\(\mathbf{g}\)</span> (Goals), <span class="math inline">\(\mathbf{a}\)</span> (Assists), <span class="math inline">\(\mathbf{p}\)</span> (Points), <span class="math inline">\(\mathbf{l}\)</span> (Training), and <span class="math inline">\(\mathbf{s}\)</span> (Score). The letters come from the Indonesian column names. Now look at the Points column. Its numbers are <span class="math inline">\(3 = 1 + 2\)</span>, then <span class="math inline">\(7 = 2 + 5\)</span>, then <span class="math inline">\(1 = 0 + 1\)</span>, and <span class="math inline">\(7 = 3 + 4\)</span>. In every row, Points equals Goals plus Assists:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The Goals column plus the Assists column equals the Points column"><img src="assets/img/il06-poin.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[\mathbf{p} = \mathbf{g} + \mathbf{a}, \qquad \text{or} \qquad \mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}.\]</span></p>
 <p>The form on the left points at one column as the passenger. The form on the right is fairer: the three columns are tied together by one relation, and any one of them can be computed from the other two. The form on the right is the one used in the definition.</p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 6.1 (Linear independence and dependence)</span></div><div class="kotak-isi">
@@ -664,7 +706,12 @@ Table&nbsp;6.1: The spreadsheet of Dimas’s futsal team. The Training column ho
 <p>is satisfied only by <span class="math inline">\(k_1 = k_2 = \cdots = k_r = 0\)</span>. If the equation is also satisfied by coefficients that are not all zero, the set is called <strong>linearly dependent</strong>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 5.1</a>, pp.&nbsp;89–90)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.3</a>, pp.&nbsp;246–254)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setting all the coefficients to zero always gives the zero vector. That tells us nothing, and we already know it as the trivial solution (Definition 3.7). So the real question is: is there any other way? If there is, the vectors are tied together by a relation. If there is not, every vector stands on its own.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Zero times v₁ plus zero times v₂ plus zero times v₃ equals zero"><img src="assets/img/il06-trivial.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.1 (Dimas’s two lamps)</span></div><div class="kotak-isi">
 <p>Check whether the orange lamp <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> and the sky blue lamp <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span> from Chapter 5 are linearly independent.</p>
 <p><strong>Solution.</strong> The linear combination is <span class="math inline">\(k_1\mathbf{a} + k_2\mathbf{b} = (2k_1,\ k_1 + k_2,\ 2k_2)\)</span>. To get <span class="math inline">\((0, 0, 0)\)</span>, the first component asks for <span class="math inline">\(k_1 = 0\)</span> and the third component asks for <span class="math inline">\(k_2 = 0\)</span>. There is no other way, so the two lamps are linearly independent. In other words, neither lamp can be replaced by the other.</p>
@@ -701,7 +748,12 @@ Table&nbsp;6.1: The spreadsheet of Dimas’s futsal team. The Training column ho
 </table>
 <p>The third column has no pivot, so <span class="math inline">\(k_3\)</span> is free. Set <span class="math inline">\(k_3 = 1\)</span>. Row 2 gives <span class="math inline">\(k_2 = 1\)</span>, and row 1 gives <span class="math inline">\(k_1 = -2 - 1 = -3\)</span>. So</p>
 <p><span class="math display">\[-3\mathbf{v}_1 + \mathbf{v}_2 + \mathbf{v}_3 = \mathbf{0}, \qquad \text{so} \qquad \mathbf{v}_3 = 3\mathbf{v}_1 - \mathbf{v}_2.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The three vectors are linearly dependent. Check: <span class="math inline">\(3(1, 2, 1) - (2, 5, 3) = (1, 1, 0)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrows 3v₁, −v₂, and −v₃ form a path that returns to the starting point"><img src="assets/img/il06-lingkar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.3 (One component changed)</span></div><div class="kotak-isi">
 <p>Replace <span class="math inline">\(\mathbf{v}_3\)</span> in Example 6.2 with <span class="math inline">\((1, 1, 1)\)</span>. Are the three vectors still linearly dependent?</p>
@@ -709,7 +761,12 @@ Table&nbsp;6.1: The spreadsheet of Dimas’s futsal team. The Training column ho
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 2 &amp; 5 &amp; 1 \\ 1 &amp; 3 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Now every column has a pivot. Row 3 asks for <span class="math inline">\(k_3 = 0\)</span>, then row 2 asks for <span class="math inline">\(k_2 = 0\)</span>, and row 1 asks for <span class="math inline">\(k_1 = 0\)</span>. Only the trivial solution exists, so the three vectors are linearly independent. Changing a single number was enough to break the relation.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>These two examples show the test. We do not have to find the coefficients; we only have to see whether some column has no pivot.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Left: every column has a pivot, so independent. Right: the third column has no pivot, so dependent"><img src="assets/img/il06-ujipivot.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.1 (Testing linear independence with pivots)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(A\)</span> be the matrix whose columns are <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. The following three statements mean the same thing.</p>
 <ol>
@@ -722,7 +779,12 @@ Table&nbsp;6.1: The spreadsheet of Dimas’s futsal team. The Training column ho
 <p>Items 1 and 2 mean the same thing because <span class="math inline">\(A\mathbf{x}\)</span> is a linear combination of the columns of <span class="math inline">\(A\)</span> (Property 2.4). Items 2 and 3 mean the same thing because a column without a pivot means a free variable, and a free variable means a solution other than zero (Property 3.3).</p>
 <section id="who-is-along-for-the-ride" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="who-is-along-for-the-ride"><span class="header-section-number">6.1.1</span> Who is along for the ride</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Definition 6.1 does not use words such as “passenger” or “redundant”. The following property connects them.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Block p sits on top of blocks g and a"><img src="assets/img/il06-menumpang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.2 (What linear dependence looks like)</span></div><div class="kotak-isi">
 <p>A set of two or more vectors is linearly dependent if and only if at least one of its vectors is a linear combination of the others.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.3</a>, pp.&nbsp;246–254)</span>.</p>
@@ -777,7 +839,12 @@ Figure&nbsp;6.1: Left: two vectors in different directions are linearly independ
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.4</a>, pp.&nbsp;228–237)</span>.</p>
 </div></div>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>The reasons are short. For item 1, give the zero vector the coefficient 1 and the others the coefficient 0. The result is the zero vector, although one coefficient is not zero. Item 2 is Property 6.2 for two vectors. For item 3, the homogeneous system has more unknowns than equations, and by Property 3.4 such a system always has a solution other than zero.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three shortcuts: a zero vector is present, two vectors point the same way, and there are more than n vectors in Rⁿ"><img src="assets/img/il06-jalan-nol.svg" alt="" width="230" height="194"><img src="assets/img/il06-jalan-searah.svg" alt="" width="230" height="194"><img src="assets/img/il06-jalan-lebih.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.4 (Deciding without elimination)</span></div><div class="kotak-isi">
 <p>Decide whether each set is linearly independent: (i) <span class="math inline">\(\{(3, -1), (-6, 2)\}\)</span>, (ii) <span class="math inline">\(\{(1, 4, 0), (0, 0, 0), (2, 1, 5)\}\)</span>, (iii) <span class="math inline">\(\{(1, 0), (2, 3), (5, -1)\}\)</span>, and (iv) <span class="math inline">\(\{(1, 2, 0), (2, 1, 0)\}\)</span>.</p>
 <p><strong>Solution.</strong></p>
@@ -819,7 +886,12 @@ Figure&nbsp;6.1: Left: two vectors in different directions are linearly independ
 </table>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: checking pair by pair</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>No two of the vectors <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, and <span class="math inline">\((1, 1)\)</span> lie along the same line. Every pair is linearly independent. Even so, the three together are linearly dependent, because <span class="math inline">\((1, 1) = (1, 0) + (0, 1)\)</span>. The shortcut “one is a multiple of the other” only works for two vectors. For three vectors or more, check all of them at once.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrows (1, 0) and (0, 1) form a square, and (1, 1) is its diagonal"><img src="assets/img/il06-sepasang.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>This test also works in other vector spaces. For polynomials, the condition is checked on the coefficient of every power, as in Chapter 5.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.5 (Linear independence in a space of polynomials)</span></div><div class="kotak-isi">
@@ -829,12 +901,17 @@ Figure&nbsp;6.1: Left: two vectors in different directions are linearly independ
 <p>For the result to be the zero polynomial, all three coefficients must be zero. The coefficient of <span class="math inline">\(x^2\)</span> gives <span class="math inline">\(k_3 = 0\)</span>. The coefficient of <span class="math inline">\(x\)</span> gives <span class="math inline">\(k_1 = k_2\)</span>. The constant term gives <span class="math inline">\(k_1 + k_2 = 0\)</span>, so <span class="math inline">\(2k_1 = 0\)</span> and <span class="math inline">\(k_1 = k_2 = 0\)</span>. The three polynomials are linearly independent.</p>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Copycat Team (about 10 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Four students standing and holding up cards with one vector each"><img src="assets/img/il06-peniru.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Four students come forward. Each holds a large card with one vector on it: <span class="math inline">\((1, 0, 3)\)</span>, <span class="math inline">\((0, 2, 1)\)</span>, <span class="math inline">\((1, 2, 4)\)</span>, and <span class="math inline">\((2, -2, 5)\)</span>.</p>
 <ol>
 <li>The class looks for one person whose card can be copied by combining the other cards. Say the formula, and that person may sit down.</li>
 <li>Repeat until nobody can be copied anymore. How many people are still standing?</li>
 <li>Start over, but this time a different person must sit down first. Are the remaining people the same? Is their number the same?</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Quick Quiz: redundant or not?">
 <script type="application/json">
@@ -853,7 +930,12 @@ Figure&nbsp;6.1: Left: two vectors in different directions are linearly independ
 </section>
 <section id="sec-basis" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="sec-basis"><span class="header-section-number">6.2</span> Basis and dimension</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>At the end of the Copycat Team game, the people still standing have two special qualities. None of them is redundant anymore. Their span is also still the span of the original four cards, because only people who could be copied sat down. A collection like this has a name.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three glasses: too little, just right, and so much that it spills"><img src="assets/img/il06-pas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 6.2 (Basis)</span></div><div class="kotak-isi">
 <p>A set of vectors <span class="math inline">\(B\)</span> in a vector space <span class="math inline">\(V\)</span> is called a <strong>basis</strong> for <span class="math inline">\(V\)</span> if the following two conditions are met.</p>
 <ol>
@@ -867,7 +949,12 @@ Figure&nbsp;6.1: Left: two vectors in different directions are linearly independ
 <p>Show that <span class="math inline">\(\mathbf{e}_1 = (1, 0, 0)\)</span>, <span class="math inline">\(\mathbf{e}_2 = (0, 1, 0)\)</span>, and <span class="math inline">\(\mathbf{e}_3 = (0, 0, 1)\)</span> form a basis for R<sup>3</sup>.</p>
 <p><strong>Solution.</strong> The linear combination is <span class="math inline">\(k_1\mathbf{e}_1 + k_2\mathbf{e}_2 + k_3\mathbf{e}_3 = (k_1, k_2, k_3)\)</span>. The result is the zero vector only if all three coefficients are zero, so the three vectors are linearly independent. Every <span class="math inline">\((x, y, z)\)</span> can also be made, with the coefficients <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span>. Both conditions are met.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbol <span class="math inline">\(\mathbf{e}_1\)</span> is read “e one”. The vectors <span class="math inline">\(\mathbf{e}_1, \dots, \mathbf{e}_n\)</span> in R<sup>n</sup> are called the <strong>standard basis</strong>. They are the columns of the identity matrix. The standard basis is the one used most often, but it is not the only one.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three arrows e₁, e₂, and e₃ from the origin, each perpendicular to the others"><img src="assets/img/il06-standar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.7 (Another basis for R<sup>2</sup>)</span></div><div class="kotak-isi">
 <p>Show that <span class="math inline">\(\mathbf{u} = (1, 2)\)</span> and <span class="math inline">\(\mathbf{v} = (2, -1)\)</span> form a basis for R<sup>2</sup>.</p>
 <p><strong>Solution.</strong> By Example 5.5, these two vectors span all of R<sup>2</sup>. Neither is a multiple of the other, so they are linearly independent (Property 6.3 item 2). Both conditions are met. These are the two jumps of the picky knight in Chapter 5.</p>
@@ -882,7 +969,12 @@ Figure&nbsp;6.1: Left: two vectors in different directions are linearly independ
 </div></div>
 <section id="dimension-the-number-that-never-changes" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="dimension-the-number-that-never-changes"><span class="header-section-number">6.2.1</span> Dimension: the number that never changes</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>One space can have many bases. In the Copycat Team game, the people who remain can differ, depending on who sits down first. But there are always two of them. This is no coincidence.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two different bases for the same plane. Both consist of two arrows"><img src="assets/img/il06-banyakbasis.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.4 (All bases have the same size)</span></div><div class="kotak-isi">
 <p>If a vector space <span class="math inline">\(V\)</span> has a basis of <span class="math inline">\(n\)</span> vectors, then every other basis of <span class="math inline">\(V\)</span> also has <span class="math inline">\(n\)</span> vectors.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.6</a>, pp.&nbsp;248–255)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
@@ -943,7 +1035,12 @@ Table&nbsp;6.2: The dimension of some vector spaces
 </div>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The dimension of <span class="math inline">\(P_2\)</span> is 3, not 2, because the constant term counts as well. The dimension of <span class="math inline">\(M_{23}\)</span> is 6, the number of its entries.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="P₂ has three basis members, 1, x, and x². M₂₃ has six entries"><img src="assets/img/il06-dimensi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.10 (The dimension of the space of symmetric matrices)</span></div><div class="kotak-isi">
 <p>Find the dimension of the space of all symmetric <span class="math inline">\(2 \times 2\)</span> matrices.</p>
 <p><strong>Solution.</strong> In Example 5.20 this space was written as the span of three matrices:</p>
@@ -962,7 +1059,12 @@ Table&nbsp;6.2: The dimension of some vector spaces
 </section>
 <section id="coordinates-an-address-in-a-basis" class="level3" data-number="6.2.2">
 <h3 data-number="6.2.2" class="anchored" data-anchor-id="coordinates-an-address-in-a-basis"><span class="header-section-number">6.2.2</span> Coordinates: an address in a basis</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Why must a basis be linearly independent? If the only aim is to span, one extra vector seems harmless. Example 5.10 shows the harm: with three vectors in R<sup>2</sup>, one point can be written in infinitely many ways. With a basis there is only one way.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Left: one point with one address. Right: one point with three different addresses"><img src="assets/img/il06-satualamat.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.6 (Only one way to write it)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(B = \{\mathbf{b}_1, \mathbf{b}_2, \dots, \mathbf{b}_n\}\)</span> be a basis for <span class="math inline">\(V\)</span>. Every vector <span class="math inline">\(\mathbf{v}\)</span> in <span class="math inline">\(V\)</span> can be written as a linear combination of <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span> in exactly one way.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.5</a>, pp.&nbsp;238–247)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.4</a>, pp.&nbsp;255–264)</span>.</p>
@@ -1038,7 +1140,12 @@ Figure&nbsp;6.2: The same point on two maps. On the ordinary map its address is 
 </section>
 <section id="sec-tiga-ruang" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="sec-tiga-ruang"><span class="header-section-number">6.3</span> Three spaces inside one matrix</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Now back to Dimas’s spreadsheet. Write it as a matrix, with a row for each player and the columns Goals, Assists, Points, Training, and Score:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dimas's worksheet with the columns Goals, Assists, Points, Training, and Score"><img src="assets/img/il06-lembar.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[A = \begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 2 &amp; 5 &amp; 7 &amp; 2 &amp; 11 \\ 0 &amp; 1 &amp; 1 &amp; 1 &amp; 2 \\ 3 &amp; 4 &amp; 7 &amp; 2 &amp; 12 \end{bmatrix}.\]</span></p>
 <p>Hidden inside one matrix like this are three vector spaces.</p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 6.5 (Column space, row space, and null space)</span></div><div class="kotak-isi">
@@ -1086,7 +1193,12 @@ Table&nbsp;6.3: What the three spaces mean in a data table
 </div>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The null space is the most interesting one for us. The formula <span class="math inline">\(\mathbf{g} + \mathbf{a} - \mathbf{p} = \mathbf{0}\)</span> means that <span class="math inline">\(A\)</span> times <span class="math inline">\((1, 1, -1, 0, 0)\)</span> gives the zero vector. So every relation between the columns is one member of the null space. Finding the columns that are along for the ride is the same as solving <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The Goals column plus the Assists column minus the Points column gives a column of zeros"><img src="assets/img/il06-null.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.14 (Eliminating Dimas’s spreadsheet)</span></div><div class="kotak-isi">
 <p>Carry out elimination on the matrix <span class="math inline">\(A\)</span> above, then find which columns have a pivot.</p>
 <p><strong>Solution.</strong></p>
@@ -1116,7 +1228,12 @@ Table&nbsp;6.3: What the three spaces mean in a data table
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The pivots are in columns 1, 2, and 4, that is, Goals, Assists, and Training. The Points and Score columns have no pivot.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The row echelon form of the worksheet with three pivots in the Goals, Assists, and Training columns"><img src="assets/img/il06-pivot.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>There are three pivots. Rani wins. This row echelon form gives more than a count, because a basis for each of the three spaces can be read from it directly.</p>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.7 (Reading bases from the row echelon form)</span></div><div class="kotak-isi">
@@ -1171,7 +1288,12 @@ Table&nbsp;6.3: What the three spaces mean in a data table
 </div></div>
 <p>Now read these two vectors with the column names. The first vector says <span class="math inline">\(-\text{Goals} - \text{Assists} + \text{Points} = 0\)</span>, so Points equals Goals plus Assists. The second vector says</p>
 <p><span class="math display">\[\text{Score} = 2 \cdot \text{Goals} + \text{Assists} + \text{Training}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>That turns out to be the formula Dimas used that evening. Nobody had to tell Rani, because the null space had already told the story (<a href="#fig-lembar" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two formulas: Points equals Goals plus Assists, and Score equals 2 Goals plus Assists plus Training"><img src="assets/img/il06-rumus.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-lembar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A table with five columns. The Goals, Assists, and Training columns are green. The Points and Score columns are yellow. Below the table, arrows run from Goals and Assists to Points, and from Goals, Assists, and Training to Score.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1210,7 +1332,12 @@ Figure&nbsp;6.4: The row echelon form shows where the pivots are. The columns fo
 </section>
 <section id="sec-rank" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="sec-rank"><span class="header-section-number">6.4</span> Rank and the rank–nullity theorem</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In both examples, the number of vectors in the basis of the column space equals the number of vectors in the basis of the row space. For Dimas’s spreadsheet both are 3, and for the matrix <span class="math inline">\(C\)</span> both are 2. This always happens, because both of them count pivots. Every pivot takes up one row and one column.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The three rows that carry information are as many as the three columns that carry information"><img src="assets/img/il06-samadim.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.8 (The row space and the column space have the same
 dimension)</span></div><div class="kotak-isi">
 <p>For every matrix <span class="math inline">\(A\)</span>, the dimension of the row space of <span class="math inline">\(A\)</span> equals the dimension of the column space of <span class="math inline">\(A\)</span>.</p>
@@ -1221,7 +1348,12 @@ dimension)</span></div><div class="kotak-isi">
 <p>The <strong>rank</strong> of a matrix <span class="math inline">\(A\)</span> is the dimension of its column space, which equals the dimension of its row space. The <strong>nullity</strong> of <span class="math inline">\(A\)</span> is the dimension of its null space. They are written <span class="math inline">\(\operatorname{rank}(A)\)</span> and <span class="math inline">\(\operatorname{nullity}(A)\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 4.9</a>, pp.&nbsp;276–290)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 4.5</a>, pp.&nbsp;265–272)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In practice, the rank is the number of pivots, and the nullity is the number of columns without a pivot. Every column is one or the other. This leads straight to the most famous property in this chapter.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The five worksheet columns: Goals, Assists, and Training count toward the rank, while Points and Score count toward the nullity"><img src="assets/img/il06-ranknulitas.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.9 (The rank–nullity theorem)</span></div><div class="kotak-isi">
 <p>For every matrix <span class="math inline">\(A\)</span> with <span class="math inline">\(n\)</span> columns,</p>
 <p><span class="math display">\[\operatorname{rank}(A) + \operatorname{nullity}(A) = n.\]</span></p>
@@ -1285,7 +1417,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 <p>Dimas mistypes Bima’s Points. The 7 becomes an 8. What happens to the rank of his spreadsheet?</p>
 <p><strong>Solution.</strong> Row 4 is now <span class="math inline">\((3, 4, 8, 2, 12)\)</span>. The same operations as in Example 6.14 turn row 4 into <span class="math inline">\((0, 0, 1, -1, -1)\)</span>, while row 3 stays <span class="math inline">\((0, 0, 0, 1, 1)\)</span>. Swap these two rows:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; 1 &amp; 5 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>There are now four pivots. The rank goes up from 3 to 4, and the nullity goes down from 2 to 1. The Points formula no longer holds in every row, so it disappears from the null space. The Score formula survives.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 7 is mistyped as 8, and the rank goes up from 3 to 4"><img src="assets/img/il06-salahketik.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>This last example is useful in real life. If you know that a column should be derived from other columns, but the rank is higher than expected, there is a wrong number somewhere.</p>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Column Detective (about 8 minutes)</span></div><div class="kotak-isi">
@@ -1298,7 +1435,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 </div></div>
 <section id="the-link-with-inverses" class="level3" data-number="6.4.1">
 <h3 data-number="6.4.1" class="anchored" data-anchor-id="the-link-with-inverses"><span class="header-section-number">6.4.1</span> The link with inverses</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>For square matrices, the rank gives one more way to recognize a matrix that has an inverse.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A square matrix with a pivot in every column, which means it has an inverse"><img src="assets/img/il06-persegi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 6.10 (Square matrices that have an inverse)</span></div><div class="kotak-isi">
 <p>For a matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(n \times n\)</span>, the following statements mean the same thing.</p>
 <ol>
@@ -1324,7 +1466,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 </section>
 <section id="sec-praktik6" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="sec-praktik6"><span class="header-section-number">6.5</span> Practice: hunting for redundant columns</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P06-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P06-NIM.ipynb</code></a> shared in class, or create a new notebook with that name. The functions <code>kurangi</code> and <code>koefisien_span</code> are used again.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop computing a rank of 3, with three of five columns lit"><img src="assets/img/il06-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-1-testing-linear-independence" class="level3" data-number="6.5.1">
 <h3 data-number="6.5.1" class="anchored" data-anchor-id="step-1-testing-linear-independence"><span class="header-section-number">6.5.1</span> Step 1: testing linear independence</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1375,7 +1522,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pilih_basis(T, nama))                  <span class="co"># ['Gol', 'Assist', 'Latihan']</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pilih_basis(T[:, ::<span class="op">-</span><span class="dv">1</span>], nama[::<span class="op">-</span><span class="dv">1</span>]))   <span class="co"># ['Skor', 'Latihan', 'Poin']</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>This function plays Copycat Team. A new column is accepted only if it raises the rank. The last line checks the columns from right to left, and the basis changes. There are still three of them, as Property 6.4 says.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The Goals, Assists, and Training columns are accepted. The Points and Score columns are rejected"><img src="assets/img/il06-saring.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-4-formulas-for-the-redundant-columns" class="level3" data-number="6.5.4">
 <h3 data-number="6.5.4" class="anchored" data-anchor-id="step-4-formulas-for-the-redundant-columns"><span class="header-section-number">6.5.4</span> Step 4: formulas for the redundant columns</h3>
@@ -1403,7 +1555,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>salah[<span class="dv">3</span>, <span class="dv">2</span>] <span class="op">=</span> <span class="dv">8</span>              <span class="co"># the typo in Example 6.20</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(salah <span class="op">@</span> N)</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rank:"</span>, np.linalg.matrix_rank(salah))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Every column of <code>N</code> is one formula. The result of <code>salah @ N</code> has one number that is not zero, in row 4 and column 1. The row points to Bima, and the column points to the Points formula. The null space has become a checking tool.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A product that is zero everywhere except for one entry in row 4"><img src="assets/img/il06-bima.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-6-sensor-data-that-are-not-perfect" class="level3" data-number="6.5.6">
 <h3 data-number="6.5.6" class="anchored" data-anchor-id="step-6-sensor-data-that-are-not-perfect"><span class="header-section-number">6.5.6</span> Step 6: sensor data that are not perfect</h3>
@@ -1414,7 +1571,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.column_stack([depan, belakang, rata])</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S))                    <span class="co"># 3</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.matrix_rank(S, tol<span class="op">=</span><span class="fl">0.5</span>))           <span class="co"># 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The column <code>rata</code> is clearly derived from the other two columns, but the rank reads 3. The cause is rounding: a difference of 0.05 is enough to break an exact relation. The argument <code>tol</code> sets a tolerance, that is, how small a direction may be before it counts as zero. With measured data, the rank always needs this kind of judgment.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Points that are almost on a line, still inside the tolerance band"><img src="assets/img/il06-tol.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exit ticket (5 minutes before class ends)</span></div><div class="kotak-isi">
 <p>Answer on a small piece of paper or in a text cell of the notebook, then hand it in:</p>
 <ol>
@@ -1474,7 +1636,12 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 <p>In Example 6.12 we found the new address by solving a linear system. With many points, the same system would be solved over and over. A matrix can sum up that work.</p>
 <p>Let <span class="math inline">\(B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}\)</span> be a basis for R<sup>n</sup>, and let <span class="math inline">\(P\)</span> be the matrix whose columns are <span class="math inline">\(\mathbf{b}_1, \dots, \mathbf{b}_n\)</span>. By Property 2.4,</p>
 <p><span class="math display">\[\mathbf{v} = P[\mathbf{v}]_B, \qquad \text{so} \qquad [\mathbf{v}]_B = P^{-1}\mathbf{v}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The matrix <span class="math inline">\(P\)</span> turns an address in <span class="math inline">\(B\)</span> into an ordinary address, and <span class="math inline">\(P^{-1}\)</span> does the reverse. The inverse always exists, because the columns of <span class="math inline">\(P\)</span> form a basis (Property 6.10). This process is called a <strong>change of basis</strong> <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 4.7</a>, pp.&nbsp;256–262)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The address (2, 1) in B becomes (4, 3) through P, and returns through P inverse"><img src="assets/img/il06-P.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.22 (The new address through the inverse)</span></div><div class="kotak-isi">
 <p>Recompute <span class="math inline">\([\mathbf{p}]_B\)</span> from Example 6.12 with the matrix <span class="math inline">\(P\)</span>.</p>
 <p><strong>Solution.</strong> The columns of <span class="math inline">\(P\)</span> are the basis vectors, and <span class="math inline">\(\det P = 1 \cdot (-1) - 2 \cdot 2 = -5\)</span>. The inverse formula in Chapter 4 gives</p>
@@ -1488,11 +1655,21 @@ Table&nbsp;6.4: What rank and nullity mean in a data table
 </section>
 <section id="rank-in-data-redundant-features" class="level3" data-number="6.6.3">
 <h3 data-number="6.6.3" class="anchored" data-anchor-id="rank-in-data-redundant-features"><span class="header-section-number">6.6.3</span> Rank in data: redundant features</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In machine learning, the columns of a table are called <strong>features</strong>. A feature that can be computed from other features adds no information. In some models such a feature even causes trouble. The coefficients of the model are no longer unique, for the same reason as in Example 5.10. That is why checking the rank of the table is often a first step before building a model.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A table with five features. Two redundant columns are crossed out"><img src="assets/img/il06-fitur.svg" alt="" width="346" height="259"></div>
+</div>
 <p>There is one trap that is often missed.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 6.24 (Celsius and Fahrenheit)</span></div><div class="kotak-isi">
 <p>A table records temperatures in Celsius, <span class="math inline">\(\mathbf{c} = (20, 25, 30)\)</span>, and the same temperatures in Fahrenheit, <span class="math inline">\(\mathbf{f} = (68, 77, 86)\)</span>. We know that Fahrenheit is computed from Celsius. Are the two columns linearly dependent?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> No.&nbsp;The multiples are not the same: <span class="math inline">\(68 = 3.4 \cdot 20\)</span>, but <span class="math inline">\(77 = 3.08 \cdot 25\)</span>. So the rank of these two columns is 2. The formula is <span class="math inline">\(F = 1.8\,C + 32\)</span>, and the number 32 is the reason. Adding a constant is not a linear combination of <span class="math inline">\(\mathbf{c}\)</span> alone. Now add a column whose entries are all 1, <span class="math inline">\(\mathbf{j} = (1, 1, 1)\)</span>. Then <span class="math inline">\(\mathbf{f} = 32\mathbf{j} + 1.8\mathbf{c}\)</span>. The table with these three columns still has rank 2, so one of its columns is redundant.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thermometer with the Celsius scale 20, 25, 30 on the left and Fahrenheit 68, 77, 86 on the right"><img src="assets/img/il06-suhu.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Many models do always include a column whose entries are all 1. So the Celsius and Fahrenheit columns must not be used together, even though the rank of the two on their own looks safe. We will meet this column again when we fit a line to data.</p>
 </section>

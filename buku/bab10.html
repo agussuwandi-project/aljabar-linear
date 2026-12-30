@@ -597,7 +597,39 @@ window.Quarto = {
 <li>Hasil minggu ini: Misi 3 bagian 1C (tombol undo) dan Kasus Pilihan bagian 2 mulai dikerjakan, dan Kuis 3 dibuka di Edlink.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mencari invers matriks 3 × 3 dengan Gauss–Jordan</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A berdampingan dengan I berubah menjadi I berdampingan dengan A invers"><img src="assets/img/il10-invers-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengetahui kapan sebuah matriks tidak punya invers</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gembok hijau yang terbuka dan gembok merah yang terkunci"><img src="assets/img/il10-syarat-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mencari garis yang paling cocok untuk data</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis di antara empat titik data"><img src="assets/img/il10-garis-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Meramal nilai baru dan memeriksa apakah ramalannya masuk akal</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis yang diteruskan sampai satu titik ramalan"><img src="assets/img/il10-ramal-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sinta mengirim foto pantai ke grup. Langitnya jingga, pasirnya jingga, dan Dimas yang berdiri di tengah juga jingga.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ponsel dengan foto pantai berwarna jingga di dalam percakapan grup"><img src="assets/img/il10-hp.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“Bagus filternya,” tulis Rani. “Foto aslinya mana?”</p>
 <p>“Terhapus. Tinggal yang ini.”</p>
 <p>“Kamu masih ingat angka filternya?”</p>
@@ -612,12 +644,27 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Di Bab 4, kita membatalkan matriks <span class="math inline">\(2 \times 2\)</span> dengan sebuah rumus. Warna piksel punya tiga angka, jadi matriks filternya <span class="math inline">\(3 \times 3\)</span>, dan rumus itu tidak berlaku lagi. Yang tetap berlaku adalah mesin Gauss–Jordan dari Bab 9. Bab ini memakainya untuk dua pekerjaan: membatalkan sesuatu yang masih bisa dibatalkan, dan mencari jawaban terbaik saat SPL-nya sama sekali tidak punya solusi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 2 kali 2 punya rumus, matriks 3 kali 3 diberi tanda tanya"><img src="assets/img/il10-rumus.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-invers-gj" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="sec-invers-gj"><span class="header-section-number">10.1</span> Tiga soal dalam satu eliminasi</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Mencari invers <span class="math inline">\(A\)</span> berarti mencari matriks <span class="math inline">\(X\)</span> dengan <span class="math inline">\(AX = I\)</span>. Bacalah persamaan itu kolom demi kolom. Untuk matriks <span class="math inline">\(3 \times 3\)</span>, kolom-kolom <span class="math inline">\(X\)</span> adalah tiga vektor yang belum diketahui, dan masing-masing memenuhi satu SPL:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga kolom X, yaitu x₁, x₂, dan x₃, masing-masing menuju e₁, e₂, dan e₃"><img src="assets/img/il10-tigakolom.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[A\mathbf{x}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \qquad A\mathbf{x}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}, \qquad A\mathbf{x}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks koefisien ketiga SPL itu sama. Karena itu, langkah eliminasinya juga sama, dan ketiga ruas kanannya boleh dikerjakan sekaligus. Letakkan ketiganya berdampingan di kanan <span class="math inline">\(A\)</span>. Yang terbentuk adalah <span class="math inline">\(\left[A \mid I\right]\)</span>, dibaca “A diperbesar dengan I”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks A di kiri garis dan matriks identitas I di kanannya"><img src="assets/img/il10-berdampingan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.1 (Invers dengan Gauss–Jordan)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks persegi. Kerjakan eliminasi Gauss–Jordan pada <span class="math inline">\(\left[A \mid I\right]\)</span>.</p>
 <ol>
@@ -626,7 +673,12 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.5, hlm. 53–61)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.2, hlm. 135–144)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Ditulis singkat, <span class="math inline">\(\left[A \mid I\right]\)</span> menjadi <span class="math inline">\(\left[I \mid A^{-1}\right]\)</span>. Contoh 4.12 sebenarnya sudah melakukan hal ini. Bedanya, di sana hasil pada <span class="math inline">\(A\)</span> dan hasil pada <span class="math inline">\(I\)</span> ditulis di dua kolom tabel yang terpisah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris atas A dan I, baris bawah I dan A invers"><img src="assets/img/il10-tukartempat.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.1 (Dibandingkan dengan rumus)</span></div><div class="kotak-isi">
 <p>Tentukan invers dari <span class="math inline">\(A = \begin{bmatrix} 2 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}\)</span> dengan Gauss–Jordan, lalu cocokkan dengan rumus <span class="math inline">\(2 \times 2\)</span>.</p>
 <p><strong>Penyelesaian.</strong></p>
@@ -677,7 +729,12 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 <p>Untuk matriks <span class="math inline">\(2 \times 2\)</span>, rumusnya lebih cepat. Untuk matriks <span class="math inline">\(3 \times 3\)</span> ke atas, Gauss–Jordan-lah yang kita pakai.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.2 (Membatalkan filter senja)</span></div><div class="kotak-isi">
 <p>Filter Sinta mengubah warna piksel <span class="math inline">\((m, h, b)\)</span>, yaitu merah, hijau, dan biru, menjadi <span class="math inline">\((2m + h,\ m + h,\ h + b)\)</span>. Tentukan matriks filternya dan matriks pembatalnya.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Matriks filternya <span class="math inline">\(F = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\)</span>. Angkanya sengaja dibuat bulat supaya mudah dihitung.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Merah baru memakai dua kali merah ditambah hijau, hijau baru memakai merah dan hijau, dan biru baru memakai hijau dan biru"><img src="assets/img/il10-filter.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -718,12 +775,22 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </table>
 <p>Matriks pembatalnya <span class="math inline">\(F^{-1} = \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Hitungan sepanjang itu mudah tergelincir. Untungnya memeriksanya murah: kalikan <span class="math inline">\(A\)</span> dengan hasilmu, dan lihat apakah yang keluar <span class="math inline">\(I\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A dikali A invers sama dengan I, diberi tanda centang"><img src="assets/img/il10-cek.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.3 (Memeriksa hasilnya)</span></div><div class="kotak-isi">
 <p>Periksa invers pada Contoh 10.2, lalu coba pada satu piksel.</p>
 <p><strong>Penyelesaian.</strong> Kalikan <span class="math inline">\(F\)</span> dengan hasilnya:</p>
 <p><span class="math display">\[\begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sekarang ambil piksel <span class="math inline">\((4, 2, 3)\)</span>. Filternya memberi <span class="math inline">\((2 \cdot 4 + 2,\ 4 + 2,\ 2 + 3) = (10, 6, 5)\)</span>. Pembatalnya memberi <span class="math inline">\((10 - 6,\ -10 + 12,\ 10 - 12 + 5) = (4, 2, 3)\)</span>. Warnanya kembali.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Warna (4, 2, 3) menjadi (10, 6, 5) oleh F, lalu kembali oleh F invers"><img src="assets/img/il10-piksel.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Definisi 4.1 meminta <span class="math inline">\(AB = I\)</span> dan <span class="math inline">\(BA = I\)</span>. Untuk matriks persegi, memeriksa salah satunya sudah cukup, karena yang lain pasti ikut benar <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 1.6, hlm. 62–68)</span>.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.4 (Entri kiri atas nol)</span></div><div class="kotak-isi">
@@ -774,7 +841,12 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 <p>Jadi <span class="math inline">\(A^{-1} = \begin{bmatrix} -2 &amp; 0 &amp; 1 \\ 3 &amp; 2 &amp; -2 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}\)</span>. Cek baris 1 dari <span class="math inline">\(AA^{-1}\)</span>: <span class="math inline">\(0 \cdot (-2, 0, 1) + 1 \cdot (3, 2, -2) + 2 \cdot (-1, -1, 1) = (1, 0, 0)\)</span>.</p>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: bagian kanan tertinggal</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setiap OBE berlaku untuk seluruh baris, yaitu enam angka pada matriks <span class="math inline">\(3 \times 3\)</span>. Yang paling sering lupa adalah menukar bagian kanan saat bagian kirinya ditukar, dan membagi bagian kanan saat pivotnya dijadikan 1. Pemeriksaan <span class="math inline">\(AA^{-1} = I\)</span> akan menangkap keduanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris di bagian kiri sudah ditukar, tetapi bagian kanannya tidak ikut"><img src="assets/img/il10-tertinggal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Mesin Invers (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -787,7 +859,12 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </section>
 <section id="sec-syarat-invers" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="sec-syarat-invers"><span class="header-section-number">10.2</span> Filter yang tidak bisa dibatalkan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Seminggu kemudian Sinta mengirim foto hitam-putih. “Ini juga bisa dikembalikan, kan? Angkanya masih kusimpan.”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto hitam-putih di samping bingkai bertanda tanya"><img src="assets/img/il10-hitamputih.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Kali ini Rani angkat tangan.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.5 (Baris yang habis)</span></div><div class="kotak-isi">
 <p>Coba tentukan invers dari <span class="math inline">\(B = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 7 \\ 3 &amp; 7 &amp; 10 \end{bmatrix}\)</span>.</p>
@@ -826,15 +903,30 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Bagian kiri tidak mungkin lagi menjadi <span class="math inline">\(I\)</span>, jadi <span class="math inline">\(B\)</span> tidak punya invers. Bagian kanan baris 3 bahkan memberi tahu sebabnya. Angka <span class="math inline">\((-1, -1, 1)\)</span> berarti <span class="math inline">\(-1\)</span> kali baris 1, ditambah <span class="math inline">\(-1\)</span> kali baris 2, ditambah baris 3 sama dengan nol. Dengan kata lain, baris 3 adalah jumlah baris 1 dan baris 2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris ketiga di bagian kiri habis, dan bagian kanannya berisi minus 1, minus 1, dan 1"><img src="assets/img/il10-barisnol.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Foto hitam-putih mengalami hal yang sama. Ketiga angka warna diganti dengan satu angka kecerahan, dan dua warna yang berbeda bisa mendapat angka yang sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga angka warna, yaitu merah, hijau, dan biru, menjadi satu warna abu-abu"><img src="assets/img/il10-tigajadisatu.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.6 (Mengapa foto hitam-putih tidak bisa dikembalikan)</span></div><div class="kotak-isi">
 <p>Sebuah filter hitam-putih menghitung <span class="math inline">\(y = 0{,}3m + 0{,}6h + 0{,}1b\)</span>, lalu memakai <span class="math inline">\(y\)</span> untuk ketiga warna. Tunjukkan bahwa filter ini tidak bisa dibatalkan.</p>
 <p><strong>Penyelesaian.</strong> Matriks filternya</p>
 <p><span class="math display">\[G = \begin{bmatrix} 0{,}3 &amp; 0{,}6 &amp; 0{,}1 \\ 0{,}3 &amp; 0{,}6 &amp; 0{,}1 \\ 0{,}3 &amp; 0{,}6 &amp; 0{,}1 \end{bmatrix}.\]</span></p>
 <p>Ketiga barisnya sama, jadi setelah kolom 1 dibersihkan, baris 2 dan baris 3 habis. Pivotnya hanya satu, dan <span class="math inline">\(G\)</span> tidak punya invers.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Alasannya terlihat pada warnanya. Warna <span class="math inline">\((100, 50, 50)\)</span> memberi <span class="math inline">\(y = 30 + 30 + 5 = 65\)</span>. Warna <span class="math inline">\((20, 95, 20)\)</span> memberi <span class="math inline">\(y = 6 + 57 + 2 = 65\)</span>. Merah bata dan hijau daun berubah menjadi abu-abu yang sama. Dari angka 65 saja, tidak ada yang bisa tahu mana warna asalnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Merah bata dan hijau daun berubah menjadi abu-abu yang sama, yaitu 65"><img src="assets/img/il10-samaabu.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="oto oto-pusing maskot-veko"><span class="oto-ava"><img src="assets/img/veko-pusing.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Jangan tanya aku warna bajunya. Yang sampai kepadaku cuma angka 65.</p>
@@ -850,12 +942,22 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </ol>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.3, hlm. 145–149)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.5, hlm. 53–61, dan Subbab 4.9, hlm. 276–290)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jadi kamu boleh memeriksa syarat mana pun yang paling mudah. Kalau satu syarat gagal, semuanya gagal. Bentuk lengkap sifat ini ada di bagian baca mandiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat lampu yang menyala semua, dan empat lampu yang padam semua"><img src="assets/img/il10-lampu.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.7 (Mencari nilai yang merusak invers)</span></div><div class="kotak-isi">
 <p>Untuk nilai <span class="math inline">\(k\)</span> berapa <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 3 &amp; k \end{bmatrix}\)</span> tidak punya invers?</p>
 <p><strong>Penyelesaian.</strong> Untuk mencari syaratnya, bagian kanan tidak perlu ditulis. Operasi <span class="math inline">\(R_3 \leftarrow R_3 - R_1\)</span>, lalu <span class="math inline">\(R_3 \leftarrow R_3 - 2R_2\)</span>, memberi</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 3 &amp; k \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; k - 2 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; k - 4 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pivot ketiga hilang tepat ketika <span class="math inline">\(k - 4 = 0\)</span>. Jadi hanya <span class="math inline">\(k = 4\)</span> yang membuat matriks ini singular. Untuk nilai <span class="math inline">\(k\)</span> yang lain, inversnya ada.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis bilangan k. Hanya k = 4 yang membuat matriksnya singular"><img src="assets/img/il10-k4.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="sim" data-kuis="umum" data-judul="Kuis Kilat: bisa dibatalkan?">
 <script type="application/json">
@@ -873,12 +975,22 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </section>
 <section id="sec-pakai-invers" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="sec-pakai-invers"><span class="header-section-number">10.3</span> Kapan invers berguna</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sifat 4.3 berkata bahwa solusi <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> adalah <span class="math inline">\(\mathbf{x} = A^{-1}\mathbf{b}\)</span>. Untuk satu ruas kanan, menghitung invers dahulu adalah jalan memutar. Invers baru terasa manfaatnya kalau ruas kanannya banyak, atau kalau kamu ingin tahu pengaruh setiap data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu matriks A invers dipakai untuk banyak kolom ruas kanan"><img src="assets/img/il10-banyakb.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.8 (Tiga piksel sekaligus)</span></div><div class="kotak-isi">
 <p>Tiga piksel dari foto Sinta berwarna <span class="math inline">\((10, 6, 5)\)</span>, <span class="math inline">\((7, 5, 4)\)</span>, dan <span class="math inline">\((3, 2, 6)\)</span> setelah filter senja. Tentukan warna aslinya.</p>
 <p><strong>Penyelesaian.</strong> Susun ketiga piksel sebagai kolom sebuah matriks, lalu kalikan sekali dengan <span class="math inline">\(F^{-1}\)</span> dari Contoh 10.2:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}\begin{bmatrix} 10 &amp; 7 &amp; 3 \\ 6 &amp; 5 &amp; 2 \\ 5 &amp; 4 &amp; 6 \end{bmatrix} = \begin{bmatrix} 4 &amp; 2 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 3 &amp; 1 &amp; 5 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Warna aslinya <span class="math inline">\((4, 2, 3)\)</span>, <span class="math inline">\((2, 3, 1)\)</span>, dan <span class="math inline">\((1, 1, 5)\)</span>. Foto dengan satu juta piksel dikerjakan dengan cara yang sama. Matriksnya hanya menjadi lebih lebar, dan inversnya tetap dihitung sekali saja.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga warna piksel dikembalikan ke warna aslinya oleh F invers"><img src="assets/img/il10-tigapiksel.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.9 (Kalau satu struk salah catat)</span></div><div class="kotak-isi">
 <p>Matriks koefisien pada Contoh 3.9 punya invers</p>
@@ -886,9 +998,19 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 <p>Total belanjaan kedua ternyata 22 ribu rupiah, bukan 21 ribu. Tanpa mengulang eliminasi, tentukan harga yang baru.</p>
 <p><strong>Penyelesaian.</strong> Ruas kanannya berubah dari <span class="math inline">\(\mathbf{b}\)</span> menjadi <span class="math inline">\(\mathbf{b} + (0, 1, 0)\)</span>. Solusi barunya</p>
 <p><span class="math display">\[A^{-1}\left(\mathbf{b} + \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}\right) = A^{-1}\mathbf{b} + A^{-1}\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Suku pertama adalah harga yang lama, yaitu <span class="math inline">\((5, 3, 2)\)</span>. Suku kedua adalah kolom kedua <span class="math inline">\(A^{-1}\)</span>, yaitu <span class="math inline">\(\left(-\frac{1}{5}, \frac{3}{5}, -\frac{2}{5}\right)\)</span>. Jadi kopi turun 200 rupiah menjadi 4.800, roti naik 600 rupiah menjadi 3.600, dan susu turun 400 rupiah menjadi 1.600.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 21 pada struk diganti 22. Harga kopi dan susu turun, harga roti naik"><img src="assets/img/il10-struk.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Contoh itu memberi arti pada setiap kolom <span class="math inline">\(A^{-1}\)</span>: kolom ke-<span class="math inline">\(j\)</span> adalah perubahan solusi kalau data ke-<span class="math inline">\(j\)</span> naik satu satuan. Kolom dengan angka yang besar menandai data yang harus dicatat paling hati-hati. Pertanyaan seperti ini juga ada di Kasus Pilihan bagian 2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Data kedua naik satu, dan perubahannya terbaca di kolom kedua A invers"><img src="assets/img/il10-kolomj.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Tombol Undo (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Pakai filter <strong>Senja</strong>, lalu tekan <strong>Undo</strong>. Berapa selisih terbesarnya?</li>
@@ -900,8 +1022,18 @@ Gambar&nbsp;10.1: Foto asli, foto setelah filter senja, dan foto setelah filtern
 </section>
 <section id="sec-kuadrat-terkecil" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="sec-kuadrat-terkecil"><span class="header-section-number">10.4</span> Data yang tidak mau segaris</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sejauh ini kita mencari solusi yang tepat. Data dari kehidupan nyata jarang serapi itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik-titik data yang tersebar di sekitar sebuah garis"><img src="assets/img/il10-takgaris.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani mencatat ongkos ojek dalam ribu rupiah selama empat hari. Ia menduga ongkosnya terdiri dari tarif dasar <span class="math inline">\(c_0\)</span> ditambah tarif per kilometer <span class="math inline">\(c_1\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ojek menuju tujuan sejauh 4 km dengan ongkos 17.000"><img src="assets/img/il10-ojek.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-ojek" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ojek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -935,7 +1067,12 @@ Tabel&nbsp;10.1: Empat perjalanan Rani. Sumber: data rekaan
 <p>Tunjukkan bahwa tidak ada garis <span class="math inline">\(y = c_0 + c_1x\)</span> yang melewati keempat titik pada <a href="#tbl-ojek" class="quarto-xref">Tabel&nbsp;<span>10.1</span></a>.</p>
 <p><strong>Penyelesaian.</strong> Setiap perjalanan memberi satu persamaan: <span class="math inline">\(c_0 + c_1 = 8\)</span>, <span class="math inline">\(c_0 + 2c_1 = 9\)</span>, <span class="math inline">\(c_0 + 3c_1 = 12\)</span>, dan <span class="math inline">\(c_0 + 4c_1 = 17\)</span>. Dalam bentuk matriks,</p>
 <p><span class="math display">\[\underbrace{\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}}_{A}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \underbrace{\begin{bmatrix} 8 \\ 9 \\ 12 \\ 17 \end{bmatrix}}_{\mathbf{b}}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dua persamaan pertama memberi <span class="math inline">\(c_1 = 1\)</span> dan <span class="math inline">\(c_0 = 7\)</span>. Masukkan ke persamaan ketiga: <span class="math inline">\(7 + 3 = 10\)</span>, padahal seharusnya 12. SPL-nya tidak konsisten.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis melewati dua titik pertama tetapi tidak melewati dua titik berikutnya"><img src="assets/img/il10-gagal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>SPL ini tidak punya solusi, tetapi pertanyaan Rani tetap masuk akal: garis mana yang paling cocok? Untuk menjawabnya, kita perlu ukuran untuk “paling cocok”.</p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.1 (Selisih dan kuadrat terkecil)</span></div><div class="kotak-isi">
@@ -944,7 +1081,12 @@ Tabel&nbsp;10.1: Empat perjalanan Rani. Sumber: data rekaan
 <p>disebut <strong>selisih</strong> (<em>residual</em>). <strong>Solusi kuadrat terkecil</strong> (<em>least squares solution</em>) adalah <span class="math inline">\(\mathbf{x}\)</span> yang membuat <span class="math inline">\(\lVert \mathbf{e} \rVert^2 = e_1^2 + e_2^2 + \cdots + e_m^2\)</span> sekecil mungkin.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 6.4, hlm. 376–384)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 12.1, hlm. 225–226)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Komponen <span class="math inline">\(\mathbf{e}\)</span> adalah nilai data dikurangi nilai garis, satu untuk setiap titik. Selisihnya dikuadratkan supaya selisih positif dan negatif tidak saling menghapus, dan supaya satu kesalahan besar lebih merugikan daripada beberapa kesalahan kecil.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Selisih digambar sebagai garis tegak dari setiap titik ke garis"><img src="assets/img/il10-selisih.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.11 (Membandingkan dua tebakan)</span></div><div class="kotak-isi">
 <p>Dimas menebak garis <span class="math inline">\(y = 7 + x\)</span>, dan Sinta menebak <span class="math inline">\(y = 5 + 3x\)</span>. Garis siapa yang lebih cocok dengan data Rani?</p>
 <p><strong>Penyelesaian.</strong> Hitung selisih setiap titik, lalu jumlahkan kuadratnya.</p>
@@ -994,7 +1136,12 @@ Tabel&nbsp;10.1: Empat perjalanan Rani. Sumber: data rekaan
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Jumlah kuadrat selisih garis Dimas <span class="math inline">\(0 + 0 + 4 + 36 = 40\)</span>. Untuk garis Sinta, <span class="math inline">\(0 + 4 + 4 + 0 = 8\)</span>. Garis Sinta jauh lebih cocok, walaupun garis Dimas melewati dua titik pertama dengan tepat. Apakah ada yang lebih baik daripada 8?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang Dimas setinggi 40 di samping batang Sinta setinggi 8"><img src="assets/img/il10-40lawan8.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-ojek" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua grafik ongkos terhadap jarak dengan empat titik. Kiri: garis 5 + 3x dengan dua persegi berluas 4. Kanan: garis 4 + 3x dengan empat persegi berluas 1.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1056,7 +1203,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(A^TA\)</span> dibaca “A transpose A”. Ukurannya kecil: kalau peubahnya dua, <span class="math inline">\(A^TA\)</span> selalu <span class="math inline">\(2 \times 2\)</span>, berapa pun banyaknya data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks yang pendek dan lebar dikali matriks yang tinggi dan sempit menghasilkan matriks 2 kali 2"><img src="assets/img/il10-ukuran.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.12 (Garis terbaik untuk ongkos ojek)</span></div><div class="kotak-isi">
 <p>Tentukan garis kuadrat terkecil untuk data Rani.</p>
 <p><strong>Penyelesaian.</strong> Hitung kedua hasil kalinya lebih dahulu:</p>
@@ -1093,7 +1245,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Garisnya <span class="math inline">\(y = 4 + 3x\)</span>. Artinya, tarif dasarnya kira-kira 4 ribu rupiah dan setiap kilometer menambah 3 ribu rupiah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis y = 4 + 3x yang mulai dari tarif dasar 4"><img src="assets/img/il10-garis.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.13 (Memeriksa dan meramal)</span></div><div class="kotak-isi">
 <p>Periksa garis pada Contoh 10.12, lalu ramalkan ongkos untuk 6 km.</p>
@@ -1103,25 +1260,50 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 <li>Hasil kali titik dengan kolom pertama <span class="math inline">\(A\)</span> adalah <span class="math inline">\(1 - 1 - 1 + 1 = 0\)</span>. Jadi jumlah semua selisihnya nol.</li>
 <li>Hasil kali titik dengan kolom kedua <span class="math inline">\(A\)</span> adalah <span class="math inline">\(1 \cdot 1 + 2 \cdot (-1) + 3 \cdot (-1) + 4 \cdot 1 = 0\)</span>.</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Selisihnya tegak lurus dengan kedua kolom, jadi hitungannya benar. Untuk 6 km, ramalannya <span class="math inline">\(4 + 3 \cdot 6 = 22\)</span> ribu rupiah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis diteruskan sampai 6 km dan menunjukkan ongkos 22"><img src="assets/img/il10-ramal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Garis yang diperoleh dengan cara ini disebut <strong>garis regresi</strong> (<em>regression line</em>). Perhatikan apa yang baru saja terjadi: dari empat contoh perjalanan, kita menentukan dua angka, lalu memakainya untuk meramal perjalanan yang belum pernah terjadi. Itulah bentuk paling sederhana dari pembelajaran mesin (<em>machine learning</em>). Model yang lebih besar punya lebih banyak angka yang harus ditentukan, tetapi pertanyaannya sama: angka mana yang membuat selisihnya paling kecil <span class="citation" data-cites="lay2021">(<a href="bab01.html#ref-lay2021" role="doc-biblioref">Lay dkk. 2021</a>, Subbab 6.6, hlm. 414–422)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat contoh memberi dua angka, 4 dan 3, lalu dipakai untuk meramal 22"><img src="assets/img/il10-belajar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.14 (Baterai yang menurun)</span></div><div class="kotak-isi">
 <p>Dimas mencatat sisa baterai ponselnya: 94% pada awal, 82% setelah 2 jam, 66% setelah 4 jam, dan 46% setelah 6 jam. Tentukan garis regresinya. Kapan baterainya diperkirakan habis?</p>
 <p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(x\)</span> dalam jam dan <span class="math inline">\(y\)</span> dalam persen, kolom kedua <span class="math inline">\(A\)</span> berisi 0, 2, 4, 6. Banyaknya data 4, jumlah <span class="math inline">\(x\)</span> adalah 12, dan jumlah <span class="math inline">\(x^2\)</span> adalah <span class="math inline">\(0 + 4 + 16 + 36 = 56\)</span>. Jumlah <span class="math inline">\(y\)</span> adalah 288, dan jumlah <span class="math inline">\(xy\)</span> adalah <span class="math inline">\(0 + 164 + 264 + 276 = 704\)</span>. Persamaan normalnya</p>
 <p><span class="math display">\[\begin{bmatrix} 4 &amp; 12 \\ 12 &amp; 56 \end{bmatrix}\begin{bmatrix} c_0 \\ c_1 \end{bmatrix} = \begin{bmatrix} 288 \\ 704 \end{bmatrix}.\]</span></p>
 <p>Operasi <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span> memberi <span class="math inline">\(20c_1 = -160\)</span>, jadi <span class="math inline">\(c_1 = -8\)</span>. Lalu <span class="math inline">\(4c_0 - 96 = 288\)</span>, jadi <span class="math inline">\(c_0 = 96\)</span>. Garisnya <span class="math inline">\(y = 96 - 8x\)</span>: baterainya berkurang sekitar 8% setiap jam. Nilainya nol saat <span class="math inline">\(x = 12\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Angka 12 jam itu harus dibaca dengan hati-hati, karena letaknya jauh di luar data. Selisihnya juga berpola, yaitu <span class="math inline">\((-2, 2, 2, -2)\)</span>: garisnya terlalu tinggi di kedua ujung dan terlalu rendah di tengah. Penurunannya tampak makin cepat, jadi baterainya mungkin habis lebih awal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis regresi mencapai nol pada jam ke-12, sedangkan kurva datanya turun lebih cepat"><img src="assets/img/il10-baterai.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Pada kedua contoh, isi <span class="math inline">\(A^TA\)</span> dan <span class="math inline">\(A^T\mathbf{b}\)</span> mengikuti pola yang sama. Untuk <span class="math inline">\(m\)</span> titik,</p>
 <p><span class="math display">\[A^TA = \begin{bmatrix} m &amp; \text{jumlah } x \\ \text{jumlah } x &amp; \text{jumlah } x^2 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} \text{jumlah } y \\ \text{jumlah } xy \end{bmatrix}.\]</span></p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.15 (Rata-rata juga kuadrat terkecil)</span></div><div class="kotak-isi">
 <p>Panjang sebuah meja diukur tiga kali, hasilnya 119, 121, dan 123 cm. Berapa satu angka <span class="math inline">\(c\)</span> yang paling cocok menurut kuadrat terkecil?</p>
 <p><strong>Penyelesaian.</strong> SPL-nya <span class="math inline">\(c = 119\)</span>, <span class="math inline">\(c = 121\)</span>, dan <span class="math inline">\(c = 123\)</span>. Matriks <span class="math inline">\(A\)</span> hanya punya satu kolom yang isinya 1, 1, 1. Jadi <span class="math inline">\(A^TA = 3\)</span> dan <span class="math inline">\(A^T\mathbf{b} = 119 + 121 + 123 = 363\)</span>. Persamaan normalnya <span class="math inline">\(3c = 363\)</span>, dan <span class="math inline">\(c = 121\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Itu rata-ratanya. Setiap kali menghitung rata-rata, kamu sebenarnya sedang mengerjakan kuadrat terkecil.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Meja dengan tiga hasil ukur 119, 121, dan 123. Yang di tengah adalah rata-ratanya"><img src="assets/img/il10-meja.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: kolom satuan terlupa</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Garis <span class="math inline">\(y = c_0 + c_1x\)</span> punya dua peubah, jadi <span class="math inline">\(A\)</span> harus punya dua kolom. Kolom pertamanya berisi angka 1 semua, untuk <span class="math inline">\(c_0\)</span>. Kalau kolom itu lupa ditulis, yang kamu cari adalah garis <span class="math inline">\(y = c_1x\)</span>, yaitu garis yang dipaksa melalui titik asal. Untuk ongkos ojek, itu berarti tidak ada tarif dasar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis merah dipaksa melewati titik asal, garis hijau tidak"><img src="assets/img/il10-lewatnol.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Garis Terbaik (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -1132,21 +1314,36 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 <div class="sim" data-sim="garisterbaik"></div>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Siapa yang menemukan kuadrat terkecil? Legendre menerbitkannya lebih dahulu, pada tahun 1805. Gauss baru menerbitkannya pada tahun 1809, tetapi ia menyatakan sudah memakainya sejak 1795. Perselisihan keduanya disebut sebagai perebutan penemuan yang paling terkenal dalam sejarah statistika <span class="citation" data-cites="stigler1981">(<a href="bab01.html#ref-stigler1981" role="doc-biblioref">Stigler 1981</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis waktu: 1795 Gauss memakainya, 1805 Legendre menerbitkannya, 1809 Gauss menerbitkannya"><img src="assets/img/il10-1805.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Garis Tren (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Diagram titik jumlah huruf dan waktu menulis di samping jam"><img src="assets/img/il10-nama.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Lima mahasiswa menulis nama lengkapnya di papan. Teman sebangkunya mencatat banyaknya huruf dan waktu menulisnya dalam detik.</li>
 <li>Kelas menggambar kelima titik, lalu setiap baris bangku menebak satu garis dan menghitung jumlah kuadrat selisihnya.</li>
 <li>Susun persamaan normalnya bersama-sama, lalu bandingkan dengan tebakan terbaik.</li>
 <li>Ramalkan waktu menulis untuk nama yang paling panjang di kelas, lalu uji.</li>
 </ol>
+</div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-praktik10" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="sec-praktik10"><span class="header-section-number">10.5</span> Praktik: undo dan garis tren</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P10-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P10-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Salin dahulu fungsi <code>gauss_jordan</code> dari notebook minggu lalu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop yang mengubah foto senja kembali ke foto asli"><img src="assets/img/il10-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-fungsi-invers" class="level3" data-number="10.5.1">
 <h3 data-number="10.5.1" class="anchored" data-anchor-id="langkah-1-fungsi-invers"><span class="header-section-number">10.5.1</span> Langkah 1: fungsi invers</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1170,7 +1367,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: membandingkan bilangan desimal dengan nol</span></div><div class="kotak-isi">
 <p>Matriks berikut singular, karena baris keduanya tiga kali baris pertama. Fungsi kita tidak menyadarinya, dan <code>np.linalg.inv</code> pun ikut tertipu.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(invers([[<span class="fl">0.1</span>, <span class="fl">0.3</span>], [<span class="fl">0.3</span>, <span class="fl">0.9</span>]]))     <span class="co"># angkanya sangat besar</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Karena pembulatan, entri yang seharusnya 0 menjadi sekitar <span class="math inline">\(10^{-16}\)</span>, lalu dianggap pivot. Obatnya, di dalam <code>gauss_jordan</code> ganti syarat <code>M[i, k] != 0</code> dengan <code>abs(M[i, k]) &gt; 1e-12</code>. Setelah itu hasilnya <code>None</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks dengan entri terakhir 10 pangkat min 16 yang seharusnya nol"><img src="assets/img/il10-hampirnol.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="langkah-2-filter-senja-dan-pembatalnya" class="level3" data-number="10.5.2">
@@ -1200,7 +1402,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>simpan <span class="op">=</span> (hasil.clip(<span class="dv">0</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="dv">255</span>).<span class="bu">round</span>() <span class="op">/</span> <span class="dv">255</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rusak <span class="op">=</span> simpan <span class="op">@</span> invers(senja).T</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"selisih terbesar:"</span>, <span class="bu">abs</span>(foto <span class="op">-</span> rusak).<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kali ini selisihnya jauh lebih besar. Bagian yang terpotong di angka 1 sudah kehilangan keterangan, dan tidak ada invers yang bisa mengembalikannya. Itulah alasan Misi 3 meminta hasil filter disimpan sebagai <code>float</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang yang melebihi angka 1 terpotong"><img src="assets/img/il10-terpotong.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="langkah-3-filter-hitam-putih" class="level3" data-number="10.5.3">
 <h3 data-number="10.5.3" class="anchored" data-anchor-id="langkah-3-filter-hitam-putih"><span class="header-section-number">10.5.3</span> Langkah 3: filter hitam-putih</h3>
@@ -1265,7 +1472,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 </ol>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.3, hlm. 145–149)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.9, hlm. 276–290)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Semua butir itu membicarakan hal yang sama, yaitu apakah setiap kolom punya pivot. Di Bab 11 daftar ini bertambah satu butir lagi, tentang determinan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sembilan butir yang semuanya saling terhubung"><img src="assets/img/il10-sembilan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.16 (Memakai teorema tanpa menghitung invers)</span></div><div class="kotak-isi">
 <p>Matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(3 \times 3\)</span> memenuhi <span class="math inline">\(A\begin{bmatrix} 2 \\ 0 \\ -1 \end{bmatrix} = \mathbf{0}\)</span>. Apa saja yang langsung kamu ketahui?</p>
 <p><strong>Penyelesaian.</strong> SPL <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span> punya solusi selain nol, jadi butir 4 salah. Karena itu semua butir lain juga salah. <span class="math inline">\(A\)</span> singular, rank-nya paling besar 2, kolomnya bergantung linear, dan ada <span class="math inline">\(\mathbf{b}\)</span> yang membuat <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> tidak punya solusi. Hubungan kolomnya bahkan terbaca: 2 kali kolom pertama sama dengan kolom ketiga.</p>
@@ -1300,11 +1512,21 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Baris terakhir menjelaskan bagian kanan <span class="math inline">\(\left[A \mid I\right]\)</span>. Matriks <span class="math inline">\(I\)</span> hanya mencatat semua operasi yang kamu kerjakan, dan catatan lengkapnya adalah <span class="math inline">\(A^{-1}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks I mencatat operasi E₁, E₂, dan E₃ sehingga menjadi A invers"><img src="assets/img/il10-catatan.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="gaussjordan-untuk-sandi-hill" class="level3" data-number="10.6.3">
 <h3 data-number="10.6.3" class="anchored" data-anchor-id="gaussjordan-untuk-sandi-hill"><span class="header-section-number">10.6.3</span> Gauss–Jordan untuk sandi Hill</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Di Bab 4, kunci pembuka sandi Hill dihitung dengan rumus <span class="math inline">\(2 \times 2\)</span>. Gauss–Jordan juga bisa dipakai, asalkan semua hitungannya memakai sisa pembagian oleh 26. Pembagian dengan pivot diganti dengan perkalian dengan invers modulo 26-nya (Definisi 4.6). Baris pivot harus dipilih yang pivotnya punya invers modulo 26, yaitu bilangan ganjil yang bukan kelipatan 13.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lingkaran berisi 26 huruf dengan anak kunci di tengahnya"><img src="assets/img/il10-hill.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.17 (Kunci pembuka dengan eliminasi)</span></div><div class="kotak-isi">
 <p>Tentukan kunci pembuka untuk <span class="math inline">\(K = \begin{bmatrix} 5 &amp; 8 \\ 1 &amp; 3 \end{bmatrix}\)</span> modulo 26.</p>
 <p><strong>Penyelesaian.</strong> Setelah setiap operasi, ganti setiap entri dengan sisa pembagiannya oleh 26.</p>
@@ -1345,7 +1567,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 <section id="mengapa-eliminasi-lebih-disarankan-daripada-invers" class="level3" data-number="10.6.4">
 <h3 data-number="10.6.4" class="anchored" data-anchor-id="mengapa-eliminasi-lebih-disarankan-daripada-invers"><span class="header-section-number">10.6.4</span> Mengapa eliminasi lebih disarankan daripada invers</h3>
 <p>Untuk menyelesaikan satu SPL, <code>np.linalg.solve(A, b)</code> lebih baik daripada <code>np.linalg.inv(A) @ b</code>. Alasannya dua.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pertama, biayanya. Untuk <span class="math inline">\(n\)</span> yang besar, eliminasi memerlukan kira-kira <span class="math inline">\(\frac{2}{3}n^3\)</span> operasi, sedangkan mencari <span class="math inline">\(A^{-1}\)</span> lewat <span class="math inline">\(\left[A \mid I\right]\)</span> memerlukan kira-kira <span class="math inline">\(2n^3\)</span> operasi <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 9.3, hlm. 528–531)</span>. Jadi invers memerlukan sekitar tiga kali lipat pekerjaan. Kedua, setiap operasi membawa galat pembulatan, dan jalan yang lebih panjang mengumpulkan lebih banyak galat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang biaya invers tiga kali lebih panjang daripada batang eliminasi"><img src="assets/img/il10-biaya.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.18 (Kapan invers tetap masuk akal?)</span></div><div class="kotak-isi">
 <p>Untuk setiap keadaan berikut, pilih eliminasi atau invers: (i) satu SPL dengan 5.000 peubah, (ii) matriks filter <span class="math inline">\(3 \times 3\)</span> yang dipakai untuk dua juta piksel, (iii) ingin tahu pengaruh setiap data terhadap jawaban.</p>
 <p><strong>Penyelesaian.</strong></p>
@@ -1358,7 +1585,12 @@ Gambar&nbsp;10.3: Ruang kolom <span class="math inline">\(A\)</span> digambar se
 </section>
 <section id="regresi-dengan-lebih-dari-satu-variabel-pengayaan" class="level3" data-number="10.6.5">
 <h3 data-number="10.6.5" class="anchored" data-anchor-id="regresi-dengan-lebih-dari-satu-variabel-pengayaan"><span class="header-section-number">10.6.5</span> Regresi dengan lebih dari satu variabel (pengayaan)</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani merasa ongkosnya juga dipengaruhi hujan. Ia menambah satu kolom pada matriksnya: isinya 1 kalau hujan dan 0 kalau tidak. Modelnya menjadi <span class="math inline">\(y = c_0 + c_1x + c_2h\)</span>. Persamaan normalnya tidak berubah bentuk, hanya ukurannya menjadi <span class="math inline">\(3 \times 3\)</span> <span class="citation" data-cites="boyd2018">(<a href="bab01.html#ref-boyd2018" role="doc-biblioref">Boyd dan Vandenberghe 2018</a>, Subbab 13.1, hlm. 245–259)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ojek di bawah hujan dengan tambahan ongkos 2"><img src="assets/img/il10-hujan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.19 (Jarak dan hujan)</span></div><div class="kotak-isi">
 <p>Tentukan <span class="math inline">\(c_0\)</span>, <span class="math inline">\(c_1\)</span>, dan <span class="math inline">\(c_2\)</span> dari lima perjalanan berikut.</p>
 <table class="caption-top table">

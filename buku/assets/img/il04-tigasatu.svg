@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="345.6pt" height="259.2pt" viewBox="0 0 345.6 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.2 
+L 345.6 259.2 
+L 345.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 29.376 73.44 
+L 104.544 73.44 
+Q 112.32 73.44 112.32 65.664 
+L 112.32 38.016 
+Q 112.32 30.24 104.544 30.24 
+L 29.376 30.24 
+Q 21.6 30.24 21.6 38.016 
+L 21.6 65.664 
+Q 21.6 73.44 29.376 73.44 
+z
+" clip-path="url(#p940cd081d3)" style="fill: #21346b"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 29.376 151.2 
+L 104.544 151.2 
+Q 112.32 151.2 112.32 143.424 
+L 112.32 115.776 
+Q 112.32 108 104.544 108 
+L 29.376 108 
+Q 21.6 108 21.6 115.776 
+L 21.6 143.424 
+Q 21.6 151.2 29.376 151.2 
+z
+" clip-path="url(#p940cd081d3)" style="fill: #21346b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 29.376 228.96 
+L 104.544 228.96 
+Q 112.32 228.96 112.32 221.184 
+L 112.32 193.536 
+Q 112.32 185.76 104.544 185.76 
+L 29.376 185.76 
+Q 21.6 185.76 21.6 193.536 
+L 21.6 221.184 
+Q 21.6 228.96 29.376 228.96 
+z
+" clip-path="url(#p940cd081d3)" style="fill: #21346b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 267.84 171.936 
+C 279.067638 171.936 289.836933 167.475212 297.776073 159.536073 
+C 305.715212 151.596933 310.176 140.827638 310.176 129.6 
+C 310.176 118.372362 305.715212 107.603067 297.776073 99.663927 
+C 289.836933 91.724788 279.067638 87.264 267.84 87.264 
+C 256.612362 87.264 245.843067 91.724788 237.903927 99.663927 
+C 229.964788 107.603067 225.504 118.372362 225.504 129.6 
+C 225.504 140.827638 229.964788 151.596933 237.903927 159.536073 
+C 245.843067 167.475212 256.612362 171.936 267.84 171.936 
+z
+" clip-path="url(#p940cd081d3)" style="fill: #c2413a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 120.96 51.84 
+Q 168.48 84.4992 212.454091 114.721393 
+" style="fill: none; stroke: #8a8f9e; stroke-width: 4; stroke-linejoin: miter"/>
+    <path d="M 207.228547 104.810624 
+L 212.454091 114.721393 
+L 201.328908 113.394755 
+z
+" style="fill: #8a8f9e; stroke: #8a8f9e; stroke-width: 4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 120.96 129.6 
+Q 168.48 129.6 211.697388 129.6 
+" style="fill: none; stroke: #8a8f9e; stroke-width: 4; stroke-linejoin: miter"/>
+    <path d="M 201.777388 124.392 
+L 211.697388 129.6 
+L 201.777388 134.808 
+z
+" style="fill: #8a8f9e; stroke: #8a8f9e; stroke-width: 4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 120.96 207.36 
+Q 168.48 174.7008 212.454091 144.478607 
+" style="fill: none; stroke: #8a8f9e; stroke-width: 4; stroke-linejoin: miter"/>
+    <path d="M 201.328908 145.805245 
+L 212.454091 144.478607 
+L 207.228547 154.389376 
+z
+" style="fill: #8a8f9e; stroke: #8a8f9e; stroke-width: 4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <!-- (0, 2) -->
+    <g style="fill: #ffffff" transform="translate(45.488203 58.586) scale(0.17 -0.17)">
+     <defs>
+      <path id="SpaceGrotesk-Bold-46" d="M 2496 -1574 
+Q 1786 -1574 1299 -1324 
+Q 813 -1075 566 -563 
+Q 320 -51 320 742 
+L 320 2522 
+Q 320 3315 566 3827 
+Q 813 4339 1299 4588 
+Q 1786 4838 2496 4838 
+L 2496 4147 
+Q 1798 4147 1449 3747 
+Q 1101 3347 1101 2496 
+L 1101 768 
+Q 1101 -83 1449 -483 
+Q 1798 -883 2496 -883 
+L 2496 -1574 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-38" d="M 2074 -90 
+Q 1280 -90 800 348 
+Q 320 787 320 1677 
+L 320 2803 
+Q 320 3667 800 4118 
+Q 1280 4570 2074 4570 
+Q 2874 4570 3350 4118 
+Q 3827 3667 3827 2803 
+L 3827 1677 
+Q 3827 787 3350 348 
+Q 2874 -90 2074 -90 
+z
+M 2074 640 
+Q 2554 640 2781 902 
+Q 3008 1165 3008 1651 
+L 3008 2842 
+Q 3008 3334 2755 3587 
+Q 2502 3840 2074 3840 
+Q 1632 3840 1385 3577 
+Q 1139 3315 1139 2842 
+L 1139 1651 
+Q 1139 1146 1372 893 
+Q 1606 640 2074 640 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-55" d="M 506 -941 
+L 506 -506 
+L 755 -506 
+Q 1050 -506 1050 -211 
+L 1050 -6 
+L 941 -6 
+Q 685 -6 515 147 
+Q 346 301 346 538 
+Q 346 794 515 954 
+Q 685 1114 941 1114 
+Q 1203 1114 1369 950 
+Q 1536 787 1536 512 
+L 1536 -224 
+Q 1536 -941 819 -941 
+L 506 -941 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-3" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-3a" d="M 269 0 
+L 269 538 
+Q 269 1005 422 1315 
+Q 576 1626 867 1827 
+Q 1158 2029 1581 2157 
+L 2010 2291 
+Q 2246 2368 2406 2480 
+Q 2566 2592 2652 2752 
+Q 2739 2912 2739 3117 
+L 2739 3142 
+Q 2739 3462 2521 3651 
+Q 2304 3840 1926 3840 
+Q 1555 3840 1328 3638 
+Q 1101 3437 1101 3059 
+L 1101 2944 
+L 282 2944 
+L 282 3046 
+Q 282 3533 499 3872 
+Q 717 4211 1091 4390 
+Q 1466 4570 1926 4570 
+Q 2387 4570 2758 4394 
+Q 3130 4218 3344 3901 
+Q 3558 3584 3558 3155 
+L 3558 3091 
+Q 3558 2662 3382 2364 
+Q 3206 2067 2905 1878 
+Q 2605 1690 2221 1568 
+L 1811 1440 
+Q 1536 1357 1382 1257 
+Q 1229 1158 1168 1040 
+Q 1107 922 1107 755 
+L 1107 730 
+L 3520 730 
+L 3520 0 
+L 269 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-47" d="M 0 -1574 
+L 0 -883 
+Q 704 -883 1049 -483 
+Q 1395 -83 1395 768 
+L 1395 2496 
+Q 1395 3347 1049 3747 
+Q 704 4147 0 4147 
+L 0 4838 
+Q 717 4838 1200 4588 
+Q 1683 4339 1929 3827 
+Q 2176 3315 2176 2522 
+L 2176 742 
+Q 2176 -51 1929 -563 
+Q 1683 -1075 1200 -1324 
+Q 717 -1574 0 -1574 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGrotesk-Bold-46"/>
+     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(38.796875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-55" transform="translate(102.390625 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(128.796875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3a" transform="translate(154.203125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-47" transform="translate(213.609375 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- (1, 1) -->
+    <g style="fill: #ffffff" transform="translate(48.428672 136.346) scale(0.17 -0.17)">
+     <defs>
+      <path id="SpaceGrotesk-Bold-39" d="M 1651 0 
+L 1651 3878 
+L 1536 3878 
+L 934 2458 
+L 77 2458 
+L 992 4480 
+L 2470 4480 
+L 2470 0 
+L 1651 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGrotesk-Bold-46"/>
+     <use xlink:href="#SpaceGrotesk-Bold-39" transform="translate(36.796875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-55" transform="translate(82 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(108.40625 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-39" transform="translate(133.8125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-47" transform="translate(179.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- (2, 0) -->
+    <g style="fill: #ffffff" transform="translate(45.420469 214.106) scale(0.17 -0.17)">
+     <use xlink:href="#SpaceGrotesk-Bold-46"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3a" transform="translate(39.390625 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-55" transform="translate(98.796875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(125.203125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-38" transform="translate(150.609375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-47" transform="translate(214.40625 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- (2, 2) -->
+    <g style="fill: #ffffff" transform="translate(246.673672 136.346) scale(0.17 -0.17)">
+     <use xlink:href="#SpaceGrotesk-Bold-46"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3a" transform="translate(39.390625 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-55" transform="translate(98.796875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(125.203125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3a" transform="translate(150.609375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-47" transform="translate(210.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- tiga asal, satu hasil -->
+    <g style="fill: #c2413a" transform="translate(203.671016 230.779) scale(0.115 -0.115)">
+     <defs>
+      <path id="SpaceGrotesk-Bold-31" d="M 1664 0 
+Q 1350 0 1155 195 
+Q 960 390 960 717 
+L 960 2509 
+L 166 2509 
+L 166 3174 
+L 960 3174 
+L 960 4160 
+L 1766 4160 
+L 1766 3174 
+L 2637 3174 
+L 2637 2509 
+L 1766 2509 
+L 1766 858 
+Q 1766 666 1946 666 
+L 2560 666 
+L 2560 0 
+L 1664 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-26" d="M 448 0 
+L 448 3174 
+L 1254 3174 
+L 1254 0 
+L 448 0 
+z
+M 851 3546 
+Q 634 3546 483 3686 
+Q 333 3827 333 4058 
+Q 333 4288 483 4429 
+Q 634 4570 851 4570 
+Q 1075 4570 1222 4429 
+Q 1370 4288 1370 4058 
+Q 1370 3827 1222 3686 
+Q 1075 3546 851 3546 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-24" d="M 294 1574 
+L 294 1677 
+Q 294 2176 492 2531 
+Q 691 2886 1020 3075 
+Q 1350 3264 1741 3264 
+Q 2176 3264 2400 3110 
+Q 2624 2957 2726 2790 
+L 2842 2790 
+L 2842 3174 
+L 3635 3174 
+L 3635 -563 
+Q 3635 -890 3443 -1085 
+Q 3251 -1280 2931 -1280 
+L 806 -1280 
+L 806 -576 
+L 2650 -576 
+Q 2829 -576 2829 -384 
+L 2829 442 
+L 2714 442 
+Q 2650 339 2534 233 
+Q 2419 128 2227 57 
+Q 2035 -13 1741 -13 
+Q 1350 -13 1020 176 
+Q 691 365 492 720 
+Q 294 1075 294 1574 
+z
+M 1971 691 
+Q 2342 691 2592 928 
+Q 2842 1165 2842 1594 
+L 2842 1658 
+Q 2842 2093 2595 2326 
+Q 2349 2560 1971 2560 
+Q 1600 2560 1350 2326 
+Q 1101 2093 1101 1658 
+L 1101 1594 
+Q 1101 1165 1350 928 
+Q 1600 691 1971 691 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-1e" d="M 1434 -90 
+Q 1094 -90 825 28 
+Q 557 147 400 374 
+Q 243 602 243 928 
+Q 243 1254 400 1475 
+Q 557 1696 835 1808 
+Q 1114 1920 1472 1920 
+L 2342 1920 
+L 2342 2099 
+Q 2342 2323 2201 2467 
+Q 2061 2611 1754 2611 
+Q 1453 2611 1305 2473 
+Q 1158 2336 1114 2118 
+L 371 2368 
+Q 448 2611 617 2812 
+Q 787 3014 1072 3139 
+Q 1357 3264 1766 3264 
+Q 2394 3264 2758 2950 
+Q 3123 2637 3123 2042 
+L 3123 858 
+Q 3123 666 3302 666 
+L 3558 666 
+L 3558 0 
+L 3021 0 
+Q 2784 0 2630 115 
+Q 2477 230 2477 422 
+L 2477 429 
+L 2355 429 
+Q 2330 352 2240 227 
+Q 2150 102 1958 6 
+Q 1766 -90 1434 -90 
+z
+M 1574 563 
+Q 1914 563 2128 752 
+Q 2342 941 2342 1254 
+L 2342 1318 
+L 1530 1318 
+Q 1306 1318 1178 1222 
+Q 1050 1126 1050 954 
+Q 1050 781 1184 672 
+Q 1318 563 1574 563 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-30" d="M 1766 -90 
+Q 1146 -90 749 179 
+Q 352 448 269 947 
+L 1011 1139 
+Q 1056 915 1161 787 
+Q 1267 659 1424 604 
+Q 1581 550 1766 550 
+Q 2048 550 2182 649 
+Q 2317 749 2317 896 
+Q 2317 1043 2189 1123 
+Q 2061 1203 1779 1254 
+L 1600 1286 
+Q 1267 1350 992 1462 
+Q 717 1574 550 1772 
+Q 384 1971 384 2285 
+Q 384 2758 729 3011 
+Q 1075 3264 1638 3264 
+Q 2170 3264 2522 3027 
+Q 2874 2790 2982 2406 
+L 2234 2176 
+Q 2182 2419 2025 2521 
+Q 1869 2624 1638 2624 
+Q 1408 2624 1286 2544 
+Q 1165 2464 1165 2323 
+Q 1165 2170 1293 2096 
+Q 1421 2022 1638 1984 
+L 1818 1952 
+Q 2176 1888 2467 1782 
+Q 2758 1677 2928 1481 
+Q 3098 1286 3098 954 
+Q 3098 454 2736 182 
+Q 2374 -90 1766 -90 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-29" d="M 448 0 
+L 448 4480 
+L 1254 4480 
+L 1254 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-32" d="M 1658 -51 
+Q 1286 -51 1008 118 
+Q 730 288 576 589 
+Q 422 890 422 1280 
+L 422 3174 
+L 1229 3174 
+L 1229 1344 
+Q 1229 986 1405 806 
+Q 1581 627 1907 627 
+Q 2278 627 2483 873 
+Q 2688 1120 2688 1562 
+L 2688 3174 
+L 3494 3174 
+L 3494 0 
+L 2701 0 
+L 2701 416 
+L 2586 416 
+Q 2509 256 2297 102 
+Q 2086 -51 1658 -51 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGrotesk-Bold-25" d="M 448 0 
+L 448 4480 
+L 1254 4480 
+L 1254 2784 
+L 1370 2784 
+Q 1421 2886 1529 2988 
+Q 1638 3091 1820 3158 
+Q 2003 3226 2285 3226 
+Q 2656 3226 2934 3056 
+Q 3213 2886 3366 2588 
+Q 3520 2291 3520 1894 
+L 3520 0 
+L 2714 0 
+L 2714 1830 
+Q 2714 2189 2538 2368 
+Q 2362 2547 2035 2547 
+Q 1664 2547 1459 2300 
+Q 1254 2054 1254 1613 
+L 1254 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGrotesk-Bold-31"/>
+     <use xlink:href="#SpaceGrotesk-Bold-26" transform="translate(45.59375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-24" transform="translate(72.1875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-1e" transform="translate(135.984375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(193.78125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-1e" transform="translate(219.1875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-30" transform="translate(276.578125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-1e" transform="translate(328.578125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-29" transform="translate(386.375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-55" transform="translate(412.96875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(439.375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-30" transform="translate(464.78125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-1e" transform="translate(516.78125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-31" transform="translate(570.984375 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-32" transform="translate(616.578125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-3" transform="translate(678.171875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-25" transform="translate(703.578125 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-1e" transform="translate(765.171875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-30" transform="translate(822.5625 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-26" transform="translate(874.96875 0)"/>
+     <use xlink:href="#SpaceGrotesk-Bold-29" transform="translate(901.5625 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p940cd081d3">
+   <rect x="0" y="0" width="345.6" height="259.2"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -593,13 +593,55 @@ window.Quarto = {
 <li>Result of this week: Misi 1 part 2C (secret letter) and part 2D (first model of your Kasus Pilihan) are finished. All of Misi 1 is submitted at the end of week 4.</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain what an inverse is and check it</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two matrices whose product is the identity matrix"><img src="assets/img/il04-kunci-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Compute the inverse of a 2 × 2 matrix</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The entries a and d swap places, while b and c change signs"><img src="assets/img/il04-rumus-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Solve a linear system by undoing its matrix</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An arrow A from x to b, and an arrow A inverse from b back to x"><img src="assets/img/il04-batal-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Encrypt and decrypt a message with the Hill cipher</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The words KADO and UKUR joined by a two-way arrow"><img src="assets/img/il04-hill-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani and Sinta are preparing a birthday surprise for Dimas. The trouble is that in class Dimas sits right between them, and he reads every piece of paper that passes by. Today Rani passes a paper with only one word on it: UKUR, the Indonesian word for “measure”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rani, Dimas, and Sinta sitting in a row. A note that says UKUR passes over Dimas, who is puzzled"><img src="assets/img/il04-kertas.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Dimas reads it, shrugs, and passes it on. Sinta receives the paper, scribbles for a moment, and smiles. She reads a completely different word: KADO, which means “gift”.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>No letters were shifted and there is no invisible ink. Rani simply multiplied her message by a matrix. Sinta undid the multiplication with another matrix. How do we find that undoing matrix? Does every matrix have one? These two questions are what the whole chapter is about. At the end of the chapter, you and the classmate next to you will exchange messages in the same way.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="KADO multiplied by K becomes UKUR, and multiplied by K inverse becomes KADO again"><img src="assets/img/il04-pesan.svg" alt="" width="346" height="259"></div>
+</div>
 <p>A similar question already came up in Chapter 3. There we looked for the <span class="math inline">\(\mathbf{x}\)</span> that satisfies <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>, although only <span class="math inline">\(A\)</span> and <span class="math inline">\(\mathbf{b}\)</span> are known. Finding <span class="math inline">\(\mathbf{x}\)</span> means undoing the work of <span class="math inline">\(A\)</span>.</p>
 <section id="sec-invers" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-invers"><span class="header-section-number">4.1</span> The identity and the idea of an inverse</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Start with ordinary numbers. Multiplying by 5 can be undone by multiplying by <span class="math inline">\(\frac{1}{5}\)</span>, because <span class="math inline">\(\frac{1}{5} \cdot 5 = 1\)</span>, and multiplying by 1 changes nothing. For matrices, the role of the number 1 is played by the identity matrix <span class="math inline">\(I\)</span> from Definition 2.2. For size <span class="math inline">\(2 \times 2\)</span>,</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 3 times 5 becomes 15, and times one fifth becomes 3 again"><img src="assets/img/il04-limakali.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[I\mathbf{x} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix} = \mathbf{x}.\]</span></p>
 <p>For a square matrix <span class="math inline">\(A\)</span> it also holds that <span class="math inline">\(AI = IA = A\)</span>. So the matrix that undoes <span class="math inline">\(A\)</span> is the matrix whose product with <span class="math inline">\(A\)</span> equals <span class="math inline">\(I\)</span>. Because the order of matrix multiplication matters (Property 2.1), we ask for this to hold from both sides.</p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 4.1 (Inverse of a matrix)</span></div><div class="kotak-isi">
@@ -614,7 +656,12 @@ window.Quarto = {
 <p><strong>Solution.</strong> Compute both products.</p>
 <p><span class="math display">\[AB = \begin{bmatrix} 5 \cdot 3 + 2 \cdot (-7) &amp; 5 \cdot (-2) + 2 \cdot 5 \\ 7 \cdot 3 + 3 \cdot (-7) &amp; 7 \cdot (-2) + 3 \cdot 5 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\]</span></p>
 <p><span class="math display">\[BA = \begin{bmatrix} 3 \cdot 5 + (-2) \cdot 7 &amp; 3 \cdot 2 + (-2) \cdot 3 \\ -7 \cdot 5 + 5 \cdot 7 &amp; -7 \cdot 2 + 5 \cdot 3 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Both are equal to <span class="math inline">\(I\)</span>, so <span class="math inline">\(B = A^{-1}\)</span>. Conversely, <span class="math inline">\(A\)</span> is also the inverse of <span class="math inline">\(B\)</span>. The two undo each other.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The matrices A and B joined by two curved arrows, with I in the middle"><img src="assets/img/il04-salingbatal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>For square matrices, one check is actually enough: if <span class="math inline">\(AB = I\)</span>, then <span class="math inline">\(BA = I\)</span> is sure to hold as well <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton et al. 2019, sec. 1.6</a>, pp.&nbsp;62–68)</span>. So from now on we only check one of them.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.2 (Opening Rani’s message)</span></div><div class="kotak-isi">
@@ -645,7 +692,12 @@ Figure&nbsp;4.2: The number of each letter. Source: made by the author.
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>You have surely pressed an undo button while editing a photo or a text. An inverse works like that button. In <a href="#fig-batal" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>, the matrix <span class="math inline">\(A\)</span> tilts the plane and <span class="math inline">\(A^{-1}\)</span> straightens it again. Not a single point has moved once both are done.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A photo editing app with a yellow undo button at the bottom left"><img src="assets/img/il04-undo.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-batal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three planes with the letter F. Left: the letter F stands upright on a square grid. Middle: after multiplication by A, the letter F and its grid are slanted. Right: after multiplication by A inverse, the letter F and its grid are as they were.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-batal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -664,7 +716,12 @@ Figure&nbsp;4.3: The plane before any change, after multiplication by <span clas
 </ol>
 <div class="sim" data-sim="batal"></div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Could a matrix have two different matrices that undo it? It could not, and the reason is short.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One padlock A with two keys B and C that turn out to be the same"><img src="assets/img/il04-satu.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 4.1 (There is only one inverse)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are both inverses of <span class="math inline">\(A\)</span>, then <span class="math inline">\(B = C\)</span>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>.</p>
@@ -703,7 +760,12 @@ Figure&nbsp;4.3: The plane before any change, after multiplication by <span clas
 </section>
 <section id="sec-invers2" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="sec-invers2"><span class="header-section-number">4.2</span> The inverse of a 2 × 2 matrix</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Checking an inverse is easy. Now we look for a way to find it. Take a general <span class="math inline">\(2 \times 2\)</span> matrix and see what happens when it is multiplied by the matrix whose diagonal is swapped and whose other two entries get a minus sign.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A matrix with a, b, c, d next to a matrix whose entries are still question marks"><img src="assets/img/il04-cari.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 51%">
@@ -736,13 +798,23 @@ Figure&nbsp;4.3: The plane before any change, after multiplication by <span clas
 <p><span class="math display">\[\det A = ad - bc.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 2.2</a>, pp.&nbsp;49–56)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbol <span class="math inline">\(\det A\)</span> is read “determinant of A”. A way to remember it: the product of the main diagonal minus the product of the other diagonal. Determinants of larger matrices and their geometric meaning are covered in Chapter 11.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The blue diagonal with a and d minus the red diagonal with b and c"><img src="assets/img/il04-diag.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 4.2 (Formula for the inverse of a 2 × 2 matrix)</span></div><div class="kotak-isi">
 <p>The matrix <span class="math inline">\(A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\)</span> has an inverse if and only if <span class="math inline">\(\det A = ad - bc \neq 0\)</span>. In that case,</p>
 <p><span class="math display">\[A^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}.\]</span></p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.4</a>, pp.&nbsp;40–52)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 2.2</a>, pp.&nbsp;49–56)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 11.2</a>, pp.&nbsp;202–206)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>So there are three steps: compute the determinant, swap the two entries of the main diagonal, and change the signs of the other two entries. After that, everything is divided by the determinant.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three steps: swap, change signs, divide by the determinant, together with the resulting matrix"><img src="assets/img/il04-tigalangkah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.4 (Using the inverse formula)</span></div><div class="kotak-isi">
 <p>Find the inverse of <span class="math inline">\(A = \begin{bmatrix} 4 &amp; 2 \\ 3 &amp; 2 \end{bmatrix}\)</span>, then check the result.</p>
 <p><strong>Solution.</strong> The determinant is <span class="math inline">\(4 \cdot 2 - 2 \cdot 3 = 2\)</span>. It is not zero, so the inverse exists:</p>
@@ -765,7 +837,12 @@ Figure&nbsp;4.3: The plane before any change, after multiplication by <span clas
 </div></div>
 <section id="why-a-zero-determinant-cannot-be-undone" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="why-a-zero-determinant-cannot-be-undone"><span class="header-section-number">4.2.1</span> Why a zero determinant cannot be undone</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The formula fails because we may not divide by zero. But what is actually lost? Look at the matrix <span class="math inline">\(Q = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, whose determinant is <span class="math inline">\(1 - 1 = 0\)</span>. Three different points turn out to be sent to the same point:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The points (0, 2), (1, 1), and (2, 0) all go to the point (2, 2)"><img src="assets/img/il04-tigasatu.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[Q\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}, \qquad Q\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}, \qquad Q\begin{bmatrix} 0 \\ 2 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}.\]</span></p>
 <p>The whole plane is pressed into one line (<a href="#fig-gepeng" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>). If someone gives you only the result, <span class="math inline">\((2, 2)\)</span>, you cannot tell which point it came from. That information is gone, and no matrix, however clever, can bring it back. You can squeeze an orange, but you cannot put the juice back into the peel.</p>
 <div id="fig-gepeng" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a square grid with three different points, (2, 0), (1, 1), and (0, 2). Right: the whole grid has become one slanted line, and the three points are stacked at (2, 2).">
@@ -798,7 +875,12 @@ Figure&nbsp;4.4: A singular matrix presses the whole plane into one line. Three 
 </section>
 <section id="sec-batal" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="sec-batal"><span class="header-section-number">4.3</span> Solving a system by undoing A</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Now we return to <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>. The matrix <span class="math inline">\(A\)</span> turns the unknown <span class="math inline">\(\mathbf{x}\)</span> into the known <span class="math inline">\(\mathbf{b}\)</span>. If <span class="math inline">\(A\)</span> has an inverse, <span class="math inline">\(\mathbf{x}\)</span> can be found by undoing <span class="math inline">\(A\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Top: x passes through A and becomes b. Bottom: b passes through A inverse and becomes x"><img src="assets/img/il04-balikarah.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -843,9 +925,19 @@ Figure&nbsp;4.4: A singular matrix presses the whole plane into one line. Three 
 <p><span class="math display">\[A^{-1} = \frac{1}{-2} \begin{bmatrix} 4 &amp; -2 \\ -3 &amp; 1 \end{bmatrix} = \begin{bmatrix} -2 &amp; 1 \\ \frac{3}{2} &amp; -\frac{1}{2} \end{bmatrix}.\]</span></p>
 <p>This inverse only has to be computed once. For each day we just multiply:</p>
 <p><span class="math display">\[A^{-1}\begin{bmatrix} 8 \\ 20 \end{bmatrix} = \begin{bmatrix} 4 \\ 2 \end{bmatrix}, \qquad A^{-1}\begin{bmatrix} 10 \\ 24 \end{bmatrix} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}, \qquad A^{-1}\begin{bmatrix} 11 \\ 27 \end{bmatrix} = \begin{bmatrix} 5 \\ 3 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The result for the first day agrees with Example 3.6. On the second day only the fritter went up, and on the third day only the iced tea went up. Check the third day: <span class="math inline">\(5 + 2 \cdot 3 = 11\)</span> and <span class="math inline">\(3 \cdot 5 + 4 \cdot 3 = 27\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Price bars for iced tea and fritters over three days: 4 and 2, 4 and 3, then 5 and 3"><img src="assets/img/il04-tigahari.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>This example shows when an inverse is useful, namely when the matrix stays the same and the right side keeps changing. If there is only one system, Gaussian elimination is shorter.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One box with A inverse used for three different right-hand sides"><img src="assets/img/il04-sekali.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.8 (Using an inverse we already know)</span></div><div class="kotak-isi">
 <p>Solve the system <span class="math inline">\(5x + 2y = 1\)</span> and <span class="math inline">\(7x + 3y = 4\)</span>.</p>
 <p><strong>Solution.</strong> The coefficient matrix is the same as <span class="math inline">\(A\)</span> in Example 4.1, so we already have its inverse:</p>
@@ -931,7 +1023,12 @@ Figure&nbsp;4.5: The order of doing and the order of undoing. Source: made by th
 </section>
 <section id="sec-elementer" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="sec-elementer"><span class="header-section-number">4.5</span> Elementary matrices</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In Chapter 3 we used three row operations, and every operation had one that undoes it. The word “undo” there and the word “inverse” here turn out to be about the same thing. The bridge between them is the elementary matrix.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bridge named E connects a row operation on the left with an inverse on the right"><img src="assets/img/il04-jembatan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 4.3 (Elementary matrix)</span></div><div class="kotak-isi">
 <p>An <strong>elementary matrix</strong> is a matrix obtained from the identity matrix with exactly one elementary row operation.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.5</a>, pp.&nbsp;53–61)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 2.2</a>, pp.&nbsp;49–56)</span>.</p>
@@ -993,9 +1090,19 @@ Table&nbsp;4.2: The three types of 2 × 2 elementary matrices and their inverses
 <p>Redo the step in Example 3.6, namely <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span>, as a matrix multiplication.</p>
 <p><strong>Solution.</strong> The elementary matrix is <span class="math inline">\(E = \begin{bmatrix} 1 &amp; 0 \\ -3 &amp; 1 \end{bmatrix}\)</span>. Multiply it by the augmented matrix from Andi’s and Dewi’s receipts:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 \\ -3 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 &amp; 8 \\ 3 &amp; 4 &amp; 20 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 &amp; 8 \\ -3 + 3 &amp; -6 + 4 &amp; -24 + 20 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 &amp; 8 \\ 0 &amp; -2 &amp; -4 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The result is exactly the same as in Example 3.6. The first row of <span class="math inline">\(E\)</span>, which is <span class="math inline">\((1, 0)\)</span>, copies row 1. The second row, which is <span class="math inline">\((-3, 1)\)</span>, means “take <span class="math inline">\(-3\)</span> times row 1, then add 1 times row 2”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The elementary matrix E with its second row, −3 and 1, highlighted"><img src="assets/img/il04-elementer.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Now imagine that a matrix <span class="math inline">\(A\)</span> is changed into <span class="math inline">\(I\)</span> with several row operations. Each operation is one elementary matrix multiplied from the left. All of them together undo <span class="math inline">\(A\)</span>, so all of them together are <span class="math inline">\(A^{-1}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The matrix A turns into I after passing through E₁, E₂, and E₃"><img src="assets/img/il04-rangkaian.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.12 (An inverse from a chain of row operations)</span></div><div class="kotak-isi">
 <p>Change Rani’s key, <span class="math inline">\(K = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>, into <span class="math inline">\(I\)</span> with row operations. Then carry out the same operations on <span class="math inline">\(I\)</span>.</p>
 <p><strong>Solution.</strong></p>
@@ -1040,20 +1147,40 @@ Table&nbsp;4.2: The three types of 2 × 2 elementary matrices and their inverses
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>While <span class="math inline">\(K\)</span> changes into <span class="math inline">\(I\)</span>, the matrix <span class="math inline">\(I\)</span> changes into <span class="math inline">\(K^{-1}\)</span>. The result is the same as the inverse that Sinta used in Example 4.2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="K and I side by side turn into I and K inverse"><img src="assets/img/il04-kembar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>For <span class="math inline">\(2 \times 2\)</span> matrices, Property 4.2 is faster. But the method in Example 4.12 still works for <span class="math inline">\(3 \times 3\)</span> matrices and larger ones, while the <span class="math inline">\(2 \times 2\)</span> formula does not. We will turn this method into a standard procedure in Chapter 10.</p>
 </section>
 <section id="sec-hill" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="sec-hill"><span class="header-section-number">4.6</span> The Hill cipher</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani’s first message happened to be safe, because none of the products was larger than 25. Her second message is not so lucky. For the word KUE, Indonesian for “cake”, the first pair is <span class="math inline">\((10, 20)\)</span> and the product is</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The letters A to Z numbered 0 to 25, with the number 40 outside the row"><img src="assets/img/il04-huruf40.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} \begin{bmatrix} 10 \\ 20 \end{bmatrix} = \begin{bmatrix} 40 \\ 30 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>There is no letter number 40. You already use the way out every day, on a clock. Four hours after 10 at night is 2 in the morning, not 14 at night. After passing 12, the count goes back to the start. We do the same thing, but with 26 letters.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A wall clock. Four hours after 10, the hand is at 2"><img src="assets/img/il04-jam12.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 4.4 (Remainder on division by 26)</span></div><div class="kotak-isi">
 <p>For an integer <span class="math inline">\(a\)</span>, the symbol <span class="math inline">\(a \bmod 26\)</span> denotes the <strong>remainder</strong> of <span class="math inline">\(a\)</span> on division by 26, that is, the only number <span class="math inline">\(r\)</span> from 0 to 25 that satisfies <span class="math inline">\(a = 26q + r\)</span> for some integer <span class="math inline">\(q\)</span>. For vectors and matrices, the remainder is taken in every entry.</p>
 <p>Source: adapted from <span class="citation" data-cites="hill1929">Hill (<a href="bab01.html#ref-hill1929" role="doc-biblioref">1929, 306–12</a>)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbol <span class="math inline">\(40 \bmod 26\)</span> is read “40 modulo 26”, and the result is 14, because <span class="math inline">\(40 = 26 \cdot 1 + 14\)</span>. The method is simple: subtract 26 repeatedly until the result is between 0 and 25. If the number is negative, add 26 repeatedly.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bar of 40 split into 26 and a remainder of 14"><img src="assets/img/il04-modulo.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.13 (Computing remainders)</span></div><div class="kotak-isi">
 <p>Compute <span class="math inline">\(30 \bmod 26\)</span>, <span class="math inline">\(52 \bmod 26\)</span>, <span class="math inline">\(-6 \bmod 26\)</span>, and <span class="math inline">\(-40 \bmod 26\)</span>.</p>
 <p><strong>Solution.</strong></p>
@@ -1108,7 +1235,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The message that Rani passes along is OEFB.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="KUEX is split into KU and EX, and with K they become OE and FB"><img src="assets/img/il04-kue.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.15 (Opening OEFB)</span></div><div class="kotak-isi">
 <p>Open the message OEFB with <span class="math inline">\(K^{-1} = \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}\)</span>.</p>
@@ -1139,9 +1271,19 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 </table>
 <p>The message is KUEX. Sinta knows that X is only a filler letter, so she reads KUE.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The same letter does not always become the same cipher letter. In Example 4.2, the letter K becomes U. In Example 4.14, the letter K becomes O, because its partner is different. This is the advantage of the Hill cipher over ciphers that only shift letters one at a time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="KA becomes UK, while KU becomes OE"><img src="assets/img/il04-beda.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>This cipher comes from a 1929 paper by Lester S. Hill <span class="citation" data-cites="hill1929">(<a href="bab01.html#ref-hill1929" role="doc-biblioref">Hill 1929</a>)</span>. Hill also designed a device for it. Together with Louis Weisner he received a patent for a machine called the <em>Message Protector</em>. Its gear wheels multiply and add the numbers of the message, then give the remainders <span class="citation" data-cites="hill1932">(<a href="bab01.html#ref-hill1932" role="doc-biblioref">Weisner and Hill 1932</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three interlocking gears"><img src="assets/img/il04-rodagigi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="keys-that-can-be-opened-and-keys-that-fail" class="level3" data-number="4.6.1">
 <h3 data-number="4.6.1" class="anchored" data-anchor-id="keys-that-can-be-opened-and-keys-that-fail"><span class="header-section-number">4.6.1</span> Keys that can be opened and keys that fail</h3>
@@ -1179,7 +1321,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>TALI and GALI both become MYEQ. A receiver who reads MYEQ cannot possibly know which word was meant, so this message cannot be opened. And yet <span class="math inline">\(\det G = 2 \cdot 3 - 1 \cdot 4 = 2\)</span> is not zero.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="TALI and GALI lead to the same code, MYEQ"><img src="assets/img/il04-tali.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>What happens here is the same as in <a href="#fig-gepeng" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>: two different inputs give the same output. The cause is the even determinant. Multiples of 13 cause a similar problem, because <span class="math inline">\(26 = 2 \cdot 13\)</span>.</p>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 4.6 (Condition for a Hill cipher key)</span></div><div class="kotak-isi">
@@ -1208,6 +1355,9 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 <div class="sim" data-sim="sandi"></div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Secret Letter (about 20 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Two people exchanging letters, with a key between them"><img src="assets/img/il04-surat.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Do this activity with the classmate next to you; each of you makes your own message.</p>
 <ol>
 <li>Agree on one key with your classmate. Check its determinant with Property 4.6.</li>
@@ -1215,6 +1365,8 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 <li>Swap papers. Compute the opening key, then open your classmate’s message.</li>
 <li>If the result makes no sense, find together the step where your computations start to differ. The usual culprits are minus signs and remainders.</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="oto oto-kaget maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-kaget.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>UKUR is really KADO? I read it three times and could only think of rulers. Please do not tell Dimas. He still believes Rani is going to sew a shirt.</p>
@@ -1223,7 +1375,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 </section>
 <section id="sec-praktik4" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="sec-praktik4"><span class="header-section-number">4.7</span> Practice: sending secret messages with NumPy</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P04-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P04-NIM.ipynb</code></a> shared in class, or create a new notebook with that name. Have ready the message of 10 to 20 letters that you were asked to prepare last week.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop turning KADO into UKUR"><img src="assets/img/il04-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-1-np.linalg.inv" class="level3" data-number="4.7.1">
 <h3 data-number="4.7.1" class="anchored" data-anchor-id="step-1-np.linalg.inv"><span class="header-section-number">4.7.1</span> Step 1: np.linalg.inv</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1261,7 +1418,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X)                <span class="co"># [[10  3]</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>                        <span class="co">#  [ 0 14]]</span></span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ke_huruf(X))      <span class="co"># KADO</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The function <code>ord</code> gives the number of a letter in the computer, and <code>chr</code> does the opposite. The number of the letter A in the computer is 65, so we subtract it first to make A become 0. All pairs are stored as the columns of one matrix. So a whole message can be encrypted with a single multiplication, just as a whole photo was processed with a single multiplication in Chapter 2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The letter A has the number 65 in the computer, and subtracting 65 gives 0"><img src="assets/img/il04-ord.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-3-encrypting" class="level3" data-number="4.7.3">
 <h3 data-number="4.7.3" class="anchored" data-anchor-id="step-3-encrypting"><span class="header-section-number">4.7.3</span> Step 3: encrypting</h3>
@@ -1286,7 +1448,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ke_huruf((P <span class="op">@</span> Y) <span class="op">%</span> <span class="dv">26</span>))               <span class="co"># KADO</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This function is Property 4.6 written as code. The command <code>pow(det, -1, 26)</code> finds the number <span class="math inline">\(m\)</span> that satisfies <span class="math inline">\(m \cdot \det K \bmod 26 = 1\)</span>. The entry 25 in the result is <span class="math inline">\(-1 \bmod 26\)</span>, so this opening key is the same as <span class="math inline">\(K^{-1}\)</span> in Example 4.2.</p>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: using np.linalg.inv for the Hill cipher</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The function <code>np.linalg.inv</code> computes an inverse with fractions, not with remainders on division by 26. For Rani’s key the result happens to be whole numbers because the determinant is 1. For <span class="math inline">\(\begin{bmatrix} 2 &amp; 3 \\ 1 &amp; 4 \end{bmatrix}\)</span> the result has fractions such as 0.8, and there is no letter number 0.8. Use <code>kunci_pembuka</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A matrix with 0.8, −0.6, −0.2, and 0.4, which cannot be replaced with letters"><img src="assets/img/il04-pecahan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="step-5-a-key-that-fails" class="level3" data-number="4.7.5">
@@ -1330,7 +1497,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 </div></div>
 <section id="proofs-of-the-inverse-properties" class="level3" data-number="4.8.1">
 <h3 data-number="4.8.1" class="anchored" data-anchor-id="proofs-of-the-inverse-properties"><span class="header-section-number">4.8.1</span> Proofs of the inverse properties</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The way to prove that one matrix is the inverse of another is always the same: multiply the two and show that the result is <span class="math inline">\(I\)</span>. For Property 4.4 item 2, we multiply <span class="math inline">\(AB\)</span> by its candidate inverse, <span class="math inline">\(B^{-1}A^{-1}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four boxes A, B, B inverse, and A inverse. The two in the middle are crossed out"><img src="assets/img/il04-domino.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1403,7 +1575,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.18 (The inverse of a diagonal matrix)</span></div><div class="kotak-isi">
 <p>Find the inverse of <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 5 &amp; 0 \\ 0 &amp; 0 &amp; 10 \end{bmatrix}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The matrix <span class="math inline">\(D\)</span> multiplies the first component by 2, the second component by 5, and the third component by 10. To undo this, divide each component by the same number:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three bars multiplied by 2, 5, and 10, then divided by the same numbers until they are back to the start"><img src="assets/img/il04-diagonal.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[D^{-1} = \begin{bmatrix} \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{5} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{10} \end{bmatrix}.\]</span></p>
 <p>If one of the diagonal entries is zero, that component is erased, and what has been erased cannot be brought back.</p>
 </div></div>
@@ -1421,7 +1598,12 @@ Figure&nbsp;4.6: A clock with 26 letters. The count of 40 passes Z and stops at 
 <p>A number <span class="math inline">\(m\)</span> from 1 to 25 is called the <strong>inverse modulo 26</strong> (<em>modular inverse</em>) of <span class="math inline">\(n\)</span> if <span class="math inline">\(m \cdot n \bmod 26 = 1\)</span>.</p>
 <p>Source: adapted from <span class="citation" data-cites="hill1929">Hill (<a href="bab01.html#ref-hill1929" role="doc-biblioref">1929, 306–12</a>)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>For example, the inverse modulo 26 of 5 is 21, because <span class="math inline">\(5 \cdot 21 = 105 = 4 \cdot 26 + 1\)</span>. Not every number has one. If <span class="math inline">\(n\)</span> is even, the product <span class="math inline">\(m \cdot n\)</span> is always even, and its remainder on division by 26 is also even, so it is never 1. If <span class="math inline">\(n\)</span> is a multiple of 13, the remainder is always 0 or 13. That is where the condition in Property 4.6 comes from. Twelve numbers are left, and all of them have an inverse (<a href="#tbl-invers26" class="quarto-xref">Table&nbsp;<span>4.3</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The product 105 consists of four blocks of 26 and a remainder of 1"><img src="assets/img/il04-inversmod.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-invers26" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-invers26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1468,7 +1650,12 @@ Table&nbsp;4.3: Pairs of numbers that are inverses of each other modulo 26. The 
 </section>
 <section id="going-further-the-weakness-of-the-hill-cipher" class="level3" data-number="4.8.4">
 <h3 data-number="4.8.4" class="anchored" data-anchor-id="going-further-the-weakness-of-the-hill-cipher"><span class="header-section-number">4.8.4</span> Going further: the weakness of the Hill cipher</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dimas finally gets suspicious. He sees the message ITDLXX and guesses that it must say PESTA, Indonesian for “party”, with X as the filler letter. That guess is enough to steal Rani’s key.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dimas examines the code ITDLXX with a magnifying glass and is sure that it says PESTA"><img src="assets/img/il04-curi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 4.21 (Stealing the key)</span></div><div class="kotak-isi">
 <p>Dimas assumes that PE was encrypted into IT and ST was encrypted into DL. How does he find the key?</p>
 <p><strong>Solution.</strong> Put the two original pairs into the columns of a matrix <span class="math inline">\(X\)</span> and the two cipher pairs into the columns of a matrix <span class="math inline">\(Y\)</span>. The letters P, E, S, T are 15, 4, 18, 19, while I, T, D, L are 8, 19, 3, 11:</p>

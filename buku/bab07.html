@@ -606,7 +606,39 @@ window.Quarto = {
 <li>Hasil minggu ini: Pameran Kasus 1 selesai, dan kamu siap menghadapi UTS pada minggu ke-8.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memeriksa apakah sebuah aturan adalah transformasi linear</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua jalur, menjumlahkan dahulu atau mengirim dahulu, sampai di tempat yang sama"><img src="assets/img/il07-syarat-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menyusun matriks standar dari bayangan vektor basis</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua panah menjadi dua kolom sebuah matriks"><img src="assets/img/il07-standar-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengenali rotasi, cermin, geser miring, dan komposisinya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan yang diputar 30 derajat searah jarum jam"><img src="assets/img/il07-ragam-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menentukan kernel dan jangkauan sebuah transformasi</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik-titik pada satu garis putus-putus dikirim ke satu titik"><img src="assets/img/il07-kernel-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dimas sedang membuat gim. Tokohnya seekor ikan, dan gambarnya terdiri dari 40 titik. Ia ingin ikan itu menukik 30 derajat, jadi ia menurunkan setiap titik sejauh setengah dari jarak mendatarnya. Ikannya memang menukik. Badannya juga ikut miring seperti jajargenjang (<a href="#fig-dimas" class="quarto-xref">Gambar&nbsp;<span>7.1</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Layar laptop dengan ikan yang terdiri dari banyak titik di dalam air"><img src="assets/img/il07-gim.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“Bukan begitu caranya,” kata Rani. “Beri aku dua titik saja.”</p>
 <p>“Ikannya punya empat puluh titik.”</p>
 <p>“Dua. Tiga puluh delapan yang lain ikut sendiri.”</p>
@@ -620,10 +652,20 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kedengarannya seperti sulap. Di Bab 6 kita tahu bahwa dua vektor basis cukup untuk menulis semua vektor di bidang. Bab ini memperlihatkan bahwa dua vektor basis juga cukup untuk mengetahui seluruh gerakan, asalkan gerakannya memenuhi dua syarat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan di atas bidang koordinat dengan panah e₁ dan e₂ di titik asalnya"><img src="assets/img/il07-duatitik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-syarat" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="sec-syarat"><span class="header-section-number">7.1</span> Syarat transformasi linear</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Di Bab 2, matriks adalah mesin yang menerima sebuah vektor dan mengeluarkan vektor baru. Sekarang kita mulai dari mesinnya dahulu, tanpa menyebut matriks. Sebuah <strong>transformasi</strong> (<em>transformation</em>) <span class="math inline">\(T\)</span> dari R<sup>n</sup> ke R<sup>m</sup> adalah aturan yang mengirim setiap vektor di R<sup>n</sup> ke tepat satu vektor di R<sup>m</sup>. Lambang <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> dibaca “T dari R n ke R m”. Hasil pengirimannya, <span class="math inline">\(T(\mathbf{v})\)</span>, dibaca “T dari v” dan disebut bayangan <span class="math inline">\(\mathbf{v}\)</span>, seperti pada Definisi 2.6.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan x masuk ke mesin T dan keluar sebagai ikan T(x) yang berputar"><img src="assets/img/il07-mesin.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Aturan seperti itu bisa apa saja. Yang istimewa adalah aturan yang rukun dengan dua operasi dasar vektor, yaitu penjumlahan dan perkalian skalar.</p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 7.1 (Transformasi linear)</span></div><div class="kotak-isi">
 <p>Transformasi <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> disebut <strong>transformasi linear</strong> (<em>linear transformation</em>) jika kedua syarat berikut berlaku untuk semua vektor <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span> di R<sup>n</sup> dan semua skalar <span class="math inline">\(c\)</span>.</p>
@@ -633,7 +675,12 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.8, hlm. 76–89)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.1, hlm. 309–317)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.8, hlm. 91–98)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Syarat 1 berkata bahwa urutannya bebas: menjumlahkan dahulu lalu mengirim sama hasilnya dengan mengirim dahulu lalu menjumlahkan. Syarat 2 berkata hal yang sama untuk perkalian skalar. Bagi seekor ikan, artinya garis lurus tidak pernah menjadi melengkung, petak yang rapi tetap menjadi petak yang rapi, dan titik asal tetap di tempatnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua jalur dari u dan v ke T(u + v): menjumlahkan lalu mengirim, atau mengirim lalu menjumlahkan"><img src="assets/img/il07-duajalur.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.1 (Memeriksa kedua syarat)</span></div><div class="kotak-isi">
 <p>Tunjukkan bahwa <span class="math inline">\(T(x, y) = (x + 2y,\ 3x)\)</span> adalah transformasi linear.</p>
 <p><strong>Penyelesaian.</strong> Kedua syarat harus berlaku untuk semua vektor, jadi kita memakai huruf, bukan angka. Misalkan <span class="math inline">\(\mathbf{u} = (x_1, y_1)\)</span> dan <span class="math inline">\(\mathbf{v} = (x_2, y_2)\)</span>.</p>
@@ -676,7 +723,12 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 <p>Untuk membantah sebuah aturan, pekerjaannya lebih ringan. Satu contoh yang gagal sudah cukup.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.2 (Satu contoh yang gagal)</span></div><div class="kotak-isi">
 <p>Apakah <span class="math inline">\(S(x, y) = (xy,\ x)\)</span> linear?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Coba syarat 2 dengan <span class="math inline">\(\mathbf{u} = (1, 1)\)</span> dan <span class="math inline">\(c = 2\)</span>. Kalau dikalikan dahulu, <span class="math inline">\(S(2, 2) = (4, 2)\)</span>. Kalau dikirim dahulu, <span class="math inline">\(2S(1, 1) = 2(1, 1) = (2, 2)\)</span>. Hasilnya berbeda, jadi <span class="math inline">\(S\)</span> tidak linear. Penyebabnya adalah <span class="math inline">\(xy\)</span>: kalau <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span> sama-sama menjadi dua kali, hasil kalinya menjadi empat kali.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah S(2, 2) dan panah 2S(1, 1) yang ternyata berbeda"><img src="assets/img/il07-gagal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Dua akibat dari Definisi 7.1 akan dipakai terus di bab ini.</p>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 7.1 (Dua akibat dari syarat linear)</span></div><div class="kotak-isi">
@@ -694,7 +746,12 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 </div></div>
 <section id="pergeseran-bukan-transformasi-linear" class="level3" data-number="7.1.1">
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="pergeseran-bukan-transformasi-linear"><span class="header-section-number">7.1.1</span> Pergeseran bukan transformasi linear</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dalam gim, ikan tidak hanya berputar. Ia juga berenang, artinya semua titiknya digeser sejauh jarak yang sama. Pergeseran seperti ini disebut <strong>translasi</strong> (<em>translation</em>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan digeser dua satuan ke kiri dan satu satuan ke atas. Semua titiknya bergerak sama jauh"><img src="assets/img/il07-geser.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.4 (Translasi)</span></div><div class="kotak-isi">
 <p>Aturan <span class="math inline">\(G(x, y) = (x - 2,\ y + 1)\)</span> menggeser ikan dua satuan ke kiri dan satu satuan ke atas. Apakah <span class="math inline">\(G\)</span> linear?</p>
 <p><strong>Penyelesaian.</strong> Kirim titik asalnya: <span class="math inline">\(G(0, 0) = (-2, 1)\)</span>. Menurut Sifat 7.1 butir 1, transformasi linear harus mengirim <span class="math inline">\(\mathbf{0}\)</span> ke <span class="math inline">\(\mathbf{0}\)</span>. Jadi <span class="math inline">\(G\)</span> tidak linear. Syarat 1 juga gagal. Pada <span class="math inline">\(G(\mathbf{u} + \mathbf{v})\)</span> pergeserannya terhitung sekali, sedangkan pada <span class="math inline">\(G(\mathbf{u}) + G(\mathbf{v})\)</span> pergeserannya terhitung dua kali.</p>
@@ -702,7 +759,12 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 <p>Jadi berenang lebih sulit daripada berputar, setidaknya bagi matriks. Subbab <a href="#sec-mandiri7" class="quarto-xref"><span>7.7</span></a> memperlihatkan jalan keluarnya.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.5 (Garis lurus yang tidak linear)</span></div><div class="kotak-isi">
 <p>Di sekolah, <span class="math inline">\(f(x) = 2x + 1\)</span> disebut fungsi linear karena grafiknya garis lurus. Apakah <span class="math inline">\(f\)</span> transformasi linear dari R ke R?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Bukan, karena <span class="math inline">\(f(0) = 1\)</span>, bukan 0. Kata “linear” di sini punya arti yang lebih ketat. Transformasi linear dari R ke R hanya yang berbentuk <span class="math inline">\(f(x) = mx\)</span>, yaitu garis lurus yang melalui titik asal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis y = 2x + 1 yang memotong sumbu tegak di 1, bukan di titik asal"><img src="assets/img/il07-garisf.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: T(0) = 0 dianggap cukup</span></div><div class="kotak-isi">
 <p>Kalau <span class="math inline">\(T(\mathbf{0}) \neq \mathbf{0}\)</span>, transformasinya pasti tidak linear. Kebalikannya tidak berlaku. Aturan <span class="math inline">\(T(x, y) = (x^2,\ y)\)</span> mengirim <span class="math inline">\((0, 0)\)</span> ke <span class="math inline">\((0, 0)\)</span>, tetapi <span class="math inline">\(T(2, 0) = (4, 0)\)</span>, sedangkan <span class="math inline">\(2T(1, 0) = (2, 0)\)</span>. Memeriksa titik asal hanya bisa membantah, tidak bisa membuktikan.</p>
@@ -724,7 +786,12 @@ Gambar&nbsp;7.1: Kiri: ikan asli. Tengah: ikan yang setiap titiknya diturunkan s
 </section>
 <section id="sec-matriks-standar" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-matriks-standar"><span class="header-section-number">7.2</span> Matriks standar</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sekarang kita buka rahasia Rani. Hidung ikan berada di titik <span class="math inline">\((3, 1)\)</span>. Titik itu bisa ditulis dengan basis standar, yaitu <span class="math inline">\((3, 1) = 3\mathbf{e}_1 + 1\mathbf{e}_2\)</span>. Kalau gerakannya linear, Sifat 7.1 butir 2 memberi</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Hidung ikan di (3, 1) dicapai dengan tiga langkah e₁ dan satu langkah e₂"><img src="assets/img/il07-rahasia.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[T(3, 1) = 3T(\mathbf{e}_1) + 1T(\mathbf{e}_2).\]</span></p>
 <p>Ruas kanan hanya memakai dua bayangan, yaitu <span class="math inline">\(T(\mathbf{e}_1)\)</span> dan <span class="math inline">\(T(\mathbf{e}_2)\)</span>. Titik lain pada badan ikan juga begitu, dengan koefisien yang berbeda. Itulah dua titik yang diminta Rani (<a href="#fig-dua-titik" class="quarto-xref">Gambar&nbsp;<span>7.2</span></a>).</p>
 <div id="fig-dua-titik" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua panel. Kiri: ikan di atas petak persegi, dengan jalan tiga langkah ke kanan dan satu langkah ke atas menuju hidungnya. Kanan: ikan di atas petak miring, dengan tiga langkah dan satu langkah yang sama pada petak yang baru.">
@@ -737,7 +804,12 @@ Gambar&nbsp;7.2: Kiri: hidung ikan adalah 3 kali e₁ ditambah 1 kali e₂. Kana
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kombinasi linear dari dua vektor adalah hasil kali matriks dengan vektor (Sifat 2.4). Jadi kedua bayangan itu cukup dijadikan kolom sebuah matriks.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="T(e₁) menjadi kolom pertama matriks, dan T(e₂) menjadi kolom kedua"><img src="assets/img/il07-kolom.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 7.2 (Setiap transformasi linear punya matriks)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> linear, maka ada tepat satu matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m \times n\)</span> sehingga <span class="math inline">\(T(\mathbf{x}) = A\mathbf{x}\)</span> untuk setiap <span class="math inline">\(\mathbf{x}\)</span> di R<sup>n</sup>, yaitu</p>
 <p><span class="math display">\[A = \begin{bmatrix} T(\mathbf{e}_1) &amp; T(\mathbf{e}_2) &amp; \cdots &amp; T(\mathbf{e}_n) \end{bmatrix}.\]</span></p>
@@ -781,13 +853,23 @@ Gambar&nbsp;7.2: Kiri: hidung ikan adalah 3 kali e₁ ditambah 1 kali e₂. Kana
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.6 (Dari bayangan vektor basis)</span></div><div class="kotak-isi">
 <p>Transformasi linear <span class="math inline">\(T\)</span> mengirim <span class="math inline">\(\mathbf{e}_1\)</span> ke <span class="math inline">\((2, 1)\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> ke <span class="math inline">\((-1, 3)\)</span>. Tentukan matriks standarnya dan bayangan titik <span class="math inline">\((4, 2)\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Bayangan <span class="math inline">\(\mathbf{e}_1\)</span> menjadi kolom pertama dan bayangan <span class="math inline">\(\mathbf{e}_2\)</span> menjadi kolom kedua:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks dengan kolom pertama 2 dan 1 serta kolom kedua −1 dan 3"><img src="assets/img/il07-isikolom.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[A = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 3 \end{bmatrix}.\]</span></p>
 <p>Bayangan titik <span class="math inline">\((4, 2)\)</span> adalah</p>
 <p><span class="math display">\[T(4, 2) = 4\begin{bmatrix} 2 \\ 1 \end{bmatrix} + 2\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 6 \\ 10 \end{bmatrix}.\]</span></p>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: bayangan ditulis sebagai baris</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada Contoh 7.6, mahasiswa sering menulis <span class="math inline">\(\begin{bmatrix} 2 &amp; 1 \\ -1 &amp; 3 \end{bmatrix}\)</span>. Matriks itu mengirim <span class="math inline">\(\mathbf{e}_1\)</span> ke <span class="math inline">\((2, -1)\)</span>, padahal seharusnya ke <span class="math inline">\((2, 1)\)</span>. Cara memeriksanya cepat: kalikan matriksmu dengan <span class="math inline">\(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)</span>, lalu lihat apakah hasilnya <span class="math inline">\(T(\mathbf{e}_1)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bayangan ditulis sebagai baris diberi tanda silang, dan ditulis sebagai kolom diberi tanda centang"><img src="assets/img/il07-bariskolom.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.7 (Dari rumus)</span></div><div class="kotak-isi">
 <p>Tentukan matriks standar <span class="math inline">\(T(x, y, z) = (x - 2z,\ 3y + z)\)</span>.</p>
@@ -842,7 +924,12 @@ Gambar&nbsp;7.2: Kiri: hidung ikan adalah 3 kali e₁ ditambah 1 kali e₂. Kana
 </section>
 <section id="sec-ragam" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="sec-ragam"><span class="header-section-number">7.3</span> Ragam transformasi di bidang</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dengan Sifat 7.2, membuat matriks untuk sebuah gerakan hanya memerlukan satu pertanyaan: ke mana <span class="math inline">\(\mathbf{e}_1\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span> pergi? <a href="#tbl-ragam" class="quarto-xref">Tabel&nbsp;<span>7.1</span></a> mengumpulkan jawabannya untuk gerakan yang paling sering dipakai, dan <a href="#fig-ragam" class="quarto-xref">Gambar&nbsp;<span>7.3</span></a> memperlihatkan akibatnya pada ikan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah e₁ dan e₂ dengan tanda tanya tentang ke mana keduanya pergi"><img src="assets/img/il07-kemana.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-ragam" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Enam panel: ikan dilebarkan, ikan dicerminkan terhadap sumbu y, ikan diputar 30 derajat, ikan digeser miring, ikan dicerminkan terhadap garis y = x, dan ikan yang diproyeksikan menjadi ruas garis pada garis y = x.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ragam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -928,12 +1015,22 @@ Tabel&nbsp;7.1: Matriks standar beberapa transformasi di bidang <span class="cit
 </div>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Geser miring</strong> (<em>shear</em>) berbeda dari translasi. Pada translasi semua titik bergerak sama jauh. Pada geser miring, titik yang lebih tinggi bergerak lebih jauh, sedangkan titik pada sumbu <span class="math inline">\(x\)</span> diam.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tumpukan kartu yang digeser sama jauh, di sebelah tumpukan kartu yang lapisan atasnya bergeser lebih jauh"><img src="assets/img/il07-gesermiring.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.9 (Apa yang dilakukan Dimas)</span></div><div class="kotak-isi">
 <p>Dimas menurunkan setiap titik sejauh setengah dari jarak mendatarnya. Tuliskan matriksnya dan sebutkan jenisnya.</p>
 <p><strong>Penyelesaian.</strong> Aturannya <span class="math inline">\(M(x, y) = (x,\ y - \frac{1}{2}x)\)</span>. Bayangan <span class="math inline">\(\mathbf{e}_1\)</span> adalah <span class="math inline">\((1, -\frac{1}{2})\)</span>, dan <span class="math inline">\(\mathbf{e}_2\)</span> tetap di <span class="math inline">\((0, 1)\)</span>. Matriksnya</p>
 <p><span class="math display">\[M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix},\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>yaitu geser miring tegak dengan <span class="math inline">\(k = -\frac{1}{2}\)</span>. Dimas tidak memutar ikannya. Ia memiringkannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan Dimas yang miring. Titik yang lebih jauh ke kanan turun lebih banyak"><img src="assets/img/il07-dimasmiring.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="rotasi" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="rotasi"><span class="header-section-number">7.3.1</span> Rotasi</h3>
@@ -959,7 +1056,12 @@ Gambar&nbsp;7.4: Rotasi sebesar <span class="math inline">\(\theta\)</span>. Ked
 <p>Putarlah hidung ikan <span class="math inline">\((3, 1)\)</span> sebesar 30° searah jarum jam. Periksa bahwa jaraknya dari titik asal tidak berubah.</p>
 <p><strong>Penyelesaian.</strong> Searah jarum jam berarti <span class="math inline">\(\theta = -30°\)</span>. Nilai kosinusnya <span class="math inline">\(\cos(-30°) = \frac{\sqrt{3}}{2} \approx 0{,}87\)</span>, dan nilai sinusnya <span class="math inline">\(\sin(-30°) = -\frac{1}{2}\)</span>. Maka</p>
 <p><span class="math display">\[R_{-30°}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \\ -\frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} \frac{3\sqrt{3} + 1}{2} \\ \frac{\sqrt{3} - 3}{2} \end{bmatrix} \approx \begin{bmatrix} 3{,}10 \\ -0{,}63 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kuadrat jarak semula adalah <span class="math inline">\(3^2 + 1^2 = 10\)</span>. Kuadrat jarak yang baru adalah <span class="math inline">\(\frac{(3\sqrt{3} + 1)^2 + (\sqrt{3} - 3)^2}{4} = \frac{(28 + 6\sqrt{3}) + (12 - 6\sqrt{3})}{4} = 10\)</span>. Jaraknya tetap. Dengan cara Dimas, hidungnya pindah ke <span class="math inline">\((3, -\frac{1}{2})\)</span>, dan kuadrat jaraknya menjadi <span class="math inline">\(9{,}25\)</span>. Itulah sebabnya bentuk ikannya rusak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan diputar 30 derajat searah jarum jam. Hidungnya tetap pada lingkaran yang sama"><img src="assets/img/il07-putar30.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Pagi ini aku memutar kepalaku 360 derajat. Matriksnya ternyata matriks identitas. Aku tetap menyebutnya olahraga.</p>
@@ -1007,21 +1109,36 @@ Gambar&nbsp;7.4: Rotasi sebesar <span class="math inline">\(\theta\)</span>. Ked
 <p><strong>Penyelesaian.</strong> Garis itu searah dengan <span class="math inline">\(\mathbf{d} = (1, 1)\)</span>. Rumus proyeksi pada Definisi 1.11 kita pakai pada <span class="math inline">\(\mathbf{e}_1\)</span> dan <span class="math inline">\(\mathbf{e}_2\)</span>:</p>
 <p><span class="math display">\[\frac{\mathbf{e}_1 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1),\]</span></p>
 <p><span class="math display">\[\frac{\mathbf{e}_2 \cdot \mathbf{d}}{\mathbf{d} \cdot \mathbf{d}}\,\mathbf{d} = \frac{1}{2}(1, 1).\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kedua kolomnya sama, jadi <span class="math inline">\(P = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}\)</span>. Bayangan hidungnya <span class="math inline">\(P(3, 1) = \frac{1}{2}(4, 4) = (2, 2)\)</span>. Titik <span class="math inline">\((2, 2)\)</span> memang terletak pada garis <span class="math inline">\(y = x\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik (3, 1) dijatuhkan tegak lurus ke garis y = x di titik (2, 2)"><img src="assets/img/il07-proyeksi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Huruf L di Lantai (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Enam orang berdiri di lantai berpetak membentuk huruf L"><img src="assets/img/il07-hurufl.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Enam mahasiswa berdiri di lantai yang sudah diberi sumbu koordinat, pada titik <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 0)\)</span>, <span class="math inline">\((2, 0)\)</span>, <span class="math inline">\((0, 1)\)</span>, <span class="math inline">\((0, 2)\)</span>, dan <span class="math inline">\((0, 3)\)</span>. Mereka membentuk huruf L.</p>
 <ol>
 <li>Dosen menyebutkan sebuah matriks. Hanya dua orang yang boleh menghitung, yaitu yang berdiri di <span class="math inline">\((1, 0)\)</span> dan <span class="math inline">\((0, 1)\)</span>. Keduanya pindah ke tempat yang baru.</li>
 <li>Empat orang lain menentukan tempatnya dari kedua orang itu, tanpa menghitung perkalian matriks.</li>
 <li>Kelas menebak nama transformasinya. Ulangi dengan matriks yang lain.</li>
 </ol>
+</div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-komposisi" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="sec-komposisi"><span class="header-section-number">7.4</span> Komposisi</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Ikan di dalam gim sering mengalami beberapa gerakan sekaligus. Ia dilebarkan supaya tampak kenyang, lalu diputar supaya menghadap ke atas. Dua gerakan yang dikerjakan berurutan adalah satu gerakan baru.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan dilebarkan, lalu diputar sampai menghadap ke atas"><img src="assets/img/il07-komposisi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 7.3 (Komposisi)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^k\)</span> dan <span class="math inline">\(S: \mathbb{R}^k \to \mathbb{R}^m\)</span> transformasi linear. <strong>Komposisi</strong> (<em>composition</em>) <span class="math inline">\(S \circ T\)</span> adalah transformasi yang mengerjakan <span class="math inline">\(T\)</span> dahulu, lalu <span class="math inline">\(S\)</span>:</p>
 <p><span class="math display">\[(S \circ T)(\mathbf{x}) = S(T(\mathbf{x})).\]</span></p>
@@ -1032,7 +1149,12 @@ Gambar&nbsp;7.4: Rotasi sebesar <span class="math inline">\(\theta\)</span>. Ked
 <p>Jika <span class="math inline">\(A\)</span> matriks standar <span class="math inline">\(T\)</span> dan <span class="math inline">\(B\)</span> matriks standar <span class="math inline">\(S\)</span>, maka <span class="math inline">\(S \circ T\)</span> juga linear, dan matriks standarnya adalah <span class="math inline">\(BA\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 1.9, hlm. 90–97)</span>; <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 10.2, hlm. 183–185)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Alasannya satu baris: <span class="math inline">\(S(T(\mathbf{x})) = B(A\mathbf{x}) = (BA)\mathbf{x}\)</span>. Inilah jawaban atas pertanyaan yang mungkin kamu simpan sejak Bab 2, yaitu mengapa perkalian matriks didefinisikan dengan cara serumit itu. Aturannya disusun supaya hasil kali dua matriks tepat sama dengan dua gerakan yang dikerjakan berurutan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Vektor x melewati A lalu B, sama dengan satu kotak BA"><img src="assets/img/il07-BA.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.13 (Lebar lalu putar, atau putar lalu lebar)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> melebarkan gambar dua kali, dan <span class="math inline">\(R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\)</span> memutarnya 90° berlawanan arah jarum jam. Bandingkan kedua urutannya.</p>
 <p><strong>Penyelesaian.</strong></p>
@@ -1078,18 +1200,33 @@ Gambar&nbsp;7.5: Baris atas: ikan dilebarkan dahulu, lalu diputar. Baris bawah: 
 <p>Hitung <span class="math inline">\(R_{30°}R_{30°}\)</span> dan jelaskan hasilnya.</p>
 <p><strong>Penyelesaian.</strong> Dengan <span class="math inline">\(\cos 30° = \frac{\sqrt{3}}{2}\)</span> dan <span class="math inline">\(\sin 30° = \frac{1}{2}\)</span>,</p>
 <p><span class="math display">\[\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix}\begin{bmatrix} \frac{\sqrt{3}}{2} &amp; -\frac{1}{2} \\ \frac{1}{2} &amp; \frac{\sqrt{3}}{2} \end{bmatrix} = \begin{bmatrix} \frac{3}{4} - \frac{1}{4} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{3}{4} - \frac{1}{4} \end{bmatrix} = \begin{bmatrix} \frac{1}{2} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Hasilnya <span class="math inline">\(R_{60°}\)</span>. Memutar 30° dua kali memang sama dengan memutar 60° sekali. Secara umum <span class="math inline">\(R_\alpha R_\beta = R_{\alpha + \beta}\)</span>. Kalau hasil kali itu dikerjakan dengan huruf, entri baris 1 kolom 1 memberi <span class="math inline">\(\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta\)</span>. Rumus yang dahulu harus dihafal ternyata hanya perkalian dua matriks.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Putaran 30 derajat dilanjutkan putaran 30 derajat sama dengan putaran 60 derajat"><img src="assets/img/il07-duarotasi.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.15 (Membatalkan sebuah gerakan)</span></div><div class="kotak-isi">
 <p>Dimas ingin membatalkan geser miringnya, <span class="math inline">\(M = \begin{bmatrix} 1 &amp; 0 \\ -\frac{1}{2} &amp; 1 \end{bmatrix}\)</span>. Matriks mana yang harus dipakai?</p>
 <p><strong>Penyelesaian.</strong> Yang dicari adalah transformasi yang komposisinya dengan <span class="math inline">\(M\)</span> tidak mengubah apa-apa, yaitu <span class="math inline">\(M^{-1}\)</span> dari Bab 4. Determinannya 1, jadi</p>
 <p><span class="math display">\[M^{-1} = \begin{bmatrix} 1 &amp; 0 \\ \frac{1}{2} &amp; 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Artinya mudah ditebak: setiap titik yang tadi diturunkan setengah dari jarak mendatarnya sekarang dinaikkan sejauh itu juga. Dengan alasan yang sama, rotasi sebesar <span class="math inline">\(\theta\)</span> dibatalkan oleh rotasi sebesar <span class="math inline">\(-\theta\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan yang miring kembali tegak setelah dikalikan M invers"><img src="assets/img/il07-batal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-kernel" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="sec-kernel"><span class="header-section-number">7.5</span> Kernel dan jangkauan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dimas ingin akuariumnya tiga dimensi. Layarnya tetap dua dimensi, jadi setiap titik <span class="math inline">\((x, y, z)\)</span> harus dikirim ke sebuah titik di layar. Ia memakai cara yang kamu kenal sejak sekolah, yaitu cara menggambar kubus di kertas berpetak: titik yang letaknya lebih jauh ke belakang digambar agak ke kanan atas. Kalau <span class="math inline">\(z\)</span> menyatakan jarak ke belakang, aturannya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Akuarium tiga dimensi berisi dua ikan di sebelah layar datar yang menampilkan ikan"><img src="assets/img/il07-akuarium.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[T(x, y, z) = \left(x + \tfrac{1}{2}z,\ y + \tfrac{1}{2}z\right).\]</span></p>
 <p>Matriks standarnya</p>
 <p><span class="math display">\[K = \begin{bmatrix} 1 &amp; 0 &amp; \frac{1}{2} \\ 0 &amp; 1 &amp; \frac{1}{2} \end{bmatrix}.\]</span></p>
@@ -1112,14 +1249,24 @@ Gambar&nbsp;7.6: Dua ikan yang berbeda tempat, tetapi sama bayangannya di layar.
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.1, hlm. 446–458)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 8.1, hlm. 309–317)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.2, hlm. 235–245)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(\ker(T)\)</span> dibaca “kernel T”, dan <span class="math inline">\(\operatorname{ran}(T)\)</span> dibaca “jangkauan T”. Kernel berada di sisi masukan, sedangkan jangkauan berada di sisi keluaran. Kernel menunjukkan apa yang hilang, dan jangkauan menunjukkan apa yang bisa dihasilkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kernel di sisi masukan dikirim ke titik nol, dan jangkauan adalah bagian dari sisi keluaran"><img src="assets/img/il07-kernelran.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.16 (Kernel dan jangkauan kamera Dimas)</span></div><div class="kotak-isi">
 <p>Tentukan kernel dan jangkauan <span class="math inline">\(T(x, y, z) = \left(x + \frac{1}{2}z,\ y + \frac{1}{2}z\right)\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Kernelnya adalah solusi <span class="math inline">\(T(x, y, z) = (0, 0)\)</span>, yaitu <span class="math inline">\(x + \frac{1}{2}z = 0\)</span> dan <span class="math inline">\(y + \frac{1}{2}z = 0\)</span>. Isi <span class="math inline">\(z = 2t\)</span>, maka <span class="math inline">\(x = -t\)</span> dan <span class="math inline">\(y = -t\)</span>. Jadi</p>
 <p><span class="math display">\[\ker(T) = \{t(-1, -1, 2)\},\]</span></p>
 <p>yaitu sebuah garis melalui titik asal. Jangkauannya seluruh R<sup>2</sup>, karena setiap titik layar <span class="math inline">\((a, b)\)</span> adalah bayangan <span class="math inline">\((a, b, 0)\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Garis itu adalah arah pandang kameranya. Bergerak sepanjang garis itu tidak mengubah apa pun di layar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kamera dengan garis pandang yang melewati dua ikan sekaligus"><img src="assets/img/il07-pandang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 7.17 (Kernel dan jangkauan sebuah proyeksi)</span></div><div class="kotak-isi">
 <p>Tentukan kernel dan jangkauan proyeksi ke garis <span class="math inline">\(y = x\)</span> pada Contoh 7.12.</p>
 <p><strong>Penyelesaian.</strong> Rumusnya <span class="math inline">\(P(x, y) = \left(\frac{x + y}{2},\ \frac{x + y}{2}\right)\)</span>. Hasilnya <span class="math inline">\((0, 0)\)</span> hanya kalau <span class="math inline">\(x + y = 0\)</span>. Jadi kernelnya garis <span class="math inline">\(y = -x\)</span>, yaitu semua kelipatan <span class="math inline">\((1, -1)\)</span>. Kedua komponen bayangannya selalu sama, dan bilangan apa pun bisa muncul. Jadi jangkauannya garis <span class="math inline">\(y = x\)</span>, yaitu semua kelipatan <span class="math inline">\((1, 1)\)</span>.</p>
@@ -1150,7 +1297,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 <p>Pada layar Dimas, seekor ikan tampak di titik <span class="math inline">\((3, 1)\)</span>. Di mana saja ikan itu mungkin berada?</p>
 <p><strong>Penyelesaian.</strong> Salah satu tempatnya <span class="math inline">\((3, 1, 0)\)</span>. Menurut Sifat 7.5, tempat lain berselisih kelipatan <span class="math inline">\((-1, -1, 2)\)</span> dari tempat itu, jadi semuanya berbentuk <span class="math inline">\((3, 1, 0) + t(-1, -1, 2)\)</span>. Untuk <span class="math inline">\(t = 1\)</span> diperoleh <span class="math inline">\((2, 0, 2)\)</span>. Cek: <span class="math inline">\(T(2, 0, 2) = (2 + 1,\ 0 + 1) = (3, 1)\)</span>. Dari layar saja, tempat ikan yang sebenarnya tidak bisa dipastikan.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Transformasi yang kernelnya memuat vektor selain nol tidak bisa dibatalkan. Matriks persegi yang seperti ini adalah matriks singular (Bab 4), dan matriks yang tidak persegi, seperti <span class="math inline">\(K\)</span>, memang tidak punya invers.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga titik yang berbeda menuju satu titik, sehingga asalnya tidak bisa diketahui"><img src="assets/img/il07-takbalik.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Kamera Akuarium (sekitar 8 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Atur letak ikan merah dengan ketiga penggeser, lalu lihat letaknya di layar. Carilah dua tempat berbeda yang menghasilkan titik layar <span class="math inline">\((2, 2)\)</span>.</li>
@@ -1166,7 +1318,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 </section>
 <section id="sec-praktik7" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="sec-praktik7"><span class="header-section-number">7.6</span> Praktik: ikan dan matriks</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Notebook ini dikerjakan mandiri dan tidak dinilai. Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P07-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P07-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop yang menampilkan ikan sebelum dan sesudah diputar"><img src="assets/img/il07-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-ikan-sebagai-matriks" class="level3" data-number="7.6.1">
 <h3 data-number="7.6.1" class="anchored" data-anchor-id="langkah-1-ikan-sebagai-matriks"><span class="header-section-number">7.6.1</span> Langkah 1: ikan sebagai matriks</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1185,7 +1342,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>gambar(ikan)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setiap kolom <code>ikan</code> adalah satu titik. Perkalian <code>A @ ikan</code> mengirim semua titik sekaligus, karena setiap kolom hasilnya adalah <span class="math inline">\(A\)</span> dikali satu kolom.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga titik pada ikan dan tiga kolom matriks dengan warna yang sama"><img src="assets/img/il07-ikanmatriks.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="langkah-2-matriks-standar-dari-sebuah-fungsi" class="level3" data-number="7.6.2">
 <h3 data-number="7.6.2" class="anchored" data-anchor-id="langkah-2-matriks-standar-dari-sebuah-fungsi"><span class="header-section-number">7.6.2</span> Langkah 2: matriks standar dari sebuah fungsi</h3>
@@ -1262,7 +1424,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 </div></div>
 <section id="kernel-dan-jangkauan-di-dalam-matriks" class="level3" data-number="7.7.1">
 <h3 data-number="7.7.1" class="anchored" data-anchor-id="kernel-dan-jangkauan-di-dalam-matriks"><span class="header-section-number">7.7.1</span> Kernel dan jangkauan di dalam matriks</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kernel dan jangkauan sebenarnya dua teman lama dari Bab 6.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kernel sama dengan ruang null, dan jangkauan sama dengan ruang kolom"><img src="assets/img/il07-temanlama.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 7.6 (Kernel dan jangkauan dibaca dari matriks standar)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks standar <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span>.</p>
 <ol>
@@ -1281,7 +1448,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 </section>
 <section id="satu-satu-dan-pada" class="level3" data-number="7.7.2">
 <h3 data-number="7.7.2" class="anchored" data-anchor-id="satu-satu-dan-pada"><span class="header-section-number">7.7.2</span> Satu-satu dan pada</h3>
+<div class="visual visual-bawah visual-2">
+<div class="visual-teks">
 <p>Dua pertanyaan bisa diajukan pada setiap transformasi. Apakah ada dua masukan yang bayangannya sama? Apakah setiap keluaran bisa dicapai?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua diagram panah: satu-satu, dengan setiap masukan punya bayangan sendiri, dan pada, dengan setiap keluaran tercapai"><img src="assets/img/il07-fungsi-satu.svg" alt="" width="230" height="194"><img src="assets/img/il07-fungsi-pada.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 7.5 (Satu-satu dan pada)</span></div><div class="kotak-isi">
 <p>Transformasi <span class="math inline">\(T: \mathbb{R}^n \to \mathbb{R}^m\)</span> disebut <strong>satu-satu</strong> (<em>one-to-one</em>) jika vektor yang berbeda selalu punya bayangan yang berbeda. Transformasi itu disebut <strong>pada</strong> (<em>onto</em>) jika setiap vektor di R<sup>m</sup> adalah bayangan dari paling sedikit satu vektor.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 8.2, hlm. 459–470)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.9, hlm. 99–108)</span>.</p>
@@ -1345,7 +1517,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 </section>
 <section id="koordinat-homogen-dan-transformasi-afin" class="level3" data-number="7.7.3">
 <h3 data-number="7.7.3" class="anchored" data-anchor-id="koordinat-homogen-dan-transformasi-afin"><span class="header-section-number">7.7.3</span> Koordinat homogen dan transformasi afin</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Translasi tidak linear, jadi tidak ada matriks <span class="math inline">\(2 \times 2\)</span> yang bisa mengerjakannya. Padahal gim memerlukan putaran dan pergeseran sekaligus. Jalan keluarnya adalah menambah satu komponen.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 3 kali 3 dengan bagian linear berwarna biru, pergeseran berwarna emas, dan baris 0, 0, 1"><img src="assets/img/il07-homogen.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 7.6 (Transformasi afin dan koordinat homogen)</span></div><div class="kotak-isi">
 <p>Transformasi berbentuk <span class="math inline">\(F(\mathbf{x}) = A\mathbf{x} + \mathbf{b}\)</span> disebut <strong>transformasi afin</strong> (<em>affine transformation</em>). <strong>Koordinat homogen</strong> (<em>homogeneous coordinates</em>) dari titik <span class="math inline">\((x, y)\)</span> adalah <span class="math inline">\((x, y, 1)\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 8.1, hlm. 147–149)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 2.7, hlm. 171–178)</span>.</p>
@@ -1388,7 +1565,12 @@ Gambar&nbsp;7.7: Proyeksi ke garis <span class="math inline">\(y = x\)</span>. S
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriksnya <span class="math inline">\(\begin{bmatrix} 0 &amp; -1 &amp; 4 \\ 1 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}\)</span>. Cek: hidung <span class="math inline">\((3, 1)\)</span> dikirim ke <span class="math inline">\((-1 + 4,\ 3 - 2) = (3, 1)\)</span>, jadi hidungnya memang diam. Matriks yang sama diperoleh dengan mengalikan ketiga matriks <span class="math inline">\(3 \times 3\)</span> dari kanan ke kiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ikan berputar 90 derajat dengan pusat di hidungnya"><img src="assets/img/il07-hidung.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Koordinat homogen diperkenalkan jauh sebelum ada komputer. Empat orang menemukannya sendiri-sendiri, yaitu Bobillier, Plücker, Feuerbach, dan Möbius, dan karya Möbius tentang hal ini terbit pada tahun 1827 <span class="citation" data-cites="ghali2008">(<a href="bab01.html#ref-ghali2008" role="doc-biblioref">Ghali 2008, bb. 12</a> dan 13)</span>. Sekarang koordinat ini banyak dipakai di program grafika komputer.</p>

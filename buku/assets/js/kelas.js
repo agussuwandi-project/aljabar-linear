@@ -6,7 +6,7 @@
   const main = document.querySelector("main#quarto-document-content"), judulBab = main && main.querySelector("h1.title .chapter-title"), nomorBab = main && main.querySelector("h1.title .chapter-number");
   if (!main || !judulBab || !nomorBab) return;
   const dasar = document.currentScript ? document.currentScript.src.replace(/js\/[^/]*$/, "") : "assets/", KUNCI = "kelas:" + (EN ? "en:" : "") + nomorBab.textContent;
-  let B = [], L = [], kini = 0, jumlah = 0, K = 1, hal = [0], kh = 0, aktif = false, siap = false, atas, bawah, daftar, tirai;
+  let B = [], L = [], kini = 0, jumlah = 0, K = 1, hal = [0], kh = 0, pas = false, aktif = false, siap = false, atas, bawah, daftar, tirai;
   const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.innerHTML = isi; return e; };
   const bersih = (h) => { const c = h.cloneNode(true); c.querySelectorAll(".header-section-number, .waktu-baca, .anchorjs-link").forEach((x) => x.remove()); return c.innerHTML.trim(); };
   const teks = (e) => e.textContent.replace(/\s+/g, " ").trim();
@@ -45,7 +45,7 @@
   }
   const lewati = (b) => b.h2 && /^(sec-mandiri|daftar-pustaka|bibliography|references|selanjutnya|next-in)/.test(b.h2.id);
   const tertutup = (b) => (b.lipat ? !b.e.open : b.jawab && !b.e.classList.contains("mk-terbuka"));
-  function buka(b) { if (b.lipat) b.e.open = true; else b.e.classList.add("mk-terbuka"); ukur(L[kini]); }
+  function buka(b) { if (b.lipat) b.e.open = true; else b.e.classList.add("mk-terbuka"); ukur(L[kini]); if (b.jawab && hal.length > 1 && b.jawab.getBoundingClientRect().top > main.getBoundingClientRect().top + main.clientHeight * 0.55) keHalaman(1); }
 
   // ---------- 2. menyusun layar ----------
   const judulKotak = (b) => { const j = b.e.querySelector(".kotak-judul .kotak-teks") || b.e.querySelector(".kotak-judul"); if (!j) return ""; const c = j.cloneNode(true); c.querySelectorAll(".kotak-ikon").forEach((x) => x.remove()); return c.innerHTML.trim(); };
@@ -61,7 +61,12 @@
   }
   // besar dasar mengikuti ukuran jendela; outerWidth dan outerHeight tidak berubah saat halaman diperbesar, jadi zoom tetap terasa
   const skala = () => { K = Math.max(0.9, Math.min(1.6, (window.outerWidth || innerWidth) / 1366, (window.outerHeight || innerHeight) / 780)); document.documentElement.style.setProperty("--mk-k", K.toFixed(3)); };
-  const muat = () => main.scrollHeight <= main.clientHeight + 2;
+  const muat = () => { rapatRumus(); return main.scrollHeight <= main.clientHeight + 2; };
+  function rapatRumus() { // rumus yang lebih lebar daripada kolomnya dikecilkan, supaya tidak terpotong
+    const R = [...main.querySelectorAll('.mk-on mjx-container[display="true"]')]; R.forEach((e) => { if (e.mkAsal === undefined) e.mkAsal = e.style.fontSize; e.style.fontSize = e.mkAsal; });
+    const L = R.map((e) => { const w = e.closest("p, li, td, div"), i = e.querySelector("mjx-math"); return [i ? i.getBoundingClientRect().width : 0, w ? w.clientWidth : 0]; });
+    R.forEach((e, k) => { const [a, b] = L[k]; if (b > 40 && a > b) e.style.fontSize = Math.max(45, (parseFloat(getComputedStyle(e).fontSize) / parseFloat(getComputedStyle(e.parentElement).fontSize)) * 98 * b / a).toFixed(1) + "%"; });
+  }
   function susun() {
     skala();
     const sauh = L.length && L[kini] ? (L[kini].b.length ? L[kini].b[0] : -1) : null; L = [{ jenis: "sampul", b: [], h2: null, h3: null }];
@@ -71,11 +76,16 @@
       const beda = !s || s.h2 !== b.h2 || s.h3 !== b.h3, jenis = { contoh: "contoh", giat: "giat", sim: "sim", sendiri: "sendiri", visual: "visual", kartu: "kartu" }[b.j], buka2 = b.h2 && !b.h3 && !L.some((x) => x.h2 === b.h2) && (!s || s.h2 !== b.h2) && !lewati(b);
       if (jenis === "visual" && buka2) { tutup(); s = { jenis: "pembatas", b: [i], h2: b.h2, h3: b.h3 }; tutup(); return; }
       if (jenis === "kartu" && s && s.b.length && !beda) { const a = s.b[s.b.length - 1]; if (B[a].j === "teks" && B[a].e.matches("p") && teks(B[a].e).length < 170) { s.b.pop(); tutup(); s = { jenis, b: [a, i], h2: b.h2, h3: b.h3 }; tutup(); return; } }
-      const a0 = L[L.length - 1]; if (b.j === "maskot" && !s && a0.jenis === "visual" && a0.h2 === b.h2 && a0.h3 === b.h3 && a0.b.length === 1 && B[a0.b[0]].e.matches(".visual-samping")) { a0.b.push(i); pasang(a0); main.style.fontSize = 22 * K + "px"; const bisa = muat(); main.style.fontSize = ""; if (bisa) return; a0.b.pop(); }
+      const a0 = L[L.length - 1]; const lanjut = b.j === "teks" && b.e.matches("p") && b.e.querySelector('mjx-container[display="true"]') && a0.b.length === 1 && B[a0.b[0]].j === "visual" && !/[.?!”"]$/.test(teks(B[a0.b[0]].e.querySelector(".visual-teks")));
+      if (lanjut && !s && a0.jenis === "pembatas" && a0.h2 === b.h2 && !b.h3) { a0.b.push(i); return; }
+      if ((b.j === "maskot" || lanjut) && !s && a0.jenis === "visual" && a0.h2 === b.h2 && a0.h3 === b.h3 && a0.b.length === 1 && B[a0.b[0]].e.matches(".visual-samping")) { a0.b.push(i); pasang(a0); main.style.fontSize = 22 * K + "px"; const bisa = muat(); main.style.fontSize = ""; if (bisa) return; a0.b.pop(); }
       if (jenis) { tutup(); s = { jenis, b: [i], h2: b.h2, h3: b.h3 }; tutup(); return; }
       if (beda) { tutup(); s = { jenis: "biasa", b: [], h2: b.h2, h3: b.h3 }; }
       // paragraf pembuka subbab menjadi layar pembatas berwarna gelap
       if (b.h2 && !b.h3 && !L.some((x) => x.h2 === b.h2) && !s.b.length && b.e.tagName === "P" && !lewati(b)) { s.jenis = "pembatas"; s.b.push(i); tutup(); return; }
+      // gambar bernomor tidak berbagi layar dengan kotak yang sudah punya gambar pendamping sendiri
+      const punya = (k) => B[k].j === "teks" && B[k].e.querySelector(".visual");
+      if ((b.j === "gambar" && s.b.some(punya)) || (punya(i) && s.b.some((k) => B[k].j === "gambar"))) { tutup(); s = { jenis: "biasa", b: [], h2: b.h2, h3: b.h3 }; }
       s.b.push(i); if (s.b.length === 1) return;
       pasang(s); if (muat()) return;
       if (s.b.length === 2 && (B[s.b[0]].j === "maskot" || teks(B[s.b[0]].e).length < 170)) { main.style.fontSize = 20.5 * K + "px"; main.classList.add("mk-rapat"); const bisa = muat(); main.style.fontSize = ""; main.classList.remove("mk-rapat"); if (bisa) return; }
@@ -115,6 +125,7 @@
     atas.innerHTML = `<div><p class="mk-kecil">${kecil}</p><p class="mk-judul" role="heading" aria-level="1">${besar}</p></div>${menit ? `<span class="mk-menit">${menit}</span>` : ""}`;
     const J = atas.querySelector(".mk-judul"), blok = atas.firstElementChild; if (!["sampul", "pembatas"].includes(s.jenis)) for (let f = parseFloat(getComputedStyle(J).fontSize); blok.offsetHeight > 96 * K && f > 20; ) { f -= 3; J.style.fontSize = f + "px"; }
     const geser = () => { main.style.paddingTop = s.jenis === "pembatas" ? blok.getBoundingClientRect().bottom + 30 * K + "px" : ""; }; document.body.style.removeProperty("--pf"); document.body.style.removeProperty("--pj"); geser();
+    if (s.jenis === "sampul") { J.style.fontSize = ""; for (let f = parseFloat(getComputedStyle(J).fontSize); f > 34 && (J.scrollWidth > J.clientWidth + 1 || J.offsetHeight > 330 * K); ) { f -= 4; J.style.fontSize = f + "px"; } }
     if (s.jenis === "pembatas") for (let f = 25; f >= 15 && !muat(); f -= 2) { document.body.style.setProperty("--pf", f + "px"); document.body.style.setProperty("--pj", Math.max(26, f * 1.85) + "px"); geser(); }
     bawah.querySelector(".mk-no").textContent = s.no ? s.no + " / " + jumlah : ""; bawah.querySelector(".mk-maju").disabled = kini === L.length - 1; bawah.querySelector(".mk-mundur").disabled = kini === 0;
     bawah.querySelector(".mk-bar i").style.width = (100 * kini / Math.max(1, L.length - 1)).toFixed(1) + "%";
@@ -124,24 +135,34 @@
   }
   // besar tulisan mengikuti banyaknya isi: layar yang isinya sedikit memakai tulisan lebih besar, layar yang padat dirapatkan
   function ukur(s) {
-    const tutup2 = s.b.some((i) => B[i].jawab && !B[i].e.classList.contains("mk-terbuka")); main.classList.toggle("mk-tanya", tutup2); main.style.paddingBottom = ""; main.querySelectorAll(".mk-jawab").forEach((x) => { x.style.minHeight = ""; }); tirai.style.height = "0"; main.scrollTop = 0; hal = [0]; kh = 0;
+    const tutup2 = s.b.some((i) => B[i].jawab && !B[i].e.classList.contains("mk-terbuka")); main.classList.toggle("mk-tanya", tutup2); main.style.paddingBottom = ""; main.querySelectorAll(".mk-jawab").forEach((x) => { x.style.minHeight = ""; }); tirai.style.height = "0"; main.scrollTop = 0; hal = [0]; kh = 0; pas = false; main.style.removeProperty("--gk"); main.style.removeProperty("--gj");
     const U = { biasa: [31, 28], sendiri: [29, 27], contoh: tutup2 ? [35, 31, 28] : [28], visual: [27.5], kartu: [27.5], giat: s.b.some((i) => B[i].e.querySelector(".sim")) ? [] : [29, 27] }[s.jenis];
     if (U) {
       let bisa = false; for (const f of [...U, 25, 23.5, 22, 20.5, 19.5]) { main.style.fontSize = f * K + "px"; main.classList.toggle("mk-rapat", f < 23); if (muat()) { bisa = true; break; } }
+      if (!bisa && main.querySelector(".mk-on.kotak .visual-samping, .mk-on .kotak-isi > .visual-samping") && !main.querySelector(".mk-on.kotak-contoh")) for (const k of [0.8, 0.65, 0.5]) { main.style.setProperty("--gk", k); main.style.fontSize = 21 * K + "px"; main.classList.add("mk-rapat"); if (muat()) { bisa = true; break; } }
+      const pg = !bisa && main.querySelector(".mk-on .sim, .mk-on.sim"); // sisa yang sedikit dihabiskan dengan mengecilkan simulasinya
+      if (pg && main.scrollHeight - main.clientHeight < main.clientHeight * 0.16) { const z0 = pg.style.zoom, z = parseFloat(z0) || 1; for (let k = 0.95; k >= 0.75; k -= 0.05) { pg.style.zoom = (z * k).toFixed(3); window.dispatchEvent(new Event("resize")); if (muat()) { bisa = true; break; } } if (!bisa) { pg.style.zoom = z0; window.dispatchEvent(new Event("resize")); } }
       if (!bisa) { // dibagi per halaman: dipilih ukuran terbesar yang halamannya paling sedikit
         const N = [23.5, 22, 20.5].map((f) => { main.style.fontSize = f * K + "px"; main.classList.toggle("mk-rapat", f < 23); hal = [0]; bagi(true); return { f, n: hal.length }; }), t = Math.min(...N.map((x) => x.n)), p = N.find((x) => x.n === t); main.style.fontSize = p.f * K + "px"; main.classList.toggle("mk-rapat", p.f < 23); hal = [0];
       }
     }
     main.querySelectorAll(".mk-on pre").forEach((e) => { e.style.fontSize = ""; for (let f = 21 * K; f >= 15 * K && e.scrollWidth > e.clientWidth + 1; f--) e.style.fontSize = f + "px"; });
+    const kode = [...main.querySelectorAll(".mk-on pre")]; if (kode.length && !muat()) { const A = kode.map((e) => parseFloat(getComputedStyle(e).fontSize)); let bisa = false; for (let f = Math.min(...A) - 1; f >= 15 * K; f--) { kode.forEach((e) => { e.style.fontSize = f + "px"; }); if (muat()) { bisa = true; break; } } if (!bisa) kode.forEach((e, i) => { e.style.fontSize = A[i] + "px"; }); }
     bagi(); petunjuk();
   }
   // isi yang lebih panjang dari satu layar dibagi per halaman, dan baris yang terpotong di bawah ditutup
   let U0 = [];
   function bagi(hitung) {
-    if (muat()) return; const y0 = main.getBoundingClientRect().top + main.clientTop, H = main.clientHeight, utuh = ".mk-soal, .oto, .sim, figure:not(:has(table)), pre, .visual-bawah .visual-gambar", pilih = "tr, p, li, .kotak-judul, " + utuh;
+    main.style.removeProperty("--gj"); pas = false; if (muat()) return; const y0 = main.getBoundingClientRect().top + main.clientTop, H = main.clientHeight, utuh = ".mk-soal, .oto, .sim, figure:not(:has(table)), pre, .visual-bawah .visual-gambar", pilih = "tr, p, li, .kotak-judul, " + utuh;
     const kepala = (e) => { const t = e.closest("tbody") && e.closest("table"); return t && t.tHead ? t.tHead.getBoundingClientRect().height : 0; };
-    U0 = [...main.querySelectorAll(".mk-on :is(" + pilih + "), .mk-on:is(" + pilih + ")")].filter((e) => (e.matches(utuh) || !e.querySelector(pilih)) && !e.closest("thead") && !e.parentElement.closest(utuh) && e.getBoundingClientRect().height > 0).map((e) => { const r = e.getBoundingClientRect(); return { a: r.top - y0, z: r.bottom - y0, k: kepala(e), baris: e.tagName === "TR" }; }).sort((a, b) => a.a - b.a);
-    let awal = 0; for (let n = 0; n < 12; n++) { const u = U0.find((x) => x.z > awal + H - 6 * K && x.a > awal + 40 * K); if (!u) break; awal = Math.max(awal + 60 * K, u.a - u.k - (u.baris ? 0 : 6 * K)); hal.push(awal); }
+    U0 = [...main.querySelectorAll(".mk-on :is(" + pilih + "), .mk-on:is(" + pilih + ")")].filter((e) => (e.matches(utuh) || !e.querySelector(pilih)) && !e.closest("thead") && !e.parentElement.closest(utuh) && e.getBoundingClientRect().height > 0).map((e) => { const r = e.getBoundingClientRect(); return { a: r.top - y0, z: r.bottom - y0, k: kepala(e), baris: e.tagName === "TR", kode: e.tagName === "PRE" }; }).sort((a, b) => a.a - b.a);
+    let awal = 0; const jw = main.querySelector(".mk-on.mk-terbuka .mk-jawab"), gb = jw && jw.querySelector(":scope > .visual-samping .visual-gambar");
+    if (U0.length && Math.max(...U0.map((x) => x.z)) <= H + 2 && !main.querySelector(".mk-on .sim")) {
+      const r = gb && gb.querySelector("img").getBoundingClientRect(), k = r ? (H - 10 * K - (r.top - y0)) / r.height : 1; if (k >= 1) { pas = true; return; }
+      if (k >= 0.6) { main.style.setProperty("--gj", k.toFixed(3)); pas = true; return; }
+    }
+    if (jw) { const t = jw.getBoundingClientRect().top - y0, b = gb ? gb.getBoundingClientRect().bottom - y0 : 0; if (t > H * 0.42 || b > H) { awal = t + 14 * K; hal.push(awal); } }
+    for (let n = 0; n < 12; n++) { const u = U0.find((x) => x.z > awal + H - 6 * K && x.a > awal + (x.kode && x.z - x.a > H * 0.6 ? H * 0.4 : 40 * K)); if (!u) break; const lompat = Math.max(awal + 60 * K, u.a - u.k - (u.baris ? 0 : 6 * K)); awal = lompat > awal + H - 20 * K ? awal + H * 0.82 : lompat; hal.push(awal); }
     if (hitung) return;
     const kurang = Math.max(0, hal[hal.length - 1] + H - main.scrollHeight), g = main.querySelector(".mk-on .mk-jawab:has(> .visual-samping)"); if (g) g.style.minHeight = g.offsetHeight + kurang + "px"; else main.style.paddingBottom = 24 * K + kurang + "px"; tutupi();
   }
@@ -160,10 +181,9 @@
       m.classList.remove("mk-panggung"); P.classList.remove("mk-peraga"); m.style.zoom = ""; ulang();
     }
     if (m.getBoundingClientRect().height * 0.6 > ada) return; // peraga yang memang panjang tetap terbaca dan digulir
-    let z = 1; for (let k = 0; k < 4; k++) { const h = m.getBoundingClientRect().height; if (h <= ada && h > ada * 0.93) break; z = Math.max(0.55, Math.min(1.35 * K, z * ada / h)); m.style.zoom = z.toFixed(3); ulang(); }
-    for (let k = 0; k < 8 && !muat() && z > 0.5; k++) { z -= 0.025; m.style.zoom = z.toFixed(3); ulang(); }
+    for (let z = 1.35 * K; z >= 0.5; z -= 0.05) { m.style.zoom = z.toFixed(3); ulang(); if (m.getBoundingClientRect().height <= ada && muat()) return; }
   }
-  const sisa = () => (hal.length > 1 ? kh < hal.length - 1 : main.scrollHeight - main.clientHeight - main.scrollTop > 6);
+  const sisa = () => (pas ? false : hal.length > 1 ? kh < hal.length - 1 : main.scrollHeight - main.clientHeight - main.scrollTop > 6);
   function petunjuk() { bawah.classList.toggle("mk-ada-sisa", sisa()); }
   const loncat = (arah) => { let k = kini + arah; const dalam = L[kini].lewati; while (L[k] && L[k].lewati && !dalam) k += arah; if (L[k]) tampil(k); };
   function maju() {
@@ -201,7 +221,7 @@
   }
   function keluar() {
     if (!aktif) return; const s = L[kini], b = s.b.length ? B[s.b[0]].e : main; aktif = false; satukan(); daftar.hidden = true; document.documentElement.classList.remove("mk-html"); document.body.classList.remove("mk", "mk-bergambar"); delete document.body.dataset.mk;
-    main.classList.remove("mk-dua", "mk-tunggal", "mk-rapat", "mk-berveko", "mk-veko-saja", "mk-tanya"); main.style.gridTemplateRows = main.style.paddingTop = main.style.paddingBottom = main.style.fontSize = ""; delete document.body.dataset.lambang; hal = [0]; kh = 0; tirai.style.height = "0"; main.querySelectorAll(".mk-panggung, .mk-peraga").forEach((x) => x.classList.remove("mk-panggung", "mk-peraga")); main.querySelectorAll(".sim").forEach((m) => { m.style.zoom = ""; }); main.querySelectorAll("pre").forEach((e) => { e.style.fontSize = ""; }); B.forEach((x) => { if (x.lipat) x.e.open = x.awal; }); B.forEach((x) => { x.e.classList.remove("mk-on"); x.e.style.gridRow = ""; });
+    main.classList.remove("mk-dua", "mk-tunggal", "mk-rapat", "mk-berveko", "mk-veko-saja", "mk-tanya"); main.style.gridTemplateRows = main.style.paddingTop = main.style.paddingBottom = main.style.fontSize = ""; delete document.body.dataset.lambang; hal = [0]; kh = 0; tirai.style.height = "0"; main.querySelectorAll(".mk-panggung, .mk-peraga").forEach((x) => x.classList.remove("mk-panggung", "mk-peraga")); main.querySelectorAll(".sim").forEach((m) => { m.style.zoom = ""; }); main.querySelectorAll("pre").forEach((e) => { e.style.fontSize = ""; }); main.querySelectorAll("mjx-container").forEach((e) => { if (e.mkAsal !== undefined) e.style.fontSize = e.mkAsal; }); B.forEach((x) => { if (x.lipat) x.e.open = x.awal; }); B.forEach((x) => { x.e.classList.remove("mk-on"); x.e.style.gridRow = ""; });
     if (document.fullscreenElement) document.exitFullscreen(); const u = new URL(location.href); if (u.searchParams.has("kelas")) { u.searchParams.delete("kelas"); history.replaceState(null, "", u); }
     window.dispatchEvent(new Event("resize")); setTimeout(() => window.scrollTo({ top: s.b.length ? b.getBoundingClientRect().top + scrollY - 90 : 0, behavior: "instant" }), 60);
   }

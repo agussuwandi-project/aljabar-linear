@@ -590,6 +590,33 @@ window.Quarto = {
 <li>This week’s outcome: you start Misi 1 parts 2A (price finder) and 2B (system detective), and Quiz 1 opens on Edlink. The whole of Misi 1 is due at the end of week 4.</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Turn a story into a linear system and an augmented matrix</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two receipts with totals 8 and 20 but no unit prices"><img src="assets/img/il03-struk-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Use elementary row operations without changing the solution</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An augmented matrix before and after one row operation, with a zero at the bottom left"><img src="assets/img/il03-obe-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Solve a linear system by Gaussian elimination</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A row echelon form that goes down like stairs"><img src="assets/img/il03-tangga-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tell the three kinds of solutions apart and draw them</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two lines that intersect, run parallel, and coincide"><img src="assets/img/il03-tiga-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
 <p>Andi and Dewi have just come back from the canteen. Their receipts show only the items and the total. Andi bought one iced tea and two fried snacks (<em>gorengan</em>) for 8 thousand rupiah. Dewi bought three iced teas and four fried snacks for 20 thousand rupiah (<a href="#fig-struk" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>). How much is one iced tea, and how much is one fried snack?</p>
 <div id="fig-struk" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two receipts side by side. Andi's receipt: 1 iced tea, 2 fried snacks, total 8. Dewi's receipt: 3 iced teas, 4 fried snacks, total 20. The unit prices are question marks.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -601,24 +628,44 @@ Figure&nbsp;3.1: Two canteen receipts without unit prices. Source: made by the a
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In Chapter 2, the prices were known and we computed the totals. Now the question is turned around: the totals are known, and we look for the prices. You could try guessing. If an iced tea costs 3 thousand and a fried snack 2.5 thousand, Andi’s receipt fits, because his total is indeed 8 thousand. Unfortunately Dewi’s receipt does not fit, because her total becomes 19 thousand. Guessing one by one is tiring, especially with ten different items. This chapter gives you a method that always works.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Chapter 2 goes from prices to totals, while Chapter 3 goes from totals to prices"><img src="assets/img/il03-balik.svg" alt="" width="346" height="259"></div>
+</div>
 <p>There is one more puzzle that we will solve in the middle of the chapter. A box contains pencils and pens, and three witnesses each make a statement.</p>
 <ul>
 <li>Witness 1 says, “There are 10 pencils and pens in total.”</li>
 <li>Witness 2 says, “There are two more pens than pencils.”</li>
 <li>Witness 3 says, “Twice the number of pencils plus the number of pens equals 17.”</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>At least one witness is wrong. Can we prove it without opening the box? Can we tell who is wrong? Write down your guess first. The answer is in Section <a href="#sec-jenis-solusi" class="quarto-xref"><span>3.4</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three witnesses with their statements behind a closed box"><img src="assets/img/il03-kotaksaksi.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-spl" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-spl"><span class="header-section-number">3.1</span> Linear equations and linear systems</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Let <span class="math inline">\(x\)</span> be the price of one iced tea and <span class="math inline">\(y\)</span> the price of one fried snack, both in thousands of rupiah. A quantity whose value we do not know yet, like these two, is called a <strong>variable</strong>. Andi’s receipt says <span class="math inline">\(x + 2y = 8\)</span>, and Dewi’s receipt says <span class="math inline">\(3x + 4y = 20\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A glass of iced tea named x and a fritter named y"><img src="assets/img/il03-peubah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 3.1 (Linear equation)</span></div><div class="kotak-isi">
 <p>A <strong>linear equation</strong> in the variables <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> is an equation that can be written as</p>
 <p><span class="math display">\[a_1x_1 + a_2x_2 + \cdots + a_nx_n = b,\]</span></p>
 <p>where <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> and <span class="math inline">\(b\)</span> are known numbers and <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> are not all zero. The numbers <span class="math inline">\(a_1, a_2, \dots, a_n\)</span> are called <strong>coefficients</strong>.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.1</a>, pp.&nbsp;2–10)</span>; <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 8.3</a>, pp.&nbsp;152–158)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>In a linear equation, each variable is only multiplied by a number, and then everything is added. The variables are not raised to a power, not multiplied by each other, and do not appear inside a root or in a denominator. With only two or three variables, we usually write <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> to keep things short.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Linear terms: 3x, −2y, and 0.5z. Terms that are not linear: y squared, x times y, and 1 over x"><img src="assets/img/il03-bentuklinear.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.1 (Linear or not)</span></div><div class="kotak-isi">
 <p>Which of these are linear equations: (i) <span class="math inline">\(3x - 2y = 7\)</span>, (ii) <span class="math inline">\(y = 4x + 1\)</span>, (iii) <span class="math inline">\(x + y^2 = 5\)</span>, (iv) <span class="math inline">\(xy = 12\)</span>, and (v) <span class="math inline">\(\dfrac{1}{x} + y = 3\)</span>?</p>
 <p><strong>Solution.</strong></p>
@@ -642,11 +689,21 @@ Figure&nbsp;3.1: Two canteen receipts without unit prices. Source: made by the a
 <li>For <span class="math inline">\((2, 3)\)</span>: <span class="math inline">\(2 + 2 \cdot 3 = 8\)</span> fits the first equation, but <span class="math inline">\(3 \cdot 2 + 4 \cdot 3 = 18\)</span> is not equal to 20. So <span class="math inline">\((2, 3)\)</span> is not a solution.</li>
 <li>For <span class="math inline">\((4, 2)\)</span>: <span class="math inline">\(4 + 2 \cdot 2 = 8\)</span> and <span class="math inline">\(3 \cdot 4 + 4 \cdot 2 = 20\)</span>. Both equations are satisfied, so <span class="math inline">\((4, 2)\)</span> is a solution.</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Satisfying one equation is not enough. Here the candidates were given to us. The next question is how to find the solution ourselves.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The point (2, 3) fits Andi's receipt but not Dewi's. The point (4, 2) fits both"><img src="assets/img/il03-periksa.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <section id="from-a-linear-system-to-matrices" class="level3" data-number="3.1.1">
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="from-a-linear-system-to-matrices"><span class="header-section-number">3.1.1</span> From a linear system to matrices</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The left side of Andi’s receipt, <span class="math inline">\(1 \cdot x + 2 \cdot y\)</span>, is the dot product of the row <span class="math inline">\((1, 2)\)</span> and the vector <span class="math inline">\((x, y)\)</span>. The left side of Dewi’s receipt is the dot product of the row <span class="math inline">\((3, 4)\)</span> and the same vector. By Definition 2.5, these two dot products can be written as one matrix multiplication:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The matrix A times the vector x equals the vector b. The first row gives 1 times x plus 2 times y equals 8"><img src="assets/img/il03-bariskaliharga.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 8 \\ 20 \end{bmatrix}.\]</span></p>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 3.3 (Matrix form and augmented matrix)</span></div><div class="kotak-isi">
 <p>A linear system with <span class="math inline">\(m\)</span> equations and <span class="math inline">\(n\)</span> variables can be written as <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>. The matrix <span class="math inline">\(A\)</span> of size <span class="math inline">\(m \times n\)</span> contains all the coefficients and is called the <strong>coefficient matrix</strong>. The vector <span class="math inline">\(\mathbf{x}\)</span> contains the variables, and the vector <span class="math inline">\(\mathbf{b}\)</span> contains the right sides.</p>
@@ -655,7 +712,12 @@ Figure&nbsp;3.1: Two canteen receipts without unit prices. Source: made by the a
 </div></div>
 <p>The symbol <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> is read “A times vector x equals vector b”. The symbol <span class="math inline">\(\left[A \mid \mathbf{b}\right]\)</span> is read “the matrix A augmented with b”. For Andi’s and Dewi’s receipts,</p>
 <p><span class="math display">\[\left[A \mid \mathbf{b}\right] = \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 3 &amp; 4 &amp; 20 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The vertical line is only a separator that stands for the equals sign. Every row is one equation, and every column to the left of the line belongs to one variable. We no longer write the names of the variables, because the position of the column already tells us.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An augmented matrix with a column for x, a column for y, and a red vertical line in place of the equals sign"><img src="assets/img/il03-diperbesar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.3 (From a story to an augmented matrix)</span></div><div class="kotak-isi">
 <p>Three people buy coffee, bread, and milk in the same shop. The first purchase is 1 coffee, 1 bread, and 1 milk for 10 thousand rupiah. The second is 2 coffees, 3 breads, and 1 milk for 21 thousand rupiah. The third is 1 coffee, 3 breads, and 4 milks for 22 thousand rupiah. Write the linear system, the form <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>, and the augmented matrix.</p>
 <p><strong>Solution.</strong> Let <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> be the prices of one coffee, one bread, and one milk in thousands of rupiah. Each purchase gives one equation: <span class="math inline">\(x + y + z = 10\)</span>, <span class="math inline">\(2x + 3y + z = 21\)</span>, and <span class="math inline">\(x + 3y + 4z = 22\)</span>. So</p>
@@ -670,16 +732,31 @@ Figure&nbsp;3.1: Two canteen receipts without unit prices. Source: made by the a
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.5 (From an augmented matrix to a linear system)</span></div><div class="kotak-isi">
 <p>Write the linear system of the augmented matrix <span class="math inline">\(\left[\begin{array}{cc|c} 2 &amp; -1 &amp; 4 \\ 0 &amp; 4 &amp; 8 \end{array}\right]\)</span>, then find its solution.</p>
 <p><strong>Solution.</strong> Row 1 means <span class="math inline">\(2x - y = 4\)</span>, and row 2 means <span class="math inline">\(4y = 8\)</span>. Row 2 contains only one variable, so we get <span class="math inline">\(y = 2\)</span> right away. Put it into row 1: <span class="math inline">\(2x - 2 = 4\)</span>, so <span class="math inline">\(x = 3\)</span>. The solution is <span class="math inline">\((3, 2)\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Notice how easy this system is, because its bottom left entry is zero. That zero is exactly what we will be after.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The zero at the bottom left is highlighted, so row 2 contains only y"><img src="assets/img/il03-nolkiri.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the variables are not in the same order in every row</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The equations <span class="math inline">\(2x + 3y = 7\)</span> and <span class="math inline">\(5y + x = 9\)</span> are often copied straight into the rows <span class="math inline">\((2, 3 \mid 7)\)</span> and <span class="math inline">\((5, 1 \mid 9)\)</span>. The second row is wrong, because the coefficient of <span class="math inline">\(x\)</span> has landed in the column of <span class="math inline">\(y\)</span>. First write every equation with the variables in the same order, so that the second row becomes <span class="math inline">\((1, 5 \mid 9)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Left: the coefficients of x and y are in the wrong columns, marked with a cross. Right: the order is the same in both rows, marked with a check"><img src="assets/img/il03-urutan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-obe" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="sec-obe"><span class="header-section-number">3.2</span> Elementary row operations</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The system in Example 3.5 is easy because its last row contains only one variable. Our plan is simple: turn any linear system into one that is just as easy, without changing its solutions. There are three safe moves.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A full matrix turns into a staircase matrix with zeros below"><img src="assets/img/il03-rencana.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 3.4 (Elementary row operations)</span></div><div class="kotak-isi">
 <p>An <strong>elementary row operation</strong> is one of the following three moves on the rows of a matrix. In Indonesian it is called <em>operasi baris elementer</em> and abbreviated OBE.</p>
 <ol>
@@ -730,12 +807,22 @@ Table&nbsp;3.1: The three elementary row operations, each with one example
 </div>
 </figure>
 </div>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>Only the row to the left of the arrow changes. In the operation <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span>, row 1 is used in the computation, but row 1 itself stays as it was.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three row operations: swapping two rows, multiplying a row by 2, and adding −3 times row 1 to row 2"><img src="assets/img/il03-obe-tukar.svg" alt="" width="230" height="194"><img src="assets/img/il03-obe-kali.svg" alt="" width="230" height="194"><img src="assets/img/il03-obe-tambah.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 3.1 (Row operations do not change the solutions)</span></div><div class="kotak-isi">
 <p>If the augmented matrix of a linear system is changed by elementary row operations, the new system has exactly the same solutions as the original system.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.1</a>, pp.&nbsp;2–10)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Why do the solutions stay the same? Take one solution of the original system, so all of its equations are true. An equation that is moved to another place is still true. An equation whose two sides are multiplied by the same number is still true. Adding two true equations gives a true equation. So no solution is lost. No new solution sneaks in either, because every operation can be undone by an operation of the same kind (<a href="#tbl-batal" class="quarto-xref">Table&nbsp;<span>3.2</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A scale that stays balanced because the same weight is added on both sides"><img src="assets/img/il03-timbangan.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-batal" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-batal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -827,12 +914,22 @@ Figure&nbsp;3.2: The lines of the canteen system before and after one row operat
 <p>The new row 2 is <span class="math inline">\((0, 3, 7 \mid 6)\)</span>.</p>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: forgetting the right side</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A row operation applies to the whole row, including the entry to the right of the vertical line. If the right side were forgotten in Example 3.6, row 2 would become <span class="math inline">\((0, -2 \mid 20)\)</span> and a fried snack would cost <span class="math inline">\(-10\)</span> thousand rupiah. A result that makes no sense is a sign to check your computation again.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The whole of row 2 is framed in red, including the entry to the right of the vertical line"><img src="assets/img/il03-ruaskanan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-gauss" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-gauss"><span class="header-section-number">3.3</span> Gaussian elimination</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Example 3.6 was finished after one operation. For larger systems, we need to know which form we are aiming for and when to stop.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Stairs going down from R₁ to R₂ and R₃, with an arrow from the top left to the bottom right"><img src="assets/img/il03-gauss.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 3.5 (Pivot and row echelon form)</span></div><div class="kotak-isi">
 <p>The first nonzero entry from the left in a row is called the <strong>pivot</strong> of that row. A matrix is in <strong>row echelon form</strong> if</p>
 <ol>
@@ -868,6 +965,9 @@ Figure&nbsp;3.3: Row echelon form. The pivots (marked with squares) go down the 
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 2.1</a>, pp.&nbsp;40–48)</span>.</p>
 </div></div>
 <p>The steps are always the same, no matter how large the system is.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Four stages in order: choose the pivot, clear below it, repeat, then back substitution"><img src="assets/img/il03-langkah.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Write the augmented matrix, then start with the leftmost column.</li>
 <li>Make sure the top entry in that column is not zero. If it is zero, swap its row with a row below it that has a nonzero entry there. This entry is the pivot.</li>
@@ -876,6 +976,8 @@ Figure&nbsp;3.3: Row echelon form. The pivots (marked with squares) go down the 
 <li>Once you reach row echelon form, do back substitution.</li>
 <li>Put the result into the original system to check it.</li>
 </ol>
+</div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.9 (Three purchases, three prices)</span></div><div class="kotak-isi">
 <p>Solve the linear system in Example 3.3.</p>
 <p><strong>Solution.</strong></p>
@@ -925,11 +1027,21 @@ Figure&nbsp;3.3: Row echelon form. The pivots (marked with squares) go down the 
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Coffee costs 5 thousand, bread 3 thousand, and milk 2 thousand rupiah. Check with the three purchases: <span class="math inline">\(5 + 3 + 2 = 10\)</span>, then <span class="math inline">\(2 \cdot 5 + 3 \cdot 3 + 2 = 21\)</span>, and <span class="math inline">\(5 + 3 \cdot 3 + 4 \cdot 2 = 22\)</span>. Compare this result with the price table in Chapter 2. Which shop did they go to?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Coffee 5 thousand, bread 3 thousand, and milk 2 thousand rupiah"><img src="assets/img/il03-harga.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.10 (The top entry is zero)</span></div><div class="kotak-isi">
 <p>Solve the linear system <span class="math inline">\(2y + z = 7\)</span>, <span class="math inline">\(x + y + z = 6\)</span>, and <span class="math inline">\(2x - y + z = 3\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The first equation does not contain <span class="math inline">\(x\)</span>, so the top left entry is zero and cannot be a pivot. Swap the rows first.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The row that starts with zero is swapped with the row below it, so the pivot becomes 1"><img src="assets/img/il03-tukarbaris.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -998,7 +1110,12 @@ Figure&nbsp;3.3: Row echelon form. The pivots (marked with squares) go down the 
 </section>
 <section id="sec-jenis-solusi" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="sec-jenis-solusi"><span class="header-section-number">3.4</span> Three types of solutions and what they mean</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>So far, every linear system has had exactly one solution. That is not always the case. For two variables, a picture shows why. Every equation is a line, and a solution of the system is a point that lies on both lines at the same time. Two lines in a plane have only three possibilities (<a href="#fig-tiga-jenis" class="quarto-xref">Figure&nbsp;<span>3.4</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three cases for two lines: meeting at one point, parallel, and coincident"><img src="assets/img/il03-tigagaris.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="fig-tiga-jenis" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three coordinate planes. Left: two lines cross at one point, exactly one solution. Middle: two parallel lines, no solution. Right: two coinciding lines, infinitely many solutions.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tiga-jenis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1040,7 +1157,12 @@ Figure&nbsp;3.4: Three relations between two lines and the number of solutions o
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>As soon as there are two solutions, every point on the line through them is a solution too, so there are infinitely many.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A line through the points p and q, with other points on the line that are also solutions"><img src="assets/img/il03-garissolusi.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="reading-the-type-of-solution-from-row-echelon-form" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="reading-the-type-of-solution-from-row-echelon-form"><span class="header-section-number">3.4.1</span> Reading the type of solution from row echelon form</h3>
 <p>Pictures only help with two or three variables. For larger systems, we read the type of solution from the result of elimination.</p>
@@ -1053,23 +1175,41 @@ Figure&nbsp;3.4: Three relations between two lines and the number of solutions o
 </ol>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Item 1 is easy to understand if you read the row as an equation. The row <span class="math inline">\((0, 0 \mid 5)\)</span> means <span class="math inline">\(0x + 0y = 5\)</span>, and no values of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> can make 0 equal to 5. In item 3, a variable whose column has no pivot may be given any value. Such a variable is called a <strong>free variable</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The row 0, 0, 5 means no solution. The row 0, 4, 8 gives one value. The row 0, 0, 0 leaves infinitely many choices"><img src="assets/img/il03-bacabaris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.12 (Two receipts that contradict each other)</span></div><div class="kotak-isi">
 <p>Today someone pays 8 thousand rupiah for 1 iced tea and 2 fried snacks. Someone else pays 30 thousand rupiah for 3 iced teas and 6 fried snacks. What are the unit prices?</p>
 <p><strong>Solution.</strong> The system is <span class="math inline">\(x + 2y = 8\)</span> and <span class="math inline">\(3x + 6y = 30\)</span>. The operation <span class="math inline">\(R_2 \leftarrow R_2 - 3R_1\)</span> gives</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 3 &amp; 6 &amp; 30 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 0 &amp; 0 &amp; 6 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Row 2 means <span class="math inline">\(0 = 6\)</span>, so by Property 3.3 item 1 this system has no solution. The story makes sense: the second purchase is exactly 3 times the first, so its total should have been 24 thousand, not 30 thousand. The two people must have paid different unit prices, or one of the receipts is wrong. In the picture, the two lines are parallel.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two parallel lines that never meet"><img src="assets/img/il03-sejajar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.13 (Two receipts that say the same thing)</span></div><div class="kotak-isi">
 <p>What if the second person buys 2 iced teas and 4 fried snacks for 16 thousand rupiah?</p>
 <p><strong>Solution.</strong> The system is <span class="math inline">\(x + 2y = 8\)</span> and <span class="math inline">\(2x + 4y = 16\)</span>. The operation <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span> gives</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 2 &amp; 4 &amp; 16 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 2 &amp; 8 \\ 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Row 2 means <span class="math inline">\(0 = 0\)</span>. This equation is always true, but it tells us nothing new. The column of <span class="math inline">\(y\)</span> has no pivot, so <span class="math inline">\(y\)</span> is a free variable and there are infinitely many solutions. If <span class="math inline">\(y = 2\)</span>, then <span class="math inline">\(x = 4\)</span>. If <span class="math inline">\(y = 3\)</span>, then <span class="math inline">\(x = 2\)</span>. The second receipt only repeats the first, so the unit prices cannot be determined. In the picture, the two lines coincide.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two coincident lines that look like one line"><img src="assets/img/il03-impit.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: reading 0 = 0 as no solution</span></div><div class="kotak-isi">
 <p>The rows <span class="math inline">\((0, 0 \mid 0)\)</span> and <span class="math inline">\((0, 0 \mid 6)\)</span> look similar, but they mean opposite things. The first row says <span class="math inline">\(0 = 0\)</span>, which is always true. The second row says <span class="math inline">\(0 = 6\)</span>, which can never be true. Only the second row makes the system have no solution.</p>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: System Detective (about 15 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Three witnesses standing in a row, each giving one statement"><img src="assets/img/il03-detektif.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Three students come forward as the witnesses and read out the statements about the box of pencils and pens from the start of the chapter.</p>
 <ol>
 <li>Write the linear system on paper, with <span class="math inline">\(x\)</span> the number of pencils and <span class="math inline">\(y\)</span> the number of pens.</li>
@@ -1077,6 +1217,8 @@ Figure&nbsp;3.4: Three relations between two lines and the number of solutions o
 <li>The class votes by raising hands: who is wrong?</li>
 <li>Carry out the elimination for all three equations at once. Does the result support the choice of the class?</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.14 (Three witnesses)</span></div><div class="kotak-isi">
 <p>Show that the three witnesses cannot all be right.</p>
@@ -1102,7 +1244,12 @@ Figure&nbsp;3.5: The statements of the three witnesses as three lines. Every two
 <li>If <span class="math inline">\(k = 6\)</span>, the row becomes <span class="math inline">\((0, 0 \mid 2)\)</span>, so the system has no solution.</li>
 <li>If <span class="math inline">\(k \neq 6\)</span>, the column of <span class="math inline">\(y\)</span> has a pivot, so the system has exactly one solution.</li>
 </ul>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>So the answer is <span class="math inline">\(k = 6\)</span>. No value of <span class="math inline">\(k\)</span> gives infinitely many solutions, because the right side of row 2 is always 2 and never 0.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Several yellow lines for different values of k, and a red line for k = 6 that runs parallel to the blue line"><img src="assets/img/il03-kputar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Two-Line Detective (about 8 minutes)</span></div><div class="kotak-isi">
 <ol>
@@ -1158,7 +1305,12 @@ Figure&nbsp;3.6: Three planes in space. Left: they meet at one point. Middle: th
 </section>
 <section id="sec-praktik3" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="sec-praktik3"><span class="header-section-number">3.5</span> Practice: finding prices with NumPy</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P03-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P03-NIM.ipynb</code></a> shared in class, or create a new notebook with that name, with NIM replaced by your student number. Have ready the shopping receipt that we asked for last week. You will use it for Misi 1 part 2A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A receipt next to a laptop showing the prices found by the solve command"><img src="assets/img/il03-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-1-np.linalg.solve" class="level3" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="step-1-np.linalg.solve"><span class="header-section-number">3.5.1</span> Step 1: np.linalg.solve</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1200,7 +1352,12 @@ Figure&nbsp;3.6: Three planes in space. Left: they meet at one point. Middle: th
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> (M[<span class="dv">0</span>, <span class="dv">3</span>] <span class="op">-</span> M[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">*</span> y <span class="op">-</span> M[<span class="dv">0</span>, <span class="dv">2</span>] <span class="op">*</span> z) <span class="op">/</span> M[<span class="dv">0</span>, <span class="dv">0</span>]</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x, y, z)          <span class="co"># 5.0 3.0 2.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: a matrix of whole numbers</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>If you forget <code>dtype=float</code>, NumPy stores the matrix as whole numbers. Results that are fractions are cut off without any warning.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number −9.5 is cut off to −9"><img src="assets/img/il03-potong.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> np.array([[<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">16</span>], [<span class="dv">5</span>, <span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>]])</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>N[<span class="dv">1</span>] <span class="op">=</span> N[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">5</span> <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> N[<span class="dv">0</span>]</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(N)        <span class="co"># [[  2   3  16]</span></span>
@@ -1237,7 +1394,12 @@ Figure&nbsp;3.6: Three planes in space. Left: they meet at one point. Middle: th
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(nama, np.linalg.solve(A, b))</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> np.linalg.LinAlgError <span class="im">as</span> galat:</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(nama, galat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>For the second and third problems, NumPy only shows <code>Singular matrix</code>. The message is the same, although the types of solutions are different. The computer tells you that there is no unique solution, but it is you who can tell “none” from “infinitely many”, by reading the last row after elimination. The word <em>singular</em> is explained in Chapter 4.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop screen showing the message Singular matrix, with none or infinitely many and a question mark below it"><img src="assets/img/il03-singular.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-5-checking-hand-computations-with-the-computer" class="level3" data-number="3.5.5">
 <h3 data-number="3.5.5" class="anchored" data-anchor-id="step-5-checking-hand-computations-with-the-computer"><span class="header-section-number">3.5.5</span> Step 5: checking hand computations with the computer</h3>
@@ -1262,7 +1424,12 @@ Figure&nbsp;3.6: Three planes in space. Left: they meet at one point. Middle: th
 <p>A linear system is called <strong>homogeneous</strong> if all its right sides are zero, that is, <span class="math inline">\(A\mathbf{x} = \mathbf{0}\)</span>. The solution <span class="math inline">\(\mathbf{x} = \mathbf{0}\)</span> is called the <strong>trivial solution</strong>. Any other solution, if there is one, is called a nontrivial solution.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A homogeneous system always has a solution, because setting every variable to zero satisfies all of its equations. So only one question remains: is the trivial solution the only one?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three lines that all pass through the origin"><img src="assets/img/il03-homogen.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 3.4 (Homogeneous systems with many variables)</span></div><div class="kotak-isi">
 <p>A homogeneous system with more variables than equations has infinitely many solutions.</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 1.2</a>, pp.&nbsp;11–24)</span>.</p>
@@ -1313,7 +1480,12 @@ Figure&nbsp;3.6: Three planes in space. Left: they meet at one point. Middle: th
 </table>
 <p>The solution is <span class="math inline">\((-2 + 3t,\ 3 - t,\ t)\)</span> for every number <span class="math inline">\(t\)</span>. For <span class="math inline">\(t = 0\)</span> we get <span class="math inline">\((-2, 3, 0)\)</span>, and for <span class="math inline">\(t = 1\)</span> we get <span class="math inline">\((1, 2, 1)\)</span>. Check <span class="math inline">\((1, 2, 1)\)</span>: <span class="math inline">\(1 + 4 - 1 = 4\)</span> and <span class="math inline">\(2 + 1 = 3\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>We will use parametric solutions again, in more depth, in Chapter 9.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A solution line with points for t = 0, t = 1, and t = 2, and a slider"><img src="assets/img/il03-parameter.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="the-row-picture-and-the-column-picture" class="level3" data-number="3.6.3">
 <h3 data-number="3.6.3" class="anchored" data-anchor-id="the-row-picture-and-the-column-picture"><span class="header-section-number">3.6.3</span> The row picture and the column picture</h3>
@@ -1338,7 +1510,12 @@ Figure&nbsp;3.7: One linear system, two pictures. Left: two lines cross at (2, 1
 <p>A café has one syrup with 20% sugar and another with 50% sugar. It wants to make 6 liters of syrup with 30% sugar. How many liters of each should be mixed?</p>
 <p><strong>Solution.</strong> Let <span class="math inline">\(x\)</span> be the liters of the 20% syrup and <span class="math inline">\(y\)</span> the liters of the 50% syrup. The amount of mixture gives <span class="math inline">\(x + y = 6\)</span>. The amount of sugar gives <span class="math inline">\(0.2x + 0.5y = 0.3 \cdot 6 = 1.8\)</span>. Multiply the second equation by 10 to get rid of the decimals, then eliminate with <span class="math inline">\(R_2 \leftarrow R_2 - 2R_1\)</span>:</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 1 &amp; 1 &amp; 6 \\ 2 &amp; 5 &amp; 18 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 1 &amp; 6 \\ 0 &amp; 3 &amp; 6 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>So <span class="math inline">\(y = 2\)</span> and <span class="math inline">\(x = 4\)</span>. The café mixes 4 liters of the 20% syrup and 2 liters of the 50% syrup. Check the sugar: <span class="math inline">\(0.2 \cdot 4 + 0.5 \cdot 2 = 1.8\)</span> liters.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four liters of 20% syrup mixed with two liters of 50% syrup make six liters of 30% syrup"><img src="assets/img/il03-campur.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 3.20 (Currents in an electrical circuit)</span></div><div class="kotak-isi">
 <p>In the circuit in <a href="#fig-rangkaian" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>, a 14 volt battery drives the current <span class="math inline">\(I_1\)</span> through a 2 ohm resistor. The current then splits into <span class="math inline">\(I_2\)</span>, which flows through a 4 ohm resistor, and <span class="math inline">\(I_3\)</span>, which flows through an 8 ohm resistor. Find the three currents in amperes.</p>
@@ -1395,7 +1572,12 @@ Figure&nbsp;3.8: An electrical circuit with one battery and three resistors. Sou
 <p><strong>Solution.</strong> Intersection A gives <span class="math inline">\(x_1 + x_2 = 40\)</span>. Intersection B gives <span class="math inline">\(x_1 + 10 = x_3\)</span>, or <span class="math inline">\(-x_1 + x_3 = 10\)</span>. Intersection C gives <span class="math inline">\(x_2 + x_3 = 50\)</span>. The operation <span class="math inline">\(R_2 \leftarrow R_2 + R_1\)</span>, followed by <span class="math inline">\(R_3 \leftarrow R_3 - R_2\)</span>, gives</p>
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ -1 &amp; 0 &amp; 1 &amp; 10 \\ 0 &amp; 1 &amp; 1 &amp; 50 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ 0 &amp; 1 &amp; 1 &amp; 50 \\ 0 &amp; 1 &amp; 1 &amp; 50 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 0 &amp; 40 \\ 0 &amp; 1 &amp; 1 &amp; 50 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{array}\right].\]</span></p>
 <p>The column of <span class="math inline">\(x_3\)</span> has no pivot. With <span class="math inline">\(x_3 = t\)</span>, we get <span class="math inline">\(x_2 = 50 - t\)</span> and <span class="math inline">\(x_1 = 40 - (50 - t) = t - 10\)</span>. The number of vehicles cannot be negative, so <span class="math inline">\(t\)</span> is between 10 and 50.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>What does this mean? The numbers measured so far are not enough to know the situation on every road. Fortunately, one extra counter is enough. If a counter on the third road records 30, we immediately know <span class="math inline">\(x_2 = 20\)</span> and <span class="math inline">\(x_1 = 20\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A roadside counter recording 30 vehicles per minute"><img src="assets/img/il03-alatjalan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-jalan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Intersection A receives 40 vehicles and branches to B along x1 and to C along x2. B receives 10 more and passes x3 on to C. 50 vehicles leave from C.">
 <figure class="quarto-float quarto-float-fig figure">

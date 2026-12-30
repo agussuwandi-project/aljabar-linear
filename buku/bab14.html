@@ -600,7 +600,39 @@ window.Quarto = {
 <li>Hasil minggu ini: kompresi foto untuk Misi 4 bagian 2B. Misi 4 dan poster Pameran Kasus 2 dikumpulkan sehari sebelum pertemuan ke-15.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memusatkan data dan menghitung matriks kovariansnya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima titik data yang pusatnya di titik asal"><img src="assets/img/il14-pusat-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mencari arah dengan sebaran terbesar</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis yang mengikuti arah sebaran data"><img src="assets/img/il14-arah-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memilih banyaknya komponen yang cukup</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima batang yang makin pendek, tiga di antaranya dipilih"><img src="assets/img/il14-k-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengecilkan sebuah foto dengan PCA</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto kapal dengan sedikit komponen dan dengan lebih banyak komponen"><img src="assets/img/il14-foto-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dewi sedang di kapal menuju Tanjungpinang, dan sinyalnya tinggal satu garis. Sinta ingin mengirim sebuah foto. Ia tidak mengirim semua pikselnya. Ia mengirim bagian yang paling penting dahulu, lalu menambahnya sedikit demi sedikit (<a href="#fig-tebak" class="quarto-xref">Gambar&nbsp;<span>14.1</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kapal di laut dengan sinyal satu garis"><img src="assets/img/il14-kapal.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“Ini foto tirai?” tanya Dewi setelah kiriman pertama.</p>
 <p>“Tunggu.”</p>
 <p>Setelah kiriman kelima, Dewi menulis lagi. “Ada yang menatapku.”</p>
@@ -614,10 +646,20 @@ Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pada panel ke berapa kamu mulai yakin? Foto aslinya 300 kali 451 piksel, jadi berisi 135.300 angka. Versi dengan 20 komponen hanya memerlukan 15.471 angka. Bab ini menjelaskan apa itu komponen, bagaimana mencarinya, dan berapa banyak yang perlu disimpan. Alatnya sudah kamu miliki sejak Bab 13, yaitu vektor eigen dari matriks simetris.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang 135.300 angka di atas batang 15.471 angka yang jauh lebih pendek"><img src="assets/img/il14-angka.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-data14" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="sec-data14"><span class="header-section-number">14.1</span> Data sebagai matriks</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kita mulai dari data kecil yang masih bisa dihitung dengan tangan. Andi mengukur kecepatan WiFi di lima tempat di kampus. Angkanya rekaan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pemancar WiFi dengan lima tempat di sekitarnya: Kantin, Lobi, Perpustakaan, Lab, dan Aula"><img src="assets/img/il14-wifi.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -658,18 +700,33 @@ Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya
 <p><strong>Matriks data</strong> <span class="math inline">\(X\)</span> berukuran <span class="math inline">\(m \times n\)</span> memuat <span class="math inline">\(m\)</span> pengamatan sebagai baris dan <span class="math inline">\(n\)</span> peubah sebagai kolom. Vektor <span class="math inline">\(\bar{\mathbf{x}}\)</span> berisi rata-rata setiap kolom. <strong>Pemusatan</strong> (<em>centering</em>) mengurangi setiap baris <span class="math inline">\(X\)</span> dengan <span class="math inline">\(\bar{\mathbf{x}}\)</span>. Hasilnya matriks <strong>data terpusat</strong> <span class="math inline">\(B\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, bag. 2</a>)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(\bar{\mathbf{x}}\)</span> dibaca “x bar”. Buku Lay menaruh pengamatan sebagai kolom. Di sini pengamatan ditaruh sebagai baris, sama dengan tabel di spreadsheet dan kebiasaan di NumPy.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tabel data dengan satu tempat di setiap baris dan satu peubah di setiap kolom"><img src="assets/img/il14-baris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 14.1 (Memusatkan data WiFi)</span></div><div class="kotak-isi">
 <p>Pusatkan data Andi.</p>
 <p><strong>Penyelesaian.</strong> Rata-rata unduhnya <span class="math inline">\(\frac{42 + 46 + 50 + 52 + 60}{5} = 50\)</span>. Rata-rata unggahnya <span class="math inline">\(\frac{14 + 22 + 20 + 24 + 20}{5} = 20\)</span>. Jadi <span class="math inline">\(\bar{\mathbf{x}} = (50, 20)\)</span>, dan setiap baris dikurangi vektor ini:</p>
 <p><span class="math display">\[X = \begin{bmatrix} 42 &amp; 14 \\ 46 &amp; 22 \\ 50 &amp; 20 \\ 52 &amp; 24 \\ 60 &amp; 20 \end{bmatrix}, \qquad B = \begin{bmatrix} -8 &amp; -6 \\ -4 &amp; 2 \\ 0 &amp; 0 \\ 2 &amp; 4 \\ 10 &amp; 0 \end{bmatrix}.\]</span></p>
 <p>Cek: setiap kolom <span class="math inline">\(B\)</span> berjumlah nol, yaitu <span class="math inline">\(-8 - 4 + 0 + 2 + 10 = 0\)</span> dan <span class="math inline">\(-6 + 2 + 0 + 4 + 0 = 0\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Pemusatan menggeser semua titik sehingga pusatnya berada di titik asal. Bentuk sebarannya tidak berubah. Geseran ini perlu karena garis-garis yang akan kita cari selalu melalui titik asal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sekumpulan titik digeser sampai pusatnya berada di titik asal"><img src="assets/img/il14-pusat.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="sec-kovarians" class="level2" data-number="14.2">
 <h2 data-number="14.2" class="anchored" data-anchor-id="sec-kovarians"><span class="header-section-number">14.2</span> Variansi dan kovarians</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Setelah dipusatkan, dua hal bisa diukur: seberapa lebar setiap peubah menyebar, dan apakah dua peubah naik turun bersama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik-titik data dengan ukuran lebar sebaran mendatar dan tegak"><img src="assets/img/il14-lebar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 14.2 (Variansi dan kovarians)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(\mathbf{b}\)</span> dan <span class="math inline">\(\mathbf{c}\)</span> dua kolom dari data terpusat dengan <span class="math inline">\(m\)</span> pengamatan. <strong>Variansi</strong> (<em>variance</em>) kolom <span class="math inline">\(\mathbf{b}\)</span> dan <strong>kovarians</strong> (<em>covariance</em>) kedua kolom itu adalah</p>
 <p><span class="math display">\[\frac{\mathbf{b} \cdot \mathbf{b}}{m - 1} \qquad \text{dan} \qquad \frac{\mathbf{b} \cdot \mathbf{c}}{m - 1}.\]</span></p>
@@ -677,7 +734,12 @@ Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya
 <p><span class="math display">\[C = \frac{1}{m - 1}B^TB.\]</span></p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 7.3, hlm. 302–307)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Diagonal <span class="math inline">\(C\)</span> berisi variansi, dan entri lainnya berisi kovarians. Matriks ini selalu simetris, karena <span class="math inline">\(\mathbf{b} \cdot \mathbf{c} = \mathbf{c} \cdot \mathbf{b}\)</span>. Jumlah entri diagonalnya disebut <strong>variansi total</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks 2 kali 2 dengan variansi di diagonal dan kovarians di luar diagonal"><img src="assets/img/il14-diagonal.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Pembaginya <span class="math inline">\(m - 1\)</span>, bukan <span class="math inline">\(m\)</span>, karena rata-ratanya dihitung dari data yang sama. Sebagian buku memakai <span class="math inline">\(m\)</span>, antara lain <span class="citation" data-cites="boyd2018">Boyd dan Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018</a>, Subbab 3.3, hlm. 52–55)</span>. Pilihan ini mengubah besar nilai eigennya, tetapi tidak mengubah arah vektor eigennya.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 14.2 (Matriks kovarians data WiFi)</span></div><div class="kotak-isi">
 <p>Hitung matriks kovarians data Andi, lalu tafsirkan setiap entrinya.</p>
@@ -710,20 +772,45 @@ Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya
 </table>
 <p>Jadi</p>
 <p><span class="math display">\[C = \begin{bmatrix} 46 &amp; 12 \\ 12 &amp; 14 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Unduh menyebar lebih lebar daripada unggah, karena <span class="math inline">\(46 &gt; 14\)</span>. Kovariansnya positif, jadi tempat yang unduhnya cepat cenderung cepat juga unggahnya. Variansi totalnya <span class="math inline">\(46 + 14 = 60\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang variansi unduh 46 dan unggah 14 yang berjumlah 60"><img src="assets/img/il14-46.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 14.3 (Menebak tanda kovarians)</span></div><div class="kotak-isi">
 <p>Tebak tanda kovarians setiap pasangan: (i) suhu udara dan tagihan AC, (ii) jarak ke router dan kecepatan WiFi, (iii) nomor kursi dan tinggi badan.</p>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> (i) Positif, karena keduanya naik bersama. (ii) Negatif, karena makin jauh makin lambat. (iii) Kira-kira nol, karena nomor kursi tidak berhubungan dengan tinggi badan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga diagram titik: naik bersama, berlawanan, dan tidak berhubungan"><img src="assets/img/il14-kov-pos.svg" alt="" width="230" height="194"><img src="assets/img/il14-kov-neg.svg" alt="" width="230" height="194"><img src="assets/img/il14-kov-nol.svg" alt="" width="230" height="194"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: lupa memusatkan</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rumus <span class="math inline">\(B^TB\)</span> memakai data terpusat. Kalau yang dipakai <span class="math inline">\(X^TX\)</span>, arah pertamanya hampir selalu menunjuk ke rata-rata data, bukan ke arah sebarannya. Tanda bahwa kamu lupa: jumlah setiap kolomnya bukan nol.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Arah merah menuju rata-rata data, sedangkan arah hijau mengikuti sebarannya"><img src="assets/img/il14-lupa.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-pca" class="level2" data-number="14.3">
 <h2 data-number="14.3" class="anchored" data-anchor-id="sec-pca"><span class="header-section-number">14.3</span> Arah dengan sebaran terbesar</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Andi ingin meringkas setiap tempat menjadi satu angka. Kalau ia hanya memakai unduh, semua keterangan tentang unggah hilang. Mungkin ada arah lain yang menyimpan lebih banyak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima titik data dengan beberapa calon arah, dan satu arah yang paling cocok"><img src="assets/img/il14-satuangka.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Caranya, pilih sebuah arah <span class="math inline">\(\mathbf{u}\)</span> yang panjangnya 1, lalu proyeksikan setiap titik ke arah itu. Hasil kali titik antara baris data terpusat dan <span class="math inline">\(\mathbf{u}\)</span> disebut <strong>skor</strong>. Skor semua baris sekaligus adalah <span class="math inline">\(B\mathbf{u}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu titik diproyeksikan ke garis arah u, dan letaknya di garis itu disebut skor"><img src="assets/img/il14-proyeksi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 14.1 (Variansi sepanjang suatu arah)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(\mathbf{u}\)</span> vektor satuan, maka variansi dari semua skor pada arah <span class="math inline">\(\mathbf{u}\)</span> adalah <span class="math inline">\(\mathbf{u}^TC\mathbf{u}\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe dan Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, bag. 2</a>)</span>.</p>
@@ -736,7 +823,12 @@ Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya
 <p><span class="math display">\[\mathbf{u}^TC\mathbf{u} = \frac{1}{10}(3, 1) \cdot (150, 50) = \frac{450 + 50}{10} = 50.\]</span></p>
 <p>Arah serong ini menyimpan lebih banyak daripada unduh saja.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Perhatikan hitungan di tengah tadi: <span class="math inline">\(C(3, 1) = (150, 50) = 50(3, 1)\)</span>. Arah terbaik itu ternyata vektor eigen, dan variansinya sama dengan nilai eigennya. Ini bukan kebetulan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah (3, 1) dan panah hasil kali dengan C yang searah tetapi 50 kali lebih panjang"><img src="assets/img/il14-limapuluh.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 14.3 (Komponen utama)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n\)</span> nilai eigen matriks kovarians <span class="math inline">\(C\)</span>, dan <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\)</span> vektor eigennya yang panjangnya 1 dan saling tegak lurus. Vektor <span class="math inline">\(\mathbf{v}_1\)</span> disebut <strong>komponen utama</strong> (<em>principal component</em>) pertama, <span class="math inline">\(\mathbf{v}_2\)</span> komponen utama kedua, dan seterusnya. Mencari komponen utama sebuah data disebut <strong>analisis komponen utama</strong> (<em>principal component analysis</em>, PCA).</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.5, hlm. 473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 7.3, hlm. 302–307)</span>.</p>
@@ -783,7 +875,12 @@ Gambar&nbsp;14.1: Foto yang sama dengan 1, 5, 20, dan 50 komponen. Persentasenya
 </tbody>
 </table>
 <p>Panjang keduanya <span class="math inline">\(\sqrt{10}\)</span>, jadi <span class="math inline">\(\mathbf{v}_1 = \frac{1}{\sqrt{10}}(3, 1)\)</span> dan <span class="math inline">\(\mathbf{v}_2 = \frac{1}{\sqrt{10}}(1, -3)\)</span>. Cek: <span class="math inline">\(50 + 10 = 60\)</span>, sama dengan variansi total.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Komponen pertama berkata, kalau unduh naik 3 Mbps, unggah biasanya naik 1 Mbps. Skornya bisa dibaca sebagai kecepatan umum tempat itu. Komponen kedua membandingkan keduanya: skornya besar kalau unduhnya cepat tetapi unggahnya lambat (<a href="#fig-arah" class="quarto-xref">Gambar&nbsp;<span>14.2</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Arah v₁ dibentuk dari tiga langkah ke kanan dan satu langkah ke atas"><img src="assets/img/il14-tigasatu.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-arah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lima titik di sekitar titik asal. Garis merah serong landai ke kanan atas adalah komponen pertama, dan garis hijau yang tegak lurus dengannya adalah komponen kedua. Garis putus-putus pendek menghubungkan setiap titik ke garis merah.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -840,9 +937,19 @@ Gambar&nbsp;14.2: Data WiFi yang sudah dipusatkan beserta kedua komponen utamany
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kuadrat skornya <span class="math inline">\(90\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(10\)</span>, dan <span class="math inline">\(90\)</span>. Jumlahnya <span class="math inline">\(200\)</span>, dan <span class="math inline">\(\frac{200}{4} = 50 = \lambda_1\)</span>. Dengan satu angka ini Andi sudah bisa mengurutkan tempatnya: Aula paling cepat dan Kantin paling lambat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kelima tempat pada satu garis skor, dari Kantin di kiri sampai Aula di kanan"><img src="assets/img/il14-urut.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tanda komponen bebas dipilih. Kalau temanmu memakai <span class="math inline">\(-\mathbf{v}_1\)</span>, semua skornya berganti tanda, tetapi variansi dan kesimpulannya sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah v₁ dan panah minus v₁ pada garis yang sama"><img src="assets/img/il14-tanda.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Arah Sebaran (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
 <li>Putar garisnya. Pada sudut berapa variansinya paling besar? Bandingkan dengan arah <span class="math inline">\((3, 1)\)</span>.</li>
@@ -852,7 +959,12 @@ Gambar&nbsp;14.2: Data WiFi yang sudah dipusatkan beserta kedua komponen utamany
 <div class="sim" data-sim="sebaran"></div>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Karl Pearson menulis tentang gagasan ini pada tahun 1901, dan Harold Hotelling mengembangkannya pada tahun 1933. Waktu itu hitungannya hanya sanggup dikerjakan untuk data yang sangat kecil. PCA baru dipakai luas puluhan tahun kemudian, setelah komputer tersedia di mana-mana <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe dan Cadima 2016</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis waktu dengan Pearson pada tahun 1901 dan Hotelling pada tahun 1933"><img src="assets/img/il14-1901.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-variansi" class="level2" data-number="14.4">
@@ -901,12 +1013,27 @@ Gambar&nbsp;14.2: Data WiFi yang sudah dipusatkan beserta kedua komponen utamany
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dua komponen belum cukup dan tiga komponen sudah lebih, jadi <span class="math inline">\(k = 3\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang 60, 85, dan 95 persen dengan garis batas 90 persen"><img src="assets/img/il14-kumulatif.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tidak ada batas yang benar untuk semua data. Jolliffe dan Cadima menyebut 70 persen sebagai batas yang umum, sambil mengingatkan bahwa angka itu subjektif <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe dan Cadima 2016</a>)</span>. Untuk foto, mata kita biasanya meminta lebih.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang yang terisi 70 persen dengan tanda tanya pada batasnya"><img src="assets/img/il14-70.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="rekonstruksi-dan-galat" class="level3" data-number="14.4.1">
 <h3 data-number="14.4.1" class="anchored" data-anchor-id="rekonstruksi-dan-galat"><span class="header-section-number">14.4.1</span> Rekonstruksi dan galat</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dari skor, data aslinya bisa disusun kembali. Kalau hanya sebagian komponen yang dipakai, hasilnya hampiran.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Setiap titik data dipindahkan ke titik terdekat pada garis komponen pertama"><img src="assets/img/il14-hampiran.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 14.5 (Rekonstruksi)</span></div><div class="kotak-isi">
 <p>Jika <span class="math inline">\(s_1, s_2, \dots, s_k\)</span> skor sebuah pengamatan pada <span class="math inline">\(k\)</span> komponen pertama, <strong>rekonstruksi</strong> (<em>reconstruction</em>) pengamatan itu adalah</p>
 <p><span class="math display">\[\hat{\mathbf{x}} = \bar{\mathbf{x}} + s_1\mathbf{v}_1 + s_2\mathbf{v}_2 + \dots + s_k\mathbf{v}_k.\]</span></p>
@@ -959,7 +1086,12 @@ Gambar&nbsp;14.2: Data WiFi yang sudah dipusatkan beserta kedua komponen utamany
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Empat galatnya punya kuadrat panjang <span class="math inline">\(1^2 + 3^2 = 10\)</span>, jadi jumlahnya <span class="math inline">\(40\)</span>. Bandingkan dengan <span class="math inline">\((m - 1)\lambda_2 = 4 \cdot 10 = 40\)</span>. Semua galatnya searah dengan <span class="math inline">\(\mathbf{v}_2\)</span>, komponen yang dibuang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Galat dari (10, 0) ke (9, 3) searah dengan komponen kedua"><img src="assets/img/il14-galat.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 14.3 (Galat dari komponen yang dibuang)</span></div><div class="kotak-isi">
 <p>Jumlah kuadrat galat rekonstruksi dengan <span class="math inline">\(k\)</span> komponen adalah</p>
@@ -984,7 +1116,12 @@ Gambar&nbsp;14.2: Data WiFi yang sudah dipusatkan beserta kedua komponen utamany
 </section>
 <section id="sec-kompresi" class="level2" data-number="14.5">
 <h2 data-number="14.5" class="anchored" data-anchor-id="sec-kompresi"><span class="header-section-number">14.5</span> Mengecilkan foto</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Foto hitam putih sudah berupa matriks, jadi PCA bisa langsung dipakai. Setiap baris piksel dianggap satu pengamatan, dan setiap kolom piksel dianggap satu peubah. Baris-baris yang berdekatan biasanya mirip, sehingga sedikit komponen sudah menjelaskan sebagian besar variansinya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Foto kapal layar di samping sebagian matriks angkanya"><img src="assets/img/il14-fotomatriks.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Yang disimpan ada tiga: rata-rata, komponen, dan skor (<a href="#fig-susun" class="quarto-xref">Gambar&nbsp;<span>14.3</span></a>). Dari ketiganya, fotonya disusun kembali dengan Definisi 14.5.</p>
 <div id="fig-susun" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sebuah persegi panjang besar bertuliskan foto, m kali n, kira-kira sama dengan sebuah baris tipis bertuliskan rata-rata, n angka, ditambah hasil kali persegi panjang tegak bertuliskan skor, m kali k, dan persegi panjang mendatar bertuliskan komponen, k kali n.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1066,7 +1203,12 @@ Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. S
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Angka saja tidak cukup. Lihat lagi <a href="#fig-tebak" class="quarto-xref">Gambar&nbsp;<span>14.1</span></a>. Dengan 20 komponen, 91 persen variansinya sudah terjelaskan, tetapi kumis kucingnya hampir hilang. Kumis hanya mengisi sedikit piksel, jadi variansinya kecil, padahal mata kita mencarinya. Karena itu keputusan tentang <span class="math inline">\(k\)</span> perlu tiga hal: variansi terjelaskan, banyaknya angka, dan hasil yang dilihat sendiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sebuah mata, dengan variansi 91 persen di satu sisi dan pertanyaan tentang kumis di sisi lain"><img src="assets/img/il14-mata.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Format JPG memakai gagasan yang mirip, yaitu membuang bagian yang kurang penting. Bedanya, arah-arah yang dipakai JPG sudah ditetapkan sebelumnya dan tidak dihitung dari fotonya <span class="citation" data-cites="gonzalez2018">(<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">Gonzalez dan Woods 2018, bb. 8</a>)</span>.</p>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Penggeser PCA (sekitar 10 menit)</span></div><div class="kotak-isi">
 <ol>
@@ -1078,11 +1220,16 @@ Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. S
 <div class="sim" data-sim="penggeserpca"></div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Tebak Komponen (sekitar 15 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Foto yang masih buram di layar, dan beberapa mahasiswa mengangkat tangan"><img src="assets/img/il14-tebakkelas.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>Dosen menampilkan foto pemandangan atau benda yang belum pernah dilihat kelas, mulai dari 1 komponen, lalu 5, 20, dan 50. Jangan memakai foto wajah mahasiswa.</li>
 <li>Setiap orang mencatat <span class="math inline">\(k\)</span> saat ia mulai yakin tentang isinya, tanpa bersuara.</li>
 <li>Kumpulkan catatannya dan cari nilai tengahnya. Bandingkan dengan variansi terjelaskan pada <span class="math inline">\(k\)</span> itu.</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="assets/img/veko-senang.svg" alt="Veko, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>Kenangan liburanku tersimpan dalam 20 komponen. Yang terbuang cuma bagian antre kapalnya.</p>
@@ -1091,7 +1238,12 @@ Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. S
 </section>
 <section id="sec-praktik14" class="level2" data-number="14.6">
 <h2 data-number="14.6" class="anchored" data-anchor-id="sec-praktik14"><span class="header-section-number">14.6</span> Praktik: PCA dari awal</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P14-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P14-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop dengan foto yang sama untuk k = 1, 5, dan 20"><img src="assets/img/il14-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-data-wifi" class="level3" data-number="14.6.1">
 <h3 data-number="14.6.1" class="anchored" data-anchor-id="langkah-1-data-wifi"><span class="header-section-number">14.6.1</span> Langkah 1: data WiFi</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1107,7 +1259,12 @@ Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. S
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nilai, V <span class="op">=</span> nilai[::<span class="op">-</span><span class="dv">1</span>], V[:, ::<span class="op">-</span><span class="dv">1</span>]      <span class="co"># dari yang terbesar</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nilai)                            <span class="co"># [50. 10.]</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(V <span class="op">*</span> np.sqrt(<span class="dv">10</span>))                  <span class="co"># kelipatan (3, 1) dan (1, -3)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Matriks kovarians selalu simetris, jadi pakai <code>eigh</code>, bukan <code>eig</code>. Fungsi <code>eigh</code> memberi nilai real, vektor yang saling tegak lurus, dan urutan dari yang terkecil. Karena itu urutannya dibalik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Fungsi eig diberi tanda silang, dan fungsi eigh diberi tanda centang"><img src="assets/img/il14-eigh.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="langkah-2-fungsi-untuk-data-apa-pun" class="level3" data-number="14.6.2">
 <h3 data-number="14.6.2" class="anchored" data-anchor-id="langkah-2-fungsi-untuk-data-apa-pun"><span class="header-section-number">14.6.2</span> Langkah 2: fungsi untuk data apa pun</h3>
@@ -1172,14 +1329,24 @@ Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. S
 </div></div>
 <section id="dekomposisi-nilai-singular" class="level3" data-number="14.7.1">
 <h3 data-number="14.7.1" class="anchored" data-anchor-id="dekomposisi-nilai-singular"><span class="header-section-number">14.7.1</span> Dekomposisi nilai singular</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Vektor eigen hanya ada untuk matriks persegi. Dekomposisi nilai singular bekerja untuk matriks berukuran berapa pun.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Vektor eigen untuk matriks persegi, SVD untuk matriks berukuran berapa pun"><img src="assets/img/il14-ukuran.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 14.5 (Dekomposisi nilai singular)</span></div><div class="kotak-isi">
 <p>Setiap matriks <span class="math inline">\(A\)</span> berukuran <span class="math inline">\(m \times n\)</span> bisa ditulis sebagai</p>
 <p><span class="math display">\[A = U\Sigma V^T\]</span></p>
 <p>dengan kolom-kolom <span class="math inline">\(U\)</span> saling tegak lurus dan panjangnya 1, begitu juga kolom-kolom <span class="math inline">\(V\)</span>, sedangkan <span class="math inline">\(\Sigma\)</span> hanya berisi bilangan tak negatif <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \dots\)</span> pada diagonal utamanya. Kolom <span class="math inline">\(V\)</span> adalah vektor eigen <span class="math inline">\(A^TA\)</span>, dan <span class="math inline">\(\sigma_j\)</span> adalah akar kuadrat nilai eigennya. Bilangan <span class="math inline">\(\sigma_j\)</span> disebut <strong>nilai singular</strong> (<em>singular value</em>), dan penulisan ini disebut <strong>dekomposisi nilai singular</strong> (<em>singular value decomposition</em>, SVD).</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 9.4, hlm. 532–539)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 7.4, hlm. 463–472)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Lambang <span class="math inline">\(\Sigma\)</span> dan <span class="math inline">\(\sigma\)</span> dibaca “sigma besar” dan “sigma”. Hubungannya dengan PCA langsung terlihat. Kalau <span class="math inline">\(A\)</span> diganti data terpusat <span class="math inline">\(B\)</span>, kolom-kolom <span class="math inline">\(V\)</span> adalah komponen utamanya, dan <span class="math inline">\(\sigma_j^2 = (m - 1)\lambda_j\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matriks A sama dengan U kali sigma kali V transpose"><img src="assets/img/il14-svd.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 14.11 (Nilai singular data WiFi)</span></div><div class="kotak-isi">
 <p>Tentukan nilai singular data terpusat Andi.</p>
 <p><strong>Penyelesaian.</strong> <span class="math inline">\(\sigma_1 = \sqrt{4 \cdot 50} = \sqrt{200} \approx 14{,}14\)</span> dan <span class="math inline">\(\sigma_2 = \sqrt{4 \cdot 10} = \sqrt{40} \approx 6{,}32\)</span>. Cek: jumlah kuadratnya <span class="math inline">\(240\)</span>, sama dengan jumlah kuadrat semua entri <span class="math inline">\(B\)</span>, yaitu <span class="math inline">\(184 + 56\)</span>.</p>
@@ -1188,23 +1355,53 @@ Gambar&nbsp;14.4: Variansi terjelaskan foto Sinta terhadap banyaknya komponen. S
 </section>
 <section id="wajah-eigen" class="level3" data-number="14.7.2">
 <h3 data-number="14.7.2" class="anchored" data-anchor-id="wajah-eigen"><span class="header-section-number">14.7.2</span> Wajah eigen</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Satu foto wajah berukuran <span class="math inline">\(64 \times 64\)</span> bisa dibaca sebagai satu baris berisi <span class="math inline">\(4.096\)</span> angka. Kumpulan foto wajah menjadi matriks data, dan komponen utamanya kalau digambar lagi menyerupai wajah yang samar. Turk dan Pentland menyebutnya <strong>wajah eigen</strong> (<em>eigenfaces</em>) dan memakainya untuk mengenali orang <span class="citation" data-cites="turk1991">(<a href="bab01.html#ref-turk1991" role="doc-biblioref">Turk dan Pentland 1991</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gambar wajah dari petak-petak diubah menjadi satu baris panjang berisi 4.096 angka"><img src="assets/img/il14-wajah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 14.12 (Matriks kovarians yang terlalu besar)</span></div><div class="kotak-isi">
 <p>Kumpulan data Olivetti berisi 400 foto wajah berukuran <span class="math inline">\(64 \times 64\)</span> <span class="citation" data-cites="olivetti">(<a href="bab01.html#ref-olivetti" role="doc-biblioref"><span class="nocase">scikit-learn developers</span>, t.t.</a>)</span>. Berapa ukuran matriks kovariansnya, dan berapa paling banyak nilai eigennya yang tidak nol?</p>
 <p><strong>Penyelesaian.</strong> Peubahnya <span class="math inline">\(4.096\)</span>, jadi <span class="math inline">\(C\)</span> berukuran <span class="math inline">\(4.096 \times 4.096\)</span> dan berisi <span class="math inline">\(16.777.216\)</span> entri. Data terpusatnya punya 400 baris yang jumlahnya nol, jadi rank-nya paling besar 399. Nilai eigen yang tidak nol juga paling banyak 399.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Ada jalan pintasnya. Cari vektor eigen dari <span class="math inline">\(BB^T\)</span> yang hanya berukuran <span class="math inline">\(400 \times 400\)</span>. Kalau <span class="math inline">\(BB^T\mathbf{w} = \mu\mathbf{w}\)</span>, kalikan kedua ruas dengan <span class="math inline">\(B^T\)</span> dari kiri: <span class="math inline">\(B^TB(B^T\mathbf{w}) = \mu(B^T\mathbf{w})\)</span>. Jadi <span class="math inline">\(B^T\mathbf{w}\)</span> adalah vektor eigen dari <span class="math inline">\(B^TB\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Persegi besar 4.096 di samping persegi kecil 400"><img src="assets/img/il14-400.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Wajah adalah data pribadi. Untuk latihan, pakai kumpulan data publik seperti Olivetti, bukan foto teman sekelas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Perisai yang melindungi gambar orang"><img src="assets/img/il14-privasi.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="data-sensor-dengan-satuan-berbeda" class="level3" data-number="14.7.3">
 <h3 data-number="14.7.3" class="anchored" data-anchor-id="data-sensor-dengan-satuan-berbeda"><span class="header-section-number">14.7.3</span> Data sensor dengan satuan berbeda</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Unduh dan unggah tadi satuannya sama. Data sensor sering tidak begitu, dan PCA mudah tertipu oleh satuan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Termometer dengan satuan derajat Celsius dan matahari dengan satuan lux"><img src="assets/img/il14-satuan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 14.13 (Suhu dan cahaya)</span></div><div class="kotak-isi">
 <p>Data suhu (°C) dan cahaya (lux) dari sebuah ruangan punya matriks kovarians <span class="math inline">\(\begin{bmatrix} 4 &amp; 100 \\ 100 &amp; 10.000 \end{bmatrix}\)</span>. Apa yang salah kalau PCA langsung dipakai, dan bagaimana memperbaikinya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Nilai eigen terbesarnya sekitar <span class="math inline">\(10.001\)</span> dari variansi total <span class="math inline">\(10.004\)</span>, jadi komponen pertama tampak menjelaskan 99,97 persen. Arahnya hampir tepat ke sumbu cahaya. Itu hanya karena angka lux besar, bukan karena cahaya lebih penting.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Arah komponen pertama hampir berimpit dengan sumbu cahaya"><img src="assets/img/il14-tertipu.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Perbaikannya, bagi setiap kolom terpusat dengan akar variansinya, yaitu <span class="math inline">\(2\)</span> untuk suhu dan <span class="math inline">\(100\)</span> untuk cahaya. Kovarians barunya <span class="math inline">\(\frac{100}{2 \cdot 100} = 0{,}5\)</span>, dan kedua variansinya menjadi 1:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 0{,}5 \\ 0{,}5 &amp; 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Nilai eigennya <span class="math inline">\(1{,}5\)</span> dan <span class="math inline">\(0{,}5\)</span>, dengan arah <span class="math inline">\((1, 1)\)</span> dan <span class="math inline">\((1, -1)\)</span>. Komponen pertama sekarang menjelaskan 75 persen, dan suhu maupun cahaya sama-sama ikut.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Elips dengan arah (1, 1) yang menjelaskan 75 persen dan arah (1, −1) yang menjelaskan 25 persen"><img src="assets/img/il14-standar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Membagi setiap kolom terpusat dengan akar variansinya disebut <strong>standardisasi</strong> (<em>standardization</em>). Lakukan ini kalau satuan peubahnya berbeda. Kalau satuannya sama, seperti pada piksel foto, pemusatan saja sudah cukup <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe dan Cadima 2016, bag. 2</a>)</span>.</p>
 </section>

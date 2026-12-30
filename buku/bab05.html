@@ -598,12 +598,54 @@ window.Quarto = {
 <li>Hasil minggu ini: Kuis 2 dikerjakan di Edlink. Misi 2 bagian 1A (pencampur warna) dan 1B (uji subruang) mulai dikerjakan. Seluruh Misi 2 dikumpulkan sehari sebelum pertemuan ke-7.</li>
 </ul>
 </div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menjelaskan span sebagai semua campuran dari beberapa vektor</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua panah membentangkan sebuah bidang"><img src="assets/img/il05-span-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memeriksa apakah sebuah vektor berada di dalam span</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu titik di dalam bidang bertanda centang, satu titik di luar bidang bertanda silang"><img src="assets/img/il05-uji-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengenali matriks, polinom, dan sinyal sebagai vektor</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Daftar angka, matriks, polinom, dan gelombang"><img src="assets/img/il05-ruang-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menguji apakah sebuah himpunan merupakan subruang</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis lurus melalui titik asal"><img src="assets/img/il05-subruang-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kado dari Rani dan Sinta ternyata dua lampu warna untuk kamar Dimas. Lampu pertama menyala oranye dan lampu kedua menyala biru langit. Terang masing-masing lampu bisa diatur dengan sebuah tombol putar. Malam itu Dimas memutar kedua tombol sama besar, dan dinding kamarnya menjadi putih. Dari oranye dan biru! Dimas langsung merasa menjadi ilmuwan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lampu oranye dan lampu biru langit menyinari dinding, masing-masing dengan tombol putar"><img src="assets/img/il05-lampu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Semangatnya naik. Ia ingin dinding yang hijau, warna kaus tim futsalnya. Setengah jam kemudian kedua tombol sudah diputar ke segala arah. Yang keluar hanya oranye pucat, biru pucat, dan bermacam-macam putih. Hijau tidak pernah muncul. Rani, yang sejak tadi membaca di pojok, berkata tanpa mengangkat kepala, “Sampai besok pagi juga tidak akan ketemu.”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dinding oranye pucat, biru pucat, dan putih bisa dibuat, sedangkan kotak hijau dicoret"><img src="assets/img/il05-hijau.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Bagaimana Rani bisa tahu tanpa menyentuh tombolnya? Dari dua lampu, warna apa saja yang bisa dibuat, dan warna apa yang mustahil? Alat untuk menjawabnya sudah kamu punya, yaitu kombinasi linear dari Bab 1 dan eliminasi Gauss dari Bab 3. Kumpulan semua hasil campuran itu ternyata punya bentuk yang rapi, dan bentuk itulah pintu masuk ke gagasan yang lebih besar: ruang vektor.</p>
 <section id="sec-span" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-span"><span class="header-section-number">5.1</span> Kombinasi linear dan span</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Warna adalah vektor (merah, hijau, biru) di R<sup>3</sup>. Supaya angkanya kecil, di bab ini satu satuan terang bernilai 50 pada skala 0 sampai 255. Pada setelan 1, lampu oranye Dimas adalah <span class="math inline">\(\mathbf{a} = (2, 1, 0)\)</span> dan lampu biru langitnya <span class="math inline">\(\mathbf{b} = (0, 1, 2)\)</span>. Kalau tombol pertama disetel ke <span class="math inline">\(c_1\)</span> dan tombol kedua ke <span class="math inline">\(c_2\)</span>, cahaya yang sampai di dinding adalah jumlah keduanya:</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua tombol putar bernama c₁ dan c₂ menuju satu kotak warna campuran"><img src="assets/img/il05-tombol.svg" alt="" width="346" height="259"></div>
+</div>
 <p><span class="math display">\[c_1\mathbf{a} + c_2\mathbf{b} = c_1(2, 1, 0) + c_2(0, 1, 2) = (2c_1,\ c_1 + c_2,\ 2c_2).\]</span></p>
 <p>Bentuk ini adalah kombinasi linear dari <span class="math inline">\(\mathbf{a}\)</span> dan <span class="math inline">\(\mathbf{b}\)</span> (Definisi 1.3). Bilangan <span class="math inline">\(c_1\)</span> dan <span class="math inline">\(c_2\)</span> dibaca “c satu” dan “c dua”, dan keduanya disebut koefisien.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.1 (Tiga setelan lampu)</span></div><div class="kotak-isi">
@@ -620,7 +662,12 @@ Gambar&nbsp;5.1: Semua campuran dua lampu Dimas untuk setelan 0 sampai 2,5. Hija
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Di Bab 1 kita membuat satu campuran. Sekarang kita menanyakan semuanya sekaligus. Kumpulan semua campuran itu punya nama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kiri: satu titik campuran. Kanan: ratusan titik campuran sekaligus"><img src="assets/img/il05-semua.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.1 (Span)</span></div><div class="kotak-isi">
 <p><strong>Span</strong> atau <strong>rentang</strong> (<em>span</em>) dari vektor <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span> adalah himpunan semua kombinasi linearnya:</p>
 <p><span class="math display">\[\operatorname{span}\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\} = \{k_1\mathbf{v}_1 + k_2\mathbf{v}_2 + \cdots + k_r\mathbf{v}_r : k_1, k_2, \dots, k_r \in \mathbb{R}\}.\]</span></p>
@@ -664,7 +711,12 @@ Gambar&nbsp;5.1: Semua campuran dua lampu Dimas untuk setelan 0 sampai 2,5. Hija
 </table>
 <p>Untuk hijau, <span class="math inline">\(x + z = 0\)</span> sedangkan <span class="math inline">\(2y = 6\)</span>. Aturannya dilanggar, jadi hijau berada di luar span.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Rani tidak menebak. Ia melihat bahwa komponen hijau selalu tepat di tengah-tengah komponen merah dan biru. Hijau yang menyala sendirian tidak mungkin memenuhi aturan itu, berapa pun setelannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang merah 4, hijau 3, dan biru 2. Puncak batang hijau tepat di tengah garis dari merah ke biru"><img src="assets/img/il05-tengah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
 <p>Pada tahun 1853 Hermann Grassmann merumuskan hukum campuran cahaya. Menurut hukum itu, cahaya warna yang dicampur mengikuti aturan penjumlahan <span class="citation" data-cites="grassmann1853">(<a href="bab01.html#ref-grassmann1853" role="doc-biblioref">Grassmann 1853</a>)</span>. Orang yang sama, sembilan tahun sebelumnya, menerbitkan buku yang memuat banyak gagasan dasar aljabar linear. Buku itu sulit dibaca dan hampir tidak diperhatikan orang <span class="citation" data-cites="dorier1995">(<a href="bab01.html#ref-dorier1995" role="doc-biblioref">Dorier 1995, 241–45</a>)</span>.</p>
 </div></div>
@@ -673,7 +725,12 @@ Gambar&nbsp;5.1: Semua campuran dua lampu Dimas untuk setelan 0 sampai 2,5. Hija
 <p>Span dari dua lampu tadi terdengar seperti kumpulan yang acak. Di kubus warna, bentuknya sebuah bidang datar (<a href="#fig-bidang-warna" class="quarto-xref">Gambar&nbsp;<span>5.3</span></a>). Untuk melihat mengapa begitu, kita mulai dari satu vektor.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.3 (Span satu vektor)</span></div><div class="kotak-isi">
 <p>Gambarkan <span class="math inline">\(\operatorname{span}\{(3, 1)\}\)</span> di R<sup>2</sup>. Apakah <span class="math inline">\((-6, -2)\)</span> dan <span class="math inline">\((3, 2)\)</span> termasuk di dalamnya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Kombinasi linear dari satu vektor hanyalah kelipatannya, yaitu <span class="math inline">\(k(3, 1) = (3k, k)\)</span>. Semua kelipatan itu terletak pada satu garis yang melalui titik asal dan <span class="math inline">\((3, 1)\)</span>. Vektor <span class="math inline">\((-6, -2)\)</span> termasuk, karena sama dengan <span class="math inline">\(-2(3, 1)\)</span>. Vektor <span class="math inline">\((3, 2)\)</span> tidak termasuk. Komponen pertamanya meminta <span class="math inline">\(k = 1\)</span>, tetapi komponen keduanya meminta <span class="math inline">\(k = 2\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis melalui titik asal dan (3, 1). Titik (−6, −2) ada di garis, sedangkan (3, 2) di luar garis"><img src="assets/img/il05-garisspan.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.4 (Dua vektor yang searah)</span></div><div class="kotak-isi">
 <p>Tentukan bentuk <span class="math inline">\(\operatorname{span}\{(3, 1), (-6, -2)\}\)</span>.</p>
@@ -710,7 +767,12 @@ Gambar&nbsp;5.1: Semua campuran dua lampu Dimas untuk setelan 0 sampai 2,5. Hija
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kedua koefisien selalu bisa dihitung, berapa pun <span class="math inline">\(x\)</span> dan <span class="math inline">\(y\)</span>. Jadi setiap titik di bidang adalah kombinasi linear dari <span class="math inline">\(\mathbf{u}\)</span> dan <span class="math inline">\(\mathbf{v}\)</span>. Untuk <span class="math inline">\((4, 3)\)</span> diperoleh <span class="math inline">\(c_1 = \frac{10}{5} = 2\)</span> dan <span class="math inline">\(c_2 = \frac{5}{5} = 1\)</span>. Cek: <span class="math inline">\(2(1, 2) + (2, -1) = (4, 3)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua panah u dan satu panah v disambung sampai ke titik (4, 3)"><img src="assets/img/il05-duaarah.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Polanya sekarang terlihat. Vektor pertama membuka satu arah. Vektor kedua membuka arah baru hanya kalau ia tidak searah dengan yang pertama. Hal yang sama berlaku di R<sup>3</sup> (<a href="#fig-bentuk-span" class="quarto-xref">Gambar&nbsp;<span>5.2</span></a> dan <a href="#tbl-bentuk-span" class="quarto-xref">Tabel&nbsp;<span>5.1</span></a>).</p>
 <div id="fig-bentuk-span" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kiri: satu vektor merentang garis. Tengah: dua vektor yang tidak searah merentang bidang. Kanan: tiga vektor yang tidak sebidang merentang seluruh ruang, digambar sebagai kubus penuh.">
@@ -784,8 +846,18 @@ Gambar&nbsp;5.3: Span dua lampu Dimas di dalam kubus warna adalah sebuah bidang.
 </section>
 <section id="kuda-catur-yang-pilih-pilih" class="level3" data-number="5.1.2">
 <h3 data-number="5.1.2" class="anchored" data-anchor-id="kuda-catur-yang-pilih-pilih"><span class="header-section-number">5.1.2</span> Kuda catur yang pilih-pilih</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Bidak kuda melompat dua petak ke satu arah dan satu petak ke arah lain. Jadi lompatannya adalah vektor seperti <span class="math inline">\((1, 2)\)</span> dan <span class="math inline">\((2, -1)\)</span>. Bayangkan seekor kuda yang hanya mau memakai dua lompatan ini dan kebalikannya. Bisakah ia sampai di petak tepat di sebelah kanannya, yaitu <span class="math inline">\((1, 0)\)</span>?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bidak kuda di papan catur dengan dua panah lompatan, (1, 2) dan (2, −1)"><img src="assets/img/il05-kuda.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Menurut Contoh 5.5, span kedua vektor itu adalah seluruh R<sup>2</sup>, jadi <span class="math inline">\((1, 0)\)</span> pasti ada di dalamnya. Koefisiennya <span class="math inline">\(c_1 = \frac{1}{5}\)</span> dan <span class="math inline">\(c_2 = \frac{2}{5}\)</span>. Di sinilah masalahnya: tidak ada kuda yang bisa melompat seperlima kali. Span mengizinkan semua bilangan real sebagai koefisien, sedangkan kuda hanya mengenal bilangan bulat. Akibatnya kuda yang pilih-pilih ini hanya mencapai satu dari setiap lima petak (<a href="#fig-kuda" class="quarto-xref">Gambar&nbsp;<span>5.4</span></a>, kiri).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah lompatan kuda yang hanya seperlima panjangnya, diberi tanda silang"><img src="assets/img/il05-seperlima.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Kuda sungguhan boleh memakai kedelapan lompatannya, dan</p>
 <p><span class="math display">\[(1, 2) + (2, -1) + (-2, -1) = (1, 0).\]</span></p>
 <p>Dengan tiga lompatan ia sampai di petak sebelah. Karena petak di sebelah selalu bisa dicapai, semua petak pada papan yang cukup luas juga bisa dicapai, satu demi satu.</p>
@@ -807,23 +879,38 @@ Gambar&nbsp;5.4: Petak yang dicapai kuda dari petak tengah. Kiri: hanya dengan d
 <div class="sim" data-sim="kuda"></div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Kuda Manusia (sekitar 10 menit)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Seorang mahasiswa berdiri di lantai berpetak, dengan jejak dua lompatan menuju petak bertanda tanya"><img src="assets/img/il05-kudamanusia.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <p>Lantai kelas yang berpetak dijadikan papan catur, dan satu mahasiswa menjadi kuda di titik asal.</p>
 <ol>
 <li>Kelas menyebut sebuah petak. Kuda hanya boleh memakai lompatan <span class="math inline">\((1, 2)\)</span>, <span class="math inline">\((2, -1)\)</span>, dan kebalikannya. Sebelum kuda bergerak, setiap orang menghitung <span class="math inline">\(c_1\)</span> dan <span class="math inline">\(c_2\)</span> di kertas.</li>
 <li>Kalau kedua koefisiennya bulat, kuda melompat dan membuktikannya. Kalau tidak bulat, kelas menjelaskan mengapa kuda tidak akan sampai.</li>
 <li>Ulangi dengan satu lompatan yang ditambahkan. Lompatan mana yang membuat semua petak bisa dicapai?</li>
 </ol>
+</div>
+</div>
 </div></div>
 </section>
 </section>
 <section id="sec-keanggotaan" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="sec-keanggotaan"><span class="header-section-number">5.2</span> Memeriksa keanggotaan span</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Aturan <span class="math inline">\(x + z = 2y\)</span> hanya berlaku untuk dua lampu Dimas. Untuk vektor lain, kita perlu cara yang selalu bisa dipakai. Caranya sudah kamu kenal, karena mencari koefisien kombinasi linear sama dengan menyelesaikan SPL.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sebuah bidang dengan satu titik b di dalamnya dan satu titik b lain di luarnya"><img src="assets/img/il05-tanya.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.1 (Keanggotaan span dan SPL)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(A\)</span> matriks yang kolom-kolomnya <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_r\)</span>. Vektor <span class="math inline">\(\mathbf{b}\)</span> berada di <span class="math inline">\(\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_r\}\)</span> jika dan hanya jika SPL <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span> konsisten. Setiap solusinya adalah koefisien yang menghasilkan <span class="math inline">\(\mathbf{b}\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 1.3, hlm. 50–60)</span>; <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.3, hlm. 220–227)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Alasannya langsung dari Sifat 2.4: <span class="math inline">\(A\mathbf{x}\)</span> adalah kombinasi linear kolom-kolom <span class="math inline">\(A\)</span>, dengan komponen <span class="math inline">\(\mathbf{x}\)</span> sebagai koefisiennya. Jadi “ada <span class="math inline">\(\mathbf{x}\)</span> dengan <span class="math inline">\(A\mathbf{x} = \mathbf{b}\)</span>” dan “ada koefisien yang menghasilkan <span class="math inline">\(\mathbf{b}\)</span>” adalah dua cara mengatakan hal yang sama. Ingat, SPL yang konsisten adalah SPL yang punya solusi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua kotak yang dihubungkan panah dua arah: Ax = b punya solusi, dan b ada di span"><img src="assets/img/il05-samaarti.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.6 (Target yang bisa dibuat)</span></div><div class="kotak-isi">
 <p>Dimas ingin warna biru muda <span class="math inline">\((2, 3, 4)\)</span>. Periksa apakah warna itu ada di span kedua lampunya. Kalau ada, tentukan setelannya.</p>
 <p><strong>Penyelesaian.</strong> Vektor lampu menjadi kolom, dan target menjadi ruas kanan.</p>
@@ -853,13 +940,23 @@ Gambar&nbsp;5.4: Petak yang dicapai kuda dari petak tengah. Kiri: hanya dengan d
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tidak ada baris yang bertentangan, jadi SPL-nya konsisten dan targetnya ada di dalam span. Setelannya <span class="math inline">\(c_1 = 1\)</span> dan <span class="math inline">\(c_2 = 2\)</span>. Cek: <span class="math inline">\((2, 1, 0) + 2(0, 1, 2) = (2, 3, 4)\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tombol oranye pada setelan 1 dan tombol biru pada setelan 2 menghasilkan biru muda"><img src="assets/img/il05-birumuda.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.7 (Target yang mustahil)</span></div><div class="kotak-isi">
 <p>Setelah gagal membuat hijau, Dimas mencoba ungu <span class="math inline">\((4, 0, 4)\)</span>. Periksa dengan eliminasi.</p>
 <p><strong>Penyelesaian.</strong> Operasinya sama persis dengan Contoh 5.6, karena kolom-kolomnya sama:</p>
 <p><span class="math display">\[\left[\begin{array}{cc|c} 2 &amp; 0 &amp; 4 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 2 &amp; 4 \end{array}\right] \longrightarrow \left[\begin{array}{cc|c} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 8 \end{array}\right].\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Baris terakhir berarti <span class="math inline">\(0 = 8\)</span>, jadi SPL-nya tidak punya solusi dan ungu berada di luar span. Kedua baris pertama meminta <span class="math inline">\(c_1 = 2\)</span> dan <span class="math inline">\(c_2 = -2\)</span>. Dengan koefisien itu komponen birunya menjadi <span class="math inline">\(-4\)</span>, padahal yang diminta 4.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak ungu yang dicoret, di sebelah tombol yang diminta berputar sampai −2"><img src="assets/img/il05-ungu.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: berhenti sebelum semua persamaan diperiksa</span></div><div class="kotak-isi">
 <p>Dua persamaan pertama pada Contoh 5.7 punya solusi. Kalau kamu berhenti di situ, kamu akan mengira ungu bisa dibuat. Koefisien yang ditemukan harus memenuhi semua persamaan, termasuk yang terakhir. Karena itu selalu kerjakan eliminasi sampai selesai, atau masukkan kembali koefisiennya ke semua komponen.</p>
@@ -881,7 +978,12 @@ Gambar&nbsp;5.4: Petak yang dicapai kuda dari petak tengah. Kiri: hanya dengan d
 <p><span class="math display">\[\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; 4 \\ 1 &amp; -1 &amp; 0 &amp; 2 \end{array}\right] \longrightarrow \left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; 4 \\ 0 &amp; -2 &amp; -2 &amp; -2 \end{array}\right].\]</span></p>
 <p>Kolom ketiga tidak punya pivot, jadi koefisien ketiga bebas. Isi dengan <span class="math inline">\(k_3 = t\)</span>. Baris 2 memberi <span class="math inline">\(k_2 = 1 - t\)</span>, dan baris 1 memberi <span class="math inline">\(k_1 = 4 - (1 - t) - 2t = 3 - t\)</span>. Untuk <span class="math inline">\(t = 0\)</span> diperoleh <span class="math inline">\(3(1, 1) + (1, -1) = (4, 2)\)</span>, dan untuk <span class="math inline">\(t = 1\)</span> diperoleh <span class="math inline">\(2(1, 1) + (2, 0) = (4, 2)\)</span>. Caranya tak hingga banyaknya.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Tiga vektor untuk bidang R<sup>2</sup> ternyata terlalu banyak. Ada satu yang mubazir. Cara menemukan dan membuang yang mubazir adalah pokok bahasan Bab 6. Untuk sekarang, cukup baca hasil eliminasinya dengan bantuan <a href="#tbl-baca-span" class="quarto-xref">Tabel&nbsp;<span>5.2</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah (1, 1), (1, −1), dan (2, 0). Panah ketiga putus-putus karena mubazir"><img src="assets/img/il05-mubazir.svg" alt="" width="346" height="259"></div>
+</div>
 <div id="tbl-baca-span" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-baca-span-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -940,8 +1042,18 @@ Tabel&nbsp;5.2: Membaca keanggotaan span dari hasil eliminasi. Tabel ini adalah 
 </section>
 <section id="sec-ruang-vektor" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="sec-ruang-vektor"><span class="header-section-number">5.3</span> Ruang vektor: dunia tempat vektor tinggal</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sampai di sini vektor selalu berupa daftar bilangan. Sekarang perhatikan apa yang sebenarnya kita pakai untuk membicarakan span. Hanya dua hal: vektor bisa dijumlahkan, dan vektor bisa dikalikan dengan skalar. Kita tidak pernah memakai fakta bahwa vektor adalah panah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat dunia: daftar angka, matriks, polinom, dan sinyal"><img src="assets/img/il05-dunia.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Benda lain juga bisa begitu. Dua foto yang ukurannya sama bisa dijumlahkan piksel demi piksel. Dua rekaman suara bisa ditumpuk menjadi satu. Kalau aturan mainnya sama dengan aturan di R<sup>n</sup>, semua yang kita pelajari tentang vektor ikut berlaku. Aturan main itu dirangkum dalam satu definisi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua foto dijumlahkan menjadi satu foto, dan dua gelombang ditumpuk menjadi satu gelombang"><img src="assets/img/il05-fotosuara.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.2 (Ruang vektor)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(V\)</span> himpunan tak kosong yang anggotanya bisa dijumlahkan dan bisa dikalikan dengan skalar. <span class="math inline">\(V\)</span> disebut <strong>ruang vektor</strong> (<em>vector space</em>) jika ketiga hal berikut berlaku.</p>
 <ol>
@@ -952,7 +1064,12 @@ Tabel&nbsp;5.2: Membaca keanggotaan span dari hasil eliminasi. Tabel ini adalah 
 <p>Anggota <span class="math inline">\(V\)</span> disebut vektor, apa pun wujudnya.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.1, hlm. 202–210)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.1, hlm. 85–92)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.1, hlm. 226–234)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Kata <strong>tertutup</strong> (<em>closed</em>) berarti hasilnya tidak pernah keluar dari himpunan. Himpunan bilangan genap tertutup terhadap penjumlahan, karena jumlah dua bilangan genap selalu genap. Himpunan bilangan ganjil tidak, karena <span class="math inline">\(3 + 5 = 8\)</span>. Kedelapan aturan pada butir 3 diberi nama aksioma, dan daftar lengkapnya ada di Subbab <a href="#sec-mandiri5" class="quarto-xref"><span>5.6</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bilangan genap 2 dan 4 menghasilkan 6 di dalam lingkaran. Bilangan ganjil 3 dan 5 menghasilkan 8 di luar lingkaran"><img src="assets/img/il05-tertutup.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Empat dunia berikut semuanya ruang vektor.</p>
 <div id="tbl-empat-dunia" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1010,11 +1127,21 @@ Tabel&nbsp;5.3: Empat ruang vektor yang sering dipakai
 <p>Diketahui <span class="math inline">\(p = 1 + 2x - x^2\)</span> dan <span class="math inline">\(q = 3 - x + 4x^2\)</span> di <span class="math inline">\(P_2\)</span>. Hitung <span class="math inline">\(2p + q\)</span>.</p>
 <p><strong>Penyelesaian.</strong> Suku yang pangkatnya sama digabungkan:</p>
 <p><span class="math display">\[2p + q = (2 + 4x - 2x^2) + (3 - x + 4x^2) = 5 + 3x + 2x^2.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Sekarang tulis hanya koefisiennya, mulai dari pangkat nol. Polinom <span class="math inline">\(p\)</span> menjadi <span class="math inline">\((1, 2, -1)\)</span> dan <span class="math inline">\(q\)</span> menjadi <span class="math inline">\((3, -1, 4)\)</span>. Hitungan di R<sup>3</sup> memberi <span class="math inline">\(2(1, 2, -1) + (3, -1, 4) = (5, 3, 2)\)</span>, yaitu koefisien hasil tadi. Polinom di <span class="math inline">\(P_2\)</span> berperilaku persis seperti vektor di R<sup>3</sup>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Suku 1, 2x, dan −x² diganti dengan angka 1, 2, dan −1"><img src="assets/img/il05-polinom.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.14 (Sinyal sebagai vektor)</span></div><div class="kotak-isi">
 <p>Sebuah sinyal menyimpan simpangan gelombang suara pada saat-saat tertentu. Rekaman gitar adalah <span class="math inline">\(\mathbf{g} = (0, 2, 0, -2, 0)\)</span> dan rekaman suara penyanyi adalah <span class="math inline">\(\mathbf{s} = (1, 1, -1, -1, 1)\)</span>. Tentukan sinyal kalau keduanya diputar bersamaan, dan kalau suara gitarnya dikecilkan menjadi setengah.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Suara yang diputar bersamaan dijumlahkan: <span class="math inline">\(\mathbf{g} + \mathbf{s} = (1, 3, -1, -3, 1)\)</span>. Kalau gitarnya dikecilkan, <span class="math inline">\(\frac{1}{2}\mathbf{g} + \mathbf{s} = (1, 2, -1, -2, 1)\)</span>. Penggeser volume di aplikasi musik adalah koefisien kombinasi linear. Vektor nolnya <span class="math inline">\((0, 0, 0, 0, 0)\)</span>, yaitu sunyi (<a href="#fig-sinyal" class="quarto-xref">Gambar&nbsp;<span>5.5</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penggeser gitar pada setengah dan penggeser suara pada satu"><img src="assets/img/il05-volume.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-sinyal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga grafik batang dengan lima sampel. Gitar: 0, 2, 0, −2, 0. Penyanyi: 1, 1, −1, −1, 1. Jumlahnya: 1, 3, −1, −3, 1.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1060,7 +1187,12 @@ Gambar&nbsp;5.5: Dua sinyal dan jumlahnya. Sumber: dibuat penulis.
 </section>
 <section id="sec-subruang" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-subruang"><span class="header-section-number">5.4</span> Subruang: dunia kecil di dalam dunia besar</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Bidang campuran lampu Dimas adalah himpunan bagian dari R<sup>3</sup>. Kalau dua warna dari bidang itu dijumlahkan, hasilnya tetap di bidang itu. Kalau dikalikan skalar, hasilnya juga tetap di sana. Jadi bidang itu sendiri adalah dunia yang utuh, hanya lebih kecil.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bidang berwarna emas di dalam kubus, melalui satu pojok yang menjadi titik asal"><img src="assets/img/il05-subruang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.3 (Subruang)</span></div><div class="kotak-isi">
 <p>Misalkan <span class="math inline">\(W\)</span> himpunan bagian dari ruang vektor <span class="math inline">\(V\)</span>. <span class="math inline">\(W\)</span> disebut <strong>subruang</strong> (<em>subspace</em>) dari <span class="math inline">\(V\)</span> jika <span class="math inline">\(W\)</span> sendiri adalah ruang vektor dengan penjumlahan dan perkalian skalar yang sama seperti di <span class="math inline">\(V\)</span>.</p>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.2, hlm. 211–219)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023</a>, Subbab 3.1, hlm. 85–92)</span>.</p>
@@ -1075,7 +1207,12 @@ Gambar&nbsp;5.5: Dua sinyal dan jumlahnya. Sumber: dibuat penulis.
 </ol>
 <p>Sumber: <span class="citation" data-cites="anton2019">Anton dkk. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019</a>, Subbab 4.2, hlm. 211–219)</span>; <span class="citation" data-cites="lay2021">Lay dkk. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021</a>, Subbab 4.1, hlm. 226–234)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Cara memakainya tidak seimbang. Untuk menunjukkan bahwa <span class="math inline">\(W\)</span> subruang, ketiga syarat harus dibuktikan untuk semua anggotanya. Untuk menunjukkan bahwa <span class="math inline">\(W\)</span> bukan subruang, satu contoh pelanggaran sudah cukup.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Untuk menjawab ya, semuanya harus dibuktikan. Untuk menjawab bukan, cukup satu contoh"><img src="assets/img/il05-timbang.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.16 (Garis yang melalui titik asal)</span></div><div class="kotak-isi">
 <p>Tunjukkan bahwa <span class="math inline">\(W\)</span>, yaitu himpunan semua <span class="math inline">\((x, y)\)</span> dengan <span class="math inline">\(x - 3y = 0\)</span>, adalah subruang R<sup>2</sup>.</p>
 <p><strong>Penyelesaian.</strong> Ambil dua anggota <span class="math inline">\(W\)</span> sembarang, yaitu <span class="math inline">\(\mathbf{u} = (u_1, u_2)\)</span> dan <span class="math inline">\(\mathbf{v} = (v_1, v_2)\)</span>. Keduanya memenuhi <span class="math inline">\(u_1 - 3u_2 = 0\)</span> dan <span class="math inline">\(v_1 - 3v_2 = 0\)</span>.</p>
@@ -1109,7 +1246,12 @@ Gambar&nbsp;5.5: Dua sinyal dan jumlahnya. Sumber: dibuat penulis.
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.17 (Garis yang tidak melalui titik asal)</span></div><div class="kotak-isi">
 <p>Apakah himpunan semua <span class="math inline">\((x, y)\)</span> dengan <span class="math inline">\(2x - y = 5\)</span> subruang R<sup>2</sup>?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Bukan. Untuk <span class="math inline">\((0, 0)\)</span>, ruas kirinya <span class="math inline">\(2 \cdot 0 - 0 = 0\)</span>, bukan 5. Syarat 1 gagal, jadi dua syarat lainnya tidak perlu diperiksa.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis 2x − y = 5 yang tidak melewati titik asal"><img src="assets/img/il05-luputasal.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Syarat 1 adalah saringan tercepat. Tetapi hati-hati, himpunan yang memuat vektor nol belum tentu subruang.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.18 (Memuat nol, tetapi bukan subruang)</span></div><div class="kotak-isi">
@@ -1166,7 +1308,12 @@ Gambar&nbsp;5.6: Empat himpunan bagian R<sup>2</sup>. Hanya yang pertama subruan
 <p>Tulis himpunan semua <span class="math inline">\((x, y, z)\)</span> dengan <span class="math inline">\(x + y - 2z = 0\)</span> sebagai span.</p>
 <p><strong>Penyelesaian.</strong> Persamaan itu adalah SPL dengan satu persamaan dan tiga peubah. Pivotnya di kolom <span class="math inline">\(x\)</span>, jadi <span class="math inline">\(y\)</span> dan <span class="math inline">\(z\)</span> bebas. Isi dengan <span class="math inline">\(y = s\)</span> dan <span class="math inline">\(z = t\)</span>, sehingga <span class="math inline">\(x = -s + 2t\)</span>. Pisahkan bagian yang memuat <span class="math inline">\(s\)</span> dari bagian yang memuat <span class="math inline">\(t\)</span>:</p>
 <p><span class="math display">\[(x, y, z) = (-s + 2t,\ s,\ t) = s(-1, 1, 0) + t(2, 0, 1).\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Karena <span class="math inline">\(s\)</span> dan <span class="math inline">\(t\)</span> boleh berapa saja, himpunan itu adalah <span class="math inline">\(\operatorname{span}\{(-1, 1, 0), (2, 0, 1)\}\)</span>. Menurut Sifat 5.3 himpunan itu subruang R<sup>3</sup>, dan bentuknya bidang melalui titik asal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bidang dengan dua arah bernama s dan t dari titik asal"><img src="assets/img/il05-bidangst.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.20 (Matriks simetris)</span></div><div class="kotak-isi">
 <p>Tunjukkan bahwa himpunan semua matriks simetris <span class="math inline">\(2 \times 2\)</span> adalah subruang <span class="math inline">\(M_{22}\)</span>.</p>
@@ -1174,7 +1321,12 @@ Gambar&nbsp;5.6: Empat himpunan bagian R<sup>2</sup>. Hanya yang pertama subruan
 <p><span class="math display">\[\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} = a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.\]</span></p>
 <p>Jadi himpunan itu adalah span dari tiga matriks di ruas kanan, dan menurut Sifat 5.3 himpunan itu subruang.</p>
 </div></div>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p>Bentuk subruang di R<sup>2</sup> dan R<sup>3</sup> ternyata tidak banyak. Di R<sup>2</sup> hanya ada himpunan yang berisi titik asal saja, garis melalui titik asal, dan R<sup>2</sup> itu sendiri. Di R<sup>3</sup> daftarnya bertambah satu, yaitu bidang melalui titik asal <span class="citation" data-cites="anton2019">(<a href="bab01.html#ref-anton2019" role="doc-biblioref">Anton dkk. 2019</a>, Subbab 4.2, hlm. 211–219)</span>. Bandingkan dengan <a href="#tbl-bentuk-span" class="quarto-xref">Tabel&nbsp;<span>5.1</span></a>. Daftarnya sama persis.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga subruang: titik asal, garis melalui titik asal, dan bidang melalui titik asal"><img src="assets/img/il05-sub-titik.svg" alt="" width="230" height="194"><img src="assets/img/il05-sub-garis.svg" alt="" width="230" height="194"><img src="assets/img/il05-sub-bidang.svg" alt="" width="230" height="194"></div>
+</div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: mencampuradukkan span dan subruang</span></div><div class="kotak-isi">
 <p>Span adalah cara membuat sebuah himpunan, yaitu dengan mengambil semua kombinasi linear dari vektor tertentu. Subruang adalah sifat sebuah himpunan, yaitu lolos uji tiga syarat. Kita boleh berkata “bidang ini subruang”, dan boleh berkata “bidang ini adalah span dari dua vektor”. Kalimat “vektor ini subruang” tidak bermakna.</p>
 </div></div>
@@ -1197,7 +1349,12 @@ Gambar&nbsp;5.6: Empat himpunan bagian R<sup>2</sup>. Hanya yang pertama subruan
 </section>
 <section id="sec-praktik5" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="sec-praktik5"><span class="header-section-number">5.5</span> Praktik: melihat span dengan NumPy</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Buka kerangka <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P05-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P05-NIM.ipynb</code></a> yang dibagikan di kelas, atau buat notebook baru dengan nama itu. Fungsi <code>kurangi</code> dari pertemuan ke-3 dipakai lagi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop yang menampilkan ribuan titik kombinasi linear"><img src="assets/img/il05-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="langkah-1-menyebar-kombinasi-linear" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="langkah-1-menyebar-kombinasi-linear"><span class="header-section-number">5.5.1</span> Langkah 1: menyebar kombinasi linear</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1319,7 +1476,12 @@ Gambar&nbsp;5.6: Empat himpunan bagian R<sup>2</sup>. Hanya yang pertama subruan
 </div></div>
 <section id="daftar-lengkap-sepuluh-aksioma" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="daftar-lengkap-sepuluh-aksioma"><span class="header-section-number">5.6.1</span> Daftar lengkap sepuluh aksioma</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Definisi 5.2 menyebut dua sifat tertutup dan delapan aturan. Kalau ditulis satu per satu, seluruhnya ada sepuluh. Aturan yang diterima sebagai syarat seperti ini disebut <strong>aksioma</strong> (<em>axiom</em>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sepuluh kotak bernomor. Nomor 1 dan 6 berwarna emas untuk dua sifat tertutup"><img src="assets/img/il05-sepuluh.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.4 (Sepuluh aksioma ruang vektor)</span></div><div class="kotak-isi">
 <p><span class="math inline">\(V\)</span> adalah ruang vektor jika untuk semua <span class="math inline">\(\mathbf{u}, \mathbf{v}, \mathbf{w}\)</span> di <span class="math inline">\(V\)</span> dan semua skalar <span class="math inline">\(a, b\)</span> berlaku:</p>
 <ol>
@@ -1390,7 +1552,12 @@ Gambar&nbsp;5.6: Empat himpunan bagian R<sup>2</sup>. Hanya yang pertama subruan
 <p>Di himpunan semua <span class="math inline">\((x, y)\)</span>, penjumlahannya seperti biasa, tetapi perkalian skalarnya diganti menjadi <span class="math inline">\(k(x, y) = (kx, 0)\)</span>. Aksioma mana yang gagal?</p>
 <p><strong>Penyelesaian.</strong> Hasil kedua operasi tetap pasangan bilangan, jadi aksioma 1 dan 6 terpenuhi. Sekarang periksa aksioma 10 dengan <span class="math inline">\(\mathbf{u} = (3, 5)\)</span>. Menurut aturan baru, <span class="math inline">\(1\mathbf{u} = (1 \cdot 3,\ 0) = (3, 0)\)</span>, yang tidak sama dengan <span class="math inline">\(\mathbf{u}\)</span>. Aksioma 10 gagal, jadi himpunan dengan operasi ini bukan ruang vektor.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Contoh 5.22 menjelaskan mengapa aksioma yang tampak sepele seperti <span class="math inline">\(1\mathbf{u} = \mathbf{u}\)</span> tetap harus ditulis. Tanpa aksioma itu, operasi yang menghapus komponen kedua akan ikut lolos.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panah (3, 5) berubah menjadi (3, 0) karena komponen keduanya terhapus"><img src="assets/img/il05-hapus.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="pengayaan-fungsi-juga-vektor" class="level3" data-number="5.6.3">
 <h3 data-number="5.6.3" class="anchored" data-anchor-id="pengayaan-fungsi-juga-vektor"><span class="header-section-number">5.6.3</span> Pengayaan: fungsi juga vektor</h3>
@@ -1405,9 +1572,19 @@ Gambar&nbsp;5.6: Empat himpunan bagian R<sup>2</sup>. Hanya yang pertama subruan
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.24 (Fungsi yang di luar span)</span></div><div class="kotak-isi">
 <p>Tunjukkan bahwa <span class="math inline">\(x^2\)</span> tidak berada di <span class="math inline">\(\operatorname{span}\{1, x\}\)</span>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Andaikan <span class="math inline">\(x^2 = c_1 \cdot 1 + c_2 x\)</span> untuk setiap <span class="math inline">\(x\)</span>. Persamaan itu harus benar untuk nilai <span class="math inline">\(x\)</span> mana pun, jadi kita boleh memilih nilai yang memudahkan. Untuk <span class="math inline">\(x = 0\)</span> diperoleh <span class="math inline">\(c_1 = 0\)</span>. Untuk <span class="math inline">\(x = 1\)</span> diperoleh <span class="math inline">\(1 = c_2\)</span>. Tetapi untuk <span class="math inline">\(x = 2\)</span> ruas kirinya 4 dan ruas kanannya <span class="math inline">\(0 + 2 = 2\)</span>. Keduanya bertentangan, jadi koefisien seperti itu tidak ada.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Parabola dan garis lurus yang hanya bertemu di dua titik"><img src="assets/img/il05-parabola.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Contoh 5.23 punya kegunaan nyata. Sebuah nada yang stabil dapat didekati dengan kombinasi linear beberapa gelombang sinus dan kosinus, sehingga yang perlu disimpan hanya koefisiennya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gelombang sinus, gelombang kosinus, dan gelombang sinus yang digeser"><img src="assets/img/il05-gelombang.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 </section>
 <section id="sec-rangkuman5" class="level2" data-number="5.7">

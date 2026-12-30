@@ -589,7 +589,39 @@ window.Quarto = {
 <li>Result of this week: a compressed photo for Misi 4 part 2B. Misi 4 and the poster for Pameran Kasus 2 are due the day before meeting 15.</li>
 </ul>
 </div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Center data and compute its covariance matrix</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five data points centered at the origin"><img src="assets/img/il14-pusat-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Find the direction with the largest spread</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A line following the direction of the spread"><img src="assets/img/il14-arah-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose how many components are enough</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five bars of decreasing height, three of them selected"><img src="assets/img/il14-k-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Shrink a photo with PCA</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A boat photo with few components and with more components"><img src="assets/img/il14-foto-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Dewi is on a boat to Tanjungpinang, and her signal is down to one bar. Sinta wants to send a photo. She does not send every pixel. She sends the most important part first, then adds to it little by little (<a href="#fig-tebak" class="quarto-xref">Figure&nbsp;<span>14.1</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A ship at sea with one bar of signal"><img src="assets/img/il14-kapal.svg" alt="" width="346" height="259"></div>
+</div>
 <p>“Is this a photo of a curtain?” asks Dewi after the first part.</p>
 <p>“Wait.”</p>
 <p>After the fifth part, Dewi writes again. “Something is staring at me.”</p>
@@ -603,10 +635,20 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>At which panel do you start to feel sure? The original photo is 300 by 451 pixels, so it holds 135,300 numbers. The version with 20 components needs only 15,471. This chapter explains what a component is, how to find it, and how many to keep. You have owned the tool since Chapter 13: the eigenvectors of a symmetric matrix.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bar of 135,300 numbers above a much shorter bar of 15,471 numbers"><img src="assets/img/il14-angka.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="sec-data14" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="sec-data14"><span class="header-section-number">14.1</span> Data as a matrix</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>We start with a small data set that can still be handled on paper. Andi measured the WiFi speed at five places on campus. The numbers are made up.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A WiFi transmitter with five places around it: Canteen, Lobby, Library, Lab, and Hall"><img src="assets/img/il14-wifi.svg" alt="" width="346" height="259"></div>
+</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -647,18 +689,33 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 <p>A <strong>data matrix</strong> <span class="math inline">\(X\)</span> of size <span class="math inline">\(m \times n\)</span> holds <span class="math inline">\(m\)</span> observations as rows and <span class="math inline">\(n\)</span> variables as columns. The vector <span class="math inline">\(\bar{\mathbf{x}}\)</span> contains the mean of each column. <strong>Centering</strong> subtracts <span class="math inline">\(\bar{\mathbf{x}}\)</span> from every row of <span class="math inline">\(X\)</span>. The result is the matrix of <strong>centered data</strong> <span class="math inline">\(B\)</span>.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, sec. 2</a>)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbol <span class="math inline">\(\bar{\mathbf{x}}\)</span> is read “x bar”. Lay’s book puts observations in columns. Here observations are rows, the same as in a spreadsheet table and in common NumPy practice.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A data table with one place in each row and one variable in each column"><img src="assets/img/il14-baris.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.1 (Centering the WiFi data)</span></div><div class="kotak-isi">
 <p>Center Andi’s data.</p>
 <p><strong>Solution.</strong> The mean download speed is <span class="math inline">\(\frac{42 + 46 + 50 + 52 + 60}{5} = 50\)</span>. The mean upload speed is <span class="math inline">\(\frac{14 + 22 + 20 + 24 + 20}{5} = 20\)</span>. So <span class="math inline">\(\bar{\mathbf{x}} = (50, 20)\)</span>, and this vector is subtracted from every row:</p>
 <p><span class="math display">\[X = \begin{bmatrix} 42 &amp; 14 \\ 46 &amp; 22 \\ 50 &amp; 20 \\ 52 &amp; 24 \\ 60 &amp; 20 \end{bmatrix}, \qquad B = \begin{bmatrix} -8 &amp; -6 \\ -4 &amp; 2 \\ 0 &amp; 0 \\ 2 &amp; 4 \\ 10 &amp; 0 \end{bmatrix}.\]</span></p>
 <p>Check: every column of <span class="math inline">\(B\)</span> adds up to zero, namely <span class="math inline">\(-8 - 4 + 0 + 2 + 10 = 0\)</span> and <span class="math inline">\(-6 + 2 + 0 + 4 + 0 = 0\)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Centering shifts all points so that their center lies at the origin. The shape of the cloud does not change. The shift is needed because the lines we are about to look for always pass through the origin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A group of points shifted until its center lies at the origin"><img src="assets/img/il14-pusat.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="sec-kovarians" class="level2" data-number="14.2">
 <h2 data-number="14.2" class="anchored" data-anchor-id="sec-kovarians"><span class="header-section-number">14.2</span> Variance and covariance</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Once the data are centered, two things can be measured: how widely each variable spreads, and whether two variables rise and fall together.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Data points with the horizontal and vertical widths of the spread"><img src="assets/img/il14-lebar.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.2 (Variance and covariance)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(\mathbf{b}\)</span> and <span class="math inline">\(\mathbf{c}\)</span> be two columns of centered data with <span class="math inline">\(m\)</span> observations. The <strong>variance</strong> of column <span class="math inline">\(\mathbf{b}\)</span> and the <strong>covariance</strong> of the two columns are</p>
 <p><span class="math display">\[\frac{\mathbf{b} \cdot \mathbf{b}}{m - 1} \qquad \text{and} \qquad \frac{\mathbf{b} \cdot \mathbf{c}}{m - 1}.\]</span></p>
@@ -666,7 +723,12 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 <p><span class="math display">\[C = \frac{1}{m - 1}B^TB.\]</span></p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 7.3</a>, pp.&nbsp;302–307)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The diagonal of <span class="math inline">\(C\)</span> holds the variances, and the other entries hold the covariances. This matrix is always symmetric, because <span class="math inline">\(\mathbf{b} \cdot \mathbf{c} = \mathbf{c} \cdot \mathbf{b}\)</span>. The sum of its diagonal entries is called the <strong>total variance</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A 2 by 2 matrix with variances on the diagonal and covariances off the diagonal"><img src="assets/img/il14-diagonal.svg" alt="" width="346" height="259"></div>
+</div>
 <p>The divisor is <span class="math inline">\(m - 1\)</span>, not <span class="math inline">\(m\)</span>, because the mean was calculated from the same data. Some books use <span class="math inline">\(m\)</span>, among them <span class="citation" data-cites="boyd2018">Boyd and Vandenberghe (<a href="bab01.html#ref-boyd2018" role="doc-biblioref">2018, sec. 3.3</a>, pp.&nbsp;52–55)</span>. This choice changes the size of the eigenvalues, but not the directions of the eigenvectors.</p>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.2 (Covariance matrix of the WiFi data)</span></div><div class="kotak-isi">
 <p>Calculate the covariance matrix of Andi’s data, then interpret each entry.</p>
@@ -699,20 +761,45 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 </table>
 <p>So</p>
 <p><span class="math display">\[C = \begin{bmatrix} 46 &amp; 12 \\ 12 &amp; 14 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Download speeds spread more widely than upload speeds, because <span class="math inline">\(46 &gt; 14\)</span>. The covariance is positive, so places with fast downloads tend to have fast uploads too. The total variance is <span class="math inline">\(46 + 14 = 60\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Variance bars for download 46 and upload 14, which add up to 60"><img src="assets/img/il14-46.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.3 (Guessing the sign of a covariance)</span></div><div class="kotak-isi">
 <p>Guess the sign of the covariance for each pair: (i) air temperature and the air conditioning bill, (ii) distance to the router and WiFi speed, (iii) seat number and body height.</p>
+<div class="visual visual-bawah visual-3">
+<div class="visual-teks">
 <p><strong>Solution.</strong> (i) Positive, because the two rise together. (ii) Negative, because the farther away, the slower. (iii) About zero, because a seat number has nothing to do with height.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three scatter plots: rising together, opposite, and unrelated"><img src="assets/img/il14-kov-pos.svg" alt="" width="230" height="194"><img src="assets/img/il14-kov-neg.svg" alt="" width="230" height="194"><img src="assets/img/il14-kov-nol.svg" alt="" width="230" height="194"></div>
+</div>
 </div></div>
 <div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: forgetting to center</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The formula <span class="math inline">\(B^TB\)</span> uses centered data. If you use <span class="math inline">\(X^TX\)</span> instead, the first direction almost always points to the mean of the data, not along its spread. The sign that you forgot: the columns do not add up to zero.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The red direction points to the mean of the data, while the green one follows its spread"><img src="assets/img/il14-lupa.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-pca" class="level2" data-number="14.3">
 <h2 data-number="14.3" class="anchored" data-anchor-id="sec-pca"><span class="header-section-number">14.3</span> The direction with the widest spread</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Andi wants to summarize each place with a single number. If he uses only the download speed, everything about uploads is lost. Maybe some other direction keeps more.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five data points with several candidate directions and one that fits best"><img src="assets/img/il14-satuangka.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The idea is to choose a direction <span class="math inline">\(\mathbf{u}\)</span> of length 1, then project every point onto it. The dot product of a row of centered data with <span class="math inline">\(\mathbf{u}\)</span> is called its <strong>score</strong>. The scores of all rows at once are <span class="math inline">\(B\mathbf{u}\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A point projected onto the line in direction u, and its position on that line is called the score"><img src="assets/img/il14-proyeksi.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 14.1 (Variance along a direction)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(\mathbf{u}\)</span> is a unit vector, then the variance of all scores along the direction <span class="math inline">\(\mathbf{u}\)</span> is <span class="math inline">\(\mathbf{u}^TC\mathbf{u}\)</span>.</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="jolliffe2016">Jolliffe and Cadima (<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">2016, sec. 2</a>)</span>.</p>
@@ -725,7 +812,12 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 <p><span class="math display">\[\mathbf{u}^TC\mathbf{u} = \frac{1}{10}(3, 1) \cdot (150, 50) = \frac{450 + 50}{10} = 50.\]</span></p>
 <p>This slanted direction keeps more than downloads alone.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Look at the calculation in the middle: <span class="math inline">\(C(3, 1) = (150, 50) = 50(3, 1)\)</span>. The best direction turned out to be an eigenvector, and its variance equals its eigenvalue. This is no coincidence.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrow (3, 1) and its product with C, in the same direction but 50 times longer"><img src="assets/img/il14-limapuluh.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.3 (Principal components)</span></div><div class="kotak-isi">
 <p>Let <span class="math inline">\(\lambda_1 \geq \lambda_2 \geq \dots \geq \lambda_n\)</span> be the eigenvalues of the covariance matrix <span class="math inline">\(C\)</span>, and <span class="math inline">\(\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\)</span> its eigenvectors, each of length 1 and perpendicular to each other. The vector <span class="math inline">\(\mathbf{v}_1\)</span> is called the first <strong>principal component</strong>, <span class="math inline">\(\mathbf{v}_2\)</span> the second principal component, and so on. Finding the principal components of a data set is called <strong>principal component analysis</strong> (PCA).</p>
 <p>Source: <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.5</a>, pp.&nbsp;473–482)</span>; <span class="citation" data-cites="strang2023">Strang (<a href="bab01.html#ref-strang2023" role="doc-biblioref">2023, sec. 7.3</a>, pp.&nbsp;302–307)</span>.</p>
@@ -772,7 +864,12 @@ Figure&nbsp;14.1: The same photo with 1, 5, 20, and 50 components. The percentag
 </tbody>
 </table>
 <p>Both have length <span class="math inline">\(\sqrt{10}\)</span>, so <span class="math inline">\(\mathbf{v}_1 = \frac{1}{\sqrt{10}}(3, 1)\)</span> and <span class="math inline">\(\mathbf{v}_2 = \frac{1}{\sqrt{10}}(1, -3)\)</span>. Check: <span class="math inline">\(50 + 10 = 60\)</span>, the same as the total variance.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The first component says that when downloads rise by 3 Mbps, uploads usually rise by 1 Mbps. Its score can be read as the overall speed of a place. The second component compares the two: its score is large if downloads are fast but uploads are slow (<a href="#fig-arah" class="quarto-xref">Figure&nbsp;<span>14.2</span></a>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The direction v₁ built from three steps right and one step up"><img src="assets/img/il14-tigasatu.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div id="fig-arah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five points around the origin. A gently rising red line is the first component, and the green line perpendicular to it is the second component. Short dashed lines connect each point to the red line.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -829,9 +926,19 @@ Figure&nbsp;14.2: The centered WiFi data and its two principal components. The d
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The squared scores are <span class="math inline">\(90\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(10\)</span>, and <span class="math inline">\(90\)</span>. Their sum is <span class="math inline">\(200\)</span>, and <span class="math inline">\(\frac{200}{4} = 50 = \lambda_1\)</span>. With this one number Andi can already rank the places: the auditorium is the fastest and the cafeteria the slowest.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The five places on one score line, from the Canteen on the left to the Hall on the right"><img src="assets/img/il14-urut.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The sign of a component is free to choose. If your friend uses <span class="math inline">\(-\mathbf{v}_1\)</span>, all scores change sign, but the variance and the conclusions stay the same.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The arrows v₁ and minus v₁ on the same line"><img src="assets/img/il14-tanda.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: Direction of Spread (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
 <li>Turn the line. At what angle is the variance largest? Compare it with the direction <span class="math inline">\((3, 1)\)</span>.</li>
@@ -841,7 +948,12 @@ Figure&nbsp;14.2: The centered WiFi data and its two principal components. The d
 <div class="sim" data-sim="sebaran"></div>
 </div></div>
 <div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Karl Pearson wrote about this idea in 1901, and Harold Hotelling developed it in 1933. At that time the calculations could only be done for very small data sets. PCA came into wide use decades later, once computers were everywhere <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A timeline with Pearson in 1901 and Hotelling in 1933"><img src="assets/img/il14-1901.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 </section>
 <section id="sec-variansi" class="level2" data-number="14.4">
@@ -890,12 +1002,27 @@ Figure&nbsp;14.2: The centered WiFi data and its two principal components. The d
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Two components are not enough and three are more than enough, so <span class="math inline">\(k = 3\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bars of 60, 85, and 95 percent with a threshold line at 90 percent"><img src="assets/img/il14-kumulatif.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>No threshold is right for all data. Jolliffe and Cadima mention 70 percent as a common one, while warning that the number is subjective <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016</a>)</span>. For photos, our eyes usually ask for more.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bar filled to 70 percent with a question mark at the threshold"><img src="assets/img/il14-70.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="reconstruction-and-error" class="level3" data-number="14.4.1">
 <h3 data-number="14.4.1" class="anchored" data-anchor-id="reconstruction-and-error"><span class="header-section-number">14.4.1</span> Reconstruction and error</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The original data can be rebuilt from the scores. If only some of the components are used, the result is an approximation.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Each data point moved to the nearest point on the line of the first component"><img src="assets/img/il14-hampiran.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.5 (Reconstruction)</span></div><div class="kotak-isi">
 <p>If <span class="math inline">\(s_1, s_2, \dots, s_k\)</span> are the scores of an observation on the first <span class="math inline">\(k\)</span> components, the <strong>reconstruction</strong> of that observation is</p>
 <p><span class="math display">\[\hat{\mathbf{x}} = \bar{\mathbf{x}} + s_1\mathbf{v}_1 + s_2\mathbf{v}_2 + \dots + s_k\mathbf{v}_k.\]</span></p>
@@ -948,7 +1075,12 @@ Figure&nbsp;14.2: The centered WiFi data and its two principal components. The d
 </tr>
 </tbody>
 </table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Four of the errors have squared length <span class="math inline">\(1^2 + 3^2 = 10\)</span>, so the sum is <span class="math inline">\(40\)</span>. Compare it with <span class="math inline">\((m - 1)\lambda_2 = 4 \cdot 10 = 40\)</span>. All errors point along <span class="math inline">\(\mathbf{v}_2\)</span>, the component that was thrown away.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The error from (10, 0) to (9, 3) points along the second component"><img src="assets/img/il14-galat.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 14.3 (Error from the discarded components)</span></div><div class="kotak-isi">
 <p>The sum of the squared reconstruction errors with <span class="math inline">\(k\)</span> components is</p>
@@ -973,7 +1105,12 @@ Figure&nbsp;14.2: The centered WiFi data and its two principal components. The d
 </section>
 <section id="sec-kompresi" class="level2" data-number="14.5">
 <h2 data-number="14.5" class="anchored" data-anchor-id="sec-kompresi"><span class="header-section-number">14.5</span> Shrinking a photo</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A black-and-white photo is already a matrix, so PCA can be used right away. Each row of pixels counts as one observation, and each column of pixels as one variable. Neighboring rows are usually alike, so a few components already explain most of the variance.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sailboat photo beside part of its matrix of numbers"><img src="assets/img/il14-fotomatriks.svg" alt="" width="346" height="259"></div>
+</div>
 <p>Three things are stored: the mean, the components, and the scores (<a href="#fig-susun" class="quarto-xref">Figure&nbsp;<span>14.3</span></a>). From these three, the photo is rebuilt with Definition 14.5.</p>
 <div id="fig-susun" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A large rectangle labeled photo, m by n, is approximately equal to a thin row labeled mean, n numbers, plus the product of an upright rectangle labeled scores, m by k, and a horizontal rectangle labeled components, k by n.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1055,7 +1192,12 @@ Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of co
 </figcaption>
 </figure>
 </div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Numbers alone are not enough. Look at <a href="#fig-tebak" class="quarto-xref">Figure&nbsp;<span>14.1</span></a> again. With 20 components, 91 percent of the variance is explained, but the cat’s whiskers have almost vanished. Whiskers fill only a few pixels, so their variance is small, yet our eyes look for them. That is why the decision about <span class="math inline">\(k\)</span> needs three things: the explained variance, the count of numbers, and a look at the result with your own eyes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An eye, with 91 percent of variance on one side and a question about the whiskers on the other"><img src="assets/img/il14-mata.svg" alt="" width="346" height="259"></div>
+</div>
 <p>The JPG format uses a similar idea, which is to throw away the less important parts. The difference is that the directions used by JPG are fixed in advance and are not calculated from the photo <span class="citation" data-cites="gonzalez2018">(<a href="bab01.html#ref-gonzalez2018" role="doc-biblioref">Gonzalez and Woods 2018, chap. 8</a>)</span>.</p>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It: PCA Slider (about 10 minutes)</span></div><div class="kotak-isi">
 <ol>
@@ -1067,11 +1209,16 @@ Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of co
 <div class="sim" data-sim="penggeserpca"></div>
 </div></div>
 <div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Guess the Component (about 15 minutes)</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="A blurry photo on the screen, with some students raising their hands"><img src="assets/img/il14-tebakkelas.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
 <ol>
 <li>The lecturer shows a photo of a landscape or an object that the class has never seen, starting with 1 component, then 5, 20, and 50. Do not use photos of students’ faces.</li>
 <li>Everyone silently writes down the <span class="math inline">\(k\)</span> at which they start to feel sure about the content.</li>
 <li>Collect the notes and find the median. Compare it with the explained variance at that <span class="math inline">\(k\)</span>.</li>
 </ol>
+</div>
+</div>
 </div></div>
 <div class="oto oto-senang maskot-veko"><span class="oto-ava"><img src="../assets/img/veko-senang.svg" alt="Veko, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Veko</div>
 <p>My holiday memories are stored in 20 components. Only the queue for the boat was thrown away.</p>
@@ -1080,7 +1227,12 @@ Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of co
 </section>
 <section id="sec-praktik14" class="level2" data-number="14.6">
 <h2 data-number="14.6" class="anchored" data-anchor-id="sec-praktik14"><span class="header-section-number">14.6</span> Practice: PCA from scratch</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Open the skeleton <a href="https://colab.research.google.com/github/agussuwandi-project/aljabar-linear/blob/main/notebook/pertemuan/AL-P14-NIM.ipynb" target="_blank" rel="noopener"><code>AL-P14-NIM.ipynb</code></a> shared in class, or create a new notebook with that name.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop with the same photo for k = 1, 5, and 20"><img src="assets/img/il14-praktik.svg" alt="" width="346" height="259"></div>
+</div>
 <section id="step-1-the-wifi-data" class="level3" data-number="14.6.1">
 <h3 data-number="14.6.1" class="anchored" data-anchor-id="step-1-the-wifi-data"><span class="header-section-number">14.6.1</span> Step 1: the WiFi data</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1096,7 +1248,12 @@ Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of co
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nilai, V <span class="op">=</span> nilai[::<span class="op">-</span><span class="dv">1</span>], V[:, ::<span class="op">-</span><span class="dv">1</span>]      <span class="co"># largest first</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(nilai)                            <span class="co"># [50. 10.]</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(V <span class="op">*</span> np.sqrt(<span class="dv">10</span>))                  <span class="co"># multiples of (3, 1) and (1, -3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A covariance matrix is always symmetric, so use <code>eigh</code>, not <code>eig</code>. The function <code>eigh</code> returns real values, perpendicular vectors, and an order that starts from the smallest. That is why the order is reversed.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The function eig is marked with a cross, and eigh with a check"><img src="assets/img/il14-eigh.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="step-2-a-function-for-any-data" class="level3" data-number="14.6.2">
 <h3 data-number="14.6.2" class="anchored" data-anchor-id="step-2-a-function-for-any-data"><span class="header-section-number">14.6.2</span> Step 2: a function for any data</h3>
@@ -1161,14 +1318,24 @@ Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of co
 </div></div>
 <section id="singular-value-decomposition" class="level3" data-number="14.7.1">
 <h3 data-number="14.7.1" class="anchored" data-anchor-id="singular-value-decomposition"><span class="header-section-number">14.7.1</span> Singular value decomposition</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Eigenvectors exist only for square matrices. The singular value decomposition works for matrices of any size.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Eigenvectors for square matrices, the SVD for matrices of any size"><img src="assets/img/il14-ukuran.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 14.5 (Singular value decomposition)</span></div><div class="kotak-isi">
 <p>Every <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(A\)</span> can be written as</p>
 <p><span class="math display">\[A = U\Sigma V^T\]</span></p>
 <p>where the columns of <span class="math inline">\(U\)</span> are perpendicular to each other and have length 1, and so do the columns of <span class="math inline">\(V\)</span>, while <span class="math inline">\(\Sigma\)</span> has only the nonnegative numbers <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \dots\)</span> on its main diagonal. The columns of <span class="math inline">\(V\)</span> are eigenvectors of <span class="math inline">\(A^TA\)</span>, and <span class="math inline">\(\sigma_j\)</span> is the square root of the matching eigenvalue. The number <span class="math inline">\(\sigma_j\)</span> is called a <strong>singular value</strong>, and this way of writing the matrix is called the <strong>singular value decomposition</strong> (SVD).</p>
 <p>Source: <span class="citation" data-cites="anton2019">Anton et al. (<a href="bab01.html#ref-anton2019" role="doc-biblioref">2019, sec. 9.4</a>, pp.&nbsp;532–539)</span>; <span class="citation" data-cites="lay2021">Lay et al. (<a href="bab01.html#ref-lay2021" role="doc-biblioref">2021, sec. 7.4</a>, pp.&nbsp;463–472)</span>.</p>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The symbols <span class="math inline">\(\Sigma\)</span> and <span class="math inline">\(\sigma\)</span> are read “capital sigma” and “sigma”. The link to PCA is easy to see. If <span class="math inline">\(A\)</span> is replaced by the centered data <span class="math inline">\(B\)</span>, the columns of <span class="math inline">\(V\)</span> are its principal components, and <span class="math inline">\(\sigma_j^2 = (m - 1)\lambda_j\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Matrix A equals U times sigma times V transpose"><img src="assets/img/il14-svd.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.11 (Singular values of the WiFi data)</span></div><div class="kotak-isi">
 <p>Find the singular values of Andi’s centered data.</p>
 <p><strong>Solution.</strong> <span class="math inline">\(\sigma_1 = \sqrt{4 \cdot 50} = \sqrt{200} \approx 14.14\)</span> and <span class="math inline">\(\sigma_2 = \sqrt{4 \cdot 10} = \sqrt{40} \approx 6.32\)</span>. Check: the sum of their squares is <span class="math inline">\(240\)</span>, the same as the sum of the squares of all entries of <span class="math inline">\(B\)</span>, which is <span class="math inline">\(184 + 56\)</span>.</p>
@@ -1177,23 +1344,53 @@ Figure&nbsp;14.4: Explained variance of Sinta’s photo against the number of co
 </section>
 <section id="eigenfaces" class="level3" data-number="14.7.2">
 <h3 data-number="14.7.2" class="anchored" data-anchor-id="eigenfaces"><span class="header-section-number">14.7.2</span> Eigenfaces</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A <span class="math inline">\(64 \times 64\)</span> photo of a face can be read as one row of <span class="math inline">\(4{,}096\)</span> numbers. A collection of face photos becomes a data matrix, and its principal components, drawn as images again, look like faint faces. Turk and Pentland called them <strong>eigenfaces</strong> and used them to recognize people <span class="citation" data-cites="turk1991">(<a href="bab01.html#ref-turk1991" role="doc-biblioref">Turk and Pentland 1991</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A face made of squares turned into one long row of 4,096 numbers"><img src="assets/img/il14-wajah.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.12 (A covariance matrix that is too large)</span></div><div class="kotak-isi">
 <p>The Olivetti data set contains 400 face photos of size <span class="math inline">\(64 \times 64\)</span> <span class="citation" data-cites="olivetti">(<a href="bab01.html#ref-olivetti" role="doc-biblioref"><span class="nocase">scikit-learn developers</span>, n.d.</a>)</span>. What is the size of its covariance matrix, and at most how many of its eigenvalues are nonzero?</p>
 <p><strong>Solution.</strong> There are <span class="math inline">\(4{,}096\)</span> variables, so <span class="math inline">\(C\)</span> has size <span class="math inline">\(4{,}096 \times 4{,}096\)</span> and contains <span class="math inline">\(16{,}777{,}216\)</span> entries. The centered data have 400 rows that add up to zero, so the rank is at most 399. The number of nonzero eigenvalues is also at most 399.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>There is a shortcut. Find the eigenvectors of <span class="math inline">\(BB^T\)</span>, whose size is only <span class="math inline">\(400 \times 400\)</span>. If <span class="math inline">\(BB^T\mathbf{w} = \mu\mathbf{w}\)</span>, multiply both sides by <span class="math inline">\(B^T\)</span> from the left: <span class="math inline">\(B^TB(B^T\mathbf{w}) = \mu(B^T\mathbf{w})\)</span>. So <span class="math inline">\(B^T\mathbf{w}\)</span> is an eigenvector of <span class="math inline">\(B^TB\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A large 4,096 square beside a small 400 square"><img src="assets/img/il14-400.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>A face is personal data. For practice, use a public data set such as Olivetti, not photos of your classmates.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A shield protecting the figure of a person"><img src="assets/img/il14-privasi.svg" alt="" width="346" height="259"></div>
+</div>
 </section>
 <section id="sensor-data-with-different-units" class="level3" data-number="14.7.3">
 <h3 data-number="14.7.3" class="anchored" data-anchor-id="sensor-data-with-different-units"><span class="header-section-number">14.7.3</span> Sensor data with different units</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>Downloads and uploads had the same unit. Sensor data often do not, and PCA is easily fooled by units.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thermometer in degrees Celsius and a sun in lux"><img src="assets/img/il14-satuan.svg" alt="" width="346" height="259"></div>
+</div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.13 (Temperature and light)</span></div><div class="kotak-isi">
 <p>Temperature (°C) and light (lux) data from a room have the covariance matrix <span class="math inline">\(\begin{bmatrix} 4 &amp; 100 \\ 100 &amp; 10{,}000 \end{bmatrix}\)</span>. What goes wrong if PCA is used right away, and how do we fix it?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p><strong>Solution.</strong> The largest eigenvalue is about <span class="math inline">\(10{,}001\)</span> out of a total variance of <span class="math inline">\(10{,}004\)</span>, so the first component seems to explain 99.97 percent. Its direction is almost exactly the light axis. That is only because lux values are large numbers, not because light matters more.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The direction of the first component almost coincides with the light axis"><img src="assets/img/il14-tertipu.svg" alt="" width="346" height="259"></div>
+</div>
 <p>The fix is to divide each centered column by the square root of its variance, which is <span class="math inline">\(2\)</span> for temperature and <span class="math inline">\(100\)</span> for light. The new covariance is <span class="math inline">\(\frac{100}{2 \cdot 100} = 0.5\)</span>, and both variances become 1:</p>
 <p><span class="math display">\[\begin{bmatrix} 1 &amp; 0.5 \\ 0.5 &amp; 1 \end{bmatrix}.\]</span></p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
 <p>The eigenvalues are <span class="math inline">\(1.5\)</span> and <span class="math inline">\(0.5\)</span>, with directions <span class="math inline">\((1, 1)\)</span> and <span class="math inline">\((1, -1)\)</span>. The first component now explains 75 percent, and both temperature and light take part in it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ellipse with direction (1, 1) explaining 75 percent and direction (1, −1) explaining 25 percent"><img src="assets/img/il14-standar.svg" alt="" width="346" height="259"></div>
+</div>
 </div></div>
 <p>Dividing each centered column by the square root of its variance is called <strong>standardization</strong>. Do this when the variables have different units. If the units are the same, as with the pixels of a photo, centering alone is enough <span class="citation" data-cites="jolliffe2016">(<a href="bab01.html#ref-jolliffe2016" role="doc-biblioref">Jolliffe and Cadima 2016, sec. 2</a>)</span>.</p>
 </section>
