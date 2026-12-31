@@ -5,7 +5,7 @@
   const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en"), T = (id, en) => (EN ? en : id);
   const main = document.querySelector("main#quarto-document-content"), judulBab = main && main.querySelector("h1.title .chapter-title"), nomorBab = main && main.querySelector("h1.title .chapter-number");
   if (!main || !judulBab || !nomorBab) return;
-  const dasar = document.currentScript ? document.currentScript.src.replace(/js\/[^/]*$/, "") : "assets/", KUNCI = "kelas:" + (EN ? "en:" : "") + nomorBab.textContent;
+  const dasar = document.currentScript ? document.currentScript.src.replace(/js\/[^/]*$/, "") : "assets/", KUNCI = "kelas:al:" + (EN ? "en:" : "") + nomorBab.textContent;
   let B = [], L = [], kini = 0, jumlah = 0, K = 1, hal = [0], kh = 0, pas = false, aktif = false, siap = false, atas, bawah, daftar, tirai;
   const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.innerHTML = isi; return e; };
   const bersih = (h) => { const c = h.cloneNode(true); c.querySelectorAll(".header-section-number, .waktu-baca, .anchorjs-link").forEach((x) => x.remove()); return c.innerHTML.trim(); };
@@ -212,15 +212,21 @@
 
   // ---------- 5. masuk dan keluar ----------
   function blokDiLayar() { if (scrollY < 260) return -1; const i = B.findIndex((b) => b.e.getBoundingClientRect().bottom > 120); return i; }
+  // layar kelas selalu terang: lembar gaya gelap dimatikan selama Mode Kelas, lalu dinyalakan lagi saat keluar
+  let tadiGelap = false;
+  function terang(ya) {
+    const c = document.body.classList; if (ya ? !c.contains("quarto-dark") : !tadiGelap) return; tadiGelap = ya;
+    document.querySelectorAll("link.quarto-color-alternate").forEach((l) => { l.disabled = ya; }); c.toggle("quarto-dark", !ya); c.toggle("quarto-light", ya);
+  }
   function masuk(mulai) {
     if (aktif) return; if (!siap) { daftarBlok(); buatBilah(); siap = true; } pisahkan();
-    const awal = mulai === undefined ? blokDiLayar() : mulai; aktif = true; document.documentElement.classList.add("mk-html"); document.body.classList.add("mk"); L = []; susun();
+    const awal = mulai === undefined ? blokDiLayar() : mulai; aktif = true; terang(true); document.documentElement.classList.add("mk-html"); document.body.classList.add("mk"); L = []; susun();
     tampil(awal < 0 ? 0 : Math.max(0, L.findIndex((x) => x.b.includes(awal))));
     main.querySelectorAll("img").forEach((x) => { x.loading = "eager"; if (!x.complete) x.addEventListener("load", () => { clearTimeout(tr); tr = setTimeout(() => { if (aktif) { susun(); tampil(kini); } }, 120); }, { once: true }); });
     const m = window.MathJax && window.MathJax.startup && window.MathJax.startup.promise; if (m) m.then(() => setTimeout(() => { if (aktif) { susun(); tampil(kini); } }, 300));
   }
   function keluar() {
-    if (!aktif) return; const s = L[kini], b = s.b.length ? B[s.b[0]].e : main; aktif = false; satukan(); daftar.hidden = true; document.documentElement.classList.remove("mk-html"); document.body.classList.remove("mk", "mk-bergambar"); delete document.body.dataset.mk;
+    if (!aktif) return; const s = L[kini], b = s.b.length ? B[s.b[0]].e : main; aktif = false; satukan(); terang(false); daftar.hidden = true; document.documentElement.classList.remove("mk-html"); document.body.classList.remove("mk", "mk-bergambar"); delete document.body.dataset.mk;
     main.classList.remove("mk-dua", "mk-tunggal", "mk-rapat", "mk-berveko", "mk-veko-saja", "mk-tanya"); main.style.gridTemplateRows = main.style.paddingTop = main.style.paddingBottom = main.style.fontSize = ""; delete document.body.dataset.lambang; hal = [0]; kh = 0; tirai.style.height = "0"; main.querySelectorAll(".mk-panggung, .mk-peraga").forEach((x) => x.classList.remove("mk-panggung", "mk-peraga")); main.querySelectorAll(".sim").forEach((m) => { m.style.zoom = ""; }); main.querySelectorAll("pre").forEach((e) => { e.style.fontSize = ""; }); main.querySelectorAll("mjx-container").forEach((e) => { if (e.mkAsal !== undefined) e.style.fontSize = e.mkAsal; }); B.forEach((x) => { if (x.lipat) x.e.open = x.awal; }); B.forEach((x) => { x.e.classList.remove("mk-on"); x.e.style.gridRow = ""; });
     if (document.fullscreenElement) document.exitFullscreen(); const u = new URL(location.href); if (u.searchParams.has("kelas")) { u.searchParams.delete("kelas"); history.replaceState(null, "", u); }
     window.dispatchEvent(new Event("resize")); setTimeout(() => window.scrollTo({ top: s.b.length ? b.getBoundingClientRect().top + scrollY - 90 : 0, behavior: "instant" }), 60);
